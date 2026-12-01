@@ -1,0 +1,221 @@
+{
+  "key": "ravijoon",
+  "entry": "Agentdeck UI",
+  "name": "agentdeck",
+  "homepage": "https://agentdeck.shop",
+  "indexUrl": "https://raw.githubusercontent.com/ravijoon/agentdeck-ui/main/public/r/registry.json",
+  "itemBase": "https://raw.githubusercontent.com/ravijoon/agentdeck-ui/main/public/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "Agentdeck theme",
+      "description": "Design tokens with light and dark values, base styles and the Tailwind preset that every Agentdeck component needs.",
+      "files": [
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/globals.css",
+          "type": "registry:file",
+          "target": "src/styles/globals.css"
+        },
+        {
+          "path": "tailwind.preset.cjs",
+          "type": "registry:file",
+          "target": "~/tailwind.preset.cjs"
+        },
+        {
+          "path": "src/lib/theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn() class merger that knows the Agentdeck type scale.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge@^2.5.4"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button and IconButton with variants and sizes, plus the buttonVariants class helper.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Badge with tone, look, size and status dot options, plus the badgeVariants class helper.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Input with leading and trailing slots, Textarea, Select and a Field wrapper with label, helper and error text.",
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "controls",
+      "type": "registry:ui",
+      "title": "Controls",
+      "description": "Checkbox, Switch, Progress, Skeleton, Separator, Kbd and Spinner.",
+      "dependencies": [
+        "@radix-ui/react-checkbox",
+        "@radix-ui/react-switch",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/controls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar for people, agents and teams, and an AvatarGroup that stacks avatars with an overflow count.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card with CardHeader, CardTitle, CardDescription, CardContent and CardFooter parts.",
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with underline and pill lists, tab counts, and a SegmentedControl.",
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table with THead, TBody, TR, TH and TD parts, selected rows, alignment and monospace cells.",
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overlay",
+      "type": "registry:ui",
+      "title": "Overlay",
+      "description": "Dialog with center and side panels, Tooltip, Alert, Toast and EmptyState.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-tooltip",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ravijoon/agentdeck-ui/theme",
+        "ravijoon/agentdeck-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
