@@ -5,8 +5,9 @@ import type { Database } from "@workspace/organizations"
 // The app connects as app_user, a role without BYPASSRLS, so row-level
 // security always applies. It reads only APP_DATABASE_URL: Neon's Vercel
 // integration injects DATABASE_URL as the owner, and a generic name invites
-// the wrong connection. The owner's URL (DATABASE_OWNER_URL) never reaches
-// the app; it only runs migrations, by hand.
+// the wrong connection. This code never reads the owner's URL
+// (DATABASE_OWNER_URL). Locally, `pnpm dev:dashboard` is what keeps it out of
+// the app's environment; other ways of starting the app may not.
 const APP_ROLE = "app_user"
 
 let pool: Pool | undefined

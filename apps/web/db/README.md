@@ -41,9 +41,10 @@ pnpm db:migrate
 ```
 
 drizzle-kit applies the pending migrations in a transaction and records them in
-`drizzle.__drizzle_migrations`. It connects with `DATABASE_OWNER_URL`, which
-Varlock resolves: a direct (not pooled) URL that lives only on the machine that
-runs migrations.
+`drizzle.__drizzle_migrations`. It connects with `DATABASE_OWNER_URL`, a direct
+(not pooled) URL. Varlock resolves it from [`.env.schema`](.env.schema) in this
+folder, which only `db:migrate` and `db:first-admin` load. The app's variables
+are apart, in `apps/web/.env.schema`.
 
 Then, once per environment, the first platform Admin. The Auth0 subject is an
 argument, so no identifier is written into this repository:
@@ -56,7 +57,17 @@ It does nothing once any Admin exists; later Admins are granted by an Admin.
 
 The app itself connects as `app_user`, which never bypasses row-level
 security, through `APP_DATABASE_URL`. It refuses to work if that URL connects
-as any other role.
+as any other role. To run the Dashboard locally, from `apps/web`:
+
+```bash
+pnpm dev:dashboard
+```
+
+From the schema, Varlock passes the app only the variables tagged `@tag(app)`.
+The command also removes `DATABASE_OWNER_URL` in case your shell has it. Don't
+start the Dashboard with `varlock run` and no filter: the app would also get
+the indexer's secrets. `env-schema.test.ts` checks which variables each command
+passes on, with made-up values.
 
 ## Who sees what
 
