@@ -5,6 +5,7 @@ import {
   type TeamPermission,
 } from "./permissions.ts"
 import { checkHandle, generateHandle, type HandleCheck } from "./handles.ts"
+import { logFailure, report, safeCode, type Log } from "./report.ts"
 
 /**
  * The smallest thing this package needs from Postgres. A `pg` Pool or Client
@@ -89,13 +90,17 @@ export interface Organizations {
 
 export interface OrganizationsOptions {
   db: Database
-  /** Where failures are reported. Defaults to console.error. */
-  log?: (message: string, error?: unknown) => void
+  /**
+   * Where failures are reported. Defaults to console.error. It gets a fixed
+   * message and, at most, a database error code, never the original error. If
+   * it fails, access doesn't change.
+   */
+  log?: Log
 }
 
 const HANDLE_ATTEMPTS = 8
 
-export function createOrganizations({ db, log = defaultLog }: OrganizationsOptions): Organizations {
+export function createOrganizations({ db, log = logFailure }: OrganizationsOptions): Organizations {
   async function bool(text: string, params: unknown[]): Promise<boolean> {
     const { rows } = await db.query<{ ok: boolean }>(text, params)
     return rows[0]?.ok === true
@@ -129,7 +134,8 @@ export function createOrganizations({ db, log = defaultLog }: OrganizationsOptio
         identity.createdBy,
       ])
     } catch (error) {
-      log(`organizations: can(${permission}) failed, denying`, error)
+      // Without the permission's name: it's whatever text the caller passed.
+      report(log, "organizations: a permission check failed, denying", error)
       return false
     }
   }
@@ -151,7 +157,7 @@ export function createOrganizations({ db, log = defaultLog }: OrganizationsOptio
         identity?.kind === "token" ? identity.tokenId : null,
       ])
     } catch (error) {
-      log("organizations: could not record a denial", error)
+      report(log, "organizations: could not record a denial", error)
     }
   }
 
@@ -168,7 +174,7 @@ export function createOrganizations({ db, log = defaultLog }: OrganizationsOptio
     try {
       member = await isMember(identity, team.teamId)
     } catch (error) {
-      log("organizations: membership check failed, answering 404", error)
+      report(log, "organizations: a membership check failed, answering 404", error)
     }
     if (!member) throw new AccessDenied(404, perm, "Not found.")
 
@@ -182,10 +188,10 @@ export function createOrganizations({ db, log = defaultLog }: OrganizationsOptio
 
   // The person exists afterwards, and so does their team. A new team gets an
   // automatic handle that is neither reserved nor a directory key; if another
-  // team took it in the meantime, try another.
+  // team took it in the meantime, try another. What it throws never includes
+  // the database's error, not even as its cause.
   async function signIn(subject: string, check: HandleCheck = {}): Promise<SignInResult> {
     if (!subject) throw new Error("signIn needs the Auth0 subject")
-    let lastError: unknown
     for (let attempt = 0; attempt < HANDLE_ATTEMPTS; attempt++) {
       const handle = generateHandle()
       if (checkHandle(handle, check)) continue
@@ -205,21 +211,23 @@ export function createOrganizations({ db, log = defaultLog }: OrganizationsOptio
           teamCreated: row.team_created,
         }
       } catch (error) {
-        if (!isHandleTaken(error)) throw error
-        lastError = error
+        if (isHandleTaken(error)) continue
+        const code = safeCode(error)
+        throw Object.assign(new Error("Could not record the sign-in"), code ? { code } : {})
       }
     }
-    throw new Error("Could not find a free team handle", { cause: lastError })
+    throw new Error("Could not find a free team handle")
   }
 
   return { can, requireCan, signIn }
 }
 
+// The code and the exact constraint, only compared here and never passed on.
 function isHandleTaken(error: unknown): boolean {
-  const e = error as { code?: string; constraint?: string; message?: string } | null
-  return e?.code === "23505" && (e.constraint === "teams_handle_key" || /teams_handle_key/.test(e.message ?? ""))
-}
-
-function defaultLog(message: string, error?: unknown) {
-  console.error(message, error)
+  if (safeCode(error) !== "23505") return false
+  try {
+    return (error as { constraint?: unknown }).constraint === "teams_handle_key"
+  } catch {
+    return false
+  }
 }

@@ -1,6 +1,7 @@
 import "server-only"
 import { Pool } from "pg"
 import type { Database } from "@workspace/organizations"
+import { logFailure, report } from "@workspace/organizations/report"
 
 // The app connects as app_user, a role without BYPASSRLS, so row-level
 // security always applies. It reads only APP_DATABASE_URL: Neon's Vercel
@@ -13,6 +14,15 @@ const APP_ROLE = "app_user"
 let pool: Pool | undefined
 let verified: Promise<void> | undefined
 
+// Without a listener, an idle connection that drops stops the process, and Node
+// prints the error with the database's user, name, host and port. The pool
+// already replaces the connection.
+function createPool(connectionString: string): Pool {
+  const created = new Pool({ connectionString, max: 5 })
+  created.on("error", (error) => report(logFailure, "db: an idle connection closed", error))
+  return created
+}
+
 async function verifyRole(p: Pool): Promise<void> {
   const { rows } = await p.query<{ role: string }>("select current_user as role")
   if (rows[0]?.role !== APP_ROLE) {
@@ -23,7 +33,7 @@ async function verifyRole(p: Pool): Promise<void> {
 export function database(): Database {
   const url = process.env.APP_DATABASE_URL
   if (!url) throw new Error("APP_DATABASE_URL is not set")
-  pool ??= new Pool({ connectionString: url, max: 5 })
+  pool ??= createPool(url)
   const p = pool
   return {
     async query(text, params) {

@@ -86,6 +86,18 @@ describe("signIn", () => {
     await rejects(asUser(null, (tx) => tx.query("select organizations.sign_in('auth0|y', 'Team-A')")), /handle_check/)
   })
 
+  it("reports a taken handle with code 23505 and the exact constraint signIn() retries on", async () => {
+    const orgs = createOrganizations({ db: app, log: silent })
+    const taken = await orgs.signIn("auth0|taken-handle")
+    const error = await asUser(null, (tx) =>
+      tx.query("select * from organizations.sign_in('auth0|wants-taken-handle', $1)", [taken.handle])
+    ).then(
+      () => assert.fail("a taken handle was accepted"),
+      (e: { code?: unknown; constraint?: unknown }) => e
+    )
+    assert.deepEqual({ code: error.code, constraint: error.constraint }, { code: "23505", constraint: "teams_handle_key" })
+  })
+
   it("finds the first Admin, granted before they ever signed in", async () => {
     const orgs = createOrganizations({ db: app, log: silent })
     const admin = await orgs.signIn("auth0|first-admin")

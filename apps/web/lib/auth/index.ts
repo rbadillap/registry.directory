@@ -1,4 +1,5 @@
 import "server-only"
+import { unstable_rethrow } from "next/navigation"
 import { cache } from "react"
 import {
   createOrganizations,
@@ -6,6 +7,7 @@ import {
   type Organizations,
   type TeamRef,
 } from "@workspace/organizations"
+import { logFailure, report } from "@workspace/organizations/report"
 import { auth0, DIRECTORY_KEYS } from "./auth0"
 import { database } from "./db"
 import { dashboardEnabled } from "./flag"
@@ -29,8 +31,17 @@ function organizations(): Organizations {
  */
 export const getIdentity = cache(async (): Promise<Identity | null> => {
   if (!dashboardEnabled()) return null
-  const session = await auth0().getSession()
-  const subject = session?.user.sub
+
+  let subject: string | undefined
+  try {
+    subject = (await auth0().getSession())?.user.sub
+  } catch (error) {
+    // Next's own errors, such as the one that marks a page as dynamic, have to
+    // keep going. Anything else means nobody is signed in.
+    unstable_rethrow(error)
+    report(logFailure, "auth: could not read the session", error)
+    return null
+  }
   if (!subject) return null
 
   try {
@@ -43,7 +54,7 @@ export const getIdentity = cache(async (): Promise<Identity | null> => {
       (await organizations().signIn(subject, { directoryKeys: DIRECTORY_KEYS })).userId
     return { kind: "user", userId }
   } catch (error) {
-    console.error("auth: could not resolve the signed-in person", error)
+    report(logFailure, "auth: could not resolve the signed-in person", error)
     return null
   }
 })
