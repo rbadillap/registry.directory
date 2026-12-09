@@ -5324,7 +5324,7 @@
       "name": "contact-offices",
       "type": "registry:block",
       "title": "Contact, offices",
-      "description": "Where to find us: one card per office or shop (up to eight) with address, its own opening hours (a line per run of days), email, phone and a directions link. No form, no map picture. Email and phone become links; leave a field empty to drop the line.",
+      "description": "Where to find us: one card per office or shop (up to 24) with a sentence about it, address, its own opening hours (a line per run of days), email, phone and a directions link. No form, no map picture. Email and phone become links; leave a field empty to drop the line.",
       "categories": [
         "contact"
       ],
@@ -8350,6 +8350,36 @@
           "path": "src/blocks/hero-prompt-box/index.tsx",
           "type": "registry:file",
           "target": "components/klarhimmel/blocks/hero-prompt-box/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-scattered",
+      "type": "registry:block",
+      "title": "Hero, scattered cards",
+      "description": "A centred label, heading, lead and two actions in the middle of a three-column grid, with a tilted picture and caption, a figure card, a quote card, a tilted upright picture, chips and an icon card scattered around it. On a phone the text comes first and the pieces stack under it.",
+      "categories": [
+        "hero"
+      ],
+      "dependencies": [
+        "zod@^4.6.5"
+      ],
+      "registryDependencies": [
+        "https://ui.klarhimmel.com/r/block-kit.json",
+        "https://ui.klarhimmel.com/r/editing.json",
+        "https://ui.klarhimmel.com/r/kit-c-proof.json",
+        "https://ui.klarhimmel.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/hero-scattered/spec.ts",
+          "type": "registry:file",
+          "target": "components/klarhimmel/blocks/hero-scattered/spec.ts"
+        },
+        {
+          "path": "src/blocks/hero-scattered/index.tsx",
+          "type": "registry:file",
+          "target": "components/klarhimmel/blocks/hero-scattered/index.tsx"
         }
       ]
     },

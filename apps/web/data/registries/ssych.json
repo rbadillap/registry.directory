@@ -237,7 +237,7 @@
       "name": "market-watchlist",
       "type": "registry:ui",
       "title": "Market Watchlist",
-      "description": "A watchlist that reads as one chart: every watched coin as a line from the same open, a row per coin, and the whole market beside it in tokens, sectors and yields, where any row adds itself to the list.",
+      "description": "A watchlist that reads as one chart: every watched stock as a line from the same open, a row per stock, and the whole market beside it in stocks, sectors and yields, where any row adds itself to the list.",
       "categories": [
         "charts",
         "data",
@@ -268,7 +268,7 @@
       "name": "dotted-area-chart",
       "type": "registry:ui",
       "title": "Dotted Area Chart",
-      "description": "A crypto price area chart on a dotted field; scrub it to light the stretch you have passed and read the price and move at any point.",
+      "description": "A stock price area chart on a dotted field; scrub it to light the stretch you have passed and read the price and move at any point.",
       "categories": [
         "charts"
       ],
@@ -302,8 +302,7 @@
       "description": "A stock market heatmap with tiles sized by market cap and tinted by the daily move, for market overview and trading dashboards.",
       "categories": [
         "charts",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
@@ -329,7 +328,7 @@
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "Donut Chart",
-      "description": "A crypto portfolio donut chart that shows allocation as a ring with the total in the centre, the ring and its legend highlighting together.",
+      "description": "A portfolio donut chart that shows allocation as a ring with the total in the centre, the ring and its legend highlighting together.",
       "categories": [
         "charts"
       ],
@@ -343,11 +342,10 @@
       "name": "balance-header",
       "type": "registry:ui",
       "title": "Balance Header",
-      "description": "A wallet and bank balance header with the total, the 24h move and a privacy toggle that masks every figure, for crypto and fintech apps.",
+      "description": "An account balance header with the total, the 24h move and a privacy toggle that masks every figure, for brokerage, banking and fintech apps.",
       "categories": [
         "data",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
@@ -382,6 +380,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -452,6 +451,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -494,8 +494,7 @@
       "description": "A fund holdings table with market value, price, YTD return and portfolio weight bars, sortable by any column, for ETF and wealth apps.",
       "categories": [
         "data",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
@@ -508,7 +507,7 @@
       "name": "trade-journal-table",
       "type": "registry:ui",
       "title": "Trade Journal Table",
-      "description": "A trade journal table for crypto and stock traders, with the open position lit and every closed trade settled to a win or loss.",
+      "description": "A trade journal table for stock and FX traders, with the open position lit and every closed trade settled to a win or loss.",
       "categories": [
         "data",
         "trading"
@@ -534,6 +533,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -542,11 +542,10 @@
       "name": "candlestick",
       "type": "registry:ui",
       "title": "Candlestick Chart",
-      "description": "A candlestick chart with a volume histogram, a magnet crosshair and a live OHLC legend, for stock and crypto trading terminals.",
+      "description": "A candlestick chart with a volume histogram, a magnet crosshair and a live OHLC legend, for stock and FX trading terminals.",
       "categories": [
         "charts",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
@@ -573,7 +572,7 @@
       "name": "balance-chart",
       "type": "registry:ui",
       "title": "Balance Chart",
-      "description": "A wallet balance chart for crypto and banking apps: an area line coloured by trend, with high and low marks and timeframes from 1H to All.",
+      "description": "An account balance chart for brokerage and banking apps: an area line coloured by trend, with high and low marks and timeframes from 1H to All.",
       "categories": [
         "charts"
       ],
@@ -619,11 +618,10 @@
       "name": "ticker-tape",
       "type": "registry:ui",
       "title": "Ticker Tape",
-      "description": "A scrolling stock and crypto ticker tape with BTC, ETH, TAO and NVDA, green up and red down, paused on hover, for headers and trading dashboards.",
+      "description": "A scrolling stock ticker tape with NVDA, AAPL, GOOGL and the indices, green up and red down, paused on hover, for headers and trading dashboards.",
       "categories": [
         "data",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
@@ -650,7 +648,7 @@
       "name": "simple-chart",
       "type": "registry:ui",
       "title": "Mini Price Chart",
-      "description": "A compact crypto price card with one line and one number that follows your pointer, for wallets, exchanges and market widgets.",
+      "description": "A compact price card with one line and one number that follows your pointer, for broker apps and market widgets.",
       "categories": [
         "charts"
       ],
@@ -714,6 +712,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -736,7 +735,7 @@
       "name": "news-card",
       "type": "registry:ui",
       "title": "News Card",
-      "description": "A market news card that cycles headlines with their source and time, for trading dashboards, broker apps and crypto portals.",
+      "description": "A market news card that cycles headlines with their source and time, for trading dashboards, broker apps and finance portals.",
       "categories": [
         "showcase"
       ],
@@ -765,10 +764,9 @@
       "name": "assets-balance-card",
       "type": "registry:ui",
       "title": "Assets Balance Card",
-      "description": "A portfolio balance card with rolling odometer digits and an intraday chart you can drag taller, for crypto wallets and banking apps.",
+      "description": "A portfolio balance card with rolling odometer digits and an intraday chart you can drag taller, for brokerage and banking apps.",
       "categories": [
-        "charts",
-        "crypto"
+        "charts"
       ],
       "dependencies": [
         "clsx",
@@ -822,23 +820,6 @@
       ]
     },
     {
-      "name": "swap-ticket",
-      "type": "registry:ui",
-      "title": "Swap Ticket",
-      "description": "A token swap widget for DEX and crypto wallet apps, with an editable amount, a flip button, a token picker and slippage settings.",
-      "categories": [
-        "flows",
-        "trading",
-        "crypto"
-      ],
-      "dependencies": [
-        "clsx",
-        "lucide-react",
-        "motion",
-        "tailwind-merge"
-      ]
-    },
-    {
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
@@ -856,7 +837,7 @@
       "name": "avatar-stack",
       "type": "registry:ui",
       "title": "Avatar Stack",
-      "description": "An overlapping avatar stack for teams, signers or token holders that lifts and names one on hover and lists the overflow.",
+      "description": "An overlapping avatar stack for teams, signers or approvers that lifts and names one on hover and lists the overflow.",
       "categories": [
         "controls"
       ],
@@ -870,31 +851,13 @@
       "name": "amount",
       "type": "registry:ui",
       "title": "Currency Amount",
-      "description": "Currency and crypto amount formatters that keep symbols, decimals, abbreviations and signed colours consistent across a fintech screen.",
+      "description": "Currency amount formatters that keep symbols, decimals, abbreviations and signed colours consistent across a fintech screen.",
       "categories": [
         "data",
-        "trading",
-        "crypto"
+        "trading"
       ],
       "dependencies": [
         "clsx",
-        "tailwind-merge"
-      ]
-    },
-    {
-      "name": "crypto-fiat",
-      "type": "registry:ui",
-      "title": "Crypto/Fiat",
-      "description": "A crypto amount input that switches between fiat and token units at the current rate, for wallets, exchanges and payment flows.",
-      "categories": [
-        "controls",
-        "trading",
-        "crypto"
-      ],
-      "dependencies": [
-        "clsx",
-        "lucide-react",
-        "motion",
         "tailwind-merge"
       ]
     },
@@ -930,7 +893,7 @@
       "name": "ascii-turntable",
       "type": "registry:ui",
       "title": "ASCII Turntable",
-      "description": "A 3D logo or token mark drawn in ASCII characters that turns with the cursor, for crypto, AI and developer tool landing pages.",
+      "description": "A 3D logo mark drawn in ASCII characters that turns with the cursor, for fintech, AI and developer tool landing pages.",
       "categories": [
         "showcase"
       ],
@@ -950,6 +913,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -963,6 +927,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -976,6 +941,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -989,6 +955,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -1002,6 +969,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -1015,6 +983,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -1028,6 +997,7 @@
       ],
       "dependencies": [
         "clsx",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -1041,20 +1011,7 @@
       ],
       "dependencies": [
         "clsx",
-        "tailwind-merge"
-      ]
-    },
-    {
-      "name": "account-dropdown",
-      "type": "registry:ui",
-      "title": "Account Dropdown",
-      "description": "A crypto wallet account switcher that lists each address with its balance and share of the total, for multi wallet web3 apps.",
-      "categories": [
-        "controls"
-      ],
-      "dependencies": [
-        "clsx",
-        "motion",
+        "earcut",
         "tailwind-merge"
       ]
     },
@@ -1062,7 +1019,7 @@
       "name": "depth-chart",
       "type": "registry:ui",
       "title": "Depth Chart",
-      "description": "A market depth chart for crypto exchanges showing bid and ask liquidity around the mid price, with a readout of size on each side.",
+      "description": "A market depth chart for trading venues showing bid and ask liquidity around the mid price, with a readout of size on each side.",
       "categories": [
         "charts",
         "trading"
@@ -1094,7 +1051,7 @@
       "name": "leverage-ticket",
       "type": "registry:ui",
       "title": "Leverage Ticket",
-      "description": "A perpetual futures order ticket with margin, long or short and a leverage slider that updates position size, fees and the liquidation price.",
+      "description": "A futures order ticket with margin, long or short and a leverage slider that updates position size, fees and the liquidation price.",
       "categories": [
         "flows",
         "trading"
@@ -1113,7 +1070,7 @@
       "name": "order-book",
       "type": "registry:ui",
       "title": "Order Book",
-      "description": "A crypto exchange order book with bids, asks and depth bars, reading the cumulative size and value up to any price level.",
+      "description": "An order book with bids, asks and depth bars, reading the cumulative size and value up to any price level.",
       "categories": [
         "data",
         "trading"
@@ -1167,6 +1124,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -1251,7 +1209,7 @@
       "name": "market-shelf",
       "type": "registry:ui",
       "title": "Market Shelf",
-      "description": "A row of crypto market tiles with price, daily change and a 7 day sparkline, for exchange and portfolio home screens.",
+      "description": "A row of stock market tiles with price, daily change and a 7 day sparkline, for broker and portfolio home screens.",
       "categories": [
         "cards"
       ],
@@ -1266,7 +1224,7 @@
       "name": "order-ticket",
       "type": "registry:ui",
       "title": "Order Ticket",
-      "description": "A buy and sell order form for limit and market orders where price, amount and total stay in sync, for crypto exchanges and broker apps.",
+      "description": "A buy and sell order form for limit and market orders where price, amount and total stay in sync, for broker and trading apps.",
       "categories": [
         "controls",
         "trading"
@@ -1307,28 +1265,10 @@
       ]
     },
     {
-      "name": "top-coins",
-      "type": "registry:ui",
-      "title": "Top Coins",
-      "description": "A top cryptocurrencies widget with Bitcoin, Ethereum and Solana prices and sparklines over 3M to 1Y, scrubbable for any week.",
-      "categories": [
-        "charts",
-        "trading"
-      ],
-      "dependencies": [
-        "clsx",
-        "motion",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://ssych.com/r/segmented-control.json"
-      ]
-    },
-    {
       "name": "volume-profile",
       "type": "registry:ui",
       "title": "Volume Profile",
-      "description": "A volume profile chart of traded volume by price with the point of control and value area, for futures and crypto traders.",
+      "description": "A volume profile chart of traded volume by price with the point of control and value area, for stock and futures traders.",
       "categories": [
         "charts",
         "trading"
@@ -1435,6 +1375,7 @@
       ],
       "dependencies": [
         "clsx",
+        "lucide-react",
         "motion",
         "tailwind-merge"
       ]
@@ -1443,7 +1384,7 @@
       "name": "total-balance",
       "type": "registry:ui",
       "title": "Total Balance",
-      "description": "A total balance chart for crypto and banking accounts with windows from 24h to All, reading balance, change and drawdown at any point.",
+      "description": "A total balance chart for brokerage and banking accounts with windows from 24h to All, reading balance, change and drawdown at any point.",
       "categories": [
         "charts"
       ],
@@ -1457,28 +1398,10 @@
       ]
     },
     {
-      "name": "wallet-drawer",
-      "type": "registry:ui",
-      "title": "Wallet Drawer",
-      "description": "A crypto wallet drawer with holdings, DeFi positions and activity, plus send, receive and settings views, for web3 apps.",
-      "categories": [
-        "showcase"
-      ],
-      "dependencies": [
-        "clsx",
-        "lucide-react",
-        "motion",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://ssych.com/r/segmented-control.json"
-      ]
-    },
-    {
       "name": "amount-slider",
       "type": "registry:ui",
       "title": "Amount Slider",
-      "description": "An amount slider for choosing a share of a balance with 25, 50, 75 and 100 percent presets, for trade, withdraw and stake forms.",
+      "description": "An amount slider for choosing a share of a balance with 25, 50, 75 and 100 percent presets, for trade, transfer and withdraw forms.",
       "categories": [
         "controls"
       ],
@@ -1488,22 +1411,6 @@
       ],
       "registryDependencies": [
         "https://ssych.com/r/inline-slider.json"
-      ]
-    },
-    {
-      "name": "cross-chain-swap",
-      "type": "registry:ui",
-      "title": "Cross Chain Swap",
-      "description": "A cross chain bridge and swap widget for moving tokens between networks like Ethereum, Solana and Arbitrum, reversible in one click.",
-      "categories": [
-        "flows",
-        "trading"
-      ],
-      "dependencies": [
-        "clsx",
-        "lucide-react",
-        "motion",
-        "tailwind-merge"
       ]
     },
     {
@@ -1660,7 +1567,7 @@
       "name": "flow-bars",
       "type": "registry:ui",
       "title": "Net Flow Bars",
-      "description": "A net flow bar chart for daily ETF, exchange or wallet inflows and outflows, where dragging across days sums the run.",
+      "description": "A net flow bar chart for daily ETF and fund inflows and outflows, where dragging across days sums the run.",
       "categories": [
         "charts"
       ],
@@ -1719,7 +1626,7 @@
       "name": "series-spotlight",
       "type": "registry:ui",
       "title": "Series Spotlight",
-      "description": "A multi line chart of twelve crypto assets with one highlighted at a time, for comparing coins without losing the one you track.",
+      "description": "A multi line chart of twelve stocks and ETFs with one highlighted at a time, for comparing them without losing the one you track.",
       "categories": [
         "charts"
       ],
@@ -1736,7 +1643,7 @@
       "name": "tape-flow",
       "type": "registry:ui",
       "title": "Order Flow",
-      "description": "An order flow chart of the last 48 trades as bars sized by volume and coloured by side, for crypto and futures trading terminals.",
+      "description": "An order flow chart of the last 48 trades as bars sized by volume and coloured by side, for stock and futures trading terminals.",
       "categories": [
         "data"
       ],
@@ -1770,9 +1677,11 @@
       ],
       "dependencies": [
         "@phosphor-icons/react",
+        "clsx",
         "lucide-react",
         "motion",
-        "react-dom"
+        "react-dom",
+        "tailwind-merge"
       ]
     },
     {
@@ -1785,9 +1694,11 @@
       ],
       "dependencies": [
         "@phosphor-icons/react",
+        "clsx",
         "lucide-react",
         "motion",
-        "react-dom"
+        "react-dom",
+        "tailwind-merge"
       ]
     },
     {
@@ -1800,9 +1711,11 @@
       ],
       "dependencies": [
         "@phosphor-icons/react",
+        "clsx",
         "lucide-react",
         "motion",
-        "react-dom"
+        "react-dom",
+        "tailwind-merge"
       ]
     },
     {
@@ -1823,7 +1736,7 @@
     {
       "name": "discover-screener",
       "type": "registry:block",
-      "title": "Token Screener (paid screen)",
+      "title": "Market Screener (paid screen)",
       "description": "The screener take on discovery: a dense sortable board where the row is the unit and the filters carry the state.",
       "categories": [
         "dashboard"
@@ -1867,21 +1780,6 @@
         "motion",
         "react-dom",
         "tailwind-merge"
-      ]
-    },
-    {
-      "name": "wallet-home",
-      "type": "registry:block",
-      "title": "Crypto Wallet (paid screen)",
-      "description": "A self-custody wallet's home and coin pages in one screen: balance, four actions, every coin by share, and a coin's own chart, position and activity one click away, with a working swap beside them.",
-      "categories": [
-        "dashboard"
-      ],
-      "dependencies": [
-        "@phosphor-icons/react",
-        "lucide-react",
-        "motion",
-        "react-dom"
       ]
     },
     {
@@ -1954,9 +1852,11 @@
       ],
       "dependencies": [
         "@phosphor-icons/react",
+        "clsx",
         "lucide-react",
         "motion",
-        "react-dom"
+        "react-dom",
+        "tailwind-merge"
       ]
     },
     {
@@ -1982,24 +1882,7 @@
       "dependencies": [
         "@phosphor-icons/react",
         "clsx",
-        "motion",
-        "react-router-dom",
-        "tailwind-merge",
-        "three",
-        "vgpu"
-      ]
-    },
-    {
-      "name": "stablecoin-landing",
-      "type": "registry:block",
-      "title": "Stablecoin Landing (paid screen)",
-      "description": "A token landing on the same structure: hero with a brand marquee, a three-card product explainer, a backers marquee and a use-modes grid. Everything structural is shared with the Tradeboard page, so the two stay one system.",
-      "categories": [
-        "landing-page"
-      ],
-      "dependencies": [
-        "clsx",
-        "lucide-react",
+        "earcut",
         "motion",
         "react-router-dom",
         "tailwind-merge",
@@ -2018,11 +1901,29 @@
       "dependencies": [
         "@phosphor-icons/react",
         "clsx",
+        "earcut",
         "motion",
         "react-router-dom",
         "tailwind-merge",
         "three",
         "vgpu"
+      ]
+    },
+    {
+      "name": "tradeboard",
+      "type": "registry:block",
+      "title": "Tradeboard (paid screen)",
+      "description": "A free trading dashboard on live market prices: markets with a 9/21 EMA signal each, a trade screen with chart, book and ticket, and holdings for a paper account kept in the browser.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "react-dom",
+        "tailwind-merge"
       ]
     }
   ]

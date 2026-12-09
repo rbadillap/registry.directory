@@ -2762,6 +2762,40 @@
       ]
     },
     {
+      "name": "label-demo",
+      "type": "registry:example",
+      "title": "Label demo",
+      "description": "A new-workspace form with required, optional and disabled fields.",
+      "registryDependencies": [
+        "https://eased.dev/r/label.json",
+        "https://eased.dev/r/eased-demo-frame.json",
+        "https://eased.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/label/label-demo.tsx",
+          "type": "registry:example",
+          "target": "@components/eased/label/label-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label for React and shadcn with required and optional markers; clicking it focuses or toggles its control.",
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/label/label.tsx",
+          "type": "registry:ui",
+          "target": "@components/eased/label/label.tsx"
+        }
+      ]
+    },
+    {
       "name": "prose-demo",
       "type": "registry:example",
       "title": "Prose demo",
@@ -2792,6 +2826,44 @@
           "path": "src/registry/eased/prose/prose.tsx",
           "type": "registry:ui",
           "target": "@components/eased/prose/prose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-demo",
+      "type": "registry:example",
+      "title": "Separator demo",
+      "description": "A sign-in panel with an \"or\" rule between methods and a footer rule.",
+      "registryDependencies": [
+        "https://eased.dev/r/separator.json",
+        "https://eased.dev/r/eased-demo-frame.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/separator/separator-demo.tsx",
+          "type": "registry:example",
+          "target": "@components/eased/separator/separator-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separator for React and shadcn: a 1px divider, horizontal, vertical, inset or labelled like the \"or\" between sign-in methods.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "@components/eased/separator/separator.tsx"
         }
       ]
     },
@@ -2840,7 +2912,8 @@
       "description": "Notification settings with switches on one right edge.",
       "registryDependencies": [
         "https://eased.dev/r/switch.json",
-        "https://eased.dev/r/eased-demo-frame.json"
+        "https://eased.dev/r/eased-demo-frame.json",
+        "https://eased.dev/r/text-swap.json"
       ],
       "files": [
         {
@@ -2866,6 +2939,40 @@
           "path": "src/registry/eased/switch/switch.tsx",
           "type": "registry:ui",
           "target": "@components/eased/switch/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-demo",
+      "type": "registry:example",
+      "title": "Text demo",
+      "description": "An inbox: names, truncated subjects, two-line previews and tabular times.",
+      "registryDependencies": [
+        "https://eased.dev/r/text.json",
+        "https://eased.dev/r/eased-demo-frame.json",
+        "https://eased.dev/r/eased-layout.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/text/text-demo.tsx",
+          "type": "registry:example",
+          "target": "@components/eased/text/text-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Text component for React and shadcn: six sizes from 11 to 18px with paired leading, four tones, tabular numbers and line clamping.",
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/text/text.tsx",
+          "type": "registry:ui",
+          "target": "@components/eased/text/text.tsx"
         }
       ]
     },
@@ -3674,6 +3781,53 @@
       ]
     },
     {
+      "name": "promo-banner-demo",
+      "type": "registry:example",
+      "title": "Promo Banner demo",
+      "description": "A 14-second flash bar that folds away over the season's sale card.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/promo-banner.json",
+        "https://eased.dev/r/eased-demo-frame.json",
+        "https://eased.dev/r/eased-fixtures.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/eased-commerce-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/promo-banner/promo-banner-demo.tsx",
+          "type": "registry:example",
+          "target": "@components/eased/promo-banner/promo-banner-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "promo-banner",
+      "type": "registry:ui",
+      "title": "Promo Banner",
+      "description": "Promo banner with a countdown timer for React and shadcn: digits roll down each second, the code copies, and it folds away at zero.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/eased-number-roll.json",
+        "https://eased.dev/r/eased-auto-height.json",
+        "https://eased.dev/r/eased-copy.json",
+        "https://eased.dev/r/eased-text-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/promo-banner/promo-banner.tsx",
+          "type": "registry:ui",
+          "target": "@components/eased/promo-banner/promo-banner.tsx"
+        }
+      ]
+    },
+    {
       "name": "variant-picker-demo",
       "type": "registry:example",
       "title": "Variant Picker demo",
@@ -4152,7 +4306,7 @@
       "name": "agency-clients",
       "type": "registry:block",
       "title": "Agency: Clients",
-      "description": "Client names as wordmarks in a ruled grid, then three numbers that roll up once.",
+      "description": "The client record: three numbers that roll up once, then a ruled row per client with its sector, what was made and the years, linking to its case study.",
       "dependencies": [
         "motion"
       ],
@@ -4197,7 +4351,7 @@
       "name": "agency-core",
       "type": "registry:lib",
       "title": "Agency: content and kit",
-      "description": "Every word of the agency template and its client projects, plus the palette, tile mark, column, section labels, page heading, entrance, the drawn client sites and the notes' covers its sections share.",
+      "description": "Every word of the agency template and its client projects, plus the palette, tile mark, column, section labels, page heading, entrance, the drawn client sites, the work covers and the notes' covers its sections share.",
       "dependencies": [
         "motion"
       ],
@@ -4291,11 +4445,17 @@
       "name": "agency-header",
       "type": "registry:block",
       "title": "Agency: Header",
-      "description": "One line with the studio's availability, its pages as a list and the way in, then its name set bold, edge to edge.",
+      "description": "The masthead: availability, the pages as one comma list with the studio's tile under the current page, the way in and the name edge to edge; a small card docks at the top once it scrolls away, and below md a full-screen menu.",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "https://eased.dev/r/eased-tokens.json",
         "https://eased.dev/r/eased-motion.json",
-        "https://eased.dev/r/agency-core.json"
+        "https://eased.dev/r/agency-core.json",
+        "https://eased.dev/r/eased-indicator.json",
+        "https://eased.dev/r/button.json"
       ],
       "files": [
         {
@@ -4330,7 +4490,7 @@
       "name": "agency-latest",
       "type": "registry:block",
       "title": "Agency: Latest and careers",
-      "description": "News, writing and a role as cards with drawn covers, then the open roles as a ruled list.",
+      "description": "News, writing and a role as a ruled list beside its heading, each row with a drawn cover of the story, then the open roles on the same columns.",
       "dependencies": [
         "motion"
       ],
@@ -4419,7 +4579,7 @@
       "name": "agency-work",
       "type": "registry:block",
       "title": "Agency: Selected work",
-      "description": "A grid of project covers with a filter by discipline; the grid reflows on a spring.",
+      "description": "Project covers in rows of a wide and a narrow tile with a filter by discipline; the grid reflows on a spring.",
       "dependencies": [
         "motion"
       ],
@@ -4669,6 +4829,888 @@
           "path": "src/registry/eased/_primitives/onboarding-core/autoplay.ts",
           "type": "registry:lib",
           "target": "@components/eased/_primitives/onboarding-core/autoplay.ts"
+        }
+      ]
+    },
+    {
+      "name": "template-core",
+      "type": "registry:lib",
+      "title": "Template core",
+      "description": "The structure every Eased template shares, styled only by the template's tokens and classes: links that follow the mount, a legal page with contents, a not-found shell, a contact form, an email capture, a FAQ, a pricing table, a footer, a proof strip and a closing band.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/accordion.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/field.json",
+        "https://eased.dev/r/input.json",
+        "https://eased.dev/r/number-roll.json",
+        "https://eased.dev/r/segmented.json",
+        "https://eased.dev/r/select.json",
+        "https://eased.dev/r/textarea.json",
+        "https://eased.dev/r/toast.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/_shared/base.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/base.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/heading.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/_shared/heading.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/send.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/_shared/send.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/legal.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/legal.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/not-found.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/contact-form.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/contact-form.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/email-capture.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/email-capture.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/faq.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/faq.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/pricing.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/pricing.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/footer.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/proof-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/proof-strip.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/proof-numbers.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/proof-numbers.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/_shared/closing-band.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/_shared/closing-band.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-core",
+      "type": "registry:lib",
+      "title": "Waitlist: content and kit",
+      "description": "Every word of the waitlist template, plus the vermilion palette with the field's tokens, the line (the ticking count, and your place, credit and pause kept in sessionStorage), the week of bars, the referral link, the mark, the column and the entrances its sections share.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/progressive-blur.json",
+        "https://eased.dev/r/shimmer-text.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/eased-copy.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/content.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/waitlist/content.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/content-legal.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/waitlist/content-legal.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/kit.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/kit.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/line.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/line.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/field.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/field.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/referral.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/referral.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-footer",
+      "type": "registry:block",
+      "title": "Waitlist: Footer",
+      "description": "The mark and its line, the pages and the addresses, over the legal line.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-header",
+      "type": "registry:block",
+      "title": "Waitlist: Header",
+      "description": "The top bar: the name, the press kit and Your place, which shows your place once you have one; one bar under the current page, in white over the colour field and on paper elsewhere.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/text-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/header.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero",
+      "type": "registry:block",
+      "title": "Waitlist: Hero",
+      "description": "The ask set as large as the canvas over the brand's week, seven vermilion bars with yours lifted; under it the product in its own app window, a week Wendle planned with its totals counted from the blocks, beside the count of people waiting and the email form; join and the count rolls to your place as your bar rises, your referral link slides in, and copying it rolls you up ten places and your bar again.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/number-roll.json",
+        "https://eased.dev/r/shimmer-text.json",
+        "https://eased.dev/r/text-swap.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/hero.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/hero.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/waitlist/week.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/week.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-how",
+      "type": "registry:block",
+      "title": "Waitlist: How the line moves",
+      "description": "How the line moves, shown as a sample referral page in a full frame: the link, the place, friends joined, places moved and the distance to the next wave, over a table of every friend with how far each moved the place, all counted from the friend list.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/how.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/how.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-legal",
+      "type": "registry:block",
+      "title": "Waitlist: Legal",
+      "description": "Privacy and terms for the waitlist in one narrow column.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/legal.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/legal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-not-found",
+      "type": "registry:block",
+      "title": "Waitlist: Not found",
+      "description": "A place in line that doesn't exist, drawn as a ticket, and the pages people look for.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-press",
+      "type": "registry:block",
+      "title": "Waitlist: Press kit",
+      "description": "The wordmark on its three grounds, the colours with a copy for each value, the boilerplate, the downloads and the press contact.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/eased-copy.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/press.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/press.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-questions",
+      "type": "registry:block",
+      "title": "Waitlist: Questions",
+      "description": "The questions answered in the open: the heading with a contact address beside it, then two columns of ruled answers.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/questions.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/questions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-thanks",
+      "type": "registry:block",
+      "title": "Waitlist: Referral page",
+      "description": "Your place set huge in the serif over the week, with your link and the motion switch beside it, ready messages that copy rather than open other sites, and this week's leaderboard with your row under it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-core.json",
+        "https://eased.dev/r/number-roll.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/eased-copy.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/thanks.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/thanks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist",
+      "type": "registry:block",
+      "title": "Waitlist",
+      "description": "A coming-soon site for a product that isn't out yet: the ask over a week of vermilion bars with your place lifted, a count of people waiting, a form whose answer is your place rolling into view, a referral page, a press kit, privacy, terms and a 404.",
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/waitlist-header.json",
+        "https://eased.dev/r/waitlist-hero.json",
+        "https://eased.dev/r/waitlist-how.json",
+        "https://eased.dev/r/waitlist-questions.json",
+        "https://eased.dev/r/waitlist-thanks.json",
+        "https://eased.dev/r/waitlist-press.json",
+        "https://eased.dev/r/waitlist-footer.json",
+        "https://eased.dev/r/waitlist-legal.json",
+        "https://eased.dev/r/waitlist-not-found.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/waitlist/site.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/waitlist/site.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-about",
+      "type": "registry:block",
+      "title": "Nonprofit: About",
+      "description": "How the charity works, the team as drawn initials and the governance lines as bracketed placeholders.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/about.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/about.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-chain",
+      "type": "registry:block",
+      "title": "Nonprofit: What a gift does",
+      "description": "Four steps from a gift to a full glass as tiles, each with its drawing on the sea, the pipe running through all four, a line on what happens and one concrete detail; water runs along the pipe once on first sight.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/chain.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/chain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-close",
+      "type": "registry:block",
+      "title": "Nonprofit: Close",
+      "description": "The ask centred and set larger than any heading above it, ink on a full-bleed band of the sun with a row of full jars rising from its foot, and one Donate action.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/close.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/close.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-contact",
+      "type": "registry:block",
+      "title": "Nonprofit: Contact",
+      "description": "Email, phone and post on reserved names and numbers, beside the contact form.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/contact.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/contact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-core",
+      "type": "registry:lib",
+      "title": "Nonprofit: content and kit",
+      "description": "Every word and figure of the nonprofit template and the arithmetic behind them (unit costs, jars, the appeal, days left, largest-remainder shares), the gift kept in sessionStorage, the sea and sun palette in both themes, the drawings, the appeal bar, the column and the entrances its sections share.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/content.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/nonprofit/content.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/content-legal.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/nonprofit/content-legal.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/giving.ts",
+          "type": "registry:lib",
+          "target": "@components/eased/templates/nonprofit/giving.ts"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/gift.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/gift.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/kit.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/kit.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/art.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/art.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/drawings.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/drawings.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/appeal.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/appeal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-donate",
+      "type": "registry:block",
+      "title": "Nonprofit: Donate page",
+      "description": "The donate flow in one centred column: where the gift goes (a project chosen on its page, the appeal with the gift in its bar, or where it is needed most once the appeal has closed), one-off or monthly, an amount or a typed one, your details, a generic tax-relief box that asks for an address only when ticked, your gift as rows and Continue to payment, with a confirmation that names where it goes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/segmented.json",
+        "https://eased.dev/r/number-roll.json",
+        "https://eased.dev/r/text-swap.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/checkbox.json",
+        "https://eased.dev/r/field.json",
+        "https://eased.dev/r/input.json",
+        "https://eased.dev/r/nonprofit-projects.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/donate.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/donate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-footer",
+      "type": "registry:block",
+      "title": "Nonprofit: Footer",
+      "description": "A paper card inset in a frame of the sea: the line and Donate, the registered office and registration as bracketed placeholders, how to reach a person, a newsletter beside the pages (accounts and complaints included), the legal line, and the name set large along the foot.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/footer.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-header",
+      "type": "registry:block",
+      "title": "Nonprofit: Header",
+      "description": "The campaign is the bar: the appeal's progress along the bar's foot with the gift being chosen in the sun, the families funded and the days left beside the logo, the pages in one panel beside Donate with a chip that glides to the current page, a bar that folds away as you read down and leaves the appeal on screen, and a full-screen phone menu in the sea with its water risen to the appeal's level. Once the appeal closes it says so and takes no gift.",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/eased-indicator.json",
+        "https://eased.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/header.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-hero",
+      "type": "registry:block",
+      "title": "Nonprofit: Hero",
+      "description": "The donation hero on a full-bleed band of the sea: the amount and the families it reaches roll in the headline over twenty drawn jars that fill, one per family, and a paper card works the sum plainly (what you give, one-off or monthly, the slider and amounts, £45 ÷ £15 = 3 families, what families get, Donate, and the appeal's bar with the gift). It plays one example by itself after a beat, yields the moment someone acts, and keeps the chosen gift for the donate page.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/slider.json",
+        "https://eased.dev/r/segmented.json",
+        "https://eased.dev/r/number-roll.json",
+        "https://eased.dev/r/text-swap.json",
+        "https://eased.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/hero.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/hero.tsx"
+        },
+        {
+          "path": "src/registry/eased/templates/nonprofit/demo.ts",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/demo.ts"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-impact",
+      "type": "registry:block",
+      "title": "Nonprofit: Impact page",
+      "description": "A short annual report: the year's number set huge, four more in cards with the year, a small chart or count drawn from the number and what it means, filters fitted each month drawn as bars, the spending split, the promises and the accounts placeholder.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/nonprofit-spend.json",
+        "https://eased.dev/r/number-roll.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/impact.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/impact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-involved",
+      "type": "registry:block",
+      "title": "Nonprofit: Get involved",
+      "description": "Volunteer, fundraise or bring a workplace along as numbered columns, each with its own drawing, the time it takes, what you get and the next date worked out from its monthly rule, and one enquiry form.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/involved.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/involved.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-legal",
+      "type": "registry:block",
+      "title": "Nonprofit: Legal",
+      "description": "Privacy and terms on the shared legal page, with the contents beside the text.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/legal.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/legal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-not-found",
+      "type": "registry:block",
+      "title": "Nonprofit: Not found",
+      "description": "An empty jar on its side and the pages people look for.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-projects-page",
+      "type": "registry:block",
+      "title": "Nonprofit: Projects pages",
+      "description": "The projects index, one large card and four smaller ones each with its own drawn scene, and a page per project with its picture and story beside a card that stays in view: funding as a ring, a Donate that carries the project through, and where it is up to. An unknown project renders the 404.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/nonprofit-projects.json",
+        "https://eased.dev/r/template-core.json",
+        "https://eased.dev/r/button.json",
+        "https://eased.dev/r/nonprofit-not-found.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/projects-page.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/projects-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-projects",
+      "type": "registry:block",
+      "title": "Nonprofit: Projects band",
+      "description": "A full-bleed band of the sea: a centred heading, a drawn map of the five invented areas, and the projects as a list where the chosen one opens with its funding line, summary and link, and lifts its pin.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/projects.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/projects.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-proof",
+      "type": "registry:block",
+      "title": "Nonprofit: Supporters",
+      "description": "A centred heading, four sample numbers that roll up once on first sight, and invented supporters set as five wordmarks in a ruled row.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/proof.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/proof.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-spend",
+      "type": "registry:block",
+      "title": "Nonprofit: Where the money goes",
+      "description": "A large heading beside the share that reaches a home rolling in a raised card, then one bar split by spending line and the lines in pounds and whole percentages that sum to 100 by largest remainder.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/number-roll.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/spend.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/spend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-stories",
+      "type": "registry:block",
+      "title": "Nonprofit: Stories",
+      "description": "A centred heading, one note that the stories are samples, and three equal cards of quotes from invented people drawn as figures.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/stories.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit-ways",
+      "type": "registry:block",
+      "title": "Nonprofit: Other ways to give",
+      "description": "Monthly giving, fundraising, workplace giving and a gift in a will as cards two by two beside the heading, each with its own drawing and a worked figure counted from the unit cost.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-core.json",
+        "https://eased.dev/r/template-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/ways.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/ways.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nonprofit",
+      "type": "registry:block",
+      "title": "Nonprofit",
+      "description": "A site for a small charity: a donation hero where the amount you drag rolls into the families it reaches while drawn jars fill, the appeal along the top bar on every page, the chain from gift to glass, where the money goes, projects on a drawn map, stories, ways to give, supporters, a donate flow to Continue to payment, project pages, an impact report, get involved, about, contact, privacy, terms and a 404.",
+      "registryDependencies": [
+        "https://eased.dev/r/eased-tokens.json",
+        "https://eased.dev/r/eased-motion.json",
+        "https://eased.dev/r/nonprofit-header.json",
+        "https://eased.dev/r/nonprofit-hero.json",
+        "https://eased.dev/r/nonprofit-chain.json",
+        "https://eased.dev/r/nonprofit-spend.json",
+        "https://eased.dev/r/nonprofit-projects.json",
+        "https://eased.dev/r/nonprofit-stories.json",
+        "https://eased.dev/r/nonprofit-ways.json",
+        "https://eased.dev/r/nonprofit-proof.json",
+        "https://eased.dev/r/nonprofit-close.json",
+        "https://eased.dev/r/nonprofit-footer.json",
+        "https://eased.dev/r/nonprofit-donate.json",
+        "https://eased.dev/r/nonprofit-projects-page.json",
+        "https://eased.dev/r/nonprofit-impact.json",
+        "https://eased.dev/r/nonprofit-involved.json",
+        "https://eased.dev/r/nonprofit-about.json",
+        "https://eased.dev/r/nonprofit-contact.json",
+        "https://eased.dev/r/nonprofit-legal.json",
+        "https://eased.dev/r/nonprofit-not-found.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/eased/templates/nonprofit/site.tsx",
+          "type": "registry:component",
+          "target": "@components/eased/templates/nonprofit/site.tsx"
         }
       ]
     }

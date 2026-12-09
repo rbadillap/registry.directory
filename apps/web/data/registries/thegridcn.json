@@ -8,6 +8,275 @@
   "resolvable": true,
   "items": [
     {
+      "name": "machine-readout",
+      "type": "registry:component",
+      "title": "Machine Readout",
+      "description": "Decode readable events into their structured fields with a native HTML capture transition.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/construction-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/machine-readout.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/machine-readout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "perception-field",
+      "type": "registry:component",
+      "title": "Perception Field",
+      "description": "Explore linked collections through locally subdividing sectors, with keyboard and touch controls.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/construction-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/perception-field.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/perception-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "construction-surface",
+      "type": "registry:lib",
+      "title": "Construction Surface",
+      "description": "Transient HTML-in-Canvas construction animation with a DOM fallback.",
+      "registryDependencies": [
+        "@thegridcn/html-canvas-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/effects/construction-surface.tsx",
+          "type": "registry:lib",
+          "target": "@components/thegridcn/effects/construction-surface.tsx"
+        }
+      ]
+    },
+    {
+      "name": "control-rods",
+      "type": "registry:component",
+      "title": "Control Rods",
+      "description": "Pin an accessible time-series sample with a live HTML construction trace.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/construction-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/control-rods.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/control-rods.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scaffold-diff",
+      "type": "registry:component",
+      "title": "Scaffold Diff",
+      "description": "Compare numeric snapshots and reconstruct only changed readings.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/construction-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/scaffold-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/scaffold-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "before-after",
+      "type": "registry:component",
+      "title": "Before / After",
+      "description": "An accessible pointer and keyboard slider to compare two images.",
+      "files": [
+        {
+          "path": "src/components/thegridcn/before-after.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/before-after.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metric-trend",
+      "type": "registry:component",
+      "title": "Metric Trend",
+      "description": "A compact KPI and dependency-free sparkline.",
+      "files": [
+        {
+          "path": "src/components/thegridcn/metric-trend.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/metric-trend.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage Meter",
+      "description": "A quota meter with remaining or exceeded usage.",
+      "files": [
+        {
+          "path": "src/components/thegridcn/usage-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sound-action",
+      "type": "registry:component",
+      "title": "Sound Action",
+      "description": "An async action with pending, success, and failure feedback and optional cues.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/sound-action.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/sound-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shatter",
+      "type": "registry:component",
+      "title": "Shatter",
+      "description": "A 3D glass fracture for any panel. Keeps its HTML and supports optional Grid Sounds.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/html-canvas-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/shatter.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/shatter.tsx"
+        },
+        {
+          "path": "src/components/thegridcn/effects/html-in-canvas.ts",
+          "type": "registry:component",
+          "target": "@components/thegridcn/effects/html-in-canvas.ts"
+        },
+        {
+          "path": "src/components/thegridcn/effects/shatter-renderer.ts",
+          "type": "registry:component",
+          "target": "@components/thegridcn/effects/shatter-renderer.ts"
+        }
+      ]
+    },
+    {
+      "name": "grid-sounds",
+      "type": "registry:lib",
+      "title": "Grid Sounds",
+      "description": "Ten synthesized UI sounds, a persistent opt-in, and WAV export.",
+      "files": [
+        {
+          "path": "src/lib/grid-sounds.ts",
+          "type": "registry:lib",
+          "target": "@lib/grid-sounds.ts"
+        }
+      ]
+    },
+    {
+      "name": "sound-pad",
+      "type": "registry:component",
+      "title": "Sound Pad",
+      "description": "Audition a Grid Sounds cue with its amplitude envelope and duration.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@thegridcn/grid-sounds"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/sound-pad.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/sound-pad.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sound-sequence",
+      "type": "registry:component",
+      "title": "Sound Sequence",
+      "description": "Step through a sequence of actions with optional Grid Sounds cues.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@thegridcn/grid-sounds"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/sound-sequence.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/sound-sequence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "focus-lens",
+      "type": "registry:component",
+      "title": "Focus Lens",
+      "description": "Refract and magnify live data in WebGL, with pointer and keyboard controls and a DOM fallback.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/html-canvas-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/focus-lens.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/focus-lens.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scan-reveal",
+      "type": "registry:component",
+      "title": "Scan Reveal",
+      "description": "Sweep a WebGL distortion across old and new HTML snapshots. Commits normally without canvas or with reduced motion.",
+      "registryDependencies": [
+        "@thegridcn/grid-sounds",
+        "@thegridcn/html-canvas-surface"
+      ],
+      "files": [
+        {
+          "path": "src/components/thegridcn/scan-reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/thegridcn/scan-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "html-canvas-surface",
+      "type": "registry:lib",
+      "title": "HTML Canvas Surface",
+      "description": "Shared native HTML capture and DOM restoration for Gridcn effects.",
+      "files": [
+        {
+          "path": "src/components/thegridcn/effects/inspection-webgl.ts",
+          "type": "registry:lib",
+          "target": "@components/thegridcn/effects/inspection-webgl.ts"
+        },
+        {
+          "path": "src/components/thegridcn/effects/html-canvas-surface.ts",
+          "type": "registry:lib",
+          "target": "@components/thegridcn/effects/html-canvas-surface.ts"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:component",
       "title": "Accordion",
@@ -1766,6 +2035,7 @@
       "title": "Rajdhani",
       "description": "Rajdhani body font used by The Gridcn.",
       "font": {
+        "dependency": "@fontsource/rajdhani",
         "family": "'Rajdhani', sans-serif",
         "import": "Rajdhani",
         "provider": "google",
@@ -1826,9 +2096,9 @@
       "title": "The Gridcn (Radix / Vega)",
       "description": "The Gridcn on Radix UI with Vega (New York) style, aliases, fonts, and the @thegridcn registry.",
       "registryDependencies": [
-        "font-rajdhani",
-        "font-orbitron",
-        "font-geist-mono"
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
       ]
     },
     {
@@ -1837,9 +2107,31 @@
       "title": "The Gridcn (Base UI / Vega)",
       "description": "The Gridcn on Base UI with Vega (New York) style, aliases, fonts, and the @thegridcn registry.",
       "registryDependencies": [
-        "font-rajdhani",
-        "font-orbitron",
-        "font-geist-mono"
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
+      ]
+    },
+    {
+      "name": "ui-sdk-nova",
+      "type": "registry:base",
+      "title": "The Gridcn (UI SDK / Nova)",
+      "description": "The Gridcn on UI SDK with Nova style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+      "registryDependencies": [
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
+      ]
+    },
+    {
+      "name": "ui-sdk-vega",
+      "type": "registry:base",
+      "title": "The Gridcn (UI SDK / Vega)",
+      "description": "The Gridcn on UI SDK with Vega (New York) style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+      "registryDependencies": [
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
       ]
     }
   ]

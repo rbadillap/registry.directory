@@ -1,7 +1,7 @@
 {
   "key": "smoothui",
   "entry": "SmoothUI",
-  "name": "SmoothUI Registry",
+  "name": "smoothui",
   "homepage": "https://smoothui.dev/",
   "indexUrl": "https://smoothui.dev/r/registry.json",
   "itemBase": "https://smoothui.dev/r",
@@ -143,6 +143,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -298,8 +299,7 @@
       ],
       "registryDependencies": [
         "https://smoothui.dev/r/smooth-button.json",
-        "https://smoothui.dev/r/field.json",
-        "https://smoothui.dev/r/input.json",
+        "https://smoothui.dev/r/shared.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -321,8 +321,7 @@
       ],
       "registryDependencies": [
         "https://smoothui.dev/r/smooth-button.json",
-        "https://smoothui.dev/r/field.json",
-        "https://smoothui.dev/r/input.json",
+        "https://smoothui.dev/r/shared.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -384,7 +383,7 @@
       "name": "header-2",
       "type": "registry:block",
       "title": "Header 2",
-      "description": "Premium header block with gradient logo and smooth animations",
+      "description": "Header block with gradient logo and smooth animations",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -406,7 +405,7 @@
       "name": "header-3",
       "type": "registry:block",
       "title": "Header 3",
-      "description": "Premium header block with gradient logo and smooth animations",
+      "description": "Header block with gradient logo and smooth animations",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -415,7 +414,8 @@
         "https://smoothui.dev/r/avatar.json",
         "https://smoothui.dev/r/smooth-button.json",
         "https://smoothui.dev/r/shared.json",
-        "https://smoothui.dev/r/data.json"
+        "https://smoothui.dev/r/data.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -461,7 +461,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/smooth-button.json"
+        "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -512,6 +513,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/shared.json"
       ],
       "files": [
@@ -630,7 +632,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/smooth-button.json"
+        "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/field.json",
+        "https://smoothui.dev/r/input.json"
       ],
       "files": [
         {
@@ -657,6 +661,11 @@
           "path": "logos.tsx",
           "type": "registry:component",
           "target": "components/smoothui/shared/logos.tsx"
+        },
+        {
+          "path": "newsletter-form.tsx",
+          "type": "registry:component",
+          "target": "components/smoothui/shared/newsletter-form.tsx"
         }
       ]
     },
@@ -747,6 +756,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/data.json",
         "https://smoothui.dev/r/tokens.json"
       ],
@@ -770,6 +780,7 @@
       "registryDependencies": [
         "https://smoothui.dev/r/avatar.json",
         "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/data.json"
       ],
       "files": [
@@ -1034,17 +1045,69 @@
       "title": "Ai Orb Face",
       "description": "Cartoon character orb whose expression carries the AI state — cursor-following gaze, natural blinks, thinking saccades, happy arcs and spiral eyes.",
       "dependencies": [
+        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
         "https://smoothui.dev/r/ai-core.json",
-        "https://smoothui.dev/r/orb.json"
+        "https://smoothui.dev/r/siri-orb.json",
+        "https://smoothui.dev/r/lib.json"
       ],
       "files": [
+        {
+          "path": "data.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/data.ts"
+        },
+        {
+          "path": "face-styles.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/face-styles.ts"
+        },
+        {
+          "path": "face.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/face.tsx"
+        },
         {
           "path": "index.tsx",
           "type": "registry:ui",
           "target": "components/smoothui/ai-orb-face/index.tsx"
+        },
+        {
+          "path": "legacy.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/legacy.tsx"
+        },
+        {
+          "path": "orb.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/orb.tsx"
+        },
+        {
+          "path": "speech-cue.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/speech-cue.tsx"
+        },
+        {
+          "path": "speech.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/speech.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/types.ts"
+        },
+        {
+          "path": "use-pointer-gaze.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/use-pointer-gaze.ts"
+        },
+        {
+          "path": "use-turn.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/ai-orb-face/use-turn.ts"
         }
       ]
     },
@@ -1093,6 +1156,9 @@
       "description": "Streaming assistant text where words animate in as they arrive, with a caret that rides the last glyph and inline citation pills.",
       "dependencies": [
         "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
       ],
       "files": [
         {
@@ -1165,6 +1231,9 @@
         "lucide-react",
         "motion"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -1178,6 +1247,9 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Inline Alert for SmoothUI — info, success, warning, and destructive banners.",
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -1265,6 +1337,9 @@
         "motion",
         "lucide-react"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -1300,7 +1375,9 @@
       ],
       "registryDependencies": [
         "https://smoothui.dev/r/smooth-button.json",
-        "https://smoothui.dev/r/data.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/data.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -1411,6 +1488,9 @@
       "description": "Avatar, AvatarGroup, and status dot for SmoothUI with Base UI / Radix twins.",
       "dependencies": [
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -1524,6 +1604,31 @@
           "path": "index.tsx",
           "type": "registry:ui",
           "target": "components/smoothui/breadcrumb/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breakable-vinyl",
+      "type": "registry:ui",
+      "title": "Breakable Vinyl",
+      "description": "A draggable record sleeve with an extractable, breakable vinyl disc.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/peelable-sticker.json",
+        "https://smoothui.dev/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "index.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/breakable-vinyl/index.tsx"
+        },
+        {
+          "path": "vinyl-sounds.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/breakable-vinyl/vinyl-sounds.ts"
         }
       ]
     },
@@ -1725,12 +1830,13 @@
       "description": "An animated Combobox component for SmoothUI with text filtering, async search, and keyboard navigation.",
       "dependencies": [
         "cmdk",
-        "motion",
         "lucide-react",
+        "motion",
         "radix-ui"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/smooth-button.json"
+        "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -1754,7 +1860,8 @@
         "https://smoothui.dev/r/dialog.json",
         "https://smoothui.dev/r/kbd.json",
         "https://smoothui.dev/r/fluid-hover-highlight.json",
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -1784,11 +1891,12 @@
       "description": "An animated Context Menu component for SmoothUI with spring animations, nested submenus, and keyboard navigation.",
       "dependencies": [
         "lucide-react",
-        "radix-ui",
-        "motion"
+        "motion",
+        "radix-ui"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -2014,6 +2122,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -2091,7 +2200,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -2126,11 +2236,30 @@
         "motion",
         "lucide-react"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
           "type": "registry:ui",
           "target": "components/smoothui/dynamic-island/index.tsx"
+        },
+        {
+          "path": "island-surface.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/dynamic-island/island-surface.tsx"
+        },
+        {
+          "path": "press-glow.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/dynamic-island/press-glow.tsx"
+        },
+        {
+          "path": "status-island.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/dynamic-island/status-island.tsx"
         }
       ]
     },
@@ -2160,6 +2289,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -2438,7 +2568,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -2650,6 +2781,7 @@
         "https://smoothui.dev/r/ai-core.json",
         "https://smoothui.dev/r/ai-loader.json",
         "https://smoothui.dev/r/ai-prompt-input.json",
+        "https://smoothui.dev/r/lib.json",
         "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
@@ -2689,6 +2821,9 @@
       "dependencies": [
         "motion",
         "react-use-measure"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
       ],
       "files": [
         {
@@ -2944,6 +3079,9 @@
       "dependencies": [
         "@base-ui/react"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -3092,6 +3230,9 @@
       "description": "Site Navigation Menu for SmoothUI with Base UI / Radix twins.",
       "dependencies": [
         "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -3275,11 +3416,43 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
           "type": "registry:ui",
           "target": "components/smoothui/parallax-layers/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "peelable-sticker",
+      "type": "registry:ui",
+      "title": "Peelable Sticker",
+      "description": "A photo sticker with a physical peel, optional tearing and procedural sounds.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "index.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/peelable-sticker/index.tsx"
+        },
+        {
+          "path": "material-audio.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/peelable-sticker/material-audio.ts"
+        },
+        {
+          "path": "peel-sounds.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/peelable-sticker/peel-sounds.ts"
         }
       ]
     },
@@ -3353,8 +3526,8 @@
       "title": "Phototab",
       "description": "A Phototab component for SmoothUI.",
       "dependencies": [
-        "motion",
-        "@radix-ui/react-tabs"
+        "@radix-ui/react-tabs",
+        "motion"
       ],
       "files": [
         {
@@ -3432,7 +3605,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -3469,7 +3643,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/lib.json"
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -3517,7 +3692,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/smooth-button.json"
+        "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -3618,6 +3794,27 @@
       ]
     },
     {
+      "name": "responsive-combobox",
+      "type": "registry:ui",
+      "title": "Responsive Combobox",
+      "description": "A searchable React combobox with a mobile bottom sheet, powered by Vercel UI SDK.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "index.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/responsive-combobox/index.tsx"
+        }
+      ]
+    },
+    {
       "name": "reveal-text",
       "type": "registry:ui",
       "title": "Reveal Text",
@@ -3660,9 +3857,9 @@
       "title": "Rich Popover",
       "description": "A RichPopover component for SmoothUI.",
       "dependencies": [
-        "motion",
+        "@radix-ui/react-popover",
         "lucide-react",
-        "@radix-ui/react-popover"
+        "motion"
       ],
       "registryDependencies": [
         "https://smoothui.dev/r/smooth-button.json"
@@ -3872,6 +4069,11 @@
           "path": "index.tsx",
           "type": "registry:ui",
           "target": "components/smoothui/select/index.tsx"
+        },
+        {
+          "path": "select.types.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/select/select.types.ts"
         }
       ]
     },
@@ -4036,6 +4238,45 @@
       ]
     },
     {
+      "name": "shader-tint",
+      "type": "registry:ui",
+      "title": "Shader Tint",
+      "description": "A two-layer shader light that follows a row of interactive marks.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "index.tsx",
+          "type": "registry:ui",
+          "target": "components/smoothui/shader-tint/index.tsx"
+        },
+        {
+          "path": "light.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/shader-tint/light.ts"
+        },
+        {
+          "path": "shader.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/shader-tint/shader.ts"
+        },
+        {
+          "path": "types.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/shader-tint/types.ts"
+        },
+        {
+          "path": "use-light-canvas.ts",
+          "type": "registry:ui",
+          "target": "components/smoothui/shader-tint/use-light-canvas.ts"
+        }
+      ]
+    },
+    {
       "name": "shared-axis-x",
       "type": "registry:ui",
       "title": "Shared Axis X",
@@ -4106,6 +4347,9 @@
       "description": "A ShineText light-sweep text animation component for SmoothUI.",
       "dependencies": [
         "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
       ],
       "files": [
         {
@@ -4388,6 +4632,9 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -4555,6 +4802,9 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/lib.json"
+      ],
       "files": [
         {
           "path": "index.tsx",
@@ -4589,6 +4839,7 @@
       "description": "Toast notifications for SmoothUI built on Base UI Toast manager with Motion polish. Base-only.",
       "dependencies": [
         "@base-ui/react",
+        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
@@ -4671,6 +4922,9 @@
       "dependencies": [
         "@base-ui/react",
         "motion"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -4755,12 +5009,14 @@
       "title": "User Account Avatar",
       "description": "A UserAccountAvatar component for SmoothUI.",
       "dependencies": [
-        "motion",
+        "@radix-ui/react-popover",
         "lucide-react",
-        "@radix-ui/react-popover"
+        "motion"
       ],
       "registryDependencies": [
-        "https://smoothui.dev/r/smooth-button.json"
+        "https://smoothui.dev/r/smooth-button.json",
+        "https://smoothui.dev/r/lib.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -4901,6 +5157,33 @@
           "path": "use-fluid-hover.ts",
           "type": "registry:lib",
           "target": "components/smoothui/lib/use-fluid-hover.ts"
+        },
+        {
+          "path": "use-hover-capable.ts",
+          "type": "registry:lib",
+          "target": "components/smoothui/lib/use-hover-capable.ts"
+        }
+      ]
+    },
+    {
+      "name": "ai-approval-flow",
+      "type": "registry:block",
+      "title": "Ai Approval Flow",
+      "description": "A simulated agent request with a reviewable diff and an explicit human decision.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://smoothui.dev/r/ai-approval.json",
+        "https://smoothui.dev/r/ai-diff.json",
+        "https://smoothui.dev/r/ai-prompt-input.json",
+        "https://smoothui.dev/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "index.tsx",
+          "type": "registry:block",
+          "target": "components/smoothui/ai-approval-flow/index.tsx"
         }
       ]
     },
@@ -4931,7 +5214,8 @@
         "https://smoothui.dev/r/ai-tool-call.json",
         "https://smoothui.dev/r/siri-orb.json",
         "https://smoothui.dev/r/smooth-button.json",
-        "https://smoothui.dev/r/data.json"
+        "https://smoothui.dev/r/data.json",
+        "https://smoothui.dev/r/tokens.json"
       ],
       "files": [
         {
@@ -4963,31 +5247,31 @@
       "description": "SmoothUI Candy theme: smooth neutral scale with a candy accent, light and dark mode included.",
       "cssVars": {
         "dark": {
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
+          "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.72 0.2 352.53)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
           "accent": "oklch(0.72 0.2 352.53)",
           "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
-          "card-foreground": "oklch(0.96 0 0)",
           "chart-1": "oklch(0.72 0.2 352.53)",
           "chart-2": "oklch(0.66 0.21 354.31)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.72 0.2 352.53)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
@@ -4996,34 +5280,34 @@
           "sidebar-ring": "oklch(0.72 0.2 352.53)"
         },
         "light": {
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0.91 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.72 0.2 352.53)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
           "accent": "oklch(0.72 0.2 352.53)",
           "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
-          "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
           "chart-1": "oklch(0.72 0.2 352.53)",
           "chart-2": "oklch(0.66 0.21 354.31)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.72 0.2 352.53)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.72 0.2 352.53)",
           "sidebar-primary-foreground": "oklch(1 0 0)",
           "sidebar-ring": "oklch(0.72 0.2 352.53)",
@@ -5041,69 +5325,69 @@
       "description": "SmoothUI Indigo theme: smooth neutral scale with a indigo accent, light and dark mode included.",
       "cssVars": {
         "dark": {
-          "accent": "oklch(0.65 0.22 300.21)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.65 0.22 300.21)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
+          "accent": "oklch(0.65 0.22 300.21)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.65 0.22 300.21)",
           "chart-2": "oklch(0.54 0.23 286.53)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.65 0.22 300.21)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.65 0.22 300.21)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.65 0.22 300.21)"
         },
         "light": {
-          "accent": "oklch(0.65 0.22 300.21)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.65 0.22 300.21)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
+          "accent": "oklch(0.65 0.22 300.21)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.65 0.22 300.21)",
           "chart-2": "oklch(0.54 0.23 286.53)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.65 0.22 300.21)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.65 0.22 300.21)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.65 0.22 300.21)",
           "radius": "0.625rem"
         },
@@ -5119,69 +5403,69 @@
       "description": "SmoothUI Blue theme: smooth neutral scale with a blue accent, light and dark mode included.",
       "cssVars": {
         "dark": {
-          "accent": "oklch(0.67 0.17 257.78)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.67 0.17 257.78)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
+          "accent": "oklch(0.67 0.17 257.78)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.67 0.17 257.78)",
           "chart-2": "oklch(0.59 0.21 258.02)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.67 0.17 257.78)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.67 0.17 257.78)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.67 0.17 257.78)"
         },
         "light": {
-          "accent": "oklch(0.67 0.17 257.78)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.67 0.17 257.78)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
+          "accent": "oklch(0.67 0.17 257.78)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.67 0.17 257.78)",
           "chart-2": "oklch(0.59 0.21 258.02)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.67 0.17 257.78)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.67 0.17 257.78)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.67 0.17 257.78)",
           "radius": "0.625rem"
         },
@@ -5197,69 +5481,69 @@
       "description": "SmoothUI Red theme: smooth neutral scale with a red accent, light and dark mode included.",
       "cssVars": {
         "dark": {
-          "accent": "oklch(0.67 0.21 24.28)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.67 0.21 24.28)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
+          "accent": "oklch(0.67 0.21 24.28)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.67 0.21 24.28)",
           "chart-2": "oklch(0.62 0.25 28.23)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.67 0.21 24.28)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.67 0.21 24.28)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.67 0.21 24.28)"
         },
         "light": {
-          "accent": "oklch(0.67 0.21 24.28)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.67 0.21 24.28)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
+          "accent": "oklch(0.67 0.21 24.28)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.67 0.21 24.28)",
           "chart-2": "oklch(0.62 0.25 28.23)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.67 0.21 24.28)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.67 0.21 24.28)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.67 0.21 24.28)",
           "radius": "0.625rem"
         },
@@ -5275,69 +5559,69 @@
       "description": "SmoothUI Orange theme: smooth neutral scale with a orange accent, light and dark mode included.",
       "cssVars": {
         "dark": {
-          "accent": "oklch(0.75 0.17 47.65)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.75 0.17 47.65)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
+          "accent": "oklch(0.75 0.17 47.65)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.75 0.17 47.65)",
           "chart-2": "oklch(0.68 0.21 40.59)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.75 0.17 47.65)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.75 0.17 47.65)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.75 0.17 47.65)"
         },
         "light": {
-          "accent": "oklch(0.75 0.17 47.65)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.75 0.17 47.65)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
+          "accent": "oklch(0.75 0.17 47.65)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.75 0.17 47.65)",
           "chart-2": "oklch(0.68 0.21 40.59)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.75 0.17 47.65)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.75 0.17 47.65)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.75 0.17 47.65)",
           "radius": "0.625rem"
         },
@@ -5353,69 +5637,69 @@
       "description": "SmoothUI Green theme: smooth neutral scale with a green accent, light and dark mode included.",
       "cssVars": {
         "dark": {
-          "accent": "oklch(0.70 0.15 162.48)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.2 0 0)",
-          "border": "oklch(0.315 0 0)",
-          "card": "oklch(0.2 0 0)",
+          "background": "oklch(0.16 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
+          "popover": "oklch(0.21 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.70 0.15 162.48)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-foreground": "oklch(0.74 0 0)",
+          "accent": "oklch(0.70 0.15 162.48)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.70 0.15 162.48)",
           "chart-2": "oklch(0.60 0.13 163.23)",
           "chart-3": "oklch(0.66 0 0)",
           "chart-4": "oklch(0.47 0 0)",
           "chart-5": "oklch(0.36 0 0)",
           "destructive": "oklch(0.704 0.191 22.216)",
-          "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.55 0 0)",
-          "muted": "oklch(0.275 0 0)",
-          "muted-foreground": "oklch(0.66 0 0)",
-          "popover": "oklch(0.2 0 0)",
-          "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.235 0 0)",
-          "primary-foreground": "oklch(0.85 0 0)",
-          "ring": "oklch(0.70 0.15 162.48)",
-          "secondary": "oklch(0.275 0 0)",
-          "secondary-foreground": "oklch(0.74 0 0)",
-          "sidebar": "oklch(0.235 0 0)",
-          "sidebar-accent": "oklch(0.275 0 0)",
+          "sidebar": "oklch(0.21 0 0)",
+          "sidebar-accent": "oklch(0.25 0 0)",
           "sidebar-accent-foreground": "oklch(0.74 0 0)",
           "sidebar-border": "oklch(0.36 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.70 0.15 162.48)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.70 0.15 162.48)"
         },
         "light": {
-          "accent": "oklch(0.70 0.15 162.48)",
-          "accent-foreground": "oklch(1 0 0)",
-          "background": "oklch(0.99 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
-          "card": "oklch(0.99 0 0)",
-          "card-foreground": "oklch(0.22 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.16 0 0)",
+          "foreground": "oklch(0.16 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.16 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
+          "ring": "oklch(0.70 0.15 162.48)",
+          "secondary": "oklch(0.955 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
+          "accent": "oklch(0.70 0.15 162.48)",
+          "accent-foreground": "oklch(0.16 0 0)",
           "chart-1": "oklch(0.70 0.15 162.48)",
           "chart-2": "oklch(0.60 0.13 163.23)",
           "chart-3": "oklch(0.56 0 0)",
           "chart-4": "oklch(0.74 0 0)",
           "chart-5": "oklch(0.865 0 0)",
           "destructive": "oklch(0.577 0.245 27.325)",
-          "foreground": "oklch(0.22 0 0)",
-          "input": "oklch(0.66 0 0)",
-          "muted": "oklch(0.945 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
-          "popover": "oklch(0.99 0 0)",
-          "popover-foreground": "oklch(0.22 0 0)",
-          "primary": "oklch(0.972 0 0)",
-          "primary-foreground": "oklch(0.36 0 0)",
-          "ring": "oklch(0.70 0.15 162.48)",
-          "secondary": "oklch(0.945 0 0)",
-          "secondary-foreground": "oklch(0.47 0 0)",
           "sidebar": "oklch(0.972 0 0)",
-          "sidebar-accent": "oklch(0.945 0 0)",
+          "sidebar-accent": "oklch(0.955 0 0)",
           "sidebar-accent-foreground": "oklch(0.47 0 0)",
           "sidebar-border": "oklch(0.865 0 0)",
-          "sidebar-foreground": "oklch(0.22 0 0)",
+          "sidebar-foreground": "oklch(0.16 0 0)",
           "sidebar-primary": "oklch(0.70 0.15 162.48)",
-          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-primary-foreground": "oklch(0.16 0 0)",
           "sidebar-ring": "oklch(0.70 0.15 162.48)",
           "radius": "0.625rem"
         },
@@ -5428,7 +5712,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "SmoothUI",
-      "description": "SmoothUI theme: near-black ink, white cards on a gray canvas, hairline borders, light and dark mode included.",
+      "description": "SmoothUI theme: the docs neutrals, white cards on a soft gray canvas, hairline borders, light and dark mode included.",
       "cssVars": {
         "dark": {
           "background": "oklch(0.16 0 0)",
@@ -5436,33 +5720,33 @@
           "card": "oklch(0.21 0 0)",
           "card-foreground": "oklch(0.96 0 0)",
           "foreground": "oklch(0.96 0 0)",
-          "input": "oklch(0.3 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
           "muted": "oklch(0.25 0 0)",
-          "muted-foreground": "oklch(0.72 0 0)",
+          "muted-foreground": "oklch(0.85 0 0)",
           "popover": "oklch(0.21 0 0)",
           "popover-foreground": "oklch(0.96 0 0)",
-          "primary": "oklch(0.96 0 0)",
-          "primary-foreground": "oklch(0.16 0 0)",
-          "ring": "oklch(0.72 0 0)",
+          "primary": "oklch(0.21 0 0)",
+          "primary-foreground": "oklch(0.85 0 0)",
+          "ring": "oklch(0.66 0 0)",
           "secondary": "oklch(0.25 0 0)",
-          "secondary-foreground": "oklch(0.96 0 0)"
+          "secondary-foreground": "oklch(0.74 0 0)"
         },
         "light": {
-          "background": "oklch(0.965 0 0)",
+          "background": "oklch(0.985 0 0)",
           "border": "oklch(0.91 0 0)",
           "card": "oklch(1 0 0)",
           "card-foreground": "oklch(0.16 0 0)",
           "foreground": "oklch(0.16 0 0)",
-          "input": "oklch(0.91 0 0)",
+          "input": "color-mix(in oklch, var(--foreground) 25%, transparent)",
           "muted": "oklch(0.955 0 0)",
-          "muted-foreground": "oklch(0.56 0 0)",
+          "muted-foreground": "oklch(0.34 0 0)",
           "popover": "oklch(1 0 0)",
           "popover-foreground": "oklch(0.16 0 0)",
-          "primary": "oklch(0.16 0 0)",
-          "primary-foreground": "oklch(1 0 0)",
+          "primary": "oklch(0.972 0 0)",
+          "primary-foreground": "oklch(0.34 0 0)",
           "ring": "oklch(0.56 0 0)",
           "secondary": "oklch(0.955 0 0)",
-          "secondary-foreground": "oklch(0.16 0 0)",
+          "secondary-foreground": "oklch(0.47 0 0)",
           "radius": "0.625rem"
         },
         "theme": {

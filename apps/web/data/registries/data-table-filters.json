@@ -323,6 +323,11 @@
         {
           "path": "src/lib/data-table/interval.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src/components/data-table/AGENTS.md",
+          "type": "registry:file",
+          "target": "components/data-table/AGENTS.md"
         }
       ]
     },
@@ -687,6 +692,38 @@
       ]
     },
     {
+      "name": "data-table-tinybird",
+      "type": "registry:block",
+      "title": "Data Table Tinybird Handler",
+      "description": "Server-side filtering, faceted search, cursor pagination and timeline buckets over a Tinybird (ClickHouse) datasource, answering exactly what the Drizzle handler answers. No npm dependencies: it calls Tinybird's Query API with fetch.",
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-schema.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/tinybird/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/sql.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/filters.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/client.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/handler.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "data-table-query",
       "type": "registry:block",
       "title": "Data Table Query Layer",
@@ -798,10 +835,13 @@
       "description": "Expose your data table as an MCP endpoint for AI agents. Auto-generates tool schema from BYOS field definitions. Stateless, serverless-compatible.",
       "dependencies": [
         "@modelcontextprotocol/sdk@^1.30.0",
+        "superjson@^2.2.2",
         "zod@^4.3.6"
       ],
       "registryDependencies": [
-        "https://data-table.openstatus.dev/r/data-table.json"
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-schema.json",
+        "https://data-table.openstatus.dev/r/data-table-query.json"
       ],
       "files": [
         {
@@ -822,6 +862,37 @@
         },
         {
           "path": "src/lib/mcp/deserialize.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/from-manifest.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/view.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/app.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-table-mcp-app",
+      "type": "registry:block",
+      "title": "Data Table MCP App",
+      "description": "Draws the table inside the chat in MCP Apps hosts such as Claude: query_table results open as the full table, with filters, sorting, paging and the row sheet. One self-contained HTML view, served by the MCP route; every page it loads goes back through that route.",
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-mcp.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/mcp-app/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp-app/table-view-html.ts",
           "type": "registry:lib"
         }
       ]
@@ -913,6 +984,22 @@
       ]
     },
     {
+      "name": "data-table-proxy",
+      "type": "registry:block",
+      "title": "Data Table Proxy",
+      "description": "A same-origin route handler that forwards a table's data and manifest requests to a key-protected upstream API, adding the key server-side so it never reaches the browser. Fixed upstream, GET only, cookies not forwarded by default, set-cookie stripped, optional authorize hook.",
+      "files": [
+        {
+          "path": "src/lib/proxy/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/proxy/proxy.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "data-table-chart",
       "type": "registry:block",
       "title": "Timeline Chart",
@@ -938,6 +1025,39 @@
         {
           "path": "src/lib/data-table/chart-data.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-table-live",
+      "type": "registry:block",
+      "title": "Live Mode",
+      "description": "A Live toolbar button that polls for rows newer than the newest one loaded, a marker row between the rows from before and after the switch, and the hook that tracks it. Works with any endpoint that answers direction=prev with the rows after a cursor.",
+      "dependencies": [
+        "lucide-react@^0.469.0"
+      ],
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-cell.json",
+        "https://data-table.openstatus.dev/r/data-table-query.json",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/data-table/data-table-live/live-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/data-table/data-table-live/live-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/data-table/data-table-live/live-row-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-live-mode.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -1001,6 +1121,11 @@
           "target": "app/example/footer.tsx"
         },
         {
+          "path": "src/examples/infinite/constants.ts",
+          "type": "registry:file",
+          "target": "app/example/constants.ts"
+        },
+        {
           "path": "src/examples/infinite/data.ts",
           "type": "registry:file",
           "target": "app/example/data.ts"
@@ -1014,6 +1139,121 @@
           "path": "src/examples/infinite/api/route.ts",
           "type": "registry:page",
           "target": "app/example/api/route.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-table-example-tinybird",
+      "type": "registry:block",
+      "title": "Example: log viewer on Tinybird",
+      "description": "A log viewer at /example/logs reading from Tinybird: the example table with live mode and the timeline chart, a route built on the Tinybird handler, the logs datasource, and a seed script that can keep appending rows for live mode. Installs the infinite example alongside, whose schema and rows it shares.",
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-example-infinite.json",
+        "https://data-table.openstatus.dev/r/data-table-tinybird.json",
+        "https://data-table.openstatus.dev/r/data-table-live.json"
+      ],
+      "files": [
+        {
+          "path": "src/examples/infinite/logs/page.tsx",
+          "type": "registry:page",
+          "target": "app/example/logs/page.tsx"
+        },
+        {
+          "path": "src/examples/infinite/logs/client.tsx",
+          "type": "registry:file",
+          "target": "app/example/logs/client.tsx"
+        },
+        {
+          "path": "src/examples/infinite/logs/schema.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/schema.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/query-options.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/query-options.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/tinybird.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/tinybird.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/seed.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/seed.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/api/route.ts",
+          "type": "registry:page",
+          "target": "app/example/logs/api/route.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/logs.datasource",
+          "type": "registry:file",
+          "target": "tinybird/datasources/logs.datasource"
+        }
+      ]
+    },
+    {
+      "name": "data-table-example-postgres",
+      "type": "registry:block",
+      "title": "Example: log viewer on Postgres",
+      "description": "A log viewer at /example/postgres reading from Postgres through Drizzle: the example table with live mode and the timeline chart, a route built on the Drizzle handler, the table definition, and a seed script that creates the table and can keep inserting rows for live mode. Installs the infinite example alongside, whose schema and rows it shares.",
+      "dependencies": [
+        "drizzle-orm@^0.45.2",
+        "pg@^8.20.0"
+      ],
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-example-infinite.json",
+        "https://data-table.openstatus.dev/r/data-table-drizzle.json",
+        "https://data-table.openstatus.dev/r/data-table-live.json"
+      ],
+      "files": [
+        {
+          "path": "src/examples/infinite/postgres/page.tsx",
+          "type": "registry:page",
+          "target": "app/example/postgres/page.tsx"
+        },
+        {
+          "path": "src/examples/infinite/postgres/client.tsx",
+          "type": "registry:file",
+          "target": "app/example/postgres/client.tsx"
+        },
+        {
+          "path": "src/examples/infinite/postgres/schema.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/schema.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/query-options.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/query-options.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/logs-table.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/logs-table.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/handler.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/handler.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/db.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/db.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/seed.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/seed.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/api/route.ts",
+          "type": "registry:page",
+          "target": "app/example/postgres/api/route.ts"
         }
       ]
     }

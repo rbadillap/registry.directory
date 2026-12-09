@@ -24,8 +24,7 @@
       "title": "Magic Card",
       "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
       "dependencies": [
-        "motion",
-        "next-themes"
+        "motion"
       ],
       "files": [
         {
@@ -322,7 +321,7 @@
       "description": "A component which compares two code snippets.",
       "dependencies": [
         "shiki",
-        "next-themes"
+        "@shikijs/transformers"
       ],
       "files": [
         {
@@ -1173,10 +1172,25 @@
       ]
     },
     {
+      "name": "dither",
+      "type": "registry:ui",
+      "title": "Dither",
+      "description": "An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.",
+      "files": [
+        {
+          "path": "registry/magicui/dither.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "magic-card-demo",
       "type": "registry:example",
       "title": "Magic Card Demo",
       "description": "Example showing a spotlight effect that follows your mouse cursor and highlights borders on hover.",
+      "dependencies": [
+        "next-themes"
+      ],
       "registryDependencies": [
         "@magicui/magic-card"
       ],
@@ -1192,6 +1206,9 @@
       "type": "registry:example",
       "title": "Magic Card Demo 2",
       "description": "Example showing a magic card with an orb effect.",
+      "dependencies": [
+        "next-themes"
+      ],
       "registryDependencies": [
         "@magicui/magic-card",
         "@magicui/avatar-circles"
@@ -3795,6 +3812,111 @@
       "files": [
         {
           "path": "registry/example/floating-3d-particles-demo-2.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-demo",
+      "type": "registry:example",
+      "title": "Dither Demo",
+      "description": "A hero section on a violet dither horizon. CSS variables switch its colors between the light and dark themes.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-card-demo",
+      "type": "registry:example",
+      "title": "Dither Card Demo",
+      "description": "Bento grid of feature cards, each on a quiet dither pattern in the muted foreground color.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-text-demo",
+      "type": "registry:example",
+      "title": "Dither Text Demo",
+      "description": "A large heading filled with a cloud dither through a mix-blend-mode overlay.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-image-demo",
+      "type": "registry:example",
+      "title": "Dither Image Demo",
+      "description": "A landscape photo dithered into 2px dots in three warm colors.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-image-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-pointer-demo",
+      "type": "registry:example",
+      "title": "Dither Pointer Demo",
+      "description": "A quiet cloud field that brightens under the mouse, the pen or a held finger, with a button that turns mouse interaction on and off.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-pointer-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-patterns-demo",
+      "type": "registry:example",
+      "title": "Dither Patterns Demo",
+      "description": "All 17 patterns from `DITHER_PATTERNS` as same-size tiles, each labelled with its pattern id.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-patterns-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dither-shader-demo",
+      "type": "registry:example",
+      "title": "Dither Shader Demo",
+      "description": "Your own GLSL field, warped ribbons in the primary color, through the `shader` prop.",
+      "registryDependencies": [
+        "@magicui/dither"
+      ],
+      "files": [
+        {
+          "path": "registry/example/dither-shader-demo.tsx",
           "type": "registry:example"
         }
       ]

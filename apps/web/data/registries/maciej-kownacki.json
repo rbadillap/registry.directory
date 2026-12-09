@@ -1,0 +1,3271 @@
+{
+  "key": "maciej-kownacki",
+  "entry": "Satin",
+  "name": "satin",
+  "homepage": "https://uisatin.dev",
+  "indexUrl": "https://uisatin.dev/r/registry.json",
+  "itemBase": "https://uisatin.dev/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "satin-styles",
+      "type": "registry:item",
+      "title": "Satin styles",
+      "description": "Satin tokens, motion and every class the components use, precompiled. Import it once (for example in main.tsx); `.dark` or `data-theme=\"dark\"` on a parent for dark mode, `data-theme=\"system\"` to follow the OS. No Tailwind needed.",
+      "files": [
+        {
+          "path": "registry/satin/styles/satin.css",
+          "type": "registry:file",
+          "target": "~/src/styles/satin.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The `cn` helper: joins class names and lets the later class win.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.0"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Folds sections of content under their titles, one or many open at a time.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "Runs an action and shows how it went in place: a spinner, then a checkmark.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-loading",
+      "type": "registry:ui",
+      "title": "Loading",
+      "description": "What shows while an agent works: a live mark, a shimmering label and the time so far.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/agent-loading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-picker",
+      "type": "registry:ui",
+      "title": "Agent picker",
+      "description": "Switches which agent answers: avatar, name and one line on what it does.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/badge.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/agent-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-suggestion",
+      "type": "registry:ui",
+      "title": "Agent suggestion",
+      "description": "Something the agent prepared, an email, a meeting or a CRM update, for the user to approve.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/badge.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/agent-suggestion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page until it is dealt with: info, success, warning or error.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement bar",
+      "description": "One line of news across the top or bottom of the page, with a link and a close.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/banner.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/announcement-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file attached to a prompt or a message, with its type, size and a preview.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Shows a person or workspace with initials on a tone colour.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a status or a category.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Promotes a next step, a guide or a new feature with a line of copy and one action, on a mesh or plain background.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/banner-mesh.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner-mesh",
+      "type": "registry:ui",
+      "title": "Banner mesh",
+      "description": "The Satin Banner mesh component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/banner-mesh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "One metric over a period as bars, with a tooltip on the hovered one.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the page sits and leads back up the path.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Starts an action. One primary per screen; secondary and tertiary for the rest.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons that belong together, joined into one block or spaced as a toolbar.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Groups related content and actions under a title, with an optional footer.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "channel-chart",
+      "type": "registry:ui",
+      "title": "Channel chart",
+      "description": "How a total splits across channels: a stacked bar and a legend row per channel.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/channel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "The Satin Chart component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/badge.json",
+        "https://uisatin.dev/r/floating.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Turns an option on or off as part of a form.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A compact, removable tag for filters, suggestions and people.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/badge.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:ui",
+      "title": "Citations",
+      "description": "Numbered sources in an answer, with a preview on hover and the list under it.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/hover-card.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/citations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Shows code or a diff with a filename, line numbers and a copy button.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Picks one or more values from a long list by typing to filter it, then Apply.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/chip.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/select.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "The ⌘K palette: search every action and page, then run one with Enter.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The actions for one thing, at the pointer, on right-click or a long press.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/pointer-modality.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:ui",
+      "title": "Cookie consent",
+      "description": "Asks once what the site may store: Customize, Reject all or Accept all.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/cookie-consent.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Picks a day or a range from a calendar, with a quick year.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decision-card",
+      "type": "registry:ui",
+      "title": "Decision card",
+      "description": "One question from the agent, with answers to pick, rank or rewrite, and Skip or Continue.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/checkbox.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/step-slide.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/decision-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Asks for a decision or a short input before the user moves on.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/alert.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "How a total splits into a few parts, as a ring with the sum in the middle.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/chart.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot",
+      "type": "registry:ui",
+      "title": "Dot",
+      "description": "A small status dot that marks state or category next to a label.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/dot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown",
+      "description": "Opens a short list of actions or values from a button.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/pointer-modality.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/dropdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Fills a space with no content yet: says why it is empty and offers the first step.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-group",
+      "type": "registry:ui",
+      "title": "Field group",
+      "description": "Fields or options that answer one question, under one legend, with one error.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/form-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/field-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Takes files by drop or browse, shows each upload and what failed, then the attached files.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/attachment.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "floating",
+      "type": "registry:ui",
+      "title": "Floating",
+      "description": "The Satin Floating component.",
+      "dependencies": [
+        "@floating-ui/react-dom@^2.1.9"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/floating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Lays out fields, groups and sections, hands them errors by name and focuses the first one.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/form-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form field",
+      "description": "Wraps a control with a label, a description and an error message.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A preview of a person, place or file while the pointer rests on its link.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-glide",
+      "type": "registry:ui",
+      "title": "Hover glide",
+      "description": "The Satin Hover glide component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/pixel-motion.json",
+        "https://uisatin.dev/r/sliding-indicator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/hover-glide.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single line of text, with a label, a hint and icons.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/form-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "A field joined with an addon, a select or a button in one block.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/form-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code in separate cells, with paste and SMS autofill.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/pointer-modality.json",
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard key, alone or as the keys of one shortcut.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "labels",
+      "type": "registry:ui",
+      "title": "Labels",
+      "description": "The Satin Labels component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/labels.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "One metric over a period as a smooth line, with the value of the hovered point.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/bar-chart.json",
+        "https://uisatin.dev/r/chart.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Text that goes somewhere, calm in a paragraph, marked when it leaves the site.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows of people, files or settings, each with a title, meta and actions.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One chat turn: a bubble for the user, plain text with actions for the assistant.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/message-actions.json",
+        "https://uisatin.dev/r/thinking.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message actions",
+      "description": "Status, feedback, copy and share under an assistant reply.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/message-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification",
+      "type": "registry:ui",
+      "title": "Notification",
+      "description": "A card for something the app did or heard about, with a picture, a badge and a close on its corner.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/badge.json",
+        "https://uisatin.dev/r/dot.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/notification.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "A number with − and + and the arrow keys, kept between a min and a max.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Moves through a long list one page at a time.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/sliding-indicator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "A password field with a show and hide button.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/form-field.json",
+        "https://uisatin.dev/r/input.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password strength",
+      "description": "A new password field that checks its requirements as you type and can generate one.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/form-field.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/password-strength.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pixel-motion",
+      "type": "registry:ui",
+      "title": "Pixel motion",
+      "description": "The Satin Pixel motion component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/pixel-motion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pointer-modality",
+      "type": "registry:ui",
+      "title": "Pointer modality",
+      "description": "The Satin Pointer modality component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/pointer-modality.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small titled panel that opens next to the button that asked for it.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far a task has got, or that it is still running.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-bar",
+      "type": "registry:ui",
+      "title": "Prompt bar",
+      "description": "Where people write to an agent: attachments, model, voice and send.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/prompt-mentions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/prompt-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-mentions",
+      "type": "registry:ui",
+      "title": "Mentions and commands",
+      "description": "Reference people and records with @ and run actions with / from the prompt bar.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/avatar.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/prompt-mentions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Lets people pick exactly one option from a short list.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:ui",
+      "title": "Relative time",
+      "description": "When something happened, as \"5 min ago\" today and the clock time before, kept current.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/relative-time.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-bar",
+      "type": "registry:ui",
+      "title": "Search bar",
+      "description": "A search field for the sidebar or a toolbar, with ⌘K to focus it from anywhere.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/command-menu.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/search-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Switches between two to five views or filters in place.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/sliding-indicator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one value from a list, with a label, a hint and an error like any field.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/form-field.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selectable-card",
+      "type": "registry:ui",
+      "title": "Selectable card",
+      "description": "The Satin Selectable card component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/selectable-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selectable-checkbox",
+      "type": "registry:ui",
+      "title": "Selectable checkbox",
+      "description": "Pick any number of options, each a card with a line of explanation and an icon.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/checkbox.json",
+        "https://uisatin.dev/r/selectable-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/selectable-checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "selectable-radio",
+      "type": "registry:ui",
+      "title": "Selectable radio",
+      "description": "Pick one option from a few, each a card with a line of explanation and an icon.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/selectable-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/selectable-radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin rule between blocks, across or down, with an optional word in the middle.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from the edge for a task that needs more room than a dialog.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/dialog.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation: pages with icons and counters, collapsible groups and an icon-only rail.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Holds the place of content that is still loading.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number or a range by dragging, with the value to read or type.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/input.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sliding-indicator",
+      "type": "registry:ui",
+      "title": "Sliding indicator",
+      "description": "The Satin Sliding indicator component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/pixel-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/sliding-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Says something is loading when there is no telling how long it takes.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "The usual action, with an arrow that opens its variations.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/button-group.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "step-slide",
+      "type": "registry:ui",
+      "title": "Step slide",
+      "description": "The Satin Step slide component.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/pixel-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/step-slide.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows where a multi-step flow is: the steps done, the current one and the ones ahead.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming text",
+      "description": "An answer writing itself out as it arrives, at an even pace with a caret.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/streaming-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns a setting on or off, with immediate effect.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows of records with sortable columns, selection and sideways scroll.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/checkbox.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between two to six views of the same page or panel.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/pointer-modality.json",
+        "https://uisatin.dev/r/sliding-indicator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input for notes, requests and longer answers.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/form-field.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:ui",
+      "title": "Thinking",
+      "description": "What an agent did, folded into a summary that opens onto its steps.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/agent-loading.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/thinking.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tile",
+      "type": "registry:ui",
+      "title": "Tile",
+      "description": "One source, integration or template in a grid: its icon, a badge, a name and a line about it.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "Takes a typed time or one from a list, alone or with a day.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/date-picker.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/form-field.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short, passing message about something that just happened.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed to switch an option on or off.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "One call an agent made to a tool: what it sent, what came back, how it went, and Retry when it failed.",
+      "dependencies": [
+        "iconoir-react@^7.12.2"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/code-block.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons and toggles that is one tab stop, moved through with the arrow keys.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/button-group.json",
+        "https://uisatin.dev/r/dropdown.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/toggle.json",
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Names an icon-only control and shows the shortcut that runs it.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area chart",
+      "description": "The line chart with its area filled down to the baseline in a fading gradient.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/bar-chart.json",
+        "https://uisatin.dev/r/chart.json",
+        "https://uisatin.dev/r/labels.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-bar-notice",
+      "type": "registry:ui",
+      "title": "Notice",
+      "description": "A banner or an alert inside the prompt bar, above the field: a new model, a tip or an outage.",
+      "dependencies": [
+        "iconoir-react@^7.12.2",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/kbd.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/prompt-mentions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/prompt-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-countdown",
+      "type": "registry:ui",
+      "title": "Undo countdown",
+      "description": "A toast whose Undo lasts as long as a bar along its bottom takes to drain.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-promise",
+      "type": "registry:ui",
+      "title": "Promise",
+      "description": "One toast that follows work through loading to success or error, with Retry on the same toast.",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "https://uisatin.dev/r/satin-styles.json",
+        "https://uisatin.dev/r/utils.json",
+        "https://uisatin.dev/r/button.json",
+        "https://uisatin.dev/r/labels.json",
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion-demo",
+      "type": "registry:example",
+      "title": "Accordion example",
+      "description": "The shortest use of Accordion, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/accordion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/accordion-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "action-button-demo",
+      "type": "registry:example",
+      "title": "Action button example",
+      "description": "The shortest use of Action button, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/action-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/action-button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "agent-loading-demo",
+      "type": "registry:example",
+      "title": "Loading example",
+      "description": "The shortest use of Loading, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/agent-loading.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/agent-loading-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "agent-picker-demo",
+      "type": "registry:example",
+      "title": "Agent picker example",
+      "description": "The shortest use of Agent picker, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/agent-picker.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/agent-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "agent-suggestion-demo",
+      "type": "registry:example",
+      "title": "Agent suggestion example",
+      "description": "The shortest use of Agent suggestion, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/agent-suggestion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/agent-suggestion-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "alert-demo",
+      "type": "registry:example",
+      "title": "Alert example",
+      "description": "The shortest use of Alert, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/alert.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/alert-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-demo",
+      "type": "registry:example",
+      "title": "Announcement bar example",
+      "description": "The shortest use of Announcement bar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/announcement-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/announcement-bar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "attachment-demo",
+      "type": "registry:example",
+      "title": "Attachment example",
+      "description": "The shortest use of Attachment, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/attachment.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/attachment-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "avatar-demo",
+      "type": "registry:example",
+      "title": "Avatar example",
+      "description": "The shortest use of Avatar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/avatar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:example",
+      "title": "Badge example",
+      "description": "The shortest use of Badge, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/badge-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "banner-demo",
+      "type": "registry:example",
+      "title": "Banner example",
+      "description": "The shortest use of Banner, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/banner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/banner-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-demo",
+      "type": "registry:example",
+      "title": "Bar chart example",
+      "description": "The shortest use of Bar chart, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/bar-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/bar-chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-demo",
+      "type": "registry:example",
+      "title": "Breadcrumb example",
+      "description": "The shortest use of Breadcrumb, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/breadcrumb-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-demo",
+      "type": "registry:example",
+      "title": "Button example",
+      "description": "The shortest use of Button, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "button-group-demo",
+      "type": "registry:example",
+      "title": "Button group example",
+      "description": "The shortest use of Button group, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/button-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/button-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "card-demo",
+      "type": "registry:example",
+      "title": "Card example",
+      "description": "The shortest use of Card, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "channel-chart-demo",
+      "type": "registry:example",
+      "title": "Channel chart example",
+      "description": "The shortest use of Channel chart, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/channel-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/channel-chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-demo",
+      "type": "registry:example",
+      "title": "Checkbox example",
+      "description": "The shortest use of Checkbox, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/checkbox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "chip-demo",
+      "type": "registry:example",
+      "title": "Chip example",
+      "description": "The shortest use of Chip, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/chip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/chip-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "citations-demo",
+      "type": "registry:example",
+      "title": "Citations example",
+      "description": "The shortest use of Citations, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/citations.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/citations-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "code-block-demo",
+      "type": "registry:example",
+      "title": "Code block example",
+      "description": "The shortest use of Code block, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/code-block-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:example",
+      "title": "Combobox example",
+      "description": "The shortest use of Combobox, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/combobox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "command-menu-demo",
+      "type": "registry:example",
+      "title": "Command menu example",
+      "description": "The shortest use of Command menu, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/command-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/command-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-demo",
+      "type": "registry:example",
+      "title": "Context menu example",
+      "description": "The shortest use of Context menu, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/context-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent-demo",
+      "type": "registry:example",
+      "title": "Cookie consent example",
+      "description": "The shortest use of Cookie consent, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/cookie-consent.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/cookie-consent-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-demo",
+      "type": "registry:example",
+      "title": "Date picker example",
+      "description": "The shortest use of Date picker, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/date-picker.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/date-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "decision-card-demo",
+      "type": "registry:example",
+      "title": "Decision card example",
+      "description": "The shortest use of Decision card, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/decision-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/decision-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:example",
+      "title": "Dialog example",
+      "description": "The shortest use of Dialog, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/dialog-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart-demo",
+      "type": "registry:example",
+      "title": "Donut chart example",
+      "description": "The shortest use of Donut chart, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/donut-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/donut-chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dot-demo",
+      "type": "registry:example",
+      "title": "Dot example",
+      "description": "The shortest use of Dot, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/dot.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/dot-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-demo",
+      "type": "registry:example",
+      "title": "Dropdown example",
+      "description": "The shortest use of Dropdown, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/dropdown.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/dropdown-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-demo",
+      "type": "registry:example",
+      "title": "Empty state example",
+      "description": "The shortest use of Empty state, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/empty-state.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/empty-state-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "field-group-demo",
+      "type": "registry:example",
+      "title": "Field group example",
+      "description": "The shortest use of Field group, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/field-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/field-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-demo",
+      "type": "registry:example",
+      "title": "File upload example",
+      "description": "The shortest use of File upload, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/file-upload.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/file-upload-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "form-demo",
+      "type": "registry:example",
+      "title": "Form example",
+      "description": "The shortest use of Form, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/form.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/form-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "form-field-demo",
+      "type": "registry:example",
+      "title": "Form field example",
+      "description": "The shortest use of Form field, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/form-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/form-field-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-demo",
+      "type": "registry:example",
+      "title": "Hover card example",
+      "description": "The shortest use of Hover card, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/hover-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/hover-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-demo",
+      "type": "registry:example",
+      "title": "Input example",
+      "description": "The shortest use of Input, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-group-demo",
+      "type": "registry:example",
+      "title": "Input group example",
+      "description": "The shortest use of Input group, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/input-group-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-demo",
+      "type": "registry:example",
+      "title": "Input OTP example",
+      "description": "The shortest use of Input OTP, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/input-otp.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/input-otp-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "type": "registry:example",
+      "title": "Kbd example",
+      "description": "The shortest use of Kbd, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/kbd-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-demo",
+      "type": "registry:example",
+      "title": "Line chart example",
+      "description": "The shortest use of Line chart, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/line-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/line-chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "link-demo",
+      "type": "registry:example",
+      "title": "Link example",
+      "description": "The shortest use of Link, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/link.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/link-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "list-demo",
+      "type": "registry:example",
+      "title": "List example",
+      "description": "The shortest use of List, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/list.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/list-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "message-demo",
+      "type": "registry:example",
+      "title": "Message example",
+      "description": "The shortest use of Message, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/message.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/message-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "message-actions-demo",
+      "type": "registry:example",
+      "title": "Message actions example",
+      "description": "The shortest use of Message actions, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/message-actions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/message-actions-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "notification-demo",
+      "type": "registry:example",
+      "title": "Notification example",
+      "description": "The shortest use of Notification, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/notification.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/notification-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "number-input-demo",
+      "type": "registry:example",
+      "title": "Number input example",
+      "description": "The shortest use of Number input, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/number-input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/number-input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "pagination-demo",
+      "type": "registry:example",
+      "title": "Pagination example",
+      "description": "The shortest use of Pagination, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/pagination-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-input-demo",
+      "type": "registry:example",
+      "title": "Password input example",
+      "description": "The shortest use of Password input, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/password-input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/password-input-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "password-strength-demo",
+      "type": "registry:example",
+      "title": "Password strength example",
+      "description": "The shortest use of Password strength, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/password-strength.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/password-strength-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:example",
+      "title": "Popover example",
+      "description": "The shortest use of Popover, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/popover-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "progress-demo",
+      "type": "registry:example",
+      "title": "Progress example",
+      "description": "The shortest use of Progress, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/progress-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "prompt-bar-demo",
+      "type": "registry:example",
+      "title": "Prompt bar example",
+      "description": "The shortest use of Prompt bar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/prompt-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/prompt-bar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "prompt-mentions-demo",
+      "type": "registry:example",
+      "title": "Mentions and commands example",
+      "description": "The shortest use of Mentions and commands, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/prompt-mentions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/prompt-mentions-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "radio-demo",
+      "type": "registry:example",
+      "title": "Radio example",
+      "description": "The shortest use of Radio, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/radio.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/radio-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "relative-time-demo",
+      "type": "registry:example",
+      "title": "Relative time example",
+      "description": "The shortest use of Relative time, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/relative-time.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/relative-time-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "search-bar-demo",
+      "type": "registry:example",
+      "title": "Search bar example",
+      "description": "The shortest use of Search bar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/search-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/search-bar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control-demo",
+      "type": "registry:example",
+      "title": "Segmented control example",
+      "description": "The shortest use of Segmented control, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/segmented-control-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "select-demo",
+      "type": "registry:example",
+      "title": "Select example",
+      "description": "The shortest use of Select, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/select-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "selectable-checkbox-demo",
+      "type": "registry:example",
+      "title": "Selectable checkbox example",
+      "description": "The shortest use of Selectable checkbox, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/selectable-checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/selectable-checkbox-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "selectable-radio-demo",
+      "type": "registry:example",
+      "title": "Selectable radio example",
+      "description": "The shortest use of Selectable radio, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/selectable-radio.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/selectable-radio-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "separator-demo",
+      "type": "registry:example",
+      "title": "Separator example",
+      "description": "The shortest use of Separator, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/separator-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sheet-demo",
+      "type": "registry:example",
+      "title": "Sheet example",
+      "description": "The shortest use of Sheet, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/sheet-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:example",
+      "title": "Sidebar example",
+      "description": "The shortest use of Sidebar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/sidebar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-demo",
+      "type": "registry:example",
+      "title": "Skeleton example",
+      "description": "The shortest use of Skeleton, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/skeleton-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "slider-demo",
+      "type": "registry:example",
+      "title": "Slider example",
+      "description": "The shortest use of Slider, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/slider-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "spinner-demo",
+      "type": "registry:example",
+      "title": "Spinner example",
+      "description": "The shortest use of Spinner, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/spinner-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "split-button-demo",
+      "type": "registry:example",
+      "title": "Split button example",
+      "description": "The shortest use of Split button, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/split-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/split-button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "stepper-demo",
+      "type": "registry:example",
+      "title": "Stepper example",
+      "description": "The shortest use of Stepper, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/stepper.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/stepper-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text-demo",
+      "type": "registry:example",
+      "title": "Streaming text example",
+      "description": "The shortest use of Streaming text, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/streaming-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/streaming-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "switch-demo",
+      "type": "registry:example",
+      "title": "Switch example",
+      "description": "The shortest use of Switch, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/switch-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "table-demo",
+      "type": "registry:example",
+      "title": "Table example",
+      "description": "The shortest use of Table, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/table-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tabs-demo",
+      "type": "registry:example",
+      "title": "Tabs example",
+      "description": "The shortest use of Tabs, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/tabs-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "textarea-demo",
+      "type": "registry:example",
+      "title": "Textarea example",
+      "description": "The shortest use of Textarea, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/textarea-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "thinking-demo",
+      "type": "registry:example",
+      "title": "Thinking example",
+      "description": "The shortest use of Thinking, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/thinking.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/thinking-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tile-demo",
+      "type": "registry:example",
+      "title": "Tile example",
+      "description": "The shortest use of Tile, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/tile.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/tile-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "time-picker-demo",
+      "type": "registry:example",
+      "title": "Time picker example",
+      "description": "The shortest use of Time picker, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/time-picker.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/time-picker-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:example",
+      "title": "Toast example",
+      "description": "The shortest use of Toast, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/toast.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/toast-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toggle-demo",
+      "type": "registry:example",
+      "title": "Toggle example",
+      "description": "The shortest use of Toggle, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/toggle-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tool-call-demo",
+      "type": "registry:example",
+      "title": "Tool call example",
+      "description": "The shortest use of Tool call, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/tool-call-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-demo",
+      "type": "registry:example",
+      "title": "Toolbar example",
+      "description": "The shortest use of Toolbar, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/toolbar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/toolbar-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:example",
+      "title": "Tooltip example",
+      "description": "The shortest use of Tooltip, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/tooltip-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-demo",
+      "type": "registry:example",
+      "title": "Area chart example",
+      "description": "The shortest use of Area chart, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/area-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/area-chart-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "prompt-bar-notice-demo",
+      "type": "registry:example",
+      "title": "Notice example",
+      "description": "The shortest use of Notice, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/prompt-bar-notice.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/prompt-bar-notice-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-countdown-demo",
+      "type": "registry:example",
+      "title": "Undo countdown example",
+      "description": "The shortest use of Undo countdown, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/toast-countdown.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/toast-countdown-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "toast-promise-demo",
+      "type": "registry:example",
+      "title": "Promise example",
+      "description": "The shortest use of Promise, from its docs page.",
+      "registryDependencies": [
+        "https://uisatin.dev/r/toast-promise.json"
+      ],
+      "files": [
+        {
+          "path": "registry/satin/examples/toast-promise-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2146 @@
+{
+  "key": "goop",
+  "entry": "Goop",
+  "name": "goop",
+  "homepage": "https://goop.so",
+  "indexUrl": "https://registry.goop.so/registry.json",
+  "itemBase": "https://registry.goop.so/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "goop-contract",
+      "type": "registry:theme",
+      "title": "Goop contract",
+      "description": "The contract every Goop theme is written against: the utility-class mapping of a theme's variables, the motion utilities, the base layer and the opt-in conventions — the same for every theme, no values of its own.",
+      "categories": [
+        "theme"
+      ]
+    },
+    {
+      "name": "meadow-app-frame",
+      "type": "registry:component",
+      "title": "app-frame",
+      "description": "The window every page of the app sits in, with the navigation at its side and the top bar over the page.",
+      "categories": [
+        "page-templates"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-icon-button",
+        "@goop/meadow-latest",
+        "@goop/meadow-layout",
+        "@goop/meadow-sheet",
+        "@goop/meadow-sidebar-rail",
+        "@goop/meadow-theme",
+        "@goop/meadow-top-bar",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-avatar",
+      "type": "registry:ui",
+      "title": "avatar",
+      "description": "A person's or a team's picture or initials, beside their name or on its own.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-badge",
+      "type": "registry:ui",
+      "title": "badge",
+      "description": "A small label with a word, an icon or a count, for a status, a tag, a date or a count beside a title or in a row.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-breadcrumb",
+      "type": "registry:ui",
+      "title": "breadcrumb",
+      "description": "The row of links from the top of the app down to the current page, so a person can step back up a level.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-cut-title",
+        "@goop/meadow-dropdown-menu",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-button",
+      "type": "registry:ui",
+      "title": "button",
+      "description": "A button with words that runs an action, in several looks and sizes, on a page, in a row or in a sidebar; for an icon alone use IconButton.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-spinner",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-card",
+      "type": "registry:ui",
+      "title": "card",
+      "description": "A framed surface that holds one piece of content, a list of rows or a section's words.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-card-gutter",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-card-gutter",
+      "type": "registry:lib",
+      "title": "meadow card-gutter.ts",
+      "description": "The theme's helper file lib/card-gutter.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-card-list",
+      "type": "registry:ui",
+      "title": "card-list",
+      "description": "A short list of rows inside an outline card, for what is recent, due or shared; for a long list use a page's list or a Table.",
+      "categories": [
+        "components"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-card-gutter",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-checkbox",
+      "type": "registry:ui",
+      "title": "checkbox",
+      "description": "A round box a person ticks to mark one thing done or chosen.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-command",
+      "type": "registry:ui",
+      "title": "command",
+      "description": "A list of actions or options narrowed by typing; for a short menu with no search use DropdownMenu, to pick a form value Combobox.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "cmdk@1.1.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-cut-title",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-cut-title",
+      "type": "registry:lib",
+      "title": "meadow cut-title.ts",
+      "description": "The theme's helper file lib/cut-title.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-dialog",
+      "type": "registry:ui",
+      "title": "dialog",
+      "description": "A window over the page for one focused task, such as a short form or a question to confirm.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-card-gutter",
+        "@goop/meadow-floating-surface",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-scrim-press",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-dropdown-menu",
+      "type": "registry:ui",
+      "title": "dropdown-menu",
+      "description": "A menu of actions opened from its button.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-floating-surface",
+        "@goop/meadow-glyph",
+        "@goop/meadow-menu-sub",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-field",
+      "type": "registry:ui",
+      "title": "field",
+      "description": "A form row that ties one control to its label and its description, as a settings row or a stacked form field.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-field-skin",
+      "type": "registry:lib",
+      "title": "meadow field-skin.ts",
+      "description": "The theme's helper file lib/field-skin.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-floating-surface",
+      "type": "registry:lib",
+      "title": "meadow floating-surface.ts",
+      "description": "The theme's helper file lib/floating-surface.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-focus-modality",
+      "type": "registry:lib",
+      "title": "meadow focus-modality.ts",
+      "description": "The theme's helper file lib/focus-modality.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality-kit"
+      ]
+    },
+    {
+      "name": "meadow-focus-modality-kit",
+      "type": "registry:lib",
+      "title": "meadow focus-modality-kit.ts",
+      "description": "The theme's helper file lib/focus-modality-kit.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-glyph",
+      "type": "registry:lib",
+      "title": "meadow glyph.tsx",
+      "description": "The theme's helper file lib/glyph.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph-ink",
+        "@goop/meadow-glyph-kit"
+      ]
+    },
+    {
+      "name": "meadow-glyph-ink",
+      "type": "registry:lib",
+      "title": "meadow glyph-ink.ts",
+      "description": "The theme's helper file lib/glyph-ink.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@3.47.0",
+        "lucide-react@1.47.0"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph-kit"
+      ]
+    },
+    {
+      "name": "meadow-glyph-kit",
+      "type": "registry:lib",
+      "title": "meadow glyph-kit.tsx",
+      "description": "The theme's helper file lib/glyph-kit.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-icon-button",
+      "type": "registry:ui",
+      "title": "icon-button",
+      "description": "A button whose one visible label is a pack icon, for toolbars, rows and headers, with a spoken name; with words use Button. Also called Button size=\"icon\".",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-name-tip",
+        "@goop/meadow-shortcut-key",
+        "@goop/meadow-sidebar-rail",
+        "@goop/meadow-spinner",
+        "@goop/meadow-theme",
+        "@goop/meadow-tooltip",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-input-group",
+      "type": "registry:ui",
+      "title": "input-group",
+      "description": "A text field with an action joined to it inside its fill. Also called InputAddon, InputAdornment, InputAffix, TextFieldSlot, InputWithIcon.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-button",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-text-input",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-label",
+      "type": "registry:ui",
+      "title": "label",
+      "description": "The words that name one form control, tied to it so a press on them focuses it.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-latest",
+      "type": "registry:lib",
+      "title": "meadow latest.ts",
+      "description": "The theme's helper file lib/latest.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-layout",
+      "type": "registry:lib",
+      "title": "meadow layout.ts",
+      "description": "The theme's helper file lib/layout.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-link",
+      "type": "registry:ui",
+      "title": "link",
+      "description": "A text link to another page or place; for an action that stays on the page use Button.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-menu-button",
+      "type": "registry:ui",
+      "title": "menu-button",
+      "description": "The button a menu opens from, shown as words, a workspace's tile or an icon; use it as the trigger of a DropdownMenu.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-avatar",
+        "@goop/meadow-cut-title",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-menu-sub",
+      "type": "registry:lib",
+      "title": "meadow menu-sub.ts",
+      "description": "The theme's helper file lib/menu-sub.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-name-tip",
+      "type": "registry:lib",
+      "title": "meadow name-tip.ts",
+      "description": "The theme's helper file lib/name-tip.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-focus-modality-kit"
+      ]
+    },
+    {
+      "name": "meadow-number-input",
+      "type": "registry:ui",
+      "title": "number-input",
+      "description": "A field for a number, an amount or a quantity, typed in the reader's language or stepped with the arrow keys. Also called Input type=\"number\", NumberField, CurrencyInput, Spinbutton.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-field-skin",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-input-group",
+        "@goop/meadow-set-ref",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-page-body",
+      "type": "registry:component",
+      "title": "page-body",
+      "description": "The area a page's content sits in, which sets how wide that content runs.",
+      "categories": [
+        "page-templates"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-layout",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-radio-group",
+      "type": "registry:ui",
+      "title": "radio-group",
+      "description": "A named group of options of which exactly one is chosen, each option a whole row a press anywhere on chooses.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-scrim-press",
+      "type": "registry:lib",
+      "title": "meadow scrim-press.ts",
+      "description": "The theme's helper file lib/scrim-press.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-set-ref"
+      ]
+    },
+    {
+      "name": "meadow-search-input",
+      "type": "registry:ui",
+      "title": "search-input",
+      "description": "A search field with the magnifier at its start, for narrowing a list or a page.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-text-input",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-select",
+      "type": "registry:ui",
+      "title": "select",
+      "description": "One option from a short closed list; to type and search a long list, use Combobox.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cmdk@1.1.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-command",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-latest",
+        "@goop/meadow-name-tip",
+        "@goop/meadow-shortcut-key",
+        "@goop/meadow-spinner",
+        "@goop/meadow-theme",
+        "@goop/meadow-tooltip",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-separator",
+      "type": "registry:ui",
+      "title": "separator",
+      "description": "A thin line between two groups of content, across or upright, such as between toolbar items or two columns.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-set-ref",
+      "type": "registry:lib",
+      "title": "meadow set-ref.ts",
+      "description": "The theme's helper file lib/set-ref.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-sheet",
+      "type": "registry:ui",
+      "title": "sheet",
+      "description": "A panel that comes in along an edge of the window over the page, for a record's details, a form or filters; for a centred task use Dialog. Also called Drawer.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-card-gutter",
+        "@goop/meadow-dialog",
+        "@goop/meadow-floating-surface",
+        "@goop/meadow-scrim-press",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-shortcut-key",
+      "type": "registry:ui",
+      "title": "shortcut-key",
+      "description": "One keyboard key drawn as a small bordered cap inline in hint text, naming a chord with its neighbours. Also called Kbd.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-sidebar-rail",
+      "type": "registry:lib",
+      "title": "meadow sidebar-rail.ts",
+      "description": "The theme's helper file lib/sidebar-rail.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-spinner",
+      "type": "registry:ui",
+      "title": "spinner",
+      "description": "A sign that work is under way and its end is unknown.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-switch",
+      "type": "registry:ui",
+      "title": "switch",
+      "description": "An on/off control for a setting that takes effect at once; for a choice saved with a form use Checkbox.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-tab-bar",
+      "type": "registry:ui",
+      "title": "tab-bar",
+      "description": "A phone screen's bottom navigation. Also called BottomNavigation, BottomNav, BottomTabs.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-tabs",
+      "type": "registry:ui",
+      "title": "tabs",
+      "description": "A row of tabs over the panels they show, one panel at a time.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-set-ref",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-text-input",
+      "type": "registry:ui",
+      "title": "text-input",
+      "description": "A single-line field for free words, such as a task's title, a name or an email. Also called Input.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-field-skin",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-textarea",
+      "type": "registry:ui",
+      "title": "textarea",
+      "description": "A multi-line field for free words, such as a task's notes, a description, a comment or a message, that grows by rows as a person types.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-theme",
+      "type": "registry:theme",
+      "title": "meadow theme",
+      "description": "The theme's variables for light and dark, its extension utilities and the faces it ships: every component depends on it. With the licence it is used under (LICENSE) and the notices of the open-source packages it installs (NOTICE).",
+      "categories": [
+        "theme"
+      ],
+      "dependencies": [
+        "@fontsource-variable/jetbrains-mono@5.3.0",
+        "inter-ui@4.1.1"
+      ],
+      "registryDependencies": [
+        "@goop/goop-contract"
+      ]
+    },
+    {
+      "name": "meadow-toast",
+      "type": "registry:ui",
+      "title": "toast",
+      "description": "A short notice at a corner of the app that confirms an action and goes by itself, with an optional action such as Undo.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "sonner@2.0.8"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-button",
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-link",
+        "@goop/meadow-spinner",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-toggle-button",
+      "type": "registry:ui",
+      "title": "toggle-button",
+      "description": "A button that stays pressed until it is pressed again. Also called Toggle.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-glyph",
+        "@goop/meadow-theme",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-tooltip",
+      "type": "registry:ui",
+      "title": "tooltip",
+      "description": "A short label shown on hover or focus that names an icon button or explains a control; for a panel with controls in it use Popover.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-name-tip",
+        "@goop/meadow-theme",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-top-bar",
+      "type": "registry:ui",
+      "title": "top-bar",
+      "description": "The bar across the top of a page, with its breadcrumbs and title at its start and its page-level controls at its end.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/meadow-breadcrumb",
+        "@goop/meadow-button",
+        "@goop/meadow-cut-title",
+        "@goop/meadow-focus-modality",
+        "@goop/meadow-glyph",
+        "@goop/meadow-icon-button",
+        "@goop/meadow-menu-button",
+        "@goop/meadow-tabs",
+        "@goop/meadow-theme",
+        "@goop/meadow-toggle-button",
+        "@goop/meadow-touch-kit",
+        "@goop/meadow-utils"
+      ]
+    },
+    {
+      "name": "meadow-touch-kit",
+      "type": "registry:lib",
+      "title": "meadow touch-kit.ts",
+      "description": "The theme's helper file lib/touch-kit.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "meadow-utils",
+      "type": "registry:lib",
+      "title": "meadow utils.ts",
+      "description": "The theme's helper file lib/utils.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "clsx@2.1.1",
+        "tailwind-merge@3.7.0"
+      ]
+    },
+    {
+      "name": "trail-accessible-name",
+      "type": "registry:lib",
+      "title": "trail accessible-name.ts",
+      "description": "The theme's helper file lib/accessible-name.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-app-frame",
+      "type": "registry:component",
+      "title": "app-frame",
+      "description": "The window every page of the app sits in, with the navigation at its side and the top bar over the page.",
+      "categories": [
+        "page-templates"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-icon-button",
+        "@goop/trail-layout",
+        "@goop/trail-sheet",
+        "@goop/trail-sidebar",
+        "@goop/trail-theme",
+        "@goop/trail-top-bar",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-apple",
+      "type": "registry:lib",
+      "title": "trail apple.ts",
+      "description": "The theme's helper file lib/apple.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-avatar",
+      "type": "registry:ui",
+      "title": "avatar",
+      "description": "A person's or a team's picture or initials, beside their name or on its own; for several people in one overlapping row, use AvatarGroup.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-ink",
+        "@goop/trail-status-tone",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-badge",
+      "type": "registry:ui",
+      "title": "badge",
+      "description": "A small pill with a word, an icon or a count, for a status, a tag or a label beside a title or in a row.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title",
+        "@goop/trail-digits",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-box",
+        "@goop/trail-status-tone",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-button",
+      "type": "registry:ui",
+      "title": "button",
+      "description": "A button with words that runs an action, in several looks and sizes; for an icon alone use IconButton, to delete DestructiveButton.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-button-kit",
+        "@goop/trail-glyph",
+        "@goop/trail-spinner",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-button-kit",
+      "type": "registry:lib",
+      "title": "trail button-kit.tsx",
+      "description": "The theme's helper file lib/button-kit.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title"
+      ]
+    },
+    {
+      "name": "trail-card",
+      "type": "registry:ui",
+      "title": "card",
+      "description": "A framed surface that holds one piece of content or a list of settings rows; to set several cards out in a grid, use CardGrid.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-card-gutter",
+        "@goop/trail-cut-title",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-card-gutter",
+      "type": "registry:lib",
+      "title": "trail card-gutter.ts",
+      "description": "The theme's helper file lib/card-gutter.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-card-list",
+      "type": "registry:ui",
+      "title": "card-list",
+      "description": "A short list of rows inside an outline card, for what is recent, due or shared; for a long list use a page's list or a Table.",
+      "categories": [
+        "components"
+      ],
+      "registryDependencies": [
+        "@goop/trail-card-gutter",
+        "@goop/trail-empty",
+        "@goop/trail-item",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-character",
+      "type": "registry:lib",
+      "title": "trail character.ts",
+      "description": "The theme's helper file lib/character.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-checkbox",
+      "type": "registry:ui",
+      "title": "checkbox",
+      "description": "A box a person ticks to turn one option on or off; for one of several options use RadioGroup, for a setting that applies at once Switch.",
+      "categories": [
+        "components"
+      ],
+      "registryDependencies": [
+        "@goop/trail-character",
+        "@goop/trail-checked-state",
+        "@goop/trail-glyph",
+        "@goop/trail-invalid",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-checked-state",
+      "type": "registry:lib",
+      "title": "trail checked-state.ts",
+      "description": "The theme's helper file lib/checked-state.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-set-ref"
+      ]
+    },
+    {
+      "name": "trail-chord",
+      "type": "registry:lib",
+      "title": "trail chord.ts",
+      "description": "The theme's helper file lib/chord.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-command",
+      "type": "registry:ui",
+      "title": "command",
+      "description": "A list of actions or options narrowed by typing; for a short menu with no search use DropdownMenu, and to pick a form value use Select.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "cmdk@1.1.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title",
+        "@goop/trail-dropdown-menu",
+        "@goop/trail-field-text",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-box",
+        "@goop/trail-menu-glide",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-use-box",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-count-after-cut",
+      "type": "registry:lib",
+      "title": "trail count-after-cut.ts",
+      "description": "The theme's helper file lib/count-after-cut.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-cut-title",
+      "type": "registry:lib",
+      "title": "trail cut-title.ts",
+      "description": "The theme's helper file lib/cut-title.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-dialog",
+      "type": "registry:ui",
+      "title": "dialog",
+      "description": "A window over the page for one focused task, such as a short form; for a panel from the edge use Sheet, for a list's record RecordPeek.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-card-gutter",
+        "@goop/trail-focus-modality",
+        "@goop/trail-focus-modality-kit",
+        "@goop/trail-icon-button",
+        "@goop/trail-scrim-press",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-use-box",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-digits",
+      "type": "registry:lib",
+      "title": "trail digits.ts",
+      "description": "The theme's helper file lib/digits.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-dropdown-menu",
+      "type": "registry:ui",
+      "title": "dropdown-menu",
+      "description": "A menu of actions; for a value, use Select.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-box",
+        "@goop/trail-menu-glide",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-use-box",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-empty",
+      "type": "registry:ui",
+      "title": "empty",
+      "description": "An empty state, what a view or a section shows when it holds nothing yet, with a line of help and an action to add the first item.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-field",
+      "type": "registry:ui",
+      "title": "field",
+      "description": "A form row that ties one control to its label, its description and its error line, as a settings row or a stacked form field.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-field-error",
+      "type": "registry:ui",
+      "title": "field-error",
+      "description": "The error line under a form control whose value was refused, saying what to fix, inside the control's Field.",
+      "categories": [
+        "components"
+      ],
+      "registryDependencies": [
+        "@goop/trail-character",
+        "@goop/trail-fold",
+        "@goop/trail-glyph",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-field-fill",
+      "type": "registry:lib",
+      "title": "trail field-fill.ts",
+      "description": "The theme's helper file lib/field-fill.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-field-text",
+      "type": "registry:lib",
+      "title": "trail field-text.ts",
+      "description": "The theme's helper file lib/field-text.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-flip",
+      "type": "registry:lib",
+      "title": "trail flip.ts",
+      "description": "The theme's helper file lib/flip.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-milliseconds",
+        "@goop/trail-presence"
+      ]
+    },
+    {
+      "name": "trail-focus-modality",
+      "type": "registry:lib",
+      "title": "trail focus-modality.ts",
+      "description": "The theme's helper file lib/focus-modality.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-focus-modality-kit"
+      ]
+    },
+    {
+      "name": "trail-focus-modality-kit",
+      "type": "registry:lib",
+      "title": "trail focus-modality-kit.ts",
+      "description": "The theme's helper file lib/focus-modality-kit.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-fold",
+      "type": "registry:lib",
+      "title": "trail fold.ts",
+      "description": "The theme's helper file lib/fold.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-flip",
+        "@goop/trail-latest",
+        "@goop/trail-milliseconds"
+      ]
+    },
+    {
+      "name": "trail-folded-chip-tip",
+      "type": "registry:lib",
+      "title": "trail folded-chip-tip.ts",
+      "description": "The theme's helper file lib/folded-chip-tip.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-accessible-name"
+      ]
+    },
+    {
+      "name": "trail-glyph",
+      "type": "registry:lib",
+      "title": "trail glyph.tsx",
+      "description": "The theme's helper file lib/glyph.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph-ink",
+        "@goop/trail-glyph-kit"
+      ]
+    },
+    {
+      "name": "trail-glyph-ink",
+      "type": "registry:lib",
+      "title": "trail glyph-ink.ts",
+      "description": "The theme's helper file lib/glyph-ink.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@2.1.10",
+        "@tabler/icons-react@3.47.0"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph-kit"
+      ]
+    },
+    {
+      "name": "trail-glyph-kit",
+      "type": "registry:lib",
+      "title": "trail glyph-kit.tsx",
+      "description": "The theme's helper file lib/glyph-kit.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-glyph-swap",
+      "type": "registry:lib",
+      "title": "trail glyph-swap.ts",
+      "description": "The theme's helper file lib/glyph-swap.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-icon-box",
+      "type": "registry:lib",
+      "title": "trail icon-box.ts",
+      "description": "The theme's helper file lib/icon-box.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph-ink",
+        "@goop/trail-glyph-kit"
+      ]
+    },
+    {
+      "name": "trail-icon-button",
+      "type": "registry:ui",
+      "title": "icon-button",
+      "description": "A button whose only visible label is one icon, for toolbars, rows and headers; it still takes a spoken name, and with words use Button. Also called Button size=\"icon\".",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-button-kit",
+        "@goop/trail-glyph",
+        "@goop/trail-name-tip",
+        "@goop/trail-shortcut-key",
+        "@goop/trail-spinner",
+        "@goop/trail-theme",
+        "@goop/trail-tooltip",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-ink",
+      "type": "registry:lib",
+      "title": "trail ink.ts",
+      "description": "The theme's helper file lib/ink.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-invalid",
+      "type": "registry:lib",
+      "title": "trail invalid.ts",
+      "description": "The theme's helper file lib/invalid.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-item",
+      "type": "registry:ui",
+      "title": "item",
+      "description": "One row of a list of records; for records in columns use Table.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title",
+        "@goop/trail-row-glide",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-label",
+      "type": "registry:ui",
+      "title": "label",
+      "description": "The words that name one form control, tied to it so a press on them focuses it.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-latest",
+      "type": "registry:lib",
+      "title": "trail latest.ts",
+      "description": "The theme's helper file lib/latest.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-layout",
+      "type": "registry:lib",
+      "title": "trail layout.ts",
+      "description": "The theme's helper file lib/layout.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-link",
+      "type": "registry:ui",
+      "title": "link",
+      "description": "A text link to another page or place, in running text or on its own; for an action that stays on the page use Button.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-cut-title",
+        "@goop/trail-glyph",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-menu-button",
+      "type": "registry:ui",
+      "title": "menu-button",
+      "description": "The button a menu opens from, shown as words, a workspace's tile or an icon; use it as the trigger of a DropdownMenu.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-avatar",
+        "@goop/trail-button-kit",
+        "@goop/trail-glyph",
+        "@goop/trail-glyph-ink",
+        "@goop/trail-icon-box",
+        "@goop/trail-icon-button",
+        "@goop/trail-theme",
+        "@goop/trail-tile-letters",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-menu-glide",
+      "type": "registry:lib",
+      "title": "trail menu-glide.tsx",
+      "description": "The theme's helper file lib/menu-glide.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-milliseconds",
+      "type": "registry:lib",
+      "title": "trail milliseconds.ts",
+      "description": "The theme's helper file lib/milliseconds.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-motion-recipes",
+      "type": "registry:lib",
+      "title": "trail motion-recipes.ts",
+      "description": "The theme's helper file lib/motion-recipes.ts, which your own code imports: installed with the theme, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-flip",
+        "@goop/trail-fold",
+        "@goop/trail-glyph-swap",
+        "@goop/trail-presence",
+        "@goop/trail-row-glide"
+      ]
+    },
+    {
+      "name": "trail-name-tip",
+      "type": "registry:lib",
+      "title": "trail name-tip.ts",
+      "description": "The theme's helper file lib/name-tip.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-focus-modality",
+        "@goop/trail-focus-modality-kit"
+      ]
+    },
+    {
+      "name": "trail-number-input",
+      "type": "registry:ui",
+      "title": "number-input",
+      "description": "A field for a number, an amount or a quantity, typed in the reader's language or stepped with the arrow keys. Also called Input type=\"number\", NumberField, CurrencyInput, Spinbutton.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-field-fill",
+        "@goop/trail-field-text",
+        "@goop/trail-icon-button",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-page-body",
+      "type": "registry:component",
+      "title": "page-body",
+      "description": "The area a page's content sits in, which sets how wide that content runs.",
+      "categories": [
+        "page-templates"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-layout",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-presence",
+      "type": "registry:lib",
+      "title": "trail presence.tsx",
+      "description": "The theme's helper file lib/presence.tsx, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-latest"
+      ]
+    },
+    {
+      "name": "trail-radio-group",
+      "type": "registry:ui",
+      "title": "radio-group",
+      "description": "A named group of options of which exactly one is chosen; for a few short options that apply at once use SegmentedControl.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-character",
+        "@goop/trail-invalid",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-row-glide",
+      "type": "registry:lib",
+      "title": "trail row-glide.ts",
+      "description": "The theme's helper file lib/row-glide.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-latest",
+        "@goop/trail-milliseconds"
+      ]
+    },
+    {
+      "name": "trail-sample-brand",
+      "type": "registry:lib",
+      "title": "trail sample-brand.ts",
+      "description": "The theme's helper file lib/sample-brand.ts, which your own code imports: installed with the theme, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-scrim-press",
+      "type": "registry:lib",
+      "title": "trail scrim-press.ts",
+      "description": "The theme's helper file lib/scrim-press.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-latest"
+      ]
+    },
+    {
+      "name": "trail-search-input",
+      "type": "registry:ui",
+      "title": "search-input",
+      "description": "A search field with the search icon at its start, for narrowing a list or a page; for a palette of commands use CommandPalette.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph",
+        "@goop/trail-text-input",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-segmented-skin",
+      "type": "registry:lib",
+      "title": "trail segmented-skin.ts",
+      "description": "The theme's helper file lib/segmented-skin.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "registryDependencies": [
+        "@goop/trail-milliseconds"
+      ]
+    },
+    {
+      "name": "trail-select",
+      "type": "registry:ui",
+      "title": "select",
+      "description": "One option from a short closed list; to type and search use Combobox.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cmdk@1.1.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-accessible-name",
+        "@goop/trail-command",
+        "@goop/trail-cut-title",
+        "@goop/trail-field-error",
+        "@goop/trail-field-fill",
+        "@goop/trail-field-text",
+        "@goop/trail-focus-modality",
+        "@goop/trail-folded-chip-tip",
+        "@goop/trail-glyph",
+        "@goop/trail-latest",
+        "@goop/trail-milliseconds",
+        "@goop/trail-set-ref",
+        "@goop/trail-spinner",
+        "@goop/trail-theme",
+        "@goop/trail-tooltip",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-separator",
+      "type": "registry:ui",
+      "title": "separator",
+      "description": "A hairline between two groups of content, across or upright, such as between menu sections or toolbar groups.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-set-ref",
+      "type": "registry:lib",
+      "title": "trail set-ref.ts",
+      "description": "The theme's helper file lib/set-ref.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-sheet",
+      "type": "registry:ui",
+      "title": "sheet",
+      "description": "A panel that slides in from an edge of the window over the page, for filters, a form or a record's details; for a centred task use Dialog. Also called Drawer.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-card-gutter",
+        "@goop/trail-dialog",
+        "@goop/trail-focus-modality-kit",
+        "@goop/trail-latest",
+        "@goop/trail-scrim-press",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-shortcut-key",
+      "type": "registry:ui",
+      "title": "shortcut-key",
+      "description": "One keyboard key drawn as a small bordered cap inline in hint text, naming a chord with its neighbours. Also called Kbd.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-sidebar",
+      "type": "registry:ui",
+      "title": "sidebar",
+      "description": "The app's main navigation down one side of the window.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-apple",
+        "@goop/trail-cut-title",
+        "@goop/trail-icon-button",
+        "@goop/trail-row-glide",
+        "@goop/trail-set-ref",
+        "@goop/trail-sidebar-rail",
+        "@goop/trail-theme",
+        "@goop/trail-tooltip",
+        "@goop/trail-typing",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-sidebar-rail",
+      "type": "registry:lib",
+      "title": "trail sidebar-rail.ts",
+      "description": "The theme's helper file lib/sidebar-rail.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-spinner",
+      "type": "registry:ui",
+      "title": "spinner",
+      "description": "A sign that work is under way and its end is unknown, inside a button or a loading view; for a known end use Progress.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-status-tone",
+      "type": "registry:lib",
+      "title": "trail status-tone.ts",
+      "description": "The theme's helper file lib/status-tone.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-switch",
+      "type": "registry:ui",
+      "title": "switch",
+      "description": "An on/off control for a setting that takes effect at once; for a choice saved with a form use Checkbox.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-checked-state",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-tab-bar",
+      "type": "registry:ui",
+      "title": "tab-bar",
+      "description": "A phone screen's bottom navigation. Also called BottomNavigation, BottomNav, BottomTabs.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-glyph",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-tabs",
+      "type": "registry:ui",
+      "title": "tabs",
+      "description": "A row of tabs that switch between panels of content in one place, such as a record's overview and activity.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-count-after-cut",
+        "@goop/trail-cut-title",
+        "@goop/trail-focus-modality",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-button",
+        "@goop/trail-link",
+        "@goop/trail-segmented-skin",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-text-input",
+      "type": "registry:ui",
+      "title": "text-input",
+      "description": "A single-line field for free words, such as a name, a title or an email; for long text use Textarea, for a search SearchInput. Also called Input.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-field-fill",
+        "@goop/trail-field-text",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-textarea",
+      "type": "registry:ui",
+      "title": "textarea",
+      "description": "A multi-line field for free text, such as a description or a comment, that grows by rows as a person types.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1"
+      ],
+      "registryDependencies": [
+        "@goop/trail-field-fill",
+        "@goop/trail-field-text",
+        "@goop/trail-theme",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-theme",
+      "type": "registry:theme",
+      "title": "trail theme",
+      "description": "The theme's variables for light and dark, its extension utilities and the faces it ships: every component depends on it. With the licence it is used under (LICENSE) and the notices of the open-source packages it installs (NOTICE).",
+      "categories": [
+        "theme"
+      ],
+      "dependencies": [
+        "@fontsource-variable/jetbrains-mono@5.3.0",
+        "inter-ui@4.1.1"
+      ],
+      "registryDependencies": [
+        "@goop/goop-contract",
+        "@goop/trail-flip",
+        "@goop/trail-fold",
+        "@goop/trail-glyph-swap",
+        "@goop/trail-latest",
+        "@goop/trail-milliseconds",
+        "@goop/trail-motion-recipes",
+        "@goop/trail-presence",
+        "@goop/trail-row-glide",
+        "@goop/trail-sample-brand"
+      ]
+    },
+    {
+      "name": "trail-tile-letters",
+      "type": "registry:lib",
+      "title": "trail tile-letters.ts",
+      "description": "The theme's helper file lib/tile-letters.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-toast",
+      "type": "registry:ui",
+      "title": "toast",
+      "description": "A short notice at a corner of the app that confirms an action and goes by itself, with an optional action such as Undo.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "sonner@2.0.8"
+      ],
+      "registryDependencies": [
+        "@goop/trail-apple",
+        "@goop/trail-button",
+        "@goop/trail-character",
+        "@goop/trail-chord",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-box",
+        "@goop/trail-icon-button",
+        "@goop/trail-link",
+        "@goop/trail-spinner",
+        "@goop/trail-theme",
+        "@goop/trail-typing",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-toggle-button",
+      "type": "registry:ui",
+      "title": "toggle-button",
+      "description": "A button that stays pressed until it is pressed again. Also called Toggle.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-button-kit",
+        "@goop/trail-glyph",
+        "@goop/trail-name-tip",
+        "@goop/trail-theme",
+        "@goop/trail-tooltip",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-tooltip",
+      "type": "registry:ui",
+      "title": "tooltip",
+      "description": "A short label shown on hover or focus that names an icon button or explains a control; for a richer preview use HoverCard.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-milliseconds",
+        "@goop/trail-name-tip",
+        "@goop/trail-set-ref",
+        "@goop/trail-theme",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-top-bar",
+      "type": "registry:ui",
+      "title": "top-bar",
+      "description": "The bar across the top of a page in the app frame, with its title, tabs and actions.",
+      "categories": [
+        "components"
+      ],
+      "dependencies": [
+        "radix-ui@1.6.7"
+      ],
+      "registryDependencies": [
+        "@goop/trail-button",
+        "@goop/trail-cut-title",
+        "@goop/trail-glyph",
+        "@goop/trail-icon-button",
+        "@goop/trail-layout",
+        "@goop/trail-menu-button",
+        "@goop/trail-tabs",
+        "@goop/trail-theme",
+        "@goop/trail-toggle-button",
+        "@goop/trail-touch-kit",
+        "@goop/trail-utils"
+      ]
+    },
+    {
+      "name": "trail-touch-kit",
+      "type": "registry:lib",
+      "title": "trail touch-kit.ts",
+      "description": "The theme's helper file lib/touch-kit.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-typing",
+      "type": "registry:lib",
+      "title": "trail typing.ts",
+      "description": "The theme's helper file lib/typing.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-use-box",
+      "type": "registry:lib",
+      "title": "trail use-box.ts",
+      "description": "The theme's helper file lib/use-box.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "trail-utils",
+      "type": "registry:lib",
+      "title": "trail utils.ts",
+      "description": "The theme's helper file lib/utils.ts, which its components import: installed with them, never asked for by name.",
+      "categories": [
+        "lib"
+      ],
+      "dependencies": [
+        "clsx@2.1.1",
+        "tailwind-merge@3.7.0"
+      ]
+    }
+  ]
+}

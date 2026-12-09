@@ -47,6 +47,7 @@
         "https://react-aria.adobe.com/registry/tailwind-numberfield.json",
         "https://react-aria.adobe.com/registry/tailwind-popover.json",
         "https://react-aria.adobe.com/registry/tailwind-progressbar.json",
+        "https://react-aria.adobe.com/registry/tailwind-progresslist.json",
         "https://react-aria.adobe.com/registry/tailwind-radiogroup.json",
         "https://react-aria.adobe.com/registry/tailwind-rangecalendar.json",
         "https://react-aria.adobe.com/registry/tailwind-searchfield.json",
@@ -67,6 +68,7 @@
         "https://react-aria.adobe.com/registry/tailwind-toolbar.json",
         "https://react-aria.adobe.com/registry/tailwind-tooltip.json",
         "https://react-aria.adobe.com/registry/tailwind-tree.json",
+        "https://react-aria.adobe.com/registry/tailwind-wizard.json",
         "https://react-aria.adobe.com/registry/tailwind-utils.json"
       ]
     },
@@ -847,6 +849,29 @@
       ]
     },
     {
+      "name": "tailwind-progresslist",
+      "type": "registry:ui",
+      "title": "ProgressList",
+      "dependencies": [
+        "lucide-react",
+        "react",
+        "react-aria-components",
+        "tailwind-merge",
+        "tailwind-variants",
+        "tailwindcss-react-aria-components",
+        "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "https://react-aria.adobe.com/registry/tailwind-utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ProgressList.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tailwind-radiogroup",
       "type": "registry:ui",
       "title": "RadioGroup",
@@ -1280,6 +1305,29 @@
       ]
     },
     {
+      "name": "tailwind-wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "dependencies": [
+        "lucide-react",
+        "react",
+        "react-aria-components",
+        "tailwind-variants",
+        "tailwindcss-react-aria-components",
+        "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "https://react-aria.adobe.com/registry/tailwind-button.json",
+        "https://react-aria.adobe.com/registry/tailwind-utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Wizard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tailwind-utils",
       "type": "registry:lib",
       "title": "utils",
@@ -1337,6 +1385,7 @@
         "https://react-aria.adobe.com/registry/css-popover.json",
         "https://react-aria.adobe.com/registry/css-progressbar.json",
         "https://react-aria.adobe.com/registry/css-progresscircle.json",
+        "https://react-aria.adobe.com/registry/css-progresslist.json",
         "https://react-aria.adobe.com/registry/css-radiogroup.json",
         "https://react-aria.adobe.com/registry/css-rangecalendar.json",
         "https://react-aria.adobe.com/registry/css-searchfield.json",
@@ -1357,7 +1406,8 @@
         "https://react-aria.adobe.com/registry/css-tokenfield.json",
         "https://react-aria.adobe.com/registry/css-toolbar.json",
         "https://react-aria.adobe.com/registry/css-tooltip.json",
-        "https://react-aria.adobe.com/registry/css-tree.json"
+        "https://react-aria.adobe.com/registry/css-tree.json",
+        "https://react-aria.adobe.com/registry/css-wizard.json"
       ]
     },
     {
@@ -2312,6 +2362,30 @@
       ]
     },
     {
+      "name": "css-progresslist",
+      "type": "registry:ui",
+      "title": "ProgressList",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ProgressList.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/ProgressList.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/theme.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "css-radiogroup",
       "type": "registry:ui",
       "title": "RadioGroup",
@@ -2530,6 +2604,10 @@
         },
         {
           "path": "components/ui/utilities.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/TextField.css",
           "type": "registry:component"
         }
       ]
@@ -2877,6 +2955,32 @@
         },
         {
           "path": "components/ui/Tree.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/theme.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "css-wizard",
+      "type": "registry:ui",
+      "title": "Wizard",
+      "dependencies": [
+        "react-aria-components",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://react-aria.adobe.com/registry/css-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/Wizard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/Wizard.css",
           "type": "registry:component"
         },
         {
@@ -3963,6 +4067,10 @@
         },
         {
           "path": "components/ui/utilities.css",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/ui/TextField.css",
           "type": "registry:component"
         },
         {

@@ -1,0 +1,3329 @@
+{
+  "key": "remixcn",
+  "entry": "RemixCN",
+  "name": "remixcn",
+  "homepage": "https://remixcn.com/",
+  "indexUrl": "https://remixcn.com/r/registry.json",
+  "itemBase": "https://remixcn.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Headings with native buttons that open and close their panels, one at a time or several, with disabled items and a cancelable change event.",
+      "registryDependencies": [
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-message",
+      "type": "registry:component",
+      "title": "AI Message",
+      "description": "An AI Elements pattern: one turn of a conversation, the person's message as a Bubble and the agent's reply as text or your own content, with Copy, Edit, ratings and Retry.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/ai-message.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A callout with an optional icon, title, description and action, whose live role follows the message's urgency.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal native dialog with the alertdialog role that waits for an answer: a cancel and a confirming action, no dismissal by outside presses, and Escape to cancel.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "anchor-position",
+      "type": "registry:lib",
+      "title": "Anchor positioning",
+      "description": "Places a popup beside an element or a point, flips and shifts it to stay in view, and keeps it there while the page scrolls and resizes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/anchor-position.ts",
+          "type": "registry:lib",
+          "target": "@lib/anchor-position.ts"
+        }
+      ]
+    },
+    {
+      "name": "aria",
+      "type": "registry:lib",
+      "title": "ARIA states",
+      "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/aria.ts",
+          "type": "registry:lib",
+          "target": "@lib/aria.ts"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Keeps its content at a width-to-height ratio with the native aspect-ratio property.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file or image with its name, details, upload state and actions, local previews that release their object URLs, a full-card trigger, and scrolling groups.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/attachment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attachment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image with a fallback while it loads or when it fails, plus a corner badge, groups and a count.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label in six variants, and badgeVariants() for links that look like badges.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "A navigation landmark with an ordered list of native links, separators, the current page and an ellipsis.",
+      "registryDependencies": [
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "A message surface in seven looks that sizes to its text, aligns to either side, groups, and carries reactions, with bubbleContentVariants() for links and buttons.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/bubble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A native button in six variants and eight sizes, and buttonVariants() for links that look like buttons.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons, inputs, text and separators into one control, in a row or a column.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid to pick a day, several days or a range, as YYYY-MM-DD civil dates, with Intl locales, week numbers, month and year dropdowns, keyboard navigation and form values.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/civil-date.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface with a header, title, description, action, content and footer, in two sizes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides in a native scroll container with snap points: previous and next buttons, arrow keys, mouse drags, optional autoplay with a toggle, and an API.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chain-of-thought",
+      "type": "registry:component",
+      "title": "Chain of Thought",
+      "description": "A summary row on Trace, such as Researched in 3 steps, that opens into the steps an agent took: lines, links and rows with search results, logs and images. It opens while the steps run and keeps the reader's choice.",
+      "registryDependencies": [
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/chain-of-thought.tsx",
+          "type": "registry:component",
+          "target": "@components/chain-of-thought.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Line, area, bar, pie, radar and radial bar charts in native SVG, with shadcn's config, tooltip and legend, keyboard and pointer inspection, and a summary and table for assistive technology.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:component",
+      "title": "Chat",
+      "description": "An AI Elements pattern: the thread of a conversation with an agent. AI Messages in a Message Scroller that anchors each question and follows the streamed reply, with Suggestions and a Prompt Input below.",
+      "registryDependencies": [
+        "https://remixcn.com/r/ai-message.json",
+        "https://remixcn.com/r/attachment.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/empty.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/message-scroller.json",
+        "https://remixcn.com/r/prompt-input.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/suggestion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/chat.tsx",
+          "type": "registry:component",
+          "target": "@components/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A native checkbox in shadcn's style, with a mixed state for partial selections.",
+      "registryDependencies": [
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/unchecked-value.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint",
+      "type": "registry:component",
+      "title": "Checkpoint",
+      "description": "An AI Elements pattern: a separator Marker after a turn that names a point in the conversation and restores it through your callback.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/marker.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/checkpoint.tsx",
+          "type": "registry:component",
+          "target": "@components/checkpoint.tsx"
+        }
+      ]
+    },
+    {
+      "name": "civil-date",
+      "type": "registry:lib",
+      "title": "Civil dates",
+      "description": "YYYY-MM-DD days counted in the Gregorian calendar without Date parsing or host time zones: arithmetic, week numbers, week starts, today in a time zone and Intl formatting.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/civil-date.ts",
+          "type": "registry:lib",
+          "target": "@lib/civil-date.ts"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code, terminal output and diffs as escaped text, with a header, line numbers, line variants, your own highlighter's tokens and a copy button.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A native button that shows and hides a panel, open by default or controlled, with transitions that reduced motion turns off.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text input that filters a list of items, with one value or several as chips, keys that keep focus in the input, results you load, and a native select that holds the form value and works without JavaScript.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command menu: a search field over grouped commands, filtered and sorted as you type, with keyboard and pointer selection, shortcuts as text, and a command dialog.",
+      "registryDependencies": [
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composite",
+      "type": "registry:lib",
+      "title": "Composite navigation",
+      "description": "Keyboard navigation for toolbars, menus, tabs and lists: roving focus or active descendant, with orientation, right-to-left text, Home and End, typeahead, key aliases, and disabled, hidden and nested items, and a typeahead buffer for widgets that match items themselves.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/composite.ts",
+          "type": "registry:lib",
+          "target": "@lib/composite.ts"
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "type": "registry:component",
+      "title": "Confirmation",
+      "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, sends one decision per approval id, and says the answer.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/item.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/tool.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/confirmation.tsx",
+          "type": "registry:component",
+          "target": "@components/confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context",
+      "type": "registry:component",
+      "title": "Context",
+      "description": "How much of the model's context window the conversation has used: a button with the share used, and a Hover Card with the tokens used of the limit, a Progress bar and the tokens of each kind.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/hover-card.json",
+        "https://remixcn.com/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/context.tsx",
+          "type": "registry:component",
+          "target": "@components/context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu at the pointer on a right click, at the focused element with Shift+F10 or the Context Menu key, and on a held touch that a scroll cancels. It shares Dropdown Menu's items, submenus and keys.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "A dashboard with sidebar, charts and data table.",
+      "categories": [
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/chart.json",
+        "https://remixcn.com/r/checkbox.json",
+        "https://remixcn.com/r/civil-date.json",
+        "https://remixcn.com/r/data-table.json",
+        "https://remixcn.com/r/drawer.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/select.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/sonner.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/table.json",
+        "https://remixcn.com/r/tabs.json",
+        "https://remixcn.com/r/toggle-group.json",
+        "https://remixcn.com/r/use-mobile.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/dashboard-01/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/page.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/chart-area-interactive.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/chart-area-interactive.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/data-table.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/data.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/data.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/nav-documents.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/nav-documents.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/nav-secondary.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/nav-user.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/section-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/section-cards.tsx"
+        },
+        {
+          "path": "registry/blocks/dashboard-01/site-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dashboard-01/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/checkbox.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/native-select.json",
+        "https://remixcn.com/r/pagination.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "Pickers built from Popover and Calendar: a day, a range, a date of birth, a typed YYYY-MM-DD field and a time, with locale labels and form values.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/calendar.json",
+        "https://remixcn.com/r/civil-date.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A native dialog over a dimmed page, modal or not, controlled or not, with triggers, close buttons, a title, a description, a header and a footer.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Sets the text direction of a subtree with the native dir attribute, and reads it while rendering or in the browser.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "@ui/direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A native dialog on any edge of the screen that follows mouse, touch and pen drags: swipe it closed or between snap points, with buttons that do the same from the keyboard.",
+      "registryDependencies": [
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A button that opens a menu of actions or choices: items, links, groups, labels, separators, shortcuts, checkbox and radio items and submenus, with keys, typing, touch and focus back. Its native popover opens before any script runs.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Shows that there is nothing here yet, with media, a title, a description and actions.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Native fieldsets, legends, labels, descriptions, separators and error alerts that lay out a form control in three orientations.",
+      "registryDependencies": [
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "The files an agent changed, as folders that open: Collapsible folders and file buttons keyed by path, one tab stop with arrow keys and typeahead, and selection through your callbacks.",
+      "registryDependencies": [
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/file-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "focus-scope",
+      "type": "registry:lib",
+      "title": "Focus scope",
+      "description": "Initial and return focus for popups, with a fallback when the trigger was removed or disabled.",
+      "registryDependencies": [
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/focus-scope.ts",
+          "type": "registry:lib",
+          "target": "@lib/focus-scope.ts"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:component",
+      "title": "Form",
+      "description": "A native form that posts to your action, built from Field, Input, Native Select, Textarea and Alert: browser and server validation, field errors, an error for the whole form, and a saved notice, also without JavaScript.",
+      "registryDependencies": [
+        "https://remixcn.com/r/alert.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/native-select.json",
+        "https://remixcn.com/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/form.tsx",
+          "type": "registry:component",
+          "target": "@components/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Previews what's behind a link while the pointer rests on it or it has keyboard focus. The card can be hovered, and touch follows the link.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-intent",
+      "type": "registry:lib",
+      "title": "Hover intent",
+      "description": "Opens a popup while the pointer rests on its trigger or it has keyboard focus, with delays, a safe path to the popup and no opening on touch.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/hover-intent.ts",
+          "type": "registry:lib",
+          "target": "@lib/hover-intent.ts"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:lib",
+      "title": "Icons",
+      "description": "The Icon wrapper for inline SVG on a 24 by 24 grid, and the icons RemixCN draws itself.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons-hugeicons",
+      "type": "registry:lib",
+      "title": "Icons (HugeIcons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from HugeIcons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons-hugeicons.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        },
+        {
+          "path": "registry/presets/icons/hugeicons/LICENSE.md",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/hugeicons/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "name": "icons-lucide",
+      "type": "registry:lib",
+      "title": "Icons (Lucide)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Lucide, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons-lucide.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        },
+        {
+          "path": "registry/presets/icons/lucide/FEATHER-LICENSE",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/lucide/FEATHER-LICENSE"
+        },
+        {
+          "path": "registry/presets/icons/lucide/LICENSE",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/lucide/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "icons-phosphor",
+      "type": "registry:lib",
+      "title": "Icons (Phosphor Icons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Phosphor Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons-phosphor.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        },
+        {
+          "path": "registry/presets/icons/phosphor/LICENSE",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/phosphor/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "icons-remixicon",
+      "type": "registry:lib",
+      "title": "Icons (Remix Icon)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Remix Icon, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons-remixicon.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        },
+        {
+          "path": "registry/presets/icons/remixicon/License",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/remixicon/License"
+        }
+      ]
+    },
+    {
+      "name": "icons-tabler",
+      "type": "registry:lib",
+      "title": "Icons (Tabler Icons)",
+      "description": "RemixCN's icons and Icon wrapper drawn from Tabler Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/icons-tabler.tsx",
+          "type": "registry:lib",
+          "target": "@lib/icons.tsx"
+        },
+        {
+          "path": "registry/presets/icons/tabler/LICENSE",
+          "type": "registry:file",
+          "target": "@lib/remixcn/presets/icons/tabler/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "inline-citation",
+      "type": "registry:component",
+      "title": "Inline Citation",
+      "description": "A source in the sentence it supports: a chip with its host name that opens a Hover Card with the source's title, description, quote and link, on hover, keyboard focus or a tap.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/hover-card.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/inline-citation.tsx",
+          "type": "registry:component",
+          "target": "@components/inline-citation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A native input for text, email, numbers, dates, times, files and colors, with literal ARIA states.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "One box around a native input or textarea with addons, text and buttons, which draws its focus ring and invalid state.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/textarea.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code in one native text input, drawn as slots, groups and separators, with pattern filtering, paste and masking.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row with media, a title, a description and actions, in groups that are lists, and itemVariants() for links.",
+      "registryDependencies": [
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Native kbd elements for single keys and key combinations.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A native label that names its control and dims with a disabled one.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "registry:lib",
+      "title": "Dismissable layer",
+      "description": "A stack of open popups: Escape and outside presses dismiss the topmost layer, with nested and parallel layers.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/layer.ts",
+          "type": "registry:lib",
+          "target": "@lib/layer.ts"
+        }
+      ]
+    },
+    {
+      "name": "licenses",
+      "type": "registry:file",
+      "title": "Licenses",
+      "description": "RemixCN's MIT license and the full license texts of shadcn/ui, Base UI and Remix. Every RemixCN item installs them.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@lib/remixcn/LICENSE"
+        },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "type": "registry:file",
+          "target": "@lib/remixcn/THIRD_PARTY_NOTICES.md"
+        }
+      ]
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login 01",
+      "description": "A simple login form.",
+      "categories": [
+        "authentication",
+        "login"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-01/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-01/page.tsx"
+        },
+        {
+          "path": "registry/blocks/login-01/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-01/login-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-02",
+      "type": "registry:block",
+      "title": "Login 02",
+      "description": "A two column login page with a cover image.",
+      "categories": [
+        "authentication",
+        "login"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-02/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-02/page.tsx"
+        },
+        {
+          "path": "registry/blocks/login-02/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-02/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/login-02/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-02/login-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-03",
+      "type": "registry:block",
+      "title": "Login 03",
+      "description": "A login page with a muted background color.",
+      "categories": [
+        "authentication",
+        "login"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-03/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-03/page.tsx"
+        },
+        {
+          "path": "registry/blocks/login-03/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-03/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/login-03/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-03/login-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-04",
+      "type": "registry:block",
+      "title": "Login 04",
+      "description": "A login page with form and image.",
+      "categories": [
+        "authentication",
+        "login"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-04/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-04/page.tsx"
+        },
+        {
+          "path": "registry/blocks/login-04/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-04/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/login-04/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-04/login-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-05",
+      "type": "registry:block",
+      "title": "Login 05",
+      "description": "A simple email-only login page.",
+      "categories": [
+        "authentication",
+        "login"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/login-05/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-05/page.tsx"
+        },
+        {
+          "path": "registry/blocks/login-05/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-05/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/login-05/login-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-05/login-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "A status line, note or labelled divider in a conversation, with a decorative icon and markerVariants() for links and buttons.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/marker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. It shares Dropdown Menu's items.",
+      "registryDependencies": [
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "A conversation row with an avatar, a header, the message and a footer, aligned to either side, and groups of rows.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "A chat transcript in a native scroll container that opens at the end or the last turn, follows replies while you stay at the end, starts new turns near the top, keeps your place when content changes, and jumps to any message.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-scroller.tsx"
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:lib",
+      "title": "Modal inertness and scroll lock",
+      "description": "Stops page scrolling and makes everything outside a modal popup inert, and restores both when it closes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/modal.ts",
+          "type": "registry:lib",
+          "target": "@lib/modal.ts"
+        }
+      ]
+    },
+    {
+      "name": "model-selector",
+      "type": "registry:component",
+      "title": "Model Selector",
+      "description": "Two Dropdown Menus on Input Group buttons: one picks the model the agent runs, grouped by provider, the other how hard it thinks. Each can send its choice with the form.",
+      "registryDependencies": [
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/model-selector.tsx",
+          "type": "registry:component",
+          "target": "@components/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A native select with a chevron, two sizes, option groups, and default or controlled values in the server HTML.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/native-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A site's main links in a nav landmark: buttons show panels of links on hover, a click or Enter, the arrow keys move between them, and the current page is marked. Every link works without JavaScript.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Native page links with the current page, Previous and Next, an ellipsis, and turned-off boundary links. No JavaScript needed.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:component",
+      "title": "Plan",
+      "description": "A plan on Trace: a title and progress such as 2 of 4 done, steps that are done, running or not started, actions beside it and a footer under it. It runs while it streams and stays as open as the reader left it.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/plan.tsx",
+          "type": "registry:component",
+          "target": "@components/plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A dialog beside its trigger in a native popover: placement, collision avoidance, focus in and back, Escape and outside presses, nesting, a modal mode and opening on hover when asked. Without JavaScript the browser opens it.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portal",
+      "type": "registry:lib",
+      "title": "Portal",
+      "description": "Renders a popup's surface into the page's body, or the dialog, popover or form around its owner, with Remix's Portal from Remix 3.4.0 on, keeping its context, text direction, theme and place in the Tab order. In an earlier Remix 3 it renders in place.",
+      "registryDependencies": [
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/portal.tsx",
+          "type": "registry:lib",
+          "target": "@lib/portal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A progress bar with a label and a formatted value, determinate or indeterminate.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "The field people message an agent with: a native form with an Input Group textarea, attached files as Attachment chips, room for the Model Selector menus, and a send button. Enter sends and Shift+Enter adds a line.",
+      "registryDependencies": [
+        "https://remixcn.com/r/attachment.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/model-selector.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "@components/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "One question at a time in a native form: radios, checkboxes and a freeform answer, with progress, checks, keys, and a snapshot of every answer on submit.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "type": "registry:component",
+      "title": "Queue",
+      "description": "An agent's todo list on Trace, split into what is left and what is done: todos keyed by your IDs, pending, in progress and completed, with descriptions that open.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/queue.tsx",
+          "type": "registry:component",
+          "target": "@components/queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A group of native radios with one name, so the browser moves the selection with the arrow keys.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:component",
+      "title": "Reasoning",
+      "description": "Streamed reasoning on Trace: a Thinking line until text arrives, then a row that opens while it streams, closes when it's done with the time it took, and keeps the reader's choice.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/reasoning.tsx",
+          "type": "registry:component",
+          "target": "@components/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panel groups that resize with the pointer and the keyboard: rows, columns and nested groups, minimum, maximum and default sizes, collapsible panels, and layout events.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A native scroll container with thin scrollbars that follow it. The system's scrollbars stay without JavaScript and in forced colors.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A button that opens a list of items over or beside it, with groups, keys, typing, single and multiple values, and a native select that holds the form value and works without JavaScript.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A horizontal or vertical line, meaningful or decorative.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A Dialog that slides in from the top, right, bottom or left edge of the screen.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A responsive app sidebar that collapses off the screen or to icons, with a sheet on narrow screens, tooltips for collapsed labels and a keyboard shortcut. Its links work before any script runs.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sheet.json",
+        "https://remixcn.com/r/skeleton.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/tooltip.json",
+        "https://remixcn.com/r/use-mobile.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Sidebar 01",
+      "description": "A simple sidebar with navigation grouped by section.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-01/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-01/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-01/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-01/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-01/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-01/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-01/search-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-01/search-form.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-01/version-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-01/version-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "title": "Sidebar 02",
+      "description": "A sidebar with collapsible sections.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-02/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-02/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-02/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-02/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-02/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-02/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-02/search-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-02/search-form.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-02/version-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-02/version-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "title": "Sidebar 03",
+      "description": "A sidebar with submenus.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-03/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-03/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-03/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-03/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-03/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-03/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "title": "Sidebar 04",
+      "description": "A floating sidebar with submenus.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-04/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-04/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-04/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-04/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-04/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-04/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "title": "Sidebar 05",
+      "description": "A sidebar with collapsible submenus.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-05/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-05/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-05/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-05/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-05/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-05/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-05/search-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-05/search-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "title": "Sidebar 06",
+      "description": "A sidebar with submenus as dropdowns.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-06/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-06/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-06/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-06/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-06/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-06/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-06/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-06/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-06/sidebar-opt-in-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-06/sidebar-opt-in-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-07",
+      "type": "registry:block",
+      "title": "Sidebar 07",
+      "description": "A sidebar that collapses to icons.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-07/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/nav-projects.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/nav-projects.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/nav-user.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-07/team-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-07/team-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-08",
+      "type": "registry:block",
+      "title": "Sidebar 08",
+      "description": "An inset sidebar with secondary navigation.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-08/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/nav-projects.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/nav-projects.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/nav-secondary.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-08/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-08/nav-user.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-09",
+      "type": "registry:block",
+      "title": "Sidebar 09",
+      "description": "Collapsible nested sidebars.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/switch.json",
+        "https://remixcn.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-09/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-09/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-09/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-09/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-09/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-09/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-09/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-09/nav-user.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-10",
+      "type": "registry:block",
+      "title": "Sidebar 10",
+      "description": "A sidebar in a popover.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/popover.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-10/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/nav-actions.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/nav-actions.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/nav-favorites.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/nav-favorites.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/nav-secondary.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/nav-workspaces.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/nav-workspaces.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-10/team-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-10/team-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-11",
+      "type": "registry:block",
+      "title": "Sidebar 11",
+      "description": "A sidebar with a collapsible file tree.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-11/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-11/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-11/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-11/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-11/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-11/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-12",
+      "type": "registry:block",
+      "title": "Sidebar 12",
+      "description": "A sidebar with a calendar.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/calendar.json",
+        "https://remixcn.com/r/civil-date.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-12/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-12/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-12/calendars.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/calendars.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-12/date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/date-picker.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-12/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-12/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-12/nav-user.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-13",
+      "type": "registry:block",
+      "title": "Sidebar 13",
+      "description": "A sidebar in a dialog.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dialog.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-13/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-13/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-13/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-13/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-13/settings-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-13/settings-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-14",
+      "type": "registry:block",
+      "title": "Sidebar 14",
+      "description": "A sidebar on the right.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-14/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-14/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-14/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-14/app-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-15",
+      "type": "registry:block",
+      "title": "Sidebar 15",
+      "description": "A left and right sidebar.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/calendar.json",
+        "https://remixcn.com/r/civil-date.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-15/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/calendars.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/calendars.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/date-picker.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/nav-favorites.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/nav-favorites.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/nav-secondary.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/nav-user.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/nav-workspaces.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/nav-workspaces.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/sidebar-left.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/sidebar-left.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/sidebar-right.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/sidebar-right.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-15/team-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-15/team-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-16",
+      "type": "registry:block",
+      "title": "Sidebar 16",
+      "description": "A sidebar with a sticky site header.",
+      "categories": [
+        "sidebar",
+        "dashboard"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/avatar.json",
+        "https://remixcn.com/r/breadcrumb.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/separator.json",
+        "https://remixcn.com/r/sidebar.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sidebar-16/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/page.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/app-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/nav-main.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/nav-projects.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/nav-projects.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/nav-secondary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/nav-secondary.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/nav-user.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/search-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/search-form.tsx"
+        },
+        {
+          "path": "registry/blocks/sidebar-16/site-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/sidebar-16/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signup-01",
+      "type": "registry:block",
+      "title": "Signup 01",
+      "description": "A simple signup form.",
+      "categories": [
+        "authentication",
+        "signup"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/signup-01/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-01/page.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-01/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-01/signup-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signup-02",
+      "type": "registry:block",
+      "title": "Signup 02",
+      "description": "A two column signup page with a cover image.",
+      "categories": [
+        "authentication",
+        "signup"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/signup-02/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-02/page.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-02/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-02/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-02/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-02/signup-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signup-03",
+      "type": "registry:block",
+      "title": "Signup 03",
+      "description": "A signup page with a muted background color.",
+      "categories": [
+        "authentication",
+        "signup"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/signup-03/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-03/page.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-03/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-03/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-03/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-03/signup-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signup-04",
+      "type": "registry:block",
+      "title": "Signup 04",
+      "description": "A signup page with form and image.",
+      "categories": [
+        "authentication",
+        "signup"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/card.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/signup-04/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-04/page.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-04/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-04/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-04/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-04/signup-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signup-05",
+      "type": "registry:block",
+      "title": "Signup 05",
+      "description": "A simple signup form with social providers.",
+      "categories": [
+        "authentication",
+        "signup"
+      ],
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/field.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/signup-05/page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-05/page.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-05/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-05/icons.tsx"
+        },
+        {
+          "path": "registry/blocks/signup-05/signup-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-05/signup-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder shape that pulses while content loads, hidden from assistive technology.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "One or more native range-input thumbs on a shared track: horizontal or vertical, right-to-left, keyboard and pointer, one form value per thumb.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Sonner's Toaster and toast() names on top of Toast, without the sonner package: typed toasts, actions, promises and several Toasters.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/toast.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sonner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:component",
+      "title": "Sources",
+      "description": "The links an agent used for a reply, on Trace: a row that says how many there are and opens into a new-tab link for each unique URL. Only http and https URLs become links.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/sources.tsx",
+          "type": "registry:component",
+          "target": "@components/sources.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A turning ring with a status name, or decorative next to text that says what is pending.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "Stack Trace",
+      "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with your own frames first, as links if you like, and the framework frames folded away.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/tool.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/stack-trace.tsx",
+          "type": "registry:component",
+          "target": "@components/stack-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:lib",
+      "title": "Style conventions",
+      "description": "Style objects for css(): focus ring, invalid and disabled states, hidden text, transitions, a text shimmer, right-to-left mirroring and button group joins.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/styles.ts",
+          "type": "registry:lib",
+          "target": "@lib/styles.ts"
+        }
+      ]
+    },
+    {
+      "name": "subagent",
+      "type": "registry:component",
+      "title": "Subagent",
+      "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states.",
+      "registryDependencies": [
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/subagent.tsx",
+          "type": "registry:component",
+          "target": "@components/subagent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:component",
+      "title": "Suggestion",
+      "description": "An AI Elements pattern: prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input-group.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/suggestion.tsx",
+          "type": "registry:component",
+          "target": "@components/suggestion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A native checkbox with the switch role, drawn as a track and a thumb in two sizes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/unchecked-value.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Native table, caption, header, body, footer, row, head and cell parts in a container that scrolls sideways. No JavaScript needed.",
+      "registryDependencies": [
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/input.json",
+        "https://remixcn.com/r/native-select.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A tab list with one tab stop and arrow-key navigation, manual or automatic activation, default and line variants, in rows or columns.",
+      "registryDependencies": [
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task",
+      "type": "registry:component",
+      "title": "Task",
+      "description": "The steps an agent takes on a piece of work, as it takes them, on Trace: tasks and steps keyed by your IDs, with running, done, failed and cancelled states, and a task that stays open while it runs.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/task.tsx",
+          "type": "registry:component",
+          "target": "@components/task.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "A command an agent runs as a Trace row: running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "Test Results",
+      "description": "A test run an agent starts as a Trace row: counts of passed, failed and skipped tests, a row per suite, and each failure's error in a Code Block.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/test-results.tsx",
+          "type": "registry:component",
+          "target": "@components/test-results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A native textarea that grows with its text where the browser supports it.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Theme",
+      "description": "The cascade layer order, shadcn's Neutral colors as light and dark tokens, the type, space, radius, shadow and motion tokens, and a small reset.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme.css",
+          "type": "registry:file",
+          "target": "@lib/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-keeper",
+      "type": "registry:lib",
+      "title": "Theme keeper",
+      "description": "Light, dark or the system's theme, chosen by the user: a head bootstrap that applies a saved choice before the first paint, and a keeper that reads, sets and keeps it through in-place document updates.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme-keeper.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-keeper.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Toasts in a stack that pauses on hover and focus: a Toaster, the toast manager, and the provider, viewport and parts to build your own.",
+      "registryDependencies": [
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A native button that turns on and off, with a literal aria-pressed, in two variants and three sizes.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggles with one value in single or multiple mode, as one tab stop with arrow-key focus, horizontal or vertical.",
+      "registryDependencies": [
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:component",
+      "title": "Tool",
+      "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with its input and result in Code Blocks.",
+      "registryDependencies": [
+        "https://remixcn.com/r/bubble.json",
+        "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/trace.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/tool.tsx",
+          "type": "registry:component",
+          "target": "@components/tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short description of its trigger on hover and keyboard focus, with an arrow, shared delays and Escape. The trigger is described before any script runs.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "top-layer",
+      "type": "registry:lib",
+      "title": "Top layer",
+      "description": "Shows a popup's native popover in the top layer while it's open, and lets its exit transitions finish before it hides, out of reach meanwhile. A close that the popup's reopening replaced hides nothing.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/top-layer.ts",
+          "type": "registry:lib",
+          "target": "@lib/top-layer.ts"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Lines for the steps an agent takes, with running, failed and pending states, rows that expand on Collapsible, link and dialog rows, and an option that announces changes of status.",
+      "registryDependencies": [
+        "https://remixcn.com/r/collapsible.json",
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trace.tsx",
+          "type": "registry:ui",
+          "target": "@ui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:component",
+      "title": "Typography",
+      "description": "Styles for headings, paragraphs, quotes, lists, inline code, links and tables, as mixins for native elements.",
+      "registryDependencies": [
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/typography.tsx",
+          "type": "registry:component",
+          "target": "@components/typography.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unchecked-value",
+      "type": "registry:lib",
+      "title": "Unchecked value",
+      "description": "Submits a value for an unchecked checkbox or switch under its name, read from its state when the form builds its data, with the usual rules for disabled, unnamed and outside-form controls.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/unchecked-value.ts",
+          "type": "registry:lib",
+          "target": "@lib/unchecked-value.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:lib",
+      "title": "Mobile breakpoint",
+      "description": "Tells whether the viewport is narrower than shadcn's 48rem mobile breakpoint, now or as it changes, with the media query the CSS uses too.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/use-mobile.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-mobile.ts"
+        }
+      ]
+    }
+  ]
+}

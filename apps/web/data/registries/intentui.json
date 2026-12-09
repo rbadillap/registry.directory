@@ -2217,6 +2217,28 @@
       ]
     },
     {
+      "name": "calendar2",
+      "type": "registry:ui",
+      "title": "calendar2",
+      "description": "calendar2",
+      "dependencies": [
+        "@heroicons/react",
+        "react-aria-components",
+        "cn",
+        "tailwindcss-react-aria-components"
+      ],
+      "registryDependencies": [
+        "https://intentui.com/r/button",
+        "https://intentui.com/r/select"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar2.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "card",
@@ -2535,11 +2557,11 @@
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
+        "https://intentui.com/r/popover",
         "https://intentui.com/r/field",
         "https://intentui.com/r/input",
         "https://intentui.com/r/primitive",
-        "https://intentui.com/r/dropdown",
-        "https://intentui.com/r/popover"
+        "https://intentui.com/r/dropdown"
       ],
       "files": [
         {
@@ -2609,7 +2631,6 @@
       "description": "date-field",
       "dependencies": [
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
@@ -2650,21 +2671,18 @@
       "description": "date-picker",
       "dependencies": [
         "@heroicons/react",
-        "@internationalized/date",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
-        "https://intentui.com/r/use-mobile",
-        "https://intentui.com/r/primitive",
-        "https://intentui.com/r/calendar",
+        "https://intentui.com/r/popover",
         "https://intentui.com/r/date-field",
         "https://intentui.com/r/field",
         "https://intentui.com/r/input",
-        "https://intentui.com/r/dialog",
-        "https://intentui.com/r/popover",
-        "https://intentui.com/r/range-calendar"
+        "https://intentui.com/r/use-mobile",
+        "https://intentui.com/r/primitive",
+        "https://intentui.com/r/calendar",
+        "https://intentui.com/r/dialog"
       ],
       "files": [
         {
@@ -2680,17 +2698,19 @@
       "description": "date-range-picker",
       "dependencies": [
         "@heroicons/react",
-        "@internationalized/date",
         "react-aria-components",
         "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
-        "https://intentui.com/r/primitive",
+        "https://intentui.com/r/popover",
         "https://intentui.com/r/date-field",
-        "https://intentui.com/r/date-picker",
+        "https://intentui.com/r/input",
+        "https://intentui.com/r/primitive",
         "https://intentui.com/r/field",
-        "https://intentui.com/r/input"
+        "https://intentui.com/r/use-mobile",
+        "https://intentui.com/r/dialog",
+        "https://intentui.com/r/range-calendar"
       ],
       "cssVars": {
         "theme": {
@@ -3466,6 +3486,27 @@
       ]
     },
     {
+      "name": "progress-list",
+      "type": "registry:ui",
+      "title": "progress-list",
+      "description": "progress-list",
+      "dependencies": [
+        "@heroicons/react",
+        "react-aria-components",
+        "cn",
+        "tailwindcss-react-aria-components"
+      ],
+      "registryDependencies": [
+        "https://intentui.com/r/primitive"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radar-chart",
       "type": "registry:ui",
       "title": "radar-chart",
@@ -3603,7 +3644,6 @@
       "dependencies": [
         "@heroicons/react",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
@@ -3626,7 +3666,6 @@
       "dependencies": [
         "@heroicons/react",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
@@ -3741,7 +3780,6 @@
       "registryDependencies": [
         "https://intentui.com/r/dialog",
         "https://intentui.com/r/sheet",
-        "https://intentui.com/r/tree",
         "https://intentui.com/r/use-mobile",
         "https://intentui.com/r/primitive",
         "https://intentui.com/r/button",
@@ -5577,6 +5615,55 @@
       ]
     },
     {
+      "name": "progress-list-collection-example",
+      "type": "registry:page",
+      "title": "Progress List Collection",
+      "description": "progress-list-collection-example",
+      "registryDependencies": [
+        "https://intentui.com/r/progress-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-collection-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-collection-example/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-list-controlled-example",
+      "type": "registry:page",
+      "title": "Progress List Controlled",
+      "description": "progress-list-controlled-example",
+      "registryDependencies": [
+        "https://intentui.com/r/progress-list",
+        "https://intentui.com/r/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-controlled-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-controlled-example/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-list-example",
+      "type": "registry:page",
+      "title": "Progress List",
+      "description": "progress-list-example",
+      "registryDependencies": [
+        "https://intentui.com/r/progress-list"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-example/page.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress-circle-color-example",
       "type": "registry:page",
       "title": "Progress Circle Color",
@@ -7213,7 +7300,6 @@
       "title": "Pagination",
       "description": "pagination-example",
       "registryDependencies": [
-        "https://intentui.com/r/container",
         "https://intentui.com/r/pagination"
       ],
       "files": [
@@ -9046,8 +9132,7 @@
       "title": "Date Range Picker Controlled",
       "description": "date-range-picker-controlled-example",
       "dependencies": [
-        "@internationalized/date",
-        "@react-aria/i18n"
+        "@internationalized/date"
       ],
       "registryDependencies": [
         "https://intentui.com/r/date-range-picker",
@@ -9428,6 +9513,43 @@
       ]
     },
     {
+      "name": "calendar-caption-layout-example",
+      "type": "registry:page",
+      "title": "Calendar Caption Layout",
+      "description": "calendar-caption-layout-example",
+      "registryDependencies": [
+        "https://intentui.com/r/calendar"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-caption-layout-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-caption-layout-example/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-controlled-example",
+      "type": "registry:page",
+      "title": "Calendar Controlled",
+      "description": "calendar-controlled-example",
+      "dependencies": [
+        "@internationalized/date",
+        "react-aria"
+      ],
+      "registryDependencies": [
+        "https://intentui.com/r/calendar",
+        "https://intentui.com/r/text"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-controlled-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-controlled-example/page.tsx"
+        }
+      ]
+    },
+    {
       "name": "calendar-example",
       "type": "registry:page",
       "title": "Calendar",
@@ -9440,6 +9562,22 @@
           "path": "src/components/examples/date-and-time/calendar/calendar-example.tsx",
           "type": "registry:page",
           "target": "app/calendar-example/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-multiple-example",
+      "type": "registry:page",
+      "title": "Calendar Multiple",
+      "description": "calendar-multiple-example",
+      "registryDependencies": [
+        "https://intentui.com/r/calendar"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-multiple-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-multiple-example/page.tsx"
         }
       ]
     },
@@ -9705,6 +9843,24 @@
           "path": "src/components/examples/controls/slider/slider-disabled-example.tsx",
           "type": "registry:page",
           "target": "app/slider-disabled-example/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-editable-example",
+      "type": "registry:page",
+      "title": "Slider Editable",
+      "description": "slider-editable-example",
+      "registryDependencies": [
+        "https://intentui.com/r/input",
+        "https://intentui.com/r/number-field",
+        "https://intentui.com/r/slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/controls/slider/slider-editable-example.tsx",
+          "type": "registry:page",
+          "target": "app/slider-editable-example/page.tsx"
         }
       ]
     },
@@ -11888,6 +12044,22 @@
       ]
     },
     {
+      "name": "choicebox-single-selection-example",
+      "type": "registry:page",
+      "title": "Choicebox Single Selection",
+      "description": "choicebox-single-selection-example",
+      "registryDependencies": [
+        "https://intentui.com/r/choice-box"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/collections/choicebox/choicebox-single-selection-example.tsx",
+          "type": "registry:page",
+          "target": "app/choicebox-single-selection-example/page.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle-group-controlled-example",
       "type": "registry:page",
       "title": "Toggle Group Controlled",
@@ -12505,6 +12677,9 @@
       "type": "registry:page",
       "title": "Button Size",
       "description": "button-size-example",
+      "dependencies": [
+        "@heroicons/react"
+      ],
       "registryDependencies": [
         "https://intentui.com/r/button",
         "https://intentui.com/r/separator"
@@ -13310,6 +13485,7 @@
         "https://intentui.com/r/ui/button",
         "https://intentui.com/r/ui/button-group",
         "https://intentui.com/r/ui/calendar",
+        "https://intentui.com/r/ui/calendar2",
         "https://intentui.com/r/ui/card",
         "https://intentui.com/r/ui/carousel",
         "https://intentui.com/r/ui/chart",
@@ -13359,6 +13535,7 @@
         "https://intentui.com/r/ui/preview",
         "https://intentui.com/r/ui/progress-bar",
         "https://intentui.com/r/ui/progress-circle",
+        "https://intentui.com/r/ui/progress-list",
         "https://intentui.com/r/ui/radar-chart",
         "https://intentui.com/r/ui/radial-bar-chart",
         "https://intentui.com/r/ui/radio",

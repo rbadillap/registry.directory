@@ -1,0 +1,1260 @@
+{
+  "key": "ds-spec",
+  "entry": "Detent UI",
+  "name": "detent",
+  "homepage": "https://detentui.com",
+  "indexUrl": "https://detentui.com/r/registry.json",
+  "itemBase": "https://detentui.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Detent theme",
+      "description": "The tokens every Detent component is drawn with, in light and dark, as one stylesheet beside the components.",
+      "files": [
+        {
+          "path": "components/detent/detent.css",
+          "type": "registry:file",
+          "target": "components/detent/detent.css"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "type": "registry:component",
+      "title": "Diff review",
+      "description": "AI Code Diff Review Component for React. Code an agent wants to change, reviewed hunk by hunk. Lines stream in, verdicts stamp down, and unified slides into split.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/diff/DiffReview.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/diff/DiffReview.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/hooks.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/hooks.ts"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/ui/Button.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Button.tsx"
+        },
+        {
+          "path": "components/detent/ui/Kbd.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Kbd.tsx"
+        },
+        {
+          "path": "components/detent/ui/Morph.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Morph.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/ui/FileGlyph.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/FileGlyph.tsx"
+        },
+        {
+          "path": "components/detent/ui/Spinner.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Spinner.tsx"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        }
+      ]
+    },
+    {
+      "name": "rewrite",
+      "type": "registry:component",
+      "title": "Rewrite",
+      "description": "AI Inline Rewrite Text Editor for React. Select a phrase, say how it should read, and watch it rewritten in place like a tracked change. Tab takes it.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/rewrite/Rewrite.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/rewrite/Rewrite.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/ui/Kbd.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Kbd.tsx"
+        },
+        {
+          "path": "components/detent/ui/Intelligence.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Intelligence.tsx"
+        },
+        {
+          "path": "components/detent/ui/Outcome.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Outcome.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "type": "registry:component",
+      "title": "Prompt box",
+      "description": "AI Prompt Input Box for React and shadcn. A white card on a quiet tray, round keys, and one dark key that speaks or sends. While it answers, the tray slides out from under the card and says what it’s doing.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/prompt/PromptBox.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/prompt/PromptBox.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "models",
+      "type": "registry:component",
+      "title": "Model & effort",
+      "description": "AI Model Picker with Reasoning Effort. Pick a model and how hard it thinks. Effort is a real detent you drag and flick, with the time and cost of every model running with your finger, so you feel what thinking harder costs before you choose.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/models/ModelPicker.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/models/ModelPicker.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:component",
+      "title": "Baseline chart",
+      "description": "React Line Chart with Baseline for shadcn. A metric against any day you choose. Click the line and that day becomes the level: above it prints blue, below it red, and the sentence reads again from there.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/baseline/BaselineChart.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/baseline/BaselineChart.tsx"
+        },
+        {
+          "path": "components/detent/components/charts/parts.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/charts/parts.tsx"
+        },
+        {
+          "path": "components/detent/ui/ink.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/ink.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/lib/hooks.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/hooks.ts"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "upload",
+      "type": "registry:component",
+      "title": "Upload",
+      "description": "Animated File Upload Component for React. Files hovering tip the folder open; dropped files fall in as sheets.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/upload/Upload.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/upload/Upload.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/ui/Button.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Button.tsx"
+        },
+        {
+          "path": "components/detent/ui/FileGlyph.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/FileGlyph.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/ui/Spinner.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Spinner.tsx"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        }
+      ]
+    },
+    {
+      "name": "trend",
+      "type": "registry:component",
+      "title": "Outlook chart",
+      "description": "React Forecast Chart with Confidence Band. What happened is a line. What might happen is a band of ink that widens and thins as it runs out, so the part you can trust is the part that looks solid.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/outlook/OutlookChart.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/outlook/OutlookChart.tsx"
+        },
+        {
+          "path": "components/detent/components/charts/parts.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/charts/parts.tsx"
+        },
+        {
+          "path": "components/detent/ui/ink.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/ink.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/lib/hooks.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/hooks.ts"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "rings",
+      "type": "registry:component",
+      "title": "Goal numerals",
+      "description": "React Goal Progress Bars with Percentages. Each goal as a soft bar with its percentage set large on top. Flick through the month and every bar and number moves as one. At 100% a bar holds under your hand, then breaks through amber.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/charts/GoalNumerals.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/charts/GoalNumerals.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/components/charts/parts.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/charts/parts.tsx"
+        },
+        {
+          "path": "components/detent/components/charts/ChartCard.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/charts/ChartCard.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "metric",
+      "type": "registry:component",
+      "title": "Metric explainer",
+      "description": "AI Metric Card with Insights for React. A metric that explains itself: the number, the change in words, the AI’s reading of why it moved, and the drivers behind it ranked by how much each one counted.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/metric/MetricExplainer.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/metric/MetricExplainer.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "prompt-tray",
+      "type": "registry:component",
+      "title": "Prompt tray",
+      "description": "React AI Prompt Composer with File Attachments and Modes. A composer for an AI agent. Files sit on a tray above the words as pills, the + menu holds modes, files and switches, and while it works a quiet dot glyph says the model is thinking.",
+      "categories": [
+        "agents"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/prompt-tray/PromptTray.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/prompt-tray/PromptTray.tsx"
+        },
+        {
+          "path": "components/detent/components/prompt-tray/marks.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/prompt-tray/marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voicenote",
+      "type": "registry:component",
+      "title": "Voice note",
+      "description": "React Voice Note Player with Transcript. A voice reply with a waveform of dots that inks in as it plays, a speed that steps to 2×, and a transcript that follows the voice word by word.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/voicenote/VoiceNote.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/voicenote/VoiceNote.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "halo",
+      "type": "registry:component",
+      "title": "Halo bands",
+      "description": "React Glow Gradient Effect. Colour restarts at every curved edge, so one glow reads as glass. It follows your pointer.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/halo/HaloBands.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/halo/HaloBands.tsx"
+        },
+        {
+          "path": "components/detent/lib/grain.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/grain.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/feel.ts"
+        }
+      ]
+    },
+    {
+      "name": "rewind",
+      "type": "registry:component",
+      "title": "Rewind",
+      "description": "React Textarea with Undo History Scrub. A textarea you can rewind. Hold undo and drag, and your writing runs back under your hand, with the words you deleted coming back in colour.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/rewind/Rewind.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/rewind/Rewind.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        }
+      ]
+    },
+    {
+      "name": "popup",
+      "type": "registry:component",
+      "title": "Popup",
+      "description": "React Popup Select that Opens at Cursor. A popup that opens around your finger. The current choice stays where you pressed it, so you slide to the next one and let go.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/popup/Popup.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/popup/Popup.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/lib/layer.tsx",
+          "type": "registry:component",
+          "target": "components/detent/lib/layer.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "phrase",
+      "type": "registry:component",
+      "title": "Phrase",
+      "description": "React Sentence Settings Control. Settings written as one sentence. Only the words you can change are dark: tap a word to pick another, drag a number sideways to dial it, and the line under it says what your choice means.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/phrase/Phrase.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/phrase/Phrase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announce",
+      "type": "registry:component",
+      "title": "Announcement pill",
+      "description": "Animated Announcement Badge for React. The pill above a headline. A line of light runs round it once as you reach for it, and the tag says what pressing it will do.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/announce/Announcement.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/announce/Announcement.tsx"
+        },
+        {
+          "path": "components/detent/ui/Roll.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/Roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slices",
+      "type": "registry:component",
+      "title": "Slice text",
+      "description": "React Animated Text Reveal. Strips fly in from both sides and align into letters. Move over it and it cuts apart around the pointer.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/slices/SliceText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/slices/SliceText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shift",
+      "type": "registry:component",
+      "title": "Shift",
+      "description": "React Traffic Sources Card with Charts. One card for where your visitors come from, three ways to read it. Switch between List, Bars and Change and every bar, icon and number moves to its new place instead of redrawing, so you never lose the source you were looking at.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/shift/Shift.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/shift/Shift.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "livelist",
+      "type": "registry:component",
+      "title": "Live list",
+      "description": "React Collaborative Checklist, Live. A checklist your whole team writes in at once. New items arrive in their group with the name of whoever added them, ticked ones settle into Done, and the card never changes height while it happens.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/livelist/LiveList.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/livelist/LiveList.tsx"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:component",
+          "target": "components/detent/ui/RollingText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "buddy",
+      "type": "registry:component",
+      "title": "Buddy",
+      "description": "AI Assistant Avatar with Moods, React. Give your assistant a presence without an orb or a glow. Its eyes follow the pointer, look down at what you type, scan while it thinks, smile when it is done and droop when it is idle.",
+      "categories": [
+        "agents"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/buddy/Buddy.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/buddy/Buddy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "vault",
+      "type": "registry:component",
+      "title": "Vault",
+      "description": "Web3 Deposit and Withdraw Card, React. A web3 deposit card that covers the whole trip: connect a wallet, pick a token, drag to an amount that clicks into 25%, half and max, then watch it go from signing to confirmed on-chain, with a clear reason if it is declined or fails.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion",
+        "simple-icons"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/vault/Vault.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/vault/Vault.tsx"
+        },
+        {
+          "path": "components/detent/lib/iris.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/iris.ts"
+        }
+      ]
+    },
+    {
+      "name": "week",
+      "type": "registry:component",
+      "title": "AI calendar",
+      "description": "AI Calendar with Natural Language, React. Type lunch with Ana thursday at 1 and watch it happen: the week jumps to Thursday, a dot lands on it and the event slots into place as a draft before you press Enter, with a heads-up if it clashes.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/components/week/AiCalendar.tsx",
+          "type": "registry:component",
+          "target": "components/detent/components/week/AiCalendar.tsx"
+        },
+        {
+          "path": "components/detent/lib/iris.ts",
+          "type": "registry:component",
+          "target": "components/detent/lib/iris.ts"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:component",
+          "target": "components/detent/icons/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Searchable FAQ Section Block for React. The questions people ask before they start: search as you type with matches marked in place, topics, answers that open without moving the page, and a person to ask when it isn’t there.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/blocks/faq/FAQ.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/faq/FAQ.tsx"
+        },
+        {
+          "path": "components/detent/blocks/faq/content.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/faq/content.ts"
+        },
+        {
+          "path": "components/detent/blocks/kit/Segmented.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/Segmented.tsx"
+        },
+        {
+          "path": "components/detent/lib/hooks.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hooks.ts"
+        },
+        {
+          "path": "components/detent/blocks/kit/props.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/props.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/ui/Orb.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Orb.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/icons.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/icons.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/primitives.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/primitives.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/director.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/director.ts"
+        },
+        {
+          "path": "components/detent/lib/hand.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hand.ts"
+        },
+        {
+          "path": "components/detent/ui/Intelligence.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Intelligence.tsx"
+        },
+        {
+          "path": "components/detent/ui/Hover.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Hover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Testimonials Section with Results, React. Testimonials with receipts: one customer at a time writes their quote in, with the number that moved beside it, over a wall of short quotes that each carry a result.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/blocks/testimonials/Testimonials.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/testimonials/Testimonials.tsx"
+        },
+        {
+          "path": "components/detent/blocks/testimonials/content.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/testimonials/content.ts"
+        },
+        {
+          "path": "components/detent/blocks/kit/props.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/props.tsx"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/ui/Orb.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Orb.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/icons.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/icons.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/director.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/director.ts"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/lib/hand.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hand.ts"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Sign In Page Block for React and shadcn. Google or GitHub in one press, or a code by email. Then pick a workspace and you’re in.",
+      "dependencies": [
+        "motion",
+        "simple-icons"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/blocks/signin/SignIn.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/signin/SignIn.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/props.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/props.tsx"
+        },
+        {
+          "path": "components/detent/ui/DetentMark.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/DetentMark.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/icons.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/icons.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/components/code/CodeInput.tsx",
+          "type": "registry:block",
+          "target": "components/detent/components/code/CodeInput.tsx"
+        },
+        {
+          "path": "components/detent/ui/Outcome.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Outcome.tsx"
+        },
+        {
+          "path": "components/detent/ui/Spinner.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Spinner.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/director.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/director.ts"
+        },
+        {
+          "path": "components/detent/blocks/kit/AppIcon.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/AppIcon.tsx"
+        },
+        {
+          "path": "components/detent/ui/Orb.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Orb.tsx"
+        },
+        {
+          "path": "components/detent/icons/index.tsx",
+          "type": "registry:block",
+          "target": "components/detent/icons/index.tsx"
+        },
+        {
+          "path": "components/detent/lib/hooks.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hooks.ts"
+        },
+        {
+          "path": "components/detent/ui/RollingText.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/RollingText.tsx"
+        },
+        {
+          "path": "components/detent/lib/hand.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hand.ts"
+        }
+      ]
+    },
+    {
+      "name": "cta",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "Call to Action Section Block for React. The closing call to action: one line to want it, an email to start with, and the queue it promises to clear, resolving beside it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/blocks/cta/CTA.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/cta/CTA.tsx"
+        },
+        {
+          "path": "components/detent/ui/Count.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Count.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/props.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/props.tsx"
+        },
+        {
+          "path": "components/detent/ui/DetentMark.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/DetentMark.tsx"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/ui/Outcome.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Outcome.tsx"
+        },
+        {
+          "path": "components/detent/ui/Orb.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Orb.tsx"
+        },
+        {
+          "path": "components/detent/ui/Spinner.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Spinner.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/icons.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/icons.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/primitives.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/primitives.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/director.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/director.ts"
+        },
+        {
+          "path": "components/detent/ui/Intelligence.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Intelligence.tsx"
+        },
+        {
+          "path": "components/detent/ui/Hover.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Hover.tsx"
+        },
+        {
+          "path": "components/detent/lib/hand.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hand.ts"
+        }
+      ]
+    },
+    {
+      "name": "integrations",
+      "type": "registry:block",
+      "title": "Integrations",
+      "description": "Integrations Section Block for React. The tools a product connects to, drifting in rows under a capsule of glass that shows each in its own colour. Press one and the glass opens into a panel to connect it; connected tools keep their colour, so the rows fill in as the stack comes together.",
+      "dependencies": [
+        "motion",
+        "simple-icons"
+      ],
+      "registryDependencies": [
+        "https://detentui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/detent/blocks/integrations/Integrations.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/integrations/Integrations.tsx"
+        },
+        {
+          "path": "components/detent/blocks/integrations/content.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/integrations/content.ts"
+        },
+        {
+          "path": "components/detent/ui/Count.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Count.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/props.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/props.tsx"
+        },
+        {
+          "path": "components/detent/lib/detent.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/detent.ts"
+        },
+        {
+          "path": "components/detent/lib/feel.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/feel.ts"
+        },
+        {
+          "path": "components/detent/ui/Outcome.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Outcome.tsx"
+        },
+        {
+          "path": "components/detent/ui/Spinner.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Spinner.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/icons.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/icons.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/primitives.tsx",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/primitives.tsx"
+        },
+        {
+          "path": "components/detent/blocks/kit/director.ts",
+          "type": "registry:block",
+          "target": "components/detent/blocks/kit/director.ts"
+        },
+        {
+          "path": "components/detent/lib/motion.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/motion.ts"
+        },
+        {
+          "path": "components/detent/ui/Intelligence.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Intelligence.tsx"
+        },
+        {
+          "path": "components/detent/ui/Hover.tsx",
+          "type": "registry:block",
+          "target": "components/detent/ui/Hover.tsx"
+        },
+        {
+          "path": "components/detent/lib/hand.ts",
+          "type": "registry:block",
+          "target": "components/detent/lib/hand.ts"
+        }
+      ]
+    }
+  ]
+}

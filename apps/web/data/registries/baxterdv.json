@@ -1,0 +1,1259 @@
+{
+  "key": "baxterdv",
+  "entry": "GliaKit",
+  "name": "gliakit",
+  "homepage": "https://www.gliakit.com",
+  "indexUrl": "https://www.gliakit.com/r/registry.json",
+  "itemBase": "https://www.gliakit.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "GliaKit tokens",
+      "description": "The extra colour tokens and control-height utilities the GliaKit components use: brand shades that keep text at AA contrast, status and signal colours, and h-control sizes. Added beside your own theme; every component brings it along.",
+      "cssVars": {
+        "theme": {
+          "color-primary-strong": "var(--primary-strong, var(--primary))",
+          "color-primary-ink": "var(--primary-ink, var(--primary))",
+          "color-primary-mark": "var(--primary-mark, var(--primary))",
+          "color-highlight": "var(--highlight, var(--primary))",
+          "color-signal-violet": "var(--signal-violet)",
+          "color-signal-violet-strong": "var(--signal-violet-strong, var(--signal-violet))",
+          "color-signal-cyan": "var(--signal-cyan)",
+          "color-diff-add": "var(--diff-add)",
+          "color-diff-add-bg": "var(--diff-add-bg)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-diff-remove": "var(--diff-remove)",
+          "color-diff-remove-bg": "var(--diff-remove-bg)",
+          "text-eyebrow": "var(--studio-text-eyebrow, 0.75rem)",
+          "text-eyebrow--line-height": "1",
+          "text-display-sm": "var(--studio-text-display-sm, 1.75rem)",
+          "text-display-sm--line-height": "1.15",
+          "text-display": "var(--studio-text-display, 2.5rem)",
+          "text-display--line-height": "1.1",
+          "text-hero": "var(--studio-text-hero, 4rem)",
+          "text-hero--line-height": "1.05",
+          "font-heading": "var(--studio-font-heading, var(--font-sans))"
+        },
+        "light": {
+          "warning": "#f59e0b",
+          "warning-foreground": "#a14a07",
+          "diff-add": "#166534",
+          "diff-add-bg": "rgba(22, 163, 74, 0.1)",
+          "diff-remove": "#dc2626",
+          "diff-remove-bg": "rgba(220, 38, 38, 0.1)",
+          "signal-violet": "#7c5cff",
+          "signal-cyan": "#22d3ee",
+          "signal-magenta": "#e879f9",
+          "signal-orange": "#fb923c",
+          "signal-red": "#ef4444",
+          "gradient-signal": "linear-gradient(90deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-135": "linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-loop": "linear-gradient( 90deg, #7c5cff 0%, #22d3ee 50%, #7c5cff 100% )",
+          "chart-from": "var(--chart-1)",
+          "chart-to": "var(--chart-1)"
+        },
+        "dark": {
+          "warning": "#f59e0b",
+          "warning-foreground": "#fbbf24",
+          "diff-add": "#4ade80",
+          "diff-add-bg": "rgba(74, 222, 128, 0.1)",
+          "diff-remove": "#f8717a",
+          "diff-remove-bg": "rgba(248, 113, 122, 0.1)",
+          "signal-violet": "#7c5cff",
+          "signal-cyan": "#22d3ee",
+          "signal-magenta": "#e879f9",
+          "signal-orange": "#fb923c",
+          "signal-red": "#ef4444",
+          "gradient-signal": "linear-gradient(90deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-135": "linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-loop": "linear-gradient( 90deg, #7c5cff 0%, #22d3ee 50%, #7c5cff 100% )",
+          "chart-from": "var(--chart-1)",
+          "chart-to": "var(--chart-1)"
+        }
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "GliaKit theme",
+      "description": "The GliaKit palette in light and dark: electric violet on cold neutrals, with the kit's 6, 8, 12 and 16px radius scale. Optional: the components work with your own theme too.",
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "radius-sm": "var(--studio-radius-sm, 0.375rem)",
+          "radius-md": "var(--studio-radius-md, 0.5rem)",
+          "radius-lg": "var(--studio-radius-lg, 0.75rem)",
+          "radius-xl": "var(--studio-radius-xl, 1rem)",
+          "radius-2xl": "1.25rem"
+        },
+        "light": {
+          "background": "#f4f4f8",
+          "foreground": "#14141b",
+          "card": "#ffffff",
+          "card-foreground": "#14141b",
+          "popover": "#ffffff",
+          "popover-foreground": "#14141b",
+          "primary": "#7c5cff",
+          "primary-strong": "#6f4bff",
+          "primary-foreground": "#ffffff",
+          "secondary": "#ececf1",
+          "secondary-foreground": "#14141b",
+          "muted": "#ececf2",
+          "muted-foreground": "#5c5c6b",
+          "accent": "#ececf1",
+          "accent-foreground": "#14141b",
+          "destructive": "#b91c1c",
+          "warning": "#f59e0b",
+          "warning-foreground": "#a14a07",
+          "border": "#e3e3ea",
+          "input": "#e3e3ea",
+          "ring": "#7c5cff",
+          "signal-violet": "#7c5cff",
+          "signal-violet-strong": "#6f4bff",
+          "signal-cyan": "#22d3ee",
+          "signal-magenta": "#e879f9",
+          "signal-orange": "#fb923c",
+          "signal-red": "#ef4444",
+          "chart-from": "var(--chart-1)",
+          "chart-to": "var(--chart-1)",
+          "gradient-signal": "linear-gradient(90deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-135": "linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-loop": "linear-gradient( 90deg, #7c5cff 0%, #22d3ee 50%, #7c5cff 100% )",
+          "diff-add": "#166534",
+          "diff-add-bg": "rgba(22, 163, 74, 0.1)",
+          "diff-remove": "#dc2626",
+          "diff-remove-bg": "rgba(220, 38, 38, 0.1)",
+          "radius": "0.5rem",
+          "chart-1": "#7c5cff",
+          "chart-2": "#0891b2",
+          "chart-3": "#ea580c",
+          "chart-4": "#c026d3",
+          "chart-5": "#0f766e",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "#14141b",
+          "sidebar-primary": "#7c5cff",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#ececf1",
+          "sidebar-accent-foreground": "#14141b",
+          "sidebar-border": "#e3e3ea",
+          "sidebar-ring": "#7c5cff"
+        },
+        "dark": {
+          "background": "#0a0a0f",
+          "foreground": "#ededf2",
+          "card": "#111118",
+          "card-foreground": "#ededf2",
+          "popover": "#111118",
+          "popover-foreground": "#ededf2",
+          "primary": "#7c5cff",
+          "primary-strong": "#6f4bff",
+          "primary-foreground": "#ffffff",
+          "secondary": "#1a1a24",
+          "secondary-foreground": "#ededf2",
+          "muted": "#16161e",
+          "muted-foreground": "#8a8a99",
+          "accent": "#1a1a24",
+          "accent-foreground": "#ededf2",
+          "destructive": "#f8717a",
+          "warning": "#f59e0b",
+          "warning-foreground": "#fbbf24",
+          "border": "#1f1f2a",
+          "input": "#1f1f2a",
+          "ring": "#7c5cff",
+          "signal-violet": "#7c5cff",
+          "signal-violet-strong": "#6f4bff",
+          "signal-cyan": "#22d3ee",
+          "signal-magenta": "#e879f9",
+          "signal-orange": "#fb923c",
+          "signal-red": "#ef4444",
+          "chart-from": "var(--chart-1)",
+          "chart-to": "var(--chart-1)",
+          "gradient-signal": "linear-gradient(90deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-135": "linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%)",
+          "gradient-signal-loop": "linear-gradient( 90deg, #7c5cff 0%, #22d3ee 50%, #7c5cff 100% )",
+          "diff-add": "#4ade80",
+          "diff-add-bg": "rgba(74, 222, 128, 0.1)",
+          "diff-remove": "#f8717a",
+          "diff-remove-bg": "rgba(248, 113, 122, 0.1)",
+          "radius": "0.5rem",
+          "chart-1": "#7c5cff",
+          "chart-2": "#22d3ee",
+          "chart-3": "#fb923c",
+          "chart-4": "#e879f9",
+          "chart-5": "#2dd4bf",
+          "sidebar": "#111118",
+          "sidebar-foreground": "#ededf2",
+          "sidebar-primary": "#7c5cff",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#1a1a24",
+          "sidebar-accent-foreground": "#ededf2",
+          "sidebar-border": "#1f1f2a",
+          "sidebar-ring": "#7c5cff"
+        }
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stacked sections that expand and collapse, built on Radix Accordion, for FAQs and long settings pages.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "An inline notice with a status icon, a title, an optional description and an optional action.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A modal that interrupts to confirm an action, with a title, a description and cancel and confirm buttons, built on Radix Alert Dialog.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area chart",
+      "description": "A dependency-free SVG area chart in the theme's chart colours, with an optional previous period drawn as a dashed line.",
+      "categories": [
+        "data-display"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/chart.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An avatar generated from a name: an illustrated face (DiceBear) or initials, in five sizes, so a person keeps the same face everywhere.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "@dicebear/core",
+        "@dicebear/lorelei",
+        "@dicebear/notionists"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/data.ts",
+          "type": "registry:lib",
+          "target": "@lib/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small pill for status and labels, in neutral, accent, success, warning, error and outline variants.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "brand-art",
+      "type": "registry:ui",
+      "title": "Brand art",
+      "description": "Image placeholders drawn in the theme's colours: covers, thumbnails and banners without image files, the same for the same seed.",
+      "categories": [
+        "data-display"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/brand-art.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb path navigation that wraps without breaking words, plus Pagination with previous, next and numbered pages.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Triggers an action, in solid, gradient, outline, secondary, ghost, soft and destructive variants, in sizes that follow the theme's control height.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Joins related buttons into one segmented control, with optional text and separator parts.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface for grouping content, with header, content, footer and media parts, plus StatCard for a figure with its trend.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/chart.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Dependency-free charts in the theme's colours: a bar chart, a labelled progress row, rings and a sparkline.",
+      "categories": [
+        "data-display"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A box for turning an option on or off, with an indeterminate state, built on Radix Checkbox.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "Compact, selectable and dismissible tags for filters, labels and multi-select values.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "circular-progress",
+      "type": "registry:ui",
+      "title": "Circular progress",
+      "description": "A radial progress ring with an optional percentage in the centre, in status colours and any pixel size.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/circular-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Shows and hides a region of content from a trigger, built on Radix Collapsible.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A searchable select: an input-styled trigger opens a popover that filters options as you type.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "A ⌘K command palette that searches grouped pages and actions, with full keyboard navigation.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "A menu of actions that opens on right-click or long press, built on Radix Context Menu.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Picks one date from a single-month calendar in a popover, with full keyboard navigation and no date library.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date range picker",
+      "description": "Picks a start and end date from two months side by side, with quick presets and Cancel and Apply buttons.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/button.json",
+        "https://www.gliakit.com/r/switch.json",
+        "https://www.gliakit.com/r/date-picker.json",
+        "https://www.gliakit.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-range-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A centred modal over a scrim, with a title bar, a body and a footer, built on Radix Dialog.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides up from the bottom of the screen, the mobile-friendly cousin of Sheet.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A menu of actions that opens from a trigger, with groups, checkbox items, sub-menus and a destructive item style, built on Radix Dropdown Menu.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "A zero-data placeholder with an icon, a title, a description and a call to action, in full and compact sizes.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "A drag-and-drop zone with click-to-browse, plus file rows that show upload progress, success and retryable errors.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A small card that opens when its trigger is hovered or focused, built on Radix Hover Card.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Single-line and multi-line text fields, plus Field and Label for a label, helper text and a validation message.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "Wraps an input with leading or trailing icons, text and buttons in one bordered control.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/input.json",
+        "https://www.gliakit.com/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Key caps for keyboard shortcuts, alone or grouped, that never break between their characters.",
+      "categories": [
+        "data-display"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Tappable rows in a bordered surface, each with an optional leading icon, a subtitle and a trailing chevron.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "One box per digit for verification codes, with auto-advance, backspace, arrow keys and paste.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to its trigger, built on Radix Popover.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A horizontal progress bar in status colours, with the status in words for screen readers, built on Radix Progress.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "A group of options where exactly one is selected, built on Radix Radio Group.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "An input-styled dropdown for picking one option from a short list, built on Radix Select.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A horizontal or vertical rule between groups of content, built on Radix Separator.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel that slides in from the left or right edge over a scrim, for detail views, edit forms and filters.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A pulsing placeholder in the shape of content that is still loading.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number from a continuous or stepped range by dragging a thumb along a track, built on Radix Slider.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "An indeterminate loading indicator in three sizes that takes the colour of its text.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Segmented progress for multi-step flows: a bar and a numbered label per step, filled up to the current one.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A toggle for settings that take effect immediately, built on Radix Switch.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table primitives with sortable header cells, built on native table elements so data, sorting and selection stay yours.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-toolbar",
+      "type": "registry:ui",
+      "title": "Table toolbar",
+      "description": "Sits above a data table with search, filters and actions, and becomes a bulk-action bar when rows are selected.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/button.json",
+        "https://www.gliakit.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/table-toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between related views in one place, as a segmented list or an underlined line list, built on Radix Tabs.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A compact notification with a status icon, a message and an optional dismiss button, ready to wire to your own state.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that is either on or off, built on Radix Toggle.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "A set of toggles where one or several can be on, built on Radix Toggle Group.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json",
+        "https://www.gliakit.com/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A small label that appears on hover or keyboard focus, on any side of its trigger, built on Radix Tooltip.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://www.gliakit.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

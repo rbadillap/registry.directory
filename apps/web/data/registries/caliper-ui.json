@@ -58,6 +58,11 @@
           "target": "components/ui/avatar.tsx"
         },
         {
+          "path": "ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
+        },
+        {
           "path": "ui/block-concept.tsx",
           "type": "registry:ui",
           "target": "components/ui/block-concept.tsx"
@@ -116,6 +121,16 @@
           "path": "ui/avatar.css",
           "type": "registry:file",
           "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "ui/block-concept.css",
@@ -190,6 +205,39 @@
           "path": "ui/accordion.css",
           "type": "registry:file",
           "target": "components/ui/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "activity-indicator",
+      "type": "registry:ui",
+      "title": "Activity indicator",
+      "description": "One indicator for work in progress. A bar or a ring draws the done part as a thin travelling trace that lies flat when the work is finished; without a value it sweeps. The cradle is for waiting with no amount: its end balls swing in turn with pendulum timing.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/activity-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-indicator.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/activity-indicator.css",
+          "type": "registry:file",
+          "target": "components/ui/activity-indicator.css"
         }
       ]
     },
@@ -533,6 +581,39 @@
       ]
     },
     {
+      "name": "balance-meter",
+      "type": "registry:ui",
+      "title": "Balance meter",
+      "description": "A reading that should sit at the centre, such as a tilt, a balance or a drift. A bubble rides a hairline scale and springs to the reading; inside the shaded tolerance band it turns green and reads Level.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/balance-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/balance-meter.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/balance-meter.css",
+          "type": "registry:file",
+          "target": "components/ui/balance-meter.css"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "Bar chart",
@@ -559,14 +640,108 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
-          "path": "ui/shared/bar-chart.css",
-          "type": "registry:file",
-          "target": "components/ui/shared/bar-chart.css"
-        },
-        {
           "path": "ui/bar-chart.css",
           "type": "registry:file",
           "target": "components/ui/bar-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "bars-morph",
+      "type": "registry:ui",
+      "title": "Bars morph",
+      "description": "One icon made of three bars that become one another. A menu turns into a cross, a plus into a minus, an arrow points the other way. The same bars stay on screen, so a toggle reads as one thing changing state.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/bars-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bars-morph.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/bars-morph.css",
+          "type": "registry:file",
+          "target": "components/ui/bars-morph.css"
+        }
+      ]
+    },
+    {
+      "name": "battery-meter",
+      "type": "registry:ui",
+      "title": "Battery meter",
+      "description": "A battery cell that fills and drains with the level. It stays in the foreground colour until 20%, turns amber at 20% and red at 10%, and while charging a soft light sweeps across the fill and a bolt appears.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/battery-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/battery-meter.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/battery-meter.css",
+          "type": "registry:file",
+          "target": "components/ui/battery-meter.css"
+        }
+      ]
+    },
+    {
+      "name": "bead-counter",
+      "type": "registry:ui",
+      "title": "Bead counter",
+      "description": "A counter that works like an abacus wire. The count is how many beads have been slid to the right. Press a bead to slide it and every bead before it, and they clack across one after another, nearest first.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/bead-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bead-counter.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/bead-counter.css",
+          "type": "registry:file",
+          "target": "components/ui/bead-counter.css"
         }
       ]
     },
@@ -620,6 +795,11 @@
           "path": "ui/shared/prompt-suggestion.css",
           "type": "registry:file",
           "target": "components/ui/shared/prompt-suggestion.css"
+        },
+        {
+          "path": "ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "ui/blog-grid.css",
@@ -702,6 +882,11 @@
           "target": "components/ui/avatar.css"
         },
         {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -760,6 +945,39 @@
           "path": "ui/template-page.css",
           "type": "registry:file",
           "target": "components/ui/template-page.css"
+        }
+      ]
+    },
+    {
+      "name": "bookmark-ribbon",
+      "type": "registry:ui",
+      "title": "Bookmark ribbon",
+      "description": "A save toggle drawn as a ribbon bookmark. Saving unrolls the ribbon from the top while the whole mark dips and settles; unsaving rolls it back up.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/bookmark-ribbon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bookmark-ribbon.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/bookmark-ribbon.css",
+          "type": "registry:file",
+          "target": "components/ui/bookmark-ribbon.css"
         }
       ]
     },
@@ -1069,6 +1287,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/switch.tsx",
           "type": "registry:ui",
           "target": "components/ui/switch.tsx"
@@ -1184,14 +1407,29 @@
           "target": "components/ui/shared/segmented-plate.css"
         },
         {
+          "path": "ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
+        },
+        {
           "path": "ui/shared/select.css",
           "type": "registry:file",
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "ui/switch.css",
@@ -1230,6 +1468,11 @@
           "path": "ui/lib/cn.ts",
           "type": "registry:ui",
           "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "ui/call-to-action.css",
@@ -1367,6 +1610,11 @@
           "target": "components/ui/avatar.css"
         },
         {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -1395,6 +1643,39 @@
           "path": "ui/footer-block.css",
           "type": "registry:file",
           "target": "components/ui/footer-block.css"
+        }
+      ]
+    },
+    {
+      "name": "char-counter",
+      "type": "registry:ui",
+      "title": "Char counter",
+      "description": "A character counter drawn as a ring that fills as you type. Quiet and small until you near the limit; then it turns amber and shows how many are left, and past the limit it turns red and shows how many are over.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/char-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/char-counter.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/char-counter.css",
+          "type": "registry:file",
+          "target": "components/ui/char-counter.css"
         }
       ]
     },
@@ -1452,39 +1733,11 @@
           "path": "ui/shared/chip-option.css",
           "type": "registry:file",
           "target": "components/ui/shared/chip-option.css"
-        }
-      ]
-    },
-    {
-      "name": "clip-reveal",
-      "type": "registry:ui",
-      "title": "Clip reveal",
-      "description": "Uncovers an image or section with a wipe as it scrolls into view, the content settling from a slight zoom behind the edge. From any side or as an iris from the middle, once or every time.",
-      "categories": [
-        "motion"
-      ],
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "ui/clip-reveal.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/clip-reveal.tsx"
         },
         {
-          "path": "ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "ui/clip-reveal.css",
+          "path": "ui/chip-group.css",
           "type": "registry:file",
-          "target": "components/ui/clip-reveal.css"
+          "target": "components/ui/chip-group.css"
         }
       ]
     },
@@ -1519,6 +1772,11 @@
           "path": "ui/shared/accordion-panel.css",
           "type": "registry:file",
           "target": "components/ui/shared/accordion-panel.css"
+        },
+        {
+          "path": "ui/collapsible.css",
+          "type": "registry:file",
+          "target": "components/ui/collapsible.css"
         }
       ]
     },
@@ -1531,6 +1789,7 @@
         "inputs"
       ],
       "dependencies": [
+        "@radix-ui/react-popover",
         "clsx",
         "lucide-react",
         "tailwind-merge"
@@ -1666,7 +1925,7 @@
       "name": "contact-section",
       "type": "registry:ui",
       "title": "Contact section",
-      "description": "A contact form beside the ways to reach a team.",
+      "description": "A contact form beside the direct ways to reach a team, laid over a photo of the place with the people who answer and their local time.",
       "categories": [
         "free-marketing"
       ],
@@ -1685,6 +1944,16 @@
           "path": "ui/alert.tsx",
           "type": "registry:ui",
           "target": "components/ui/alert.tsx"
+        },
+        {
+          "path": "ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        },
+        {
+          "path": "ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
         },
         {
           "path": "ui/button.tsx",
@@ -1727,6 +1996,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/textarea.tsx",
           "type": "registry:ui",
           "target": "components/ui/textarea.tsx"
@@ -1742,6 +2016,16 @@
           "target": "components/ui/alert.css"
         },
         {
+          "path": "ui/avatar.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
           "path": "ui/shared/loading-indicator.css",
           "type": "registry:file",
           "target": "components/ui/shared/loading-indicator.css"
@@ -1750,6 +2034,11 @@
           "path": "ui/button.css",
           "type": "registry:file",
           "target": "components/ui/button.css"
+        },
+        {
+          "path": "ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "ui/feedback.css",
@@ -1792,9 +2081,19 @@
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "ui/textarea.css",
@@ -1888,6 +2187,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
@@ -1911,6 +2215,11 @@
           "path": "ui/alert.css",
           "type": "registry:file",
           "target": "components/ui/alert.css"
+        },
+        {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "ui/block-concept.css",
@@ -1941,6 +2250,11 @@
           "path": "ui/contact-template.css",
           "type": "registry:file",
           "target": "components/ui/contact-template.css"
+        },
+        {
+          "path": "ui/shared/faq-marker.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/faq-marker.css"
         },
         {
           "path": "ui/faq-block.css",
@@ -1993,9 +2307,19 @@
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "ui/shared/skip-link.css",
@@ -2131,6 +2455,16 @@
       ],
       "files": [
         {
+          "path": "ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        },
+        {
+          "path": "ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
+        },
+        {
           "path": "ui/block-concept.tsx",
           "type": "registry:ui",
           "target": "components/ui/block-concept.tsx"
@@ -2151,6 +2485,21 @@
           "target": "components/ui/stage-scope.tsx"
         },
         {
+          "path": "ui/avatar.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -2159,6 +2508,39 @@
           "path": "ui/cta-block.css",
           "type": "registry:file",
           "target": "components/ui/cta-block.css"
+        }
+      ]
+    },
+    {
+      "name": "cycling-placeholder",
+      "type": "registry:ui",
+      "title": "Cycling placeholder",
+      "description": "A text field whose placeholder rolls through examples of what to type, so an empty search box teaches what it can find. The roll pauses while the field has focus and the examples disappear once anything is typed.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/cycling-placeholder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cycling-placeholder.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/cycling-placeholder.css",
+          "type": "registry:file",
+          "target": "components/ui/cycling-placeholder.css"
         }
       ]
     },
@@ -2188,11 +2570,6 @@
           "path": "ui/lib/cn.ts",
           "type": "registry:ui",
           "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "ui/shared/bulk-bar.css",
-          "type": "registry:file",
-          "target": "components/ui/shared/bulk-bar.css"
         },
         {
           "path": "ui/shared/chip-option.css",
@@ -2493,6 +2870,44 @@
       ]
     },
     {
+      "name": "diff-text",
+      "type": "registry:ui",
+      "title": "Diff text",
+      "description": "Shows a change to a piece of text where it stands: removed words are struck through and close up, added words grow in with a passing tint, and then it settles. With `keep`, the marks stay for review.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/diff-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/diff-text.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/lib/diff-lines.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/diff-lines.ts"
+        },
+        {
+          "path": "ui/diff-text.css",
+          "type": "registry:file",
+          "target": "components/ui/diff-text.css"
+        }
+      ]
+    },
+    {
       "name": "direction",
       "type": "registry:ui",
       "title": "Direction",
@@ -2527,6 +2942,7 @@
       "dependencies": [
         "clsx",
         "d3-shape",
+        "lucide-react",
         "tailwind-merge"
       ],
       "registryDependencies": [
@@ -2826,6 +3242,11 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
@@ -2839,6 +3260,11 @@
           "path": "ui/textarea.tsx",
           "type": "registry:ui",
           "target": "components/ui/textarea.tsx"
+        },
+        {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "ui/block-concept.css",
@@ -2916,6 +3342,11 @@
           "target": "components/ui/input.css"
         },
         {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
+        },
+        {
           "path": "ui/shared/skip-link.css",
           "type": "registry:file",
           "target": "components/ui/shared/skip-link.css"
@@ -2929,6 +3360,39 @@
           "path": "ui/textarea.css",
           "type": "registry:file",
           "target": "components/ui/textarea.css"
+        }
+      ]
+    },
+    {
+      "name": "event-rail",
+      "type": "registry:ui",
+      "title": "Event rail",
+      "description": "Dated events on a rail you drag sideways. The event in the middle is full size, its neighbours shrink and dim with distance, ticks run beneath the cards and each new year's numeral drifts slowly behind them.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/event-rail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/event-rail.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/event-rail.css",
+          "type": "registry:file",
+          "target": "components/ui/event-rail.css"
         }
       ]
     },
@@ -2970,9 +3434,19 @@
           "target": "components/ui/stage-scope.tsx"
         },
         {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
+        },
+        {
+          "path": "ui/shared/faq-marker.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/faq-marker.css"
         },
         {
           "path": "ui/faq-block.css",
@@ -3014,6 +3488,11 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/shared/field-message.css",
           "type": "registry:file",
           "target": "components/ui/shared/field-message.css"
@@ -3027,6 +3506,44 @@
           "path": "ui/field.css",
           "type": "registry:file",
           "target": "components/ui/field.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
+        }
+      ]
+    },
+    {
+      "name": "focus-dim",
+      "type": "registry:ui",
+      "title": "Focus dim",
+      "description": "A group whose other children step back while one is hovered or has keyboard focus, so the one in use stands out. It is only a stylesheet rule: no script and no wrapper per item.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/focus-dim.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/focus-dim.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/focus-dim.css",
+          "type": "registry:file",
+          "target": "components/ui/focus-dim.css"
         }
       ]
     },
@@ -3068,6 +3585,11 @@
           "target": "components/ui/stage-scope.tsx"
         },
         {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -3076,6 +3598,72 @@
           "path": "ui/footer-block.css",
           "type": "registry:file",
           "target": "components/ui/footer-block.css"
+        }
+      ]
+    },
+    {
+      "name": "gesture-hint",
+      "type": "registry:ui",
+      "title": "Gesture hint",
+      "description": "A ghost finger that shows a gesture once, in place of a block of instructions. It plays the movement a few times over its parent with a caption, and leaves for good the moment the person touches the area.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/gesture-hint.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gesture-hint.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/gesture-hint.css",
+          "type": "registry:file",
+          "target": "components/ui/gesture-hint.css"
+        }
+      ]
+    },
+    {
+      "name": "heartbeat-line",
+      "type": "registry:ui",
+      "title": "Heartbeat line",
+      "description": "A live monitor trace. The line scrolls past a fixed edge at the true rate, so a faster rate is really a faster line. Alert turns it red; flatline stops the scroll and draws a level line.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/heartbeat-line.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/heartbeat-line.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/heartbeat-line.css",
+          "type": "registry:file",
+          "target": "components/ui/heartbeat-line.css"
         }
       ]
     },
@@ -3242,6 +3830,49 @@
       ]
     },
     {
+      "name": "key-echo",
+      "type": "registry:ui",
+      "title": "Key echo",
+      "description": "Shows the keys you press as caps that pop up, stack and fade, for screen recordings, tutorials and live demos. Pressing the same combination again counts it instead of adding another.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd.tsx"
+        },
+        {
+          "path": "ui/key-echo.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/key-echo.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/kbd.css",
+          "type": "registry:file",
+          "target": "components/ui/kbd.css"
+        },
+        {
+          "path": "ui/key-echo.css",
+          "type": "registry:file",
+          "target": "components/ui/key-echo.css"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -3328,6 +3959,11 @@
           "target": "components/ui/template-page.tsx"
         },
         {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -3397,6 +4033,11 @@
       ],
       "files": [
         {
+          "path": "ui/animated-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-counter.tsx"
+        },
+        {
           "path": "ui/chart-parts.tsx",
           "type": "registry:ui",
           "target": "components/ui/chart-parts.tsx"
@@ -3407,9 +4048,19 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "ui/lib/motion-tokens.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/motion-tokens.ts"
+        },
+        {
           "path": "ui/line-chart.tsx",
           "type": "registry:ui",
           "target": "components/ui/line-chart.tsx"
+        },
+        {
+          "path": "ui/animated-counter.css",
+          "type": "registry:file",
+          "target": "components/ui/animated-counter.css"
         },
         {
           "path": "ui/shared/chip-option.css",
@@ -3467,6 +4118,39 @@
       ]
     },
     {
+      "name": "marquee-select",
+      "type": "registry:ui",
+      "title": "Marquee select",
+      "description": "Select many items by dragging a rubber band over them, the way a desktop does. Chosen items lift with a tick, Shift keeps what was already chosen, and a count springs up with a way to clear.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/marquee-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-select.tsx"
+        },
+        {
+          "path": "ui/marquee-select.css",
+          "type": "registry:file",
+          "target": "components/ui/marquee-select.css"
+        }
+      ]
+    },
+    {
       "name": "metric",
       "type": "registry:ui",
       "title": "Metric",
@@ -3501,6 +4185,72 @@
           "path": "ui/sparkline.css",
           "type": "registry:file",
           "target": "components/ui/sparkline.css"
+        }
+      ]
+    },
+    {
+      "name": "mood-slider",
+      "type": "registry:ui",
+      "title": "Mood slider",
+      "description": "A satisfaction rating as a face that changes with the slider: the mouth bends from a frown to a smile, the eyes soften and the colour warms from red through amber to green, with the word for each step beneath.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/mood-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/mood-slider.tsx"
+        },
+        {
+          "path": "ui/mood-slider.css",
+          "type": "registry:file",
+          "target": "components/ui/mood-slider.css"
+        }
+      ]
+    },
+    {
+      "name": "moon-phase",
+      "type": "registry:ui",
+      "title": "Moon phase",
+      "description": "The moon for a date, or for a phase you give it. The lit part is a half disc closed by the terminator; when the date changes, the terminator sweeps to the new phase by the shortest way round.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/moon-phase.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/moon-phase.tsx"
+        },
+        {
+          "path": "ui/moon-phase.css",
+          "type": "registry:file",
+          "target": "components/ui/moon-phase.css"
         }
       ]
     },
@@ -3598,6 +4348,11 @@
           "target": "components/ui/newsletter-signup.tsx"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/shared/loading-indicator.css",
           "type": "registry:file",
           "target": "components/ui/shared/loading-indicator.css"
@@ -3636,6 +4391,16 @@
           "path": "ui/input.css",
           "type": "registry:file",
           "target": "components/ui/input.css"
+        },
+        {
+          "path": "ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         }
       ]
     },
@@ -3795,11 +4560,6 @@
       ],
       "files": [
         {
-          "path": "ui/glide-highlight.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/glide-highlight.tsx"
-        },
-        {
           "path": "ui/label.tsx",
           "type": "registry:ui",
           "target": "components/ui/label.tsx"
@@ -3813,11 +4573,6 @@
           "path": "ui/otp-input.tsx",
           "type": "registry:ui",
           "target": "components/ui/otp-input.tsx"
-        },
-        {
-          "path": "ui/glide-highlight.css",
-          "type": "registry:file",
-          "target": "components/ui/glide-highlight.css"
         },
         {
           "path": "ui/otp-input.css",
@@ -3977,6 +4732,39 @@
           "path": "ui/password-field.css",
           "type": "registry:file",
           "target": "components/ui/password-field.css"
+        }
+      ]
+    },
+    {
+      "name": "pin-drop",
+      "type": "registry:ui",
+      "title": "Pin drop",
+      "description": "A pin you drop on a surface. Click, tap or press Enter and the pin falls from above onto the spot, squashes on landing and sends out one ring. Arrow keys nudge a placed pin.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/pin-drop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pin-drop.tsx"
+        },
+        {
+          "path": "ui/pin-drop.css",
+          "type": "registry:file",
+          "target": "components/ui/pin-drop.css"
         }
       ]
     },
@@ -4192,6 +4980,39 @@
       ]
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "Uncovers an image or a section as it scrolls into view, or when told to: a wipe from any edge, an iris from the middle, or blinds that open in stripes. Every effect cuts the content itself, and the content settles from a touch larger behind the edge.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reveal.tsx"
+        },
+        {
+          "path": "ui/reveal.css",
+          "type": "registry:file",
+          "target": "components/ui/reveal.css"
+        }
+      ]
+    },
+    {
       "name": "ripple",
       "type": "registry:ui",
       "title": "Ripple",
@@ -4225,6 +5046,59 @@
       ]
     },
     {
+      "name": "ruler-slider",
+      "type": "registry:ui",
+      "title": "Ruler slider",
+      "description": "A tape of ticks that slides under a fixed needle. Drag it and let go: it keeps the speed you gave it, slows, and clicks into the nearest step while the number above rolls to the new value. For picking a measurement where the scale itself helps.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/animated-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-counter.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/lib/motion-tokens.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/motion-tokens.ts"
+        },
+        {
+          "path": "ui/ruler-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ruler-slider.tsx"
+        },
+        {
+          "path": "ui/animated-counter.css",
+          "type": "registry:file",
+          "target": "components/ui/animated-counter.css"
+        },
+        {
+          "path": "ui/shared/styles-5.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/styles-5.css"
+        },
+        {
+          "path": "ui/ruler-slider.css",
+          "type": "registry:file",
+          "target": "components/ui/ruler-slider.css"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
@@ -4254,6 +5128,83 @@
           "path": "ui/scroll-area.css",
           "type": "registry:file",
           "target": "components/ui/scroll-area.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-cue",
+      "type": "registry:ui",
+      "title": "Scroll cue",
+      "description": "The small \"keep going\" cue at the foot of a first screen. A wheel dot slides down a mouse outline, or chevrons pour downward, until the person scrolls; then it fades away and leaves the tab order.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/lib/scroll-view.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/scroll-view.ts"
+        },
+        {
+          "path": "ui/scroll-cue.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-cue.tsx"
+        },
+        {
+          "path": "ui/scroll-cue.css",
+          "type": "registry:file",
+          "target": "components/ui/scroll-cue.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-top-ring",
+      "type": "registry:ui",
+      "title": "Scroll top ring",
+      "description": "A back-to-top button whose ring fills as you read. It springs in once you have scrolled past the threshold, stays in the corner of whatever scrolls, and returns you to the top with focus at the start of the content.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/lib/scroll-view.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/scroll-view.ts"
+        },
+        {
+          "path": "ui/scroll-top-ring.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-top-ring.tsx"
+        },
+        {
+          "path": "ui/scroll-top-ring.css",
+          "type": "registry:file",
+          "target": "components/ui/scroll-top-ring.css"
         }
       ]
     },
@@ -4357,6 +5308,11 @@
           "path": "ui/shared/segmented-plate.css",
           "type": "registry:file",
           "target": "components/ui/shared/segmented-plate.css"
+        },
+        {
+          "path": "ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
         }
       ]
     },
@@ -4432,6 +5388,11 @@
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "ui/shared/input-2.css",
           "type": "registry:file",
           "target": "components/ui/shared/input-2.css"
@@ -4473,6 +5434,39 @@
           "path": "ui/separator.css",
           "type": "registry:file",
           "target": "components/ui/separator.css"
+        }
+      ]
+    },
+    {
+      "name": "shuffle-grid",
+      "type": "registry:ui",
+      "title": "Shuffle grid",
+      "description": "A grid you filter with a row of chips. Items that stay glide to their new places, items that leave shrink away from where they stood and items that arrive grow in, so a filter reads as a rearrangement rather than a swap.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/shuffle-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shuffle-grid.tsx"
+        },
+        {
+          "path": "ui/shuffle-grid.css",
+          "type": "registry:file",
+          "target": "components/ui/shuffle-grid.css"
         }
       ]
     },
@@ -4574,6 +5568,11 @@
           "target": "components/ui/password-field.tsx"
         },
         {
+          "path": "ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "ui/sign-in-form.tsx",
           "type": "registry:ui",
           "target": "components/ui/sign-in-form.tsx"
@@ -4647,6 +5646,44 @@
           "path": "ui/password-field.css",
           "type": "registry:file",
           "target": "components/ui/password-field.css"
+        },
+        {
+          "path": "ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
+        }
+      ]
+    },
+    {
+      "name": "signal-strength",
+      "type": "registry:ui",
+      "title": "Signal strength",
+      "description": "Four bars for the quality of a connection. The bars rise and fall one after another as the level changes and take a colour for how good it is; while searching a light sweeps across them, and offline they grey out under a slash.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/signal-strength.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/signal-strength.tsx"
+        },
+        {
+          "path": "ui/signal-strength.css",
+          "type": "registry:file",
+          "target": "components/ui/signal-strength.css"
         }
       ]
     },
@@ -4713,6 +5750,39 @@
           "path": "ui/skeleton.css",
           "type": "registry:file",
           "target": "components/ui/skeleton.css"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-morph",
+      "type": "registry:ui",
+      "title": "Skeleton morph",
+      "description": "Loading placeholders that turn into the real content one block at a time instead of being swapped out. The placeholders are the content's own boxes, so nothing moves when the data arrives.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/skeleton-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton-morph.tsx"
+        },
+        {
+          "path": "ui/skeleton-morph.css",
+          "type": "registry:file",
+          "target": "components/ui/skeleton-morph.css"
         }
       ]
     },
@@ -4803,6 +5873,39 @@
           "path": "ui/sparkline.css",
           "type": "registry:file",
           "target": "components/ui/sparkline.css"
+        }
+      ]
+    },
+    {
+      "name": "split-bar",
+      "type": "registry:ui",
+      "title": "Split bar",
+      "description": "One bar that is the whole, split into shares in the chart colours. Rest on a share, or focus its legend row, and it widens to show its figures while the others make room; switch shares off and the rest fill the bar again.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/split-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/split-bar.tsx"
+        },
+        {
+          "path": "ui/split-bar.css",
+          "type": "registry:file",
+          "target": "components/ui/split-bar.css"
         }
       ]
     },
@@ -4944,6 +6047,39 @@
       ]
     },
     {
+      "name": "status-signal",
+      "type": "registry:ui",
+      "title": "Status signal",
+      "description": "Health in three lamps: down, degraded, healthy. Unlit lamps are hairline rings and the one that applies is filled, so the position reads before the colour does. Running breathes the middle lamp and idle fills none, and the state is always written beside it.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/status-signal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/status-signal.tsx"
+        },
+        {
+          "path": "ui/status-signal.css",
+          "type": "registry:file",
+          "target": "components/ui/status-signal.css"
+        }
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
@@ -4983,6 +6119,39 @@
       ]
     },
     {
+      "name": "swatch-picker",
+      "type": "registry:ui",
+      "title": "Swatch picker",
+      "description": "A row of colour swatches with one selection ring that glides to the chosen colour, wrapping rows included. The chosen swatch steps in to make room for the ring.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/swatch-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swatch-picker.tsx"
+        },
+        {
+          "path": "ui/swatch-picker.css",
+          "type": "registry:file",
+          "target": "components/ui/swatch-picker.css"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -5018,6 +6187,7 @@
         "@radix-ui/react-slot",
         "@radix-ui/react-tabs",
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "registryDependencies": [
@@ -5038,6 +6208,77 @@
           "path": "ui/tabs.css",
           "type": "registry:file",
           "target": "components/ui/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-overflow",
+      "type": "registry:ui",
+      "title": "Tag overflow",
+      "description": "A row of tags that shows the first few and folds the rest into a \"+N\" count. Choosing the count opens the rest one after another in place, and \"Show less\" folds them back.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        },
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/tag-overflow.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-overflow.tsx"
+        },
+        {
+          "path": "ui/tag-overflow.css",
+          "type": "registry:file",
+          "target": "components/ui/tag-overflow.css"
+        }
+      ]
+    },
+    {
+      "name": "tally-count",
+      "type": "registry:ui",
+      "title": "Tally count",
+      "description": "A count kept as tally marks. Four strokes and a slash across them make a gate of five; gates line up and wrap. Each mark is drawn in as the count rises and drawn back as it falls.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/tally-count.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tally-count.tsx"
+        },
+        {
+          "path": "ui/tally-count.css",
+          "type": "registry:file",
+          "target": "components/ui/tally-count.css"
         }
       ]
     },
@@ -5087,6 +6328,11 @@
           "path": "ui/avatar.css",
           "type": "registry:file",
           "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "ui/block-concept.css",
@@ -5246,6 +6492,44 @@
           "path": "ui/toast.css",
           "type": "registry:file",
           "target": "components/ui/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "toc-progress",
+      "type": "registry:ui",
+      "title": "Toc progress",
+      "description": "A table of contents that reads along with you: a thin rail bends through the nested headings and fills as the page scrolls, a marker rides it to the current section, and the reading time left counts down.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/lib/scroll-view.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/scroll-view.ts"
+        },
+        {
+          "path": "ui/toc-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toc-progress.tsx"
+        },
+        {
+          "path": "ui/toc-progress.css",
+          "type": "registry:file",
+          "target": "components/ui/toc-progress.css"
         }
       ]
     },
@@ -5451,6 +6735,54 @@
       ]
     },
     {
+      "name": "unit-field",
+      "type": "registry:ui",
+      "title": "Unit field",
+      "description": "A number field with its unit beside it. Switching the unit converts the amount and the figure counts across to the new value rather than jumping, so it is clear the quantity is the same.",
+      "categories": [
+        "motion"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-control.tsx"
+        },
+        {
+          "path": "ui/unit-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/unit-field.tsx"
+        },
+        {
+          "path": "ui/shared/segmented-plate.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/segmented-plate.css"
+        },
+        {
+          "path": "ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
+        },
+        {
+          "path": "ui/unit-field.css",
+          "type": "registry:file",
+          "target": "components/ui/unit-field.css"
+        }
+      ]
+    },
+    {
       "name": "user-menu",
       "type": "registry:ui",
       "title": "User menu",
@@ -5502,39 +6834,6 @@
           "path": "ui/glide-highlight.css",
           "type": "registry:file",
           "target": "components/ui/glide-highlight.css"
-        }
-      ]
-    },
-    {
-      "name": "wavy-progress",
-      "type": "registry:ui",
-      "title": "Wavy progress",
-      "description": "Progress drawn as a travelling wave: the done part ripples while work is happening, the rest is a flat track that ends in a stop mark, and the wave lies flat once the work is finished. As a bar or a ring, with an indeterminate sweep when the amount is unknown.",
-      "categories": [
-        "motion"
-      ],
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "ui/wavy-progress.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/wavy-progress.tsx"
-        },
-        {
-          "path": "ui/wavy-progress.css",
-          "type": "registry:file",
-          "target": "components/ui/wavy-progress.css"
         }
       ]
     }

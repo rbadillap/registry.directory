@@ -1,0 +1,847 @@
+{
+  "key": "awesomeae",
+  "entry": "CritUI",
+  "name": "critui",
+  "homepage": "https://critui.com",
+  "indexUrl": "https://critui.com/r/registry.json",
+  "itemBase": "https://critui.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "online-status-badge",
+      "type": "registry:component",
+      "title": "Online Status Badge",
+      "description": "Presence dot with a text label: online, in game, away or offline.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/online-status-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rank-badge",
+      "type": "registry:component",
+      "title": "Rank Badge",
+      "description": "Rank name with an optional level block.",
+      "files": [
+        {
+          "path": "registry/critui/rank-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "xp-bar",
+      "type": "registry:component",
+      "title": "XP Bar",
+      "description": "Accessible experience progress bar with level and value readout.",
+      "files": [
+        {
+          "path": "registry/critui/xp-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keybind-hint",
+      "type": "registry:component",
+      "title": "Keybind Hint",
+      "description": "Keyboard shortcut keys with an optional action label.",
+      "files": [
+        {
+          "path": "registry/critui/keybind-hint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "achievement-toast",
+      "type": "registry:component",
+      "title": "Achievement Toast",
+      "description": "Announced, auto-dismissing achievement notification.",
+      "dependencies": [
+        "lucide-react",
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/achievement-toast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "player-card",
+      "type": "registry:component",
+      "title": "Player Card",
+      "description": "Player row with avatar, presence, rank and a slot for actions.",
+      "registryDependencies": [
+        "https://critui.com/r/online-status-badge.json",
+        "https://critui.com/r/rank-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/player-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rarity-badge",
+      "type": "registry:component",
+      "title": "Rarity Badge",
+      "description": "Item rarity label from common to legendary.",
+      "cssVars": {
+        "light": {
+          "rarity-common": "oklch(0.5 0.01 250)",
+          "rarity-uncommon": "oklch(0.55 0.15 150)",
+          "rarity-rare": "oklch(0.55 0.17 250)",
+          "rarity-epic": "oklch(0.55 0.21 305)",
+          "rarity-legendary": "oklch(0.62 0.17 60)"
+        },
+        "dark": {
+          "rarity-common": "oklch(0.75 0.01 250)",
+          "rarity-uncommon": "oklch(0.8 0.17 150)",
+          "rarity-rare": "oklch(0.75 0.14 245)",
+          "rarity-epic": "oklch(0.74 0.17 305)",
+          "rarity-legendary": "oklch(0.82 0.16 75)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/rarity-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-tooltip",
+      "type": "registry:component",
+      "title": "Item Tooltip",
+      "description": "Item detail card with rarity, stats and description.",
+      "registryDependencies": [
+        "https://critui.com/r/rarity-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/item-tooltip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "item-slot",
+      "type": "registry:component",
+      "title": "Item Slot",
+      "description": "Inventory slot with rarity border, quantity and a hover and focus tooltip.",
+      "registryDependencies": [
+        "https://critui.com/r/rarity-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/item-slot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "health-meter",
+      "type": "registry:component",
+      "title": "Health Meter",
+      "description": "Health bar with an optional shield layer and low-health colours.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/health-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cooldown-indicator",
+      "type": "registry:component",
+      "title": "Cooldown Indicator",
+      "description": "Ability icon with a radial cooldown sweep and countdown.",
+      "files": [
+        {
+          "path": "registry/critui/cooldown-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "server-card",
+      "type": "registry:component",
+      "title": "Server Card",
+      "description": "Server row with player count, ping, favourite toggle and join action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/server-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kill-feed",
+      "type": "registry:component",
+      "title": "Kill Feed",
+      "description": "Eliminations list with weapon, headshot marker and the local player highlighted.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/kill-feed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inventory-grid",
+      "type": "registry:component",
+      "title": "Inventory Grid",
+      "description": "Grid of item slots with empty slots, selection and tooltips.",
+      "registryDependencies": [
+        "https://critui.com/r/item-slot.json",
+        "https://critui.com/r/rarity-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/inventory-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quest-tracker",
+      "type": "registry:component",
+      "title": "Quest Tracker",
+      "description": "Quest title with checked and counted objectives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/quest-tracker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ammo-counter",
+      "type": "registry:component",
+      "title": "Ammo Counter",
+      "description": "Magazine and reserve count with a fill bar and low-ammo colours.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/ammo-counter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "party-hud",
+      "type": "registry:component",
+      "title": "Party HUD",
+      "description": "Party member strip with health, shield, leader and down states.",
+      "registryDependencies": [
+        "https://critui.com/r/health-meter.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/party-hud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scoreboard",
+      "type": "registry:component",
+      "title": "Scoreboard",
+      "description": "Match table with kills, deaths, assists, score and ping, the local player highlighted.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/scoreboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ping-indicator",
+      "type": "registry:component",
+      "title": "Ping Indicator",
+      "description": "Signal bars and latency readout coloured from good to bad.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/ping-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "loot-pickup",
+      "type": "registry:component",
+      "title": "Loot Pickup",
+      "description": "Pickup feed with rarity colours, icons and stack counts.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "https://critui.com/r/rarity-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/loot-pickup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "match-banner",
+      "type": "registry:component",
+      "title": "Match Banner",
+      "description": "Announced victory, defeat or round banner.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/match-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-log",
+      "type": "registry:component",
+      "title": "Chat Log",
+      "description": "Scrolling chat with channels, system lines and the local player highlighted.",
+      "files": [
+        {
+          "path": "registry/critui/chat-log.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "currency-counter",
+      "type": "registry:component",
+      "title": "Currency Counter",
+      "description": "Currency amount with an icon and the last gain or loss.",
+      "dependencies": [
+        "lucide-react",
+        "tw-animate-css"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/currency-counter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "boss-health-bar",
+      "type": "registry:component",
+      "title": "Boss Health Bar",
+      "description": "Wide boss health bar with name, subtitle, percentage and phase dividers.",
+      "files": [
+        {
+          "path": "registry/critui/boss-health-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stat-bar",
+      "type": "registry:component",
+      "title": "Stat Bar",
+      "description": "Labelled bar for stamina, mana or weight with icon, value and tone.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/stat-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-meter",
+      "type": "registry:component",
+      "title": "Status Meter",
+      "description": "Square icon tile that fills from the bottom, for hunger, thirst or armour.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/status-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "action-progress",
+      "type": "registry:component",
+      "title": "Action Progress",
+      "description": "Cast or interaction progress bar with label, percentage and a hint slot.",
+      "files": [
+        {
+          "path": "registry/critui/action-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hotbar",
+      "type": "registry:component",
+      "title": "Hotbar",
+      "description": "Row of item slots with key labels and a selected slot.",
+      "registryDependencies": [
+        "https://critui.com/r/item-slot.json",
+        "https://critui.com/r/rarity-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/hotbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "compass",
+      "type": "registry:component",
+      "title": "Compass",
+      "description": "Heading strip with cardinal marks, ticks, a centre pointer, markers and a location line.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/compass.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "speedometer",
+      "type": "registry:component",
+      "title": "Speedometer",
+      "description": "Large speed readout with a speed bar, gear tile and fuel bar.",
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/speedometer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notification-feed",
+      "type": "registry:component",
+      "title": "Notification Feed",
+      "description": "Toned notification stack with icons, descriptions and optional dismiss buttons.",
+      "dependencies": [
+        "lucide-react",
+        "tw-animate-css"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/notification-feed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:component",
+      "title": "Leaderboard",
+      "description": "Ranked table with value, rank change arrows and the local player highlighted.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.6 0.16 150)",
+          "warning": "oklch(0.7 0.16 75)"
+        },
+        "dark": {
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/critui/leaderboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voice-indicator",
+      "type": "registry:component",
+      "title": "Voice Indicator",
+      "description": "Microphone tile showing idle, talking and muted, with range bars and radio channel.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/critui/voice-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tactical",
+      "type": "registry:theme",
+      "title": "Tactical",
+      "description": "Charcoal surfaces, solid borders and one signal accent.",
+      "cssVars": {
+        "dark": {
+          "background": "oklch(0.155 0.006 250)",
+          "foreground": "oklch(0.95 0.004 250)",
+          "card": "oklch(0.195 0.007 250)",
+          "card-foreground": "oklch(0.95 0.004 250)",
+          "popover": "oklch(0.215 0.008 250)",
+          "popover-foreground": "oklch(0.95 0.004 250)",
+          "primary": "oklch(0.88 0.2 128)",
+          "primary-foreground": "oklch(0.2 0.03 128)",
+          "secondary": "oklch(0.255 0.008 250)",
+          "secondary-foreground": "oklch(0.95 0.004 250)",
+          "muted": "oklch(0.235 0.007 250)",
+          "muted-foreground": "oklch(0.7 0.012 250)",
+          "accent": "oklch(0.275 0.009 250)",
+          "accent-foreground": "oklch(0.95 0.004 250)",
+          "destructive": "oklch(0.7 0.19 25)",
+          "success": "oklch(0.8 0.17 150)",
+          "warning": "oklch(0.83 0.15 80)",
+          "border": "oklch(0.33 0.01 250)",
+          "input": "oklch(0.33 0.01 250)",
+          "ring": "oklch(0.88 0.2 128)",
+          "radius": "0.125rem",
+          "rarity-common": "oklch(0.75 0.01 250)",
+          "rarity-uncommon": "oklch(0.8 0.17 150)",
+          "rarity-rare": "oklch(0.75 0.14 245)",
+          "rarity-epic": "oklch(0.74 0.17 305)",
+          "rarity-legendary": "oklch(0.82 0.16 75)"
+        }
+      }
+    },
+    {
+      "name": "font-crit-voxel",
+      "type": "registry:font",
+      "title": "Voxel font",
+      "description": "Display font of the Voxel style.",
+      "font": {
+        "family": "'Pixelify Sans', monospace",
+        "provider": "google",
+        "import": "Pixelify_Sans",
+        "variable": "--font-crit-voxel",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"voxel\"]",
+        "dependency": "@fontsource/pixelify-sans"
+      }
+    },
+    {
+      "name": "style-voxel",
+      "type": "registry:item",
+      "title": "Voxel style",
+      "description": "Blocky sandbox look: square edges, bevels, segmented bars and a pixel font.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-voxel.json"
+      ]
+    },
+    {
+      "name": "font-crit-storm",
+      "type": "registry:font",
+      "title": "Storm font",
+      "description": "Display font of the Storm style.",
+      "font": {
+        "family": "'Lilita One', sans-serif",
+        "provider": "google",
+        "import": "Lilita_One",
+        "variable": "--font-crit-storm",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"storm\"]",
+        "dependency": "@fontsource/lilita-one",
+        "weight": [
+          "400"
+        ]
+      }
+    },
+    {
+      "name": "style-storm",
+      "type": "registry:item",
+      "title": "Storm style",
+      "description": "Battle royale look: slanted bars, hard drop shadows, glossy fills and a bold display font.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-storm.json"
+      ]
+    },
+    {
+      "name": "font-crit-heist",
+      "type": "registry:font",
+      "title": "Heist font",
+      "description": "Display font of the Heist style.",
+      "font": {
+        "family": "'Oswald', sans-serif",
+        "provider": "google",
+        "import": "Oswald",
+        "variable": "--font-crit-heist",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"heist\"]",
+        "dependency": "@fontsource-variable/oswald"
+      }
+    },
+    {
+      "name": "style-heist",
+      "type": "registry:item",
+      "title": "Heist style",
+      "description": "Open-world crime look: hard black outlines, slanted bars, a hot accent and a tall condensed font.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-heist.json"
+      ]
+    },
+    {
+      "name": "font-crit-brick",
+      "type": "registry:font",
+      "title": "Brick font",
+      "description": "Display font of the Brick style.",
+      "font": {
+        "family": "'Fredoka', sans-serif",
+        "provider": "google",
+        "import": "Fredoka",
+        "variable": "--font-crit-brick",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"brick\"]",
+        "dependency": "@fontsource-variable/fredoka"
+      }
+    },
+    {
+      "name": "style-brick",
+      "type": "registry:item",
+      "title": "Brick style",
+      "description": "Kids' sandbox look: chunky rounded blocks, thick outlines, raised shadows and a friendly round font.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-brick.json"
+      ]
+    },
+    {
+      "name": "font-crit-rune",
+      "type": "registry:font",
+      "title": "Rune font",
+      "description": "Display font of the Rune style.",
+      "font": {
+        "family": "'Cinzel', serif",
+        "provider": "google",
+        "import": "Cinzel",
+        "variable": "--font-crit-rune",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"rune\"]",
+        "dependency": "@fontsource-variable/cinzel"
+      }
+    },
+    {
+      "name": "style-rune",
+      "type": "registry:item",
+      "title": "Rune style",
+      "description": "Fantasy RPG look: gilded double frames, metallic bars, warm dark surfaces and an engraved serif.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-rune.json"
+      ]
+    },
+    {
+      "name": "font-crit-neon",
+      "type": "registry:font",
+      "title": "Neon font",
+      "description": "Display font of the Neon style.",
+      "font": {
+        "family": "'Orbitron', sans-serif",
+        "provider": "google",
+        "import": "Orbitron",
+        "variable": "--font-crit-neon",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"neon\"]",
+        "dependency": "@fontsource-variable/orbitron"
+      }
+    },
+    {
+      "name": "style-neon",
+      "type": "registry:item",
+      "title": "Neon style",
+      "description": "Cyberpunk look: hard angles, glowing cyan edges, a magenta accent and thin scanline bars.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-neon.json"
+      ]
+    },
+    {
+      "name": "font-crit-arcade",
+      "type": "registry:font",
+      "title": "Arcade font",
+      "description": "Display font of the Arcade style.",
+      "font": {
+        "family": "'Press Start 2P', monospace",
+        "provider": "google",
+        "import": "Press_Start_2P",
+        "variable": "--font-crit-arcade",
+        "subsets": [
+          "latin"
+        ],
+        "selector": "[data-style=\"arcade\"]",
+        "dependency": "@fontsource/press-start-2p",
+        "weight": [
+          "400"
+        ]
+      }
+    },
+    {
+      "name": "style-arcade",
+      "type": "registry:item",
+      "title": "Arcade style",
+      "description": "8-bit arcade look: black screen, white pixel frames, hard offset shadows and chunky segmented bars.",
+      "registryDependencies": [
+        "https://critui.com/r/font-crit-arcade.json"
+      ]
+    }
+  ]
+}
