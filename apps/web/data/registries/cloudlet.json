@@ -13,7 +13,7 @@
       "title": "Cloudlet Toaster",
       "description": "Client Provider/Toaster adapter with shadcn theme tokens. The application explicitly owns its @cloudlet/toast controller.",
       "dependencies": [
-        "@cloudlet/toast@1.3.0"
+        "@cloudlet/toast@1.7.0"
       ],
       "files": [
         {
@@ -49,6 +49,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "apps/site/src/components/ui/color-picker/color-picker-agent.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "apps/site/src/lib/spring.ts",
           "type": "registry:lib"
         }
@@ -69,6 +73,115 @@
         },
         {
           "path": "apps/site/src/components/ui/color-palette/color-palette.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/color-palette/color-palette-agent.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "type": "registry:ui",
+      "title": "Cloudlet Onboarding",
+      "description": "A product tour: the page dims around a cutout that morphs from target to target on interruptible springs, with a dark pill beside it carrying the step's title, text, count and Back, Next, Done and Skip. Arrow keys, Esc, focus that returns where it was, and storageKey to show a tour once. OnboardingChecklist turns the same steps into a \"Get started\" pill that grows into a list of tasks: a task shows its element and acting on it marks it done, and progress stays under its own storageKey. No dependencies.",
+      "files": [
+        {
+          "path": "apps/site/src/components/ui/onboarding/onboarding.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/engine.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/onboarding.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/geometry.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/spring-channel.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/storage.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/checklist.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/checklist.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/onboarding-agent.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding/checklist-agent.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/lib/spring.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-island",
+      "type": "registry:ui",
+      "title": "Cloudlet Onboarding in the Island",
+      "description": "The product tour in the Toaster's Island: each step's title, text, count and Back, Next, Done and Skip live in the Island, a ring on interruptible springs marks the target and a thin thread runs from the Island to it, while the page stays bright and pressable. Notifications wait until the tour is over. Installs the onboarding item with it.",
+      "dependencies": [
+        "@cloudlet/toast@1.7.0"
+      ],
+      "registryDependencies": [
+        "@cloudlet/onboarding"
+      ],
+      "files": [
+        {
+          "path": "apps/site/src/components/ui/onboarding-island/onboarding-island.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding-island/onboarding-island.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding-island/thread.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/onboarding-island/onboarding-island-agent.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Cloudlet Notification Center",
+      "description": "A panel at the edge of the screen for your app's own notifications, from any source (a REST API, a WebSocket, local state), in groups that expand from stacks, and a bell button with a badge of the count you give it. The center never changes your list: dismiss, clear, actions and reading are callbacks.",
+      "dependencies": [
+        "@cloudlet/toast@1.7.0"
+      ],
+      "files": [
+        {
+          "path": "apps/site/src/components/ui/notification-center.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/notification-center-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "apps/site/src/components/ui/notification-center.css",
           "type": "registry:ui"
         }
       ]

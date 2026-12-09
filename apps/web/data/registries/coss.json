@@ -1095,6 +1095,11 @@
           "target": "@components/chat-demo/chat-demo-composer.tsx"
         },
         {
+          "path": "registry/default/chat-demo/chat-demo-emoji.ts",
+          "type": "registry:component",
+          "target": "@components/chat-demo/chat-demo-emoji.ts"
+        },
+        {
           "path": "registry/default/chat-demo/chat-demo-message-info.tsx",
           "type": "registry:component",
           "target": "@components/chat-demo/chat-demo-message-info.tsx"
@@ -5190,6 +5195,61 @@
       "files": [
         {
           "path": "registry/default/particles/p-composer-11.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "p-composer-12",
+      "type": "registry:block",
+      "description": "Composer with colon emoji suggestions that insert plain text",
+      "categories": [
+        "composer",
+        "text editor"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@coss/button",
+        "@coss/composer"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-composer-12.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "registry/default/chat-demo/chat-demo-emoji.ts",
+          "type": "registry:component",
+          "target": "@components/chat-demo/chat-demo-emoji.ts"
+        }
+      ]
+    },
+    {
+      "name": "p-composer-13",
+      "type": "registry:block",
+      "description": "Composer mention list that can stay open to mention several people in a row",
+      "categories": [
+        "composer",
+        "avatar",
+        "badge",
+        "multiselect",
+        "tag"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@coss/avatar",
+        "@coss/badge",
+        "@coss/button",
+        "@coss/composer",
+        "@coss/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/default/particles/p-composer-13.tsx",
           "type": "registry:block"
         }
       ]
@@ -11909,7 +11969,8 @@
       ],
       "registryDependencies": [
         "@coss/composer-document",
-        "@coss/composer-clipboard"
+        "@coss/composer-clipboard",
+        "@coss/composer-query"
       ],
       "files": [
         {

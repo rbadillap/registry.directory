@@ -2674,6 +2674,453 @@
       ]
     },
     {
+      "name": "tool-approval",
+      "type": "registry:ui",
+      "title": "Tool Approval",
+      "description": "Asks before an agent runs a tool. Shows what the call will do, offers Allow once, Always allow and Deny, and leaves a one-line record of the answer.",
+      "categories": [
+        "ai",
+        "agent",
+        "permission",
+        "dialog"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/tool-approval/tool-approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-queue",
+      "type": "registry:ui",
+      "title": "Message Queue",
+      "description": "Keeps follow-ups typed while the agent is busy. They stack above the composer, can be edited, reordered or removed, and go out one at a time when the agent is free.",
+      "categories": [
+        "ai",
+        "chat",
+        "agent",
+        "reorder"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/message-queue/message-queue.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu",
+      "type": "registry:ui",
+      "title": "Slash Menu",
+      "description": "A message field that opens a command menu when a word starts with a slash, then spells out the chosen command's arguments and marks the one you are typing.",
+      "categories": [
+        "ai",
+        "chat",
+        "command",
+        "input"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/slash-menu/slash-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ghost-text",
+      "type": "registry:ui",
+      "title": "Ghost Text",
+      "description": "An input or textarea that shows a suggested completion right after the caret. Tab takes it, Escape puts it away, and typing the suggested letters keeps it in place.",
+      "categories": [
+        "ai",
+        "input",
+        "form",
+        "autocomplete",
+        "agent"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ghost-text/ghost-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Select a span of a document, say how it should change, and watch the replacement stream in beside the struck-out original. Nothing changes until you accept it.",
+      "categories": [
+        "ai",
+        "agent",
+        "editor",
+        "streaming",
+        "review"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/inline-edit/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-branches",
+      "type": "registry:ui",
+      "title": "Message Branches",
+      "description": "The 2 / 3 switcher on a message that was edited or regenerated, with an overview of every place the conversation forked and which path is on screen.",
+      "categories": [
+        "ai",
+        "chat",
+        "navigation",
+        "tree",
+        "agent"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/message-branches/message-branches.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "undo-button",
+      "type": "registry:ui",
+      "title": "Undo Button",
+      "description": "An action that looks done at once and only commits after a few seconds. Until then the button is Undo.",
+      "categories": [
+        "button",
+        "control",
+        "feedback",
+        "form"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/undo-button/undo-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-island",
+      "type": "registry:ui",
+      "title": "Status Island",
+      "description": "A small pill at the edge of the screen that reports background work. It reshapes as tasks come and go, opens into the full list, and leaves once everything is done.",
+      "categories": [
+        "status",
+        "progress",
+        "feedback",
+        "overlay"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/status-island/status-island.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:ui",
+      "title": "Notification Stack",
+      "description": "Several notifications kept as one compact stack. It spreads into a readable list on hover, focus or tap, and folds back when you leave.",
+      "categories": [
+        "notification",
+        "list",
+        "feedback",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/notification-stack/notification-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feedback-widget",
+      "type": "registry:ui",
+      "title": "Feedback Widget",
+      "description": "A button in the corner that opens into a small form: how it is going, a message, and Send. A failed send keeps the text.",
+      "categories": [
+        "form",
+        "feedback",
+        "dialog",
+        "control"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/feedback-widget/feedback-widget.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Wheel Picker",
+      "description": "A scrolling wheel for one value out of a long ordered list: an hour, a minute, a year, a size. Several wheels side by side make a time picker.",
+      "categories": [
+        "form",
+        "input",
+        "picker",
+        "control"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/wheel-picker/wheel-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "weekly-hours",
+      "type": "registry:ui",
+      "title": "Weekly Hours",
+      "description": "Weekly availability, the settings screen of every booking tool. Each day is on or off and holds one or more time ranges, and mistakes are flagged where they are made.",
+      "categories": [
+        "form",
+        "schedule",
+        "time",
+        "control"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/weekly-hours/weekly-hours.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quantity-button",
+      "type": "registry:ui",
+      "title": "Quantity Button",
+      "description": "An Add button that becomes a stepper in the same footprint once there is something to count, and turns back when the last one is removed.",
+      "categories": [
+        "button",
+        "form",
+        "input",
+        "control"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/quantity-button/quantity-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "range-histogram",
+      "type": "registry:ui",
+      "title": "Range Histogram",
+      "description": "A two-handle range filter drawn over the distribution it filters, so you can see where the results are before you cut them off.",
+      "categories": [
+        "form",
+        "slider",
+        "data",
+        "control"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/range-histogram/range-histogram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe Actions",
+      "description": "List rows that swipe aside to reveal what can be done with them, the way a mail inbox does. Every action is also in a menu.",
+      "categories": [
+        "list",
+        "drag",
+        "control",
+        "motion"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/swipe-actions/swipe-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stack-panel",
+      "type": "registry:ui",
+      "title": "Stack Panel",
+      "description": "A panel that drills into nested pages the way a phone's settings do. The row you pressed becomes the title of the page it opens.",
+      "categories": [
+        "navigation",
+        "layout",
+        "settings",
+        "pages"
+      ],
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/stack-panel/stack-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:ui",
+      "title": "Link Preview",
+      "description": "An inline link that shows where it leads before you follow it: an image, the title, a description, and the domain.",
+      "categories": [
+        "links",
+        "preview",
+        "hover",
+        "navigation"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/link-preview/link-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A trend line small enough for a table cell, with the change since the first value and a readout you can move along it.",
+      "categories": [
+        "chart",
+        "data",
+        "statistic",
+        "table"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/sparkline/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heat-calendar",
+      "type": "registry:ui",
+      "title": "Heat Calendar",
+      "description": "A year of daily counts laid out as weeks, with a tooltip on every day and arrow keys that move through them.",
+      "categories": [
+        "chart",
+        "data",
+        "statistic",
+        "keyboard"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/heat-calendar/heat-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "description": "A KPI card whose chart you can run along to read any day. Let go and the headline goes back to the total.",
+      "categories": [
+        "chart",
+        "card",
+        "statistic",
+        "number"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/default/metric-card/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "accordion-demo",
       "type": "registry:example",
       "title": "Accordion Demo",
@@ -3235,6 +3682,21 @@
       ]
     },
     {
+      "name": "feedback-widget-demo",
+      "type": "registry:example",
+      "title": "Feedback Widget Demo",
+      "description": "A worked example of Feedback Widget: A button in the corner that opens into a small form: how it is going, a message, and Send. A failed send keeps the text.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/feedback-widget.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/feedback-widget-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "file-thumbnail-demo",
       "type": "registry:example",
       "title": "File Thumbnail Demo",
@@ -3350,6 +3812,21 @@
       ]
     },
     {
+      "name": "ghost-text-demo",
+      "type": "registry:example",
+      "title": "Ghost Text Demo",
+      "description": "A worked example of Ghost Text: An input or textarea that shows a suggested completion right after the caret. Tab takes it, Escape puts it away, and typing the suggested letters keeps it in place.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/ghost-text.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/ghost-text-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "grain-overlay-demo",
       "type": "registry:example",
       "title": "Grain Overlay Demo",
@@ -3360,6 +3837,21 @@
       "files": [
         {
           "path": "components/demos/grain-overlay-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "heat-calendar-demo",
+      "type": "registry:example",
+      "title": "Heat Calendar Demo",
+      "description": "A worked example of Heat Calendar: A year of daily counts laid out as weeks, with a tooltip on every day and arrow keys that move through them.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/heat-calendar.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/heat-calendar-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -3447,6 +3939,21 @@
       ]
     },
     {
+      "name": "inline-edit-demo",
+      "type": "registry:example",
+      "title": "Inline Edit Demo",
+      "description": "A worked example of Inline Edit: Select a span of a document, say how it should change, and watch the replacement stream in beside the struck-out original. Nothing changes until you accept it.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/inline-edit.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/inline-edit-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "install-command-demo",
       "type": "registry:example",
       "title": "Install Command Demo",
@@ -3521,6 +4028,21 @@
         },
         {
           "path": "components/demos/image-gallery-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "link-preview-demo",
+      "type": "registry:example",
+      "title": "Link Preview Demo",
+      "description": "A worked example of Link Preview: An inline link that shows where it leads before you follow it: an image, the title, a description, and the domain.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/link-preview.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/link-preview-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -3601,6 +4123,21 @@
       ]
     },
     {
+      "name": "message-branches-demo",
+      "type": "registry:example",
+      "title": "Message Branches Demo",
+      "description": "A worked example of Message Branches: The 2 / 3 switcher on a message that was edited or regenerated, with an overview of every place the conversation forked and which path is on screen.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/message-branches.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/message-branches-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "message-demo",
       "type": "registry:example",
       "title": "Message Demo",
@@ -3619,6 +4156,21 @@
       ]
     },
     {
+      "name": "message-queue-demo",
+      "type": "registry:example",
+      "title": "Message Queue Demo",
+      "description": "A worked example of Message Queue: Keeps follow-ups typed while the agent is busy. They stack above the composer, can be edited, reordered or removed, and go out one at a time when the agent is free.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/message-queue.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/message-queue-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "metaballs-demo",
       "type": "registry:example",
       "title": "Metaballs Demo",
@@ -3629,6 +4181,21 @@
       "files": [
         {
           "path": "components/demos/metaballs-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-demo",
+      "type": "registry:example",
+      "title": "Metric Card Demo",
+      "description": "A worked example of Metric Card: A KPI card whose chart you can run along to read any day. Let go and the headline goes back to the total.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/metric-card.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/metric-card-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -3674,6 +4241,24 @@
       "files": [
         {
           "path": "components/demos/not-found-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack-demo",
+      "type": "registry:example",
+      "title": "Notification Stack Demo",
+      "description": "A worked example of Notification Stack: Several notifications kept as one compact stack. It spreads into a readable list on hover, focus or tap, and folds back when you leave.",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/notification-stack.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/notification-stack-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -3811,6 +4396,21 @@
       ]
     },
     {
+      "name": "quantity-button-demo",
+      "type": "registry:example",
+      "title": "Quantity Button Demo",
+      "description": "A worked example of Quantity Button: An Add button that becomes a stepper in the same footprint once there is something to count, and turns back when the last one is removed.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/quantity-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/quantity-button-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "questionnaire-demo",
       "type": "registry:example",
       "title": "Questionnaire Demo",
@@ -3821,6 +4421,21 @@
       "files": [
         {
           "path": "components/demos/questionnaire-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "range-histogram-demo",
+      "type": "registry:example",
+      "title": "Range Histogram Demo",
+      "description": "A worked example of Range Histogram: A two-handle range filter drawn over the distribution it filters, so you can see where the results are before you cut them off.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/range-histogram.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/range-histogram-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -4164,6 +4779,21 @@
       ]
     },
     {
+      "name": "slash-menu-demo",
+      "type": "registry:example",
+      "title": "Slash Menu Demo",
+      "description": "A worked example of Slash Menu: A message field that opens a command menu when a word starts with a slash, then spells out the chosen command's arguments and marks the one you are typing.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/slash-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/slash-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "sortable-list-demo",
       "type": "registry:example",
       "title": "Sortable List Demo",
@@ -4189,6 +4819,21 @@
       "files": [
         {
           "path": "components/demos/source-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "sparkline-demo",
+      "type": "registry:example",
+      "title": "Sparkline Demo",
+      "description": "A worked example of Sparkline: A trend line small enough for a table cell, with the change since the first value and a readout you can move along it.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/sparkline.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/sparkline-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -4238,6 +4883,39 @@
       "files": [
         {
           "path": "components/demos/spotlight-card-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "stack-panel-demo",
+      "type": "registry:example",
+      "title": "Stack Panel Demo",
+      "description": "A worked example of Stack Panel: A panel that drills into nested pages the way a phone's settings do. The row you pressed becomes the title of the page it opens.",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/stack-panel.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/stack-panel-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "status-island-demo",
+      "type": "registry:example",
+      "title": "Status Island Demo",
+      "description": "A worked example of Status Island: A small pill at the edge of the screen that reports background work. It reshapes as tasks come and go, opens into the full list, and leaves once everything is done.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/status-island.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/status-island-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -4375,6 +5053,24 @@
       "files": [
         {
           "path": "components/demos/suggestions-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "swipe-actions-demo",
+      "type": "registry:example",
+      "title": "Swipe Actions Demo",
+      "description": "A worked example of Swipe Actions: List rows that swipe aside to reveal what can be done with them, the way a mail inbox does. Every action is also in a menu.",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/swipe-actions.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/swipe-actions-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -4534,6 +5230,28 @@
       ]
     },
     {
+      "name": "tool-approval-demo",
+      "type": "registry:example",
+      "title": "Tool Approval Demo",
+      "description": "A worked example of Tool Approval: Asks before an agent runs a tool. Shows what the call will do, offers Allow once, Always allow and Deny, and leaves a one-line record of the answer.",
+      "dependencies": [
+        "lucide-react@^1.31.0"
+      ],
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/tool-approval.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/tool-approval-demo.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "components/demos/restart-button.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
       "name": "tool-call-demo",
       "type": "registry:example",
       "title": "Tool Call Demo",
@@ -4574,6 +5292,21 @@
       "files": [
         {
           "path": "components/demos/transcript-viewer-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "undo-button-demo",
+      "type": "registry:example",
+      "title": "Undo Button Demo",
+      "description": "A worked example of Undo Button: An action that looks done at once and only commits after a few seconds. Until then the button is Undo.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/undo-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/undo-button-demo.tsx",
           "type": "registry:example"
         }
       ]
@@ -4623,6 +5356,36 @@
       "files": [
         {
           "path": "components/demos/web-preview-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "weekly-hours-demo",
+      "type": "registry:example",
+      "title": "Weekly Hours Demo",
+      "description": "A worked example of Weekly Hours: Weekly availability, the settings screen of every booking tool. Each day is on or off and holds one or more time ranges, and mistakes are flagged where they are made.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/weekly-hours.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/weekly-hours-demo.tsx",
+          "type": "registry:example"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker-demo",
+      "type": "registry:example",
+      "title": "Wheel Picker Demo",
+      "description": "A worked example of Wheel Picker: A scrolling wheel for one value out of a long ordered list: an hour, a minute, a year, a size. Several wheels side by side make a time picker.",
+      "registryDependencies": [
+        "https://ui.tinkererslabs.com/r/wheel-picker.json"
+      ],
+      "files": [
+        {
+          "path": "components/demos/wheel-picker-demo.tsx",
           "type": "registry:example"
         }
       ]

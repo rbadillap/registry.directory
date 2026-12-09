@@ -25,6 +25,43 @@
       ]
     },
     {
+      "name": "theme-switch-trio",
+      "type": "registry:component",
+      "title": "Theme Switch Trio",
+      "description": "Three ways to switch the whole page between light and dark: a diagonal wipe from the corner of the new theme, a circle that grows out of the button, and a stick figure who pops up from the bottom of the screen, throws a lit match at the button and flips the theme where it lands.",
+      "categories": [
+        "button",
+        "click"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/theme-switch-trio.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/theme-switch-trio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "complete-spinner-button",
+      "type": "registry:component",
+      "title": "Complete Spinner Button",
+      "description": "A Complete button that shrinks only in width into a circle while a ring spinner turns inside it, then fills green with a soft green glow as a check draws itself in.",
+      "categories": [
+        "button",
+        "click"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/complete-spinner-button.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/complete-spinner-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-follow-share-button",
       "type": "registry:component",
       "title": "Cursor Follow Share Button",
@@ -85,7 +122,7 @@
       "description": "An archive button that turns into Undo and lights an orange fuse around its outline; the fuse holds still while you hover it, so the chance to undo only runs out once you look away.",
       "categories": [
         "button",
-        "hover"
+        "click"
       ],
       "dependencies": [
         "lucide-react"
@@ -135,6 +172,57 @@
           "path": "registry/microkit/bounce-checkbox.tsx",
           "type": "registry:component",
           "target": "@components/microkit/bounce-checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "count-up-number",
+      "type": "registry:component",
+      "title": "Count Up Number",
+      "description": "A stat that counts up from zero the first time it scrolls into view, easing out so the last digits settle slowly; it is sized to the finished number, so nothing around it shifts while it climbs.",
+      "categories": [
+        "data-display",
+        "scroll"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/count-up-number.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/count-up-number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number-stepper",
+      "type": "registry:component",
+      "title": "Rolling Number Stepper",
+      "description": "A minus and plus stepper where only the digits that change roll, up on the way up and down on the way down, and a digit that appears or disappears opens or closes its column; holding a button keeps stepping.",
+      "categories": [
+        "input",
+        "click"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/rolling-number-stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/rolling-number-stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glide-pill-tabs",
+      "type": "registry:component",
+      "title": "Glide Pill Tabs",
+      "description": "A pill of filter tabs where the selection slides from option to option and a softer hover highlight glides behind them; when the options overflow, the row scrolls sideways to keep the chosen one in view.",
+      "categories": [
+        "navigation",
+        "click"
+      ],
+      "files": [
+        {
+          "path": "registry/microkit/glide-pill-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/microkit/glide-pill-tabs.tsx"
         }
       ]
     },

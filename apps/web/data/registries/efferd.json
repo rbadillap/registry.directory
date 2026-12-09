@@ -5,12 +5,11 @@
   "homepage": "https://efferd.com",
   "indexUrl": "https://efferd.com/r/registry.json",
   "itemBase": "https://efferd.com/r",
-  "resolvable": true,
+  "resolvable": false,
   "items": [
     {
       "name": "index",
       "type": "registry:style",
-      "resolution": "gone",
       "dependencies": [
         "class-variance-authority"
       ]
@@ -219,6 +218,17 @@
       "files": [
         {
           "path": "components/icons/apple-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chrome-icon",
+      "type": "registry:component",
+      "description": "Chrome icon",
+      "files": [
+        {
+          "path": "components/icons/chrome-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -455,6 +465,17 @@
       ]
     },
     {
+      "name": "safari-icon",
+      "type": "registry:component",
+      "description": "Safari icon",
+      "files": [
+        {
+          "path": "components/icons/safari-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shadcn-icon",
       "type": "registry:component",
       "description": "shadcn/ui icon",
@@ -545,7 +566,6 @@
     {
       "name": "app-shell-1",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Dashboard shell with max-width bordered frame, full-width divider, sidebar, breadcrumb header, and skeleton content grid.",
       "categories": [
         "app-shell"
@@ -594,7 +614,6 @@
     {
       "name": "app-shell-2",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Full-viewport sidebar layout with breadcrumb navbar, keyboard shortcut hints, and dashboard skeleton grid.",
       "categories": [
         "app-shell"
@@ -654,7 +673,6 @@
     {
       "name": "app-shell-3",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Scrollable main column with collapsible sidebar groups, breadcrumb bar, and dashboard placeholder content.",
       "categories": [
         "app-shell"
@@ -713,7 +731,6 @@
     {
       "name": "app-shell-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Inset sidebar layout with collapsible navigation and padded main shell.",
       "categories": [
         "app-shell"
@@ -834,7 +851,6 @@
     {
       "name": "app-shell-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Animated inset sidebar with org switcher, shared row, dedicated header trigger, mobile navbar, and skeleton body.",
       "categories": [
         "app-shell"
@@ -900,7 +916,6 @@
     {
       "name": "app-shell-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Inset shell with progressive blur footer, command search, notifications popover, shared nav user, and org menu.",
       "categories": [
         "app-shell"
@@ -977,7 +992,6 @@
     {
       "name": "app-shell-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Top app header over sidebar with projects and notifications, search, tooltip-rich trigger, and skeleton main area.",
       "categories": [
         "app-shell"
@@ -1046,7 +1060,6 @@
     {
       "name": "app-shell-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Inset dashboard shell with hover-expand icon sidebar, breadcrumb header, command search, notifications popover, and user menu.",
       "categories": [
         "app-shell"
@@ -1117,7 +1130,6 @@
     {
       "name": "app-shell-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "App shell with project-switching sidebar, command search, latest-change footer row, custom rail, and bordered content area.",
       "categories": [
         "app-shell"
@@ -1198,7 +1210,6 @@
     {
       "name": "app-shell-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Max-width seller shell with store switcher, collapsible nav, plan-usage footer, breadcrumb header, and custom rail.",
       "categories": [
         "app-shell"
@@ -1266,7 +1277,6 @@
     {
       "name": "app-shell-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Inset icon-collapsible sidebar with command search, what's-new card, mobile header, and dashboard skeleton grid.",
       "categories": [
         "app-shell"
@@ -1327,7 +1337,6 @@
     {
       "name": "app-shell-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Inset sidebar with business switcher, command search, theme-aware user menu, and mobile title header.",
       "categories": [
         "app-shell"
@@ -1391,7 +1400,6 @@
     {
       "name": "app-shell-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Top header over floating sidebar with workspace switcher, theme toggle, new-chat action, and skeleton main area.",
       "categories": [
         "app-shell"
@@ -1447,6 +1455,97 @@
         },
         {
           "path": "registry/blocks/app-shell/14/workspaces.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-shell-15",
+      "type": "registry:block",
+      "description": "Top header and icon sidebar with organization switcher, command search, notifications, feedback dialog, and upgrade card.",
+      "categories": [
+        "app-shell"
+      ],
+      "dependencies": [
+        "motion",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@efferd/use-keypress",
+        "avatar",
+        "badge",
+        "button",
+        "collapsible",
+        "command",
+        "dialog",
+        "dropdown-menu",
+        "empty",
+        "field",
+        "kbd",
+        "popover",
+        "separator",
+        "sidebar",
+        "tabs",
+        "textarea",
+        "toggle-group",
+        "tooltip",
+        "@efferd/logo"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/app-shell/15/app-brand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-feedback.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/app-user.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/dashboard-skeleton.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/nav-group.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/organizations.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/app-shell/15/upgrade-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -1573,7 +1672,6 @@
     {
       "name": "auth-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in layout with modern branding and compact form.",
       "categories": [
         "auth"
@@ -1601,7 +1699,6 @@
     {
       "name": "auth-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split sign-in page with decorative icons and social login.",
       "categories": [
         "auth"
@@ -1630,7 +1727,6 @@
     {
       "name": "auth-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in page with flickering grid backdrop and clean form.",
       "categories": [
         "auth"
@@ -1658,7 +1754,6 @@
     {
       "name": "auth-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in layout with subtle grid pattern and social actions.",
       "categories": [
         "auth"
@@ -1688,7 +1783,6 @@
     {
       "name": "auth-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in page with testimonial card and email form.",
       "categories": [
         "auth"
@@ -1719,7 +1813,6 @@
     {
       "name": "auth-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in screen with patterned backdrop and centered form.",
       "categories": [
         "auth"
@@ -1749,7 +1842,6 @@
     {
       "name": "auth-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Signup page with avatar accents, social buttons, and email form.",
       "categories": [
         "auth"
@@ -1779,7 +1871,6 @@
     {
       "name": "auth-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Minimal sign-in layout with logo header and clean fields.",
       "categories": [
         "auth"
@@ -1808,7 +1899,6 @@
     {
       "name": "auth-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sign-in page with avatar accents and polished social flow.",
       "categories": [
         "auth"
@@ -1898,7 +1988,6 @@
     {
       "name": "blogs-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Bento-style grid with spanning items.",
       "categories": [
         "blogs"
@@ -1923,7 +2012,6 @@
     {
       "name": "blogs-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Magazine layout with featured post.",
       "categories": [
         "blogs"
@@ -2044,7 +2132,6 @@
     {
       "name": "contact-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Full contact page with support cards, details panel, and lead form.",
       "categories": [
         "contact"
@@ -2072,7 +2159,6 @@
     {
       "name": "contact-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Two-column contact page with intro content and a card-based form.",
       "categories": [
         "contact"
@@ -2097,7 +2183,6 @@
     {
       "name": "contact-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split contact page with company details, social links, and form panel.",
       "categories": [
         "contact"
@@ -2129,7 +2214,6 @@
     {
       "name": "contact-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered contact page with team form, chat links, and map section.",
       "categories": [
         "contact"
@@ -2158,7 +2242,6 @@
     {
       "name": "contact-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sidebar-style contact layout with brand links and a detailed form.",
       "categories": [
         "contact"
@@ -2190,7 +2273,6 @@
     {
       "name": "contact-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Editorial contact page with direct links, map embed, and message form.",
       "categories": [
         "contact"
@@ -2307,7 +2389,6 @@
     {
       "name": "cta-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "A call-to-action Block with a heading and an animated 'Join Now!' button with hover effects.",
       "categories": [
         "cta"
@@ -2328,7 +2409,6 @@
     {
       "name": "cta-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "CTA with heading and animated 'Join Now!' button.",
       "categories": [
         "cta"
@@ -2349,7 +2429,6 @@
     {
       "name": "cta-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Grid pattern background with email input and 'Join Now' button.",
       "categories": [
         "cta"
@@ -2373,7 +2452,6 @@
     {
       "name": "cta-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Ethereal shadow effect with number ticker and dual action buttons.",
       "categories": [
         "cta"
@@ -2399,7 +2477,6 @@
     {
       "name": "cta-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Animated border lines with 'Get Started' button.",
       "categories": [
         "cta"
@@ -2420,7 +2497,6 @@
     {
       "name": "cta-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Social proof with star ratings, number ticker, and dual action buttons.",
       "categories": [
         "cta"
@@ -2439,7 +2515,6 @@
     {
       "name": "cta-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Installation command with animated border lines and copy button.",
       "categories": [
         "cta"
@@ -2462,7 +2537,6 @@
     {
       "name": "cta-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Animated circular border with centered heading and action button.",
       "categories": [
         "cta"
@@ -2483,7 +2557,6 @@
     {
       "name": "cta-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Bold inverted design with large typography and email/calendar buttons.",
       "categories": [
         "cta"
@@ -2501,7 +2574,6 @@
     {
       "name": "cta-15",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Open-source showcase with animated notification cards and GitHub link.",
       "categories": [
         "cta"
@@ -2523,7 +2595,6 @@
     {
       "name": "cta-16",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Logo branding with animated expanding border frame.",
       "categories": [
         "cta"
@@ -2545,7 +2616,6 @@
     {
       "name": "cta-17",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Custom clip-path shape with pulsing dot and corner action button.",
       "categories": [
         "cta"
@@ -2567,7 +2637,6 @@
     {
       "name": "cta-18",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Event registration with animated floating cards and emoji badges.",
       "categories": [
         "cta"
@@ -2588,7 +2657,6 @@
     {
       "name": "cta-19",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Floating tool icons surrounding centered headline and action buttons.",
       "categories": [
         "cta"
@@ -2612,7 +2680,6 @@
     {
       "name": "cta-20",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Concentric animated circles with pricing headline and button.",
       "categories": [
         "cta"
@@ -2633,7 +2700,6 @@
     {
       "name": "dashboard-1",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Welcome header with KPI stats, sales area chart, and recent invoices in a bordered three-column grid.",
       "categories": [
         "dashboard"
@@ -2912,13 +2978,11 @@
     {
       "name": "dashboard-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Finance overview with date toolbar, KPI stats, MOR chart, budget insights, orders chart, and attention list.",
       "categories": [
         "dashboard"
       ],
       "dependencies": [
-        "@visx/curve",
         "date-fns",
         "react-day-picker"
       ],
@@ -2964,7 +3028,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/blocks/dashboard/6/mor-chart.tsx",
+          "path": "registry/blocks/dashboard/6/mrr-chart.tsx",
           "type": "registry:component"
         },
         {
@@ -2996,13 +3060,9 @@
     {
       "name": "dashboard-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Marketing dashboard with time-range toggles, main revenue chart, lead breakdowns, and transactions table.",
       "categories": [
         "dashboard"
-      ],
-      "dependencies": [
-        "@visx/curve"
       ],
       "registryDependencies": [
         "badge",
@@ -3022,6 +3082,10 @@
       "files": [
         {
           "path": "registry/blocks/dashboard/7/campaign-roi-snapshot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/7/dashboard-card.tsx",
           "type": "registry:component"
         },
         {
@@ -3061,13 +3125,11 @@
     {
       "name": "dashboard-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Store ops today view with gross revenue hero, peak hours, date toolbar, and conversion metric cards.",
       "categories": [
         "dashboard"
       ],
       "dependencies": [
-        "@visx/curve",
         "date-fns",
         "react-day-picker"
       ],
@@ -3148,13 +3210,9 @@
     {
       "name": "dashboard-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Ecommerce growth dashboard with sales charts, funnel, channel orders pie, heatmap, and team roster.",
       "categories": [
         "dashboard"
-      ],
-      "dependencies": [
-        "@visx/pattern"
       ],
       "registryDependencies": [
         "avatar",
@@ -3229,7 +3287,6 @@
     {
       "name": "dashboard-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Observability dashboard with period toolbar, sparkline KPIs, latency cards, AI insight, and active deployments.",
       "categories": [
         "dashboard"
@@ -3296,13 +3353,9 @@
     {
       "name": "dashboard-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Store dashboard with KPI stats, revenue area chart, AI insight, conversion bars, payout balance, and order lists.",
       "categories": [
         "dashboard"
-      ],
-      "dependencies": [
-        "@visx/curve"
       ],
       "registryDependencies": [
         "badge",
@@ -3359,13 +3412,9 @@
     {
       "name": "dashboard-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "CRM dashboard with Ask AI toolbar, KPI stats, revenue chart, agenda calendar, retention bars, leads funnel, and at-risk deals.",
       "categories": [
         "dashboard"
-      ],
-      "dependencies": [
-        "@visx/curve"
       ],
       "registryDependencies": [
         "avatar",
@@ -3439,7 +3488,6 @@
     {
       "name": "dashboard-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Membership dashboard with add-client toolbar, KPI stats, revenue area charts, conversion trend, and client renewal lists.",
       "categories": [
         "dashboard"
@@ -3511,7 +3559,6 @@
     {
       "name": "dashboard-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "AI usage dashboard with billing meters, activity heatmap, token charts, model usage bars, quick actions, and git integrations.",
       "categories": [
         "dashboard"
@@ -3587,9 +3634,974 @@
       ]
     },
     {
+      "name": "dashboard-15",
+      "type": "registry:block",
+      "description": "Web analytics dashboard with domain and date toolbar, visitor area chart, realtime gauge, share pies, and ranked lists.",
+      "categories": [
+        "dashboard"
+      ],
+      "dependencies": [
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "calendar",
+        "card",
+        "dialog",
+        "popover",
+        "select",
+        "tabs",
+        "tooltip",
+        "@efferd/indicator",
+        "@efferd/logo",
+        "@efferd/app-shell-15",
+        "@efferd/formater",
+        "@bklit/area-chart",
+        "@bklit/gauge-chart",
+        "@bklit/pie-chart",
+        "@bklit/y-axis"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/dashboard/15/api.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/browsers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/countries.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/dashboard-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/date-range-segment.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/overview-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/peek-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/realtime.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/referrers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/site-domains.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/top-pages.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/traffic-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/15/traffic-sources.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/delta.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-1",
+      "type": "registry:block",
+      "description": "Stacked account settings with a profile form, notification switches, and a save action.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "field",
+        "input",
+        "switch",
+        "@efferd/app-shell-1"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/1/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/1/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/1/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/1/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/1/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-2",
+      "type": "registry:block",
+      "description": "Bordered three-column settings grid for profile, notifications, appearance, security, and a danger zone.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "field",
+        "input-group",
+        "select",
+        "switch",
+        "toggle-group",
+        "@efferd/app-shell-2"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/2/appearance-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/danger-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/2/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/2/dashboard-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-3",
+      "type": "registry:block",
+      "description": "Agent settings with a status preview card, availability, notification toggles, and a danger zone.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "field",
+        "input",
+        "switch",
+        "toggle-group",
+        "@efferd/indicator",
+        "@efferd/app-shell-3"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/3/agent-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/availability-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/danger-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/3/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-4",
+      "type": "registry:block",
+      "description": "Stacked account fields for name, email, avatar, a copyable user ID, and deletion.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "field",
+        "input-group",
+        "@efferd/use-copy-to-clipboard",
+        "@efferd/app-shell-4"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/4/avatar-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/delete-account-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/email-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/name-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/4/user-id-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-5",
+      "type": "registry:block",
+      "description": "Profile header with connected accounts, localization selects, and a danger zone.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "label",
+        "select",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/app-shell-5"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/5/danger-zone-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/localization-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/profile-information.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/security-information.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/settings-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/5/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-6",
+      "type": "registry:block",
+      "description": "Line-tab workspace settings for account, accessibility, organization, members, and security.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dropdown-menu",
+        "field",
+        "input-group",
+        "input",
+        "radio-group",
+        "select",
+        "separator",
+        "switch",
+        "tabs",
+        "@efferd/indicator",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/app-shell-6"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/6/accessibility-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/account-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/members-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/organization-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/settings-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/theme-preview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/6/dashboard-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-7",
+      "type": "registry:block",
+      "description": "Four-tab settings in two-column cards for account, workspace, security, and notifications.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dialog",
+        "dropdown-menu",
+        "empty",
+        "field",
+        "input-group",
+        "input",
+        "item",
+        "select",
+        "separator",
+        "switch",
+        "tabs",
+        "@efferd/indicator",
+        "@efferd/apple-icon",
+        "@efferd/facebook-icon",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/app-shell-7"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/7/account-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/danger-zone-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/interface-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/localization-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/login-methods.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/members-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/organization-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/session-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/settings-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/settings-edit-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/7/two-factor-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/7/dashboard-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-8",
+      "type": "registry:block",
+      "description": "Pill-tab settings for account, project, members, notifications, and sign-in security.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "dropdown-menu",
+        "field",
+        "input-group",
+        "input",
+        "radio-group",
+        "select",
+        "switch",
+        "tabs",
+        "@efferd/indicator",
+        "@efferd/apple-icon",
+        "@efferd/chrome-icon",
+        "@efferd/facebook-icon",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/safari-icon",
+        "@efferd/app-shell-8"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/8/general-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/members-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/project-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/settings-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/8/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/8/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/theme-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-9",
+      "type": "registry:block",
+      "description": "Icon-tab settings for account, notifications, API keys, and security, with corner marks.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "field",
+        "input-group",
+        "input",
+        "radio-group",
+        "select",
+        "switch",
+        "tabs",
+        "@efferd/decor-icon",
+        "@efferd/indicator",
+        "@efferd/apple-icon",
+        "@efferd/chrome-icon",
+        "@efferd/facebook-icon",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/safari-icon",
+        "@efferd/app-shell-9"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/9/api-key-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/general-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/settings-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/9/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/9/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/theme-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-10",
+      "type": "registry:block",
+      "description": "Stacked settings rows across general, preference, and security tabs, with theme and sessions.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "field",
+        "input-group",
+        "radio-group",
+        "select",
+        "tabs",
+        "@efferd/indicator",
+        "@efferd/apple-icon",
+        "@efferd/chrome-icon",
+        "@efferd/facebook-icon",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/openai-icon",
+        "@efferd/safari-icon",
+        "@efferd/use-copy-to-clipboard",
+        "@efferd/app-shell-10"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/10/general-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/10/preferences-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/10/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/10/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/10/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/10/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/6/theme-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-11",
+      "type": "registry:block",
+      "description": "Two-tab settings for profile, social login, data export, two-factor, and active sessions.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "field",
+        "input-group",
+        "input",
+        "select",
+        "tabs",
+        "tooltip",
+        "@efferd/indicator",
+        "@efferd/chrome-icon",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/safari-icon",
+        "@efferd/app-shell-11"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/11/account-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/data-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/personal-information-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/11/social-login-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/11/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/hint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-12",
+      "type": "registry:block",
+      "description": "Line-tab settings for account details, security sessions, and appearance preferences.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "field",
+        "input-group",
+        "select",
+        "switch",
+        "tabs",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/app-shell-12"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/12/account-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/12/appearance-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/12/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/12/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/12/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/12/dashboard-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-13",
+      "type": "registry:block",
+      "description": "Narrow tabbed settings for profile, security, business, and members, with an avatar picker.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "field",
+        "input-group",
+        "input",
+        "select",
+        "separator",
+        "switch",
+        "tabs",
+        "tooltip",
+        "@efferd/indicator",
+        "@efferd/chrome-icon",
+        "@efferd/google-icon",
+        "@efferd/openai-icon",
+        "@efferd/safari-icon",
+        "@efferd/app-shell-13"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/13/avatar-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/business-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/danger-zone-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/interface-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/members-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/preferences-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/security-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/settings-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/13/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/13/dashboard-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/hint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-14",
+      "type": "registry:block",
+      "description": "Single-column settings for profile, theme, sign-in, two-factor, notifications, and sessions.",
+      "categories": [
+        "settings"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input",
+        "select",
+        "switch",
+        "@efferd/github-icon",
+        "@efferd/google-icon",
+        "@efferd/app-shell-14"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings/14/authentication-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/danger-zone-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/general-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/session-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/settings-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/settings/14/two-factor-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/dashboard/14/dashboard-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "faqs-1",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Elegant FAQ section with accordion-style questions, smooth transitions, and clear support call-to-action.",
       "categories": [
         "faqs"
@@ -3607,7 +4619,6 @@
     {
       "name": "faqs-2",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split-screen FAQ layout with bordered sections, interactive accordion, and a clean call-to-action footer.",
       "categories": [
         "faqs"
@@ -3626,7 +4637,6 @@
     {
       "name": "faqs-3",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Two-column FAQ section featuring bordered layout, vertical guide line, and elegant accordion interactions.",
       "categories": [
         "faqs"
@@ -3646,7 +4656,6 @@
     {
       "name": "faqs-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Multi-category FAQ section with sidebar filters, adaptive accordion layout, and elegant interactive transitions.",
       "categories": [
         "faqs"
@@ -3666,7 +4675,6 @@
     {
       "name": "faqs-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Responsive FAQ section with filters, search, and accordions for quick answers.",
       "categories": [
         "faqs"
@@ -3689,7 +4697,6 @@
     {
       "name": "faqs-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Two-column FAQ layout with a heading panel, outline button, and card-style accordion list.",
       "categories": [
         "faqs"
@@ -3708,7 +4715,6 @@
     {
       "name": "faqs-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split FAQ section with numbered accordion rows and full-width dividers for visual structure.",
       "categories": [
         "faqs"
@@ -3727,7 +4733,6 @@
     {
       "name": "faqs-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered FAQ page with grouped categories, bordered sections, and accordion-based answers.",
       "categories": [
         "faqs"
@@ -3827,7 +4832,6 @@
     {
       "name": "logo-cloud-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Rotating logo carousel with fade-in blur animations, automatically cycling through brand partners with smooth transitions.",
       "categories": [
         "logo-cloud"
@@ -3845,7 +4849,6 @@
     {
       "name": "logo-cloud-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Animated logo rotation with scale and blur transitions, displaying partner brands in timed batches with popLayout animation.",
       "categories": [
         "logo-cloud"
@@ -3863,7 +4866,6 @@
     {
       "name": "logo-cloud-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Dynamic grid layout with randomized logo swapping, featuring smooth transitions as brands randomly rotate in and out.",
       "categories": [
         "logo-cloud"
@@ -3881,7 +4883,6 @@
     {
       "name": "logo-cloud-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Responsive grid with continuous random logo rotation, showcasing partner brands with fast-paced blur and scale animations.",
       "categories": [
         "logo-cloud"
@@ -3899,7 +4900,6 @@
     {
       "name": "logo-cloud-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Interactive bordered logo grid with hover case study badges, featuring clickable brand cards with decorative corner accents.",
       "categories": [
         "logo-cloud"
@@ -3917,7 +4917,6 @@
     {
       "name": "logo-cloud-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Two-column split layout with vertical infinite scrolling logo sliders and highlighted cards, paired with heading and CTA.",
       "categories": [
         "logo-cloud"
@@ -4019,7 +5018,6 @@
     {
       "name": "pricing-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Three-column pricing with toggle and decorative elements.",
       "categories": [
         "pricing"
@@ -4047,7 +5045,6 @@
     {
       "name": "pricing-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Clean grid pricing with best value highlights and secure indicators.",
       "categories": [
         "pricing"
@@ -4066,7 +5063,6 @@
     {
       "name": "pricing-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Credit-based pricing with auto-recharge options and billing toggle.",
       "categories": [
         "pricing"
@@ -4195,7 +5191,6 @@
     {
       "name": "testimonials-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Infinite horizontal scroll of testimonial cards with full-width dividers.",
       "categories": [
         "testimonials"
@@ -4215,7 +5210,6 @@
     {
       "name": "testimonials-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Dual-row infinite slider moving in opposite directions.",
       "categories": [
         "testimonials"
@@ -4367,7 +5361,6 @@
     {
       "name": "footer-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Grid layout with status indicator and detailed links.",
       "categories": [
         "footer"
@@ -4390,7 +5383,6 @@
     {
       "name": "footer-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Newsletter signup form with theme toggle.",
       "categories": [
         "footer"
@@ -4423,7 +5415,6 @@
     {
       "name": "footer-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Prominent newsletter section with theme toggle.",
       "categories": [
         "footer"
@@ -4454,7 +5445,6 @@
     {
       "name": "footer-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Minimalist footer with newsletter subscription.",
       "categories": [
         "footer"
@@ -4478,7 +5468,6 @@
     {
       "name": "footer-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Clean footer with newsletter form and social links.",
       "categories": [
         "footer"
@@ -4503,7 +5492,6 @@
     {
       "name": "footer-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "CTA section with newsletter and quick links.",
       "categories": [
         "footer"
@@ -4529,7 +5517,6 @@
     {
       "name": "footer-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered layout with navigation and social icons.",
       "categories": [
         "footer"
@@ -4552,7 +5539,6 @@
     {
       "name": "footer-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Large typography footer with status indicator.",
       "categories": [
         "footer"
@@ -4646,7 +5632,6 @@
     {
       "name": "header-3",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Feature-rich responsive header with scroll blur, animated mobile drawer, and nested navigation menus.",
       "categories": [
         "header"
@@ -4680,7 +5665,6 @@
     {
       "name": "header-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "A sticky responsive header with logo, navigation menu, and scroll-aware animations that adapts seamlessly between mobile and desktop views.",
       "categories": [
         "header"
@@ -4706,7 +5690,6 @@
     {
       "name": "header-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "A sticky animated header with dropdown navigation menus for courses and community, featuring smooth scroll-triggered morphing between expanded and compact pill-shaped states.",
       "categories": [
         "header"
@@ -4740,7 +5723,6 @@
     {
       "name": "header-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "A sticky header with multi-column dropdown menus for product and company navigation, featuring grid and list layouts with responsive design for mobile and desktop.",
       "categories": [
         "header"
@@ -4775,7 +5757,6 @@
     {
       "name": "header-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Floating squircle navigation with popover menu and social links.",
       "categories": [
         "header"
@@ -4804,7 +5785,6 @@
     {
       "name": "header-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Compact navigation with dropdown menus and separated action buttons.",
       "categories": [
         "header"
@@ -4838,7 +5818,6 @@
     {
       "name": "header-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Scroll-aware navigation with featured cards and affiliate section.",
       "categories": [
         "header"
@@ -4873,7 +5852,6 @@
     {
       "name": "header-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Fixed navigation with dropdown menus and mobile accordion.",
       "categories": [
         "header"
@@ -4908,7 +5886,6 @@
     {
       "name": "header-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered navigation with dropdown menus and action buttons.",
       "categories": [
         "header"
@@ -4942,7 +5919,6 @@
     {
       "name": "header-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Bordered navigation with GitHub stars counter and dropdown menus.",
       "categories": [
         "header"
@@ -4978,7 +5954,6 @@
     {
       "name": "header-13",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Scroll-triggered navigation with featured customer stories and open-source cards.",
       "categories": [
         "header"
@@ -5014,7 +5989,6 @@
     {
       "name": "header-14",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Sticky header with scroll-based resizing and multi-column dropdowns.",
       "categories": [
         "header"
@@ -5119,7 +6093,6 @@
     {
       "name": "hero-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered hero with outline text effect and dot grid pattern",
       "categories": [
         "hero"
@@ -5144,7 +6117,6 @@
     {
       "name": "hero-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Modern hero page with particle background and social login buttons.",
       "categories": [
         "hero"
@@ -5174,7 +6146,6 @@
     {
       "name": "hero-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Hero with animated gradient bars visualization",
       "categories": [
         "hero"
@@ -5199,7 +6170,6 @@
     {
       "name": "hero-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Left-aligned hero with 3D perspective dashboard mockup",
       "categories": [
         "hero"
@@ -5226,7 +6196,6 @@
     {
       "name": "hero-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered hero with animated multi-screen card display",
       "categories": [
         "hero"
@@ -5253,7 +6222,6 @@
     {
       "name": "hero-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered hero with announcement tag and dashboard preview frame",
       "categories": [
         "hero"
@@ -5387,7 +6355,6 @@
     {
       "name": "features-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Three interactive feature cards with animated visual elements showcasing integration, analytics, and usability.",
       "categories": [
         "features"
@@ -5402,7 +6369,6 @@
     {
       "name": "features-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Bento grid for AI agent features, including model selection, knowledge base, memory, and tools.",
       "categories": [
         "features"
@@ -5417,7 +6383,6 @@
     {
       "name": "features-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Comprehensive feature grid showcasing collaboration tools like comments, text editor, AI copilot, and real-time presence.",
       "categories": [
         "features"
@@ -5435,7 +6400,6 @@
     {
       "name": "features-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Interactive feature grid with hover effects, showcasing dashboard, analytics, shortcuts, and security.",
       "categories": [
         "features"
@@ -5536,7 +6500,6 @@
     {
       "name": "integrations-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Three-column layout with centered text and connector lines to integration cards.",
       "categories": [
         "integrations"
@@ -5551,7 +6514,6 @@
     {
       "name": "integrations-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Stacked circular integration cards with hover expand effect and vertical mask.",
       "categories": [
         "integrations"
@@ -5566,7 +6528,6 @@
     {
       "name": "integrations-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Bento-style grid with mixed aspect ratios and integration logos.",
       "categories": [
         "integrations"
@@ -5581,7 +6542,6 @@
     {
       "name": "integrations-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Floating animated integration boxes around centered heading text.",
       "categories": [
         "integrations"
@@ -5599,7 +6559,6 @@
     {
       "name": "integrations-10",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Animated integration boxes with center logo and connecting SVG pattern lines.",
       "categories": [
         "integrations"
@@ -5620,7 +6579,6 @@
     {
       "name": "integrations-11",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split layout with infinite vertical slider columns of integration logos.",
       "categories": [
         "integrations"
@@ -5639,7 +6597,6 @@
     {
       "name": "integrations-12",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Circular orbit layout with integration logos positioned around central circle.",
       "categories": [
         "integrations"
@@ -5759,7 +6716,6 @@
     {
       "name": "team-4",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Staggered photo columns with a name list, hover highlight, and social icons.",
       "categories": [
         "team"
@@ -5780,7 +6736,6 @@
     {
       "name": "team-5",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Department-grouped team list with avatars, first names, and hiring slots in a four-column grid.",
       "categories": [
         "team"
@@ -5799,7 +6754,6 @@
     {
       "name": "team-6",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Square portraits grouped under team headings, with a closing call-to-action for open roles.",
       "categories": [
         "team"
@@ -5822,7 +6776,6 @@
     {
       "name": "team-7",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split credits layout with a made-by label, name-to-role table, and social links at the end of each row.",
       "categories": [
         "team"
@@ -5844,7 +6797,6 @@
     {
       "name": "team-8",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Centered team intro with stats and rounded portraits that lift on hover to reveal social links.",
       "categories": [
         "team"
@@ -5866,7 +6818,6 @@
     {
       "name": "team-9",
       "type": "registry:block",
-      "resolution": "gated",
       "description": "Split team intro with three grayscale portraits, names, roles, and social icons beside each name.",
       "categories": [
         "team"

@@ -30,88 +30,6 @@
       ]
     },
     {
-      "name": "activity-log",
-      "type": "registry:block",
-      "title": "Activity Log",
-      "description": "An audit log grouped by day, with live search and filters by person and event type.",
-      "categories": [
-        "app"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "scrollbar-thumb": "#d4d4d8",
-          "scrollbar-thumb-hover": "#a1a1aa",
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "scrollbar-thumb": "#52525b",
-          "scrollbar-thumb-hover": "#71717a",
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/activity-log/activity-log.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/activity-log/activity-log.tsx"
-        },
-        {
-          "path": "registry/_app/app-kit.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_app/app-kit.tsx"
-        }
-      ]
-    },
-    {
-      "name": "ai-blob",
-      "type": "registry:component",
-      "title": "AI Blob",
-      "description": "A 3D dotted orb for AI states. Click to morph between five shapes.",
-      "categories": [
-        "ai"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ai-blob/ai-blob.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/ai-blob/ai-blob.tsx"
-        }
-      ]
-    },
-    {
-      "name": "ai-orb",
-      "type": "registry:component",
-      "title": "AI Orb",
-      "description": "A glass assistant orb filled with a living mesh gradient of shades that rests, listens, thinks and speaks, reacting to a live voice level.",
-      "categories": [
-        "ai"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ai-orb/ai-orb.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/ai-orb/ai-orb.tsx"
-        }
-      ]
-    },
-    {
       "name": "amount-pad",
       "type": "registry:component",
       "title": "Amount Pad",
@@ -156,28 +74,6 @@
       ]
     },
     {
-      "name": "animated-tabs",
-      "type": "registry:component",
-      "title": "Animated Tabs",
-      "description": "Tabs whose underline or pill springs between tabs, with a highlight that follows the pointer, panels that slide in from the direction you moved and a panel area that eases to each panel's height.",
-      "categories": [
-        "navigation"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/animated-tabs/animated-tabs.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/animated-tabs/animated-tabs.tsx"
-        }
-      ]
-    },
-    {
       "name": "announcement-pill",
       "type": "registry:component",
       "title": "Announcement Pill",
@@ -205,21 +101,25 @@
       ]
     },
     {
-      "name": "apple-keyboard",
+      "name": "archive-button",
       "type": "registry:component",
-      "title": "Apple Keyboard",
-      "description": "A Magic Keyboard drawn in CSS that mirrors your typing, with keys that sink into their wells and synthesised scissor-switch sounds.",
+      "title": "Archive Button",
+      "description": "An archive button whose envelope drops into its box as the lid shuts, then holds an undo window as a ring that drains around the icon.",
       "categories": [
-        "inputs"
+        "states"
+      ],
+      "dependencies": [
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/apple-keyboard/apple-keyboard.tsx",
+          "path": "registry/archive-button/archive-button.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/apple-keyboard/apple-keyboard.tsx"
+          "target": "@components/uibrik/archive-button/archive-button.tsx"
         }
       ]
     },
@@ -240,18 +140,6 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
           "path": "registry/area-chart/area-chart.tsx",
@@ -262,35 +150,6 @@
           "path": "registry/_charts/chart-kit.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_charts/chart-kit.tsx"
-        }
-      ]
-    },
-    {
-      "name": "ascii-field",
-      "type": "registry:component",
-      "title": "ASCII Field",
-      "description": "A slow field of light drawn as type, glyphs thickening where it brightens; the pointer brings a lens that reshuffles them.",
-      "categories": [
-        "backgrounds"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ascii-field/ascii-field.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/ascii-field/ascii-field.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
         }
       ]
     },
@@ -324,50 +183,6 @@
       ]
     },
     {
-      "name": "auth-forms",
-      "type": "registry:block",
-      "title": "Auth Forms",
-      "description": "Sign in, sign up, code verification and password reset in one card that eases between modes.",
-      "categories": [
-        "app"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "scrollbar-thumb": "#d4d4d8",
-          "scrollbar-thumb-hover": "#a1a1aa",
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "scrollbar-thumb": "#52525b",
-          "scrollbar-thumb-hover": "#71717a",
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/auth-forms/auth-forms.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/auth-forms/auth-forms.tsx"
-        },
-        {
-          "path": "registry/_app/app-kit.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_app/app-kit.tsx"
-        }
-      ]
-    },
-    {
       "name": "avatar-stack",
       "type": "registry:component",
       "title": "Avatar Stack",
@@ -387,6 +202,29 @@
           "path": "registry/avatar-stack/avatar-stack.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/avatar-stack/avatar-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar-upload",
+      "type": "registry:component",
+      "title": "Avatar Upload",
+      "description": "A profile photo picker where a picked, dropped or pasted image shows at once, blurred, and sharpens as a ring around the avatar fills with the upload's progress.",
+      "categories": [
+        "identity"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/avatar-upload/avatar-upload.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/avatar-upload/avatar-upload.tsx"
         }
       ]
     },
@@ -429,18 +267,6 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
           "path": "registry/bar-list/bar-list.tsx",
@@ -451,62 +277,6 @@
           "path": "registry/_charts/chart-kit.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_charts/chart-kit.tsx"
-        }
-      ]
-    },
-    {
-      "name": "beam-network",
-      "type": "registry:component",
-      "title": "Beam Network",
-      "description": "Nodes joined by curved lines with a beam of light that runs from start to end, for any shape of connection.",
-      "categories": [
-        "effects"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/beam-network/beam-network.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/beam-network/beam-network.tsx"
-        }
-      ]
-    },
-    {
-      "name": "blob-selector",
-      "type": "registry:component",
-      "title": "Blob Selector",
-      "description": "A segmented control whose pill pours like liquid between options, stretching and thinning as it travels, with press-and-drag scrubbing.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/blob-selector/blob-selector.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/blob-selector/blob-selector.tsx"
         }
       ]
     },
@@ -526,34 +296,6 @@
           "path": "registry/blur-reveal/blur-reveal.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/blur-reveal/blur-reveal.tsx"
-        }
-      ]
-    },
-    {
-      "name": "boarding-pass",
-      "type": "registry:component",
-      "title": "Boarding Pass",
-      "description": "A ticket whose stub you pull off: the perforation gives one paper bridge at a time, in WebGL, leaving a fibrous edge and a checked-in mark.",
-      "categories": [
-        "effects"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/boarding-pass/boarding-pass.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/boarding-pass/boarding-pass.tsx"
-        },
-        {
-          "path": "registry/boarding-pass/tear-gl.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/boarding-pass/tear-gl.ts"
         }
       ]
     },
@@ -581,39 +323,6 @@
       ]
     },
     {
-      "name": "cart-flight",
-      "type": "registry:block",
-      "title": "Cart Flight",
-      "description": "A product grid where added items fly on a curve into the cart, the cart grows into a drawer, and removed items fly back to their card.",
-      "categories": [
-        "app"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "scrollbar-thumb": "#d4d4d8",
-          "scrollbar-thumb-hover": "#a1a1aa"
-        },
-        "dark": {
-          "scrollbar-thumb": "#52525b",
-          "scrollbar-thumb-hover": "#71717a"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/cart-flight/cart-flight.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/cart-flight/cart-flight.tsx"
-        }
-      ]
-    },
-    {
       "name": "caustics",
       "type": "registry:component",
       "title": "Caustics",
@@ -634,6 +343,51 @@
           "path": "registry/_shader-background/ShaderSurface.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chain-copy",
+      "type": "registry:component",
+      "title": "Chain Copy",
+      "description": "A copy-link button whose chain icon snaps apart when pressed, flings two chips from the break, then swings back together and relinks as the label rolls to Copied.",
+      "categories": [
+        "buttons"
+      ],
+      "dependencies": [
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/chain-copy/chain-copy.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/chain-copy/chain-copy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "A checkbox and checkbox group whose check draws itself on, morphs into a dash for a partly ticked select-all, and supports shift-click to tick a whole range at once.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/checkbox/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/checkbox/checkbox.tsx"
         }
       ]
     },
@@ -683,15 +437,14 @@
       ]
     },
     {
-      "name": "collapsible-sidebar",
+      "name": "cohort-retention",
       "type": "registry:block",
-      "title": "Collapsible Sidebar",
-      "description": "An app sidebar that folds to an icon rail with the icons staying put, tooltips in the rail and a sliding highlight; ⌘B toggles it.",
+      "title": "Cohort Retention",
+      "description": "Weekly retention as the classic triangle: a row per signup cohort, a column per week, each cell shaded by the share still active. Cells fill in a diagonal wave as the weeks unlock. Above, the chosen cohort's curve draws against the dashed average and morphs to each new cohort. Hovering a cell crosses its row and week and reads the users kept and the gap to average; cells switch between shares and user counts.",
       "categories": [
-        "sidebars"
+        "charts"
       ],
       "dependencies": [
-        "@tabler/icons-react@^3.46.0",
         "motion@^13.1.1"
       ],
       "registryDependencies": [
@@ -699,9 +452,9 @@
       ],
       "files": [
         {
-          "path": "registry/collapsible-sidebar/collapsible-sidebar.tsx",
+          "path": "registry/cohort-retention/cohort-retention.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/collapsible-sidebar/collapsible-sidebar.tsx"
+          "target": "@components/uibrik/cohort-retention/cohort-retention.tsx"
         }
       ]
     },
@@ -752,33 +505,6 @@
       ]
     },
     {
-      "name": "company-card",
-      "type": "registry:component",
-      "title": "Company Card",
-      "description": "A business card rendered as a real 3D slab in WebGL: foil and holographic logos, diffraction, glitter, lenticular and pearl finishes, and a pattern seeded by the company name, all lit by the pointer as the card tilts.",
-      "categories": [
-        "effects"
-      ],
-      "dependencies": [
-        "three@^0.186.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/company-card/company-card.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/company-card/company-card.tsx"
-        },
-        {
-          "path": "registry/company-card/shader.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/company-card/shader.ts"
-        }
-      ]
-    },
-    {
       "name": "compare-slider",
       "type": "registry:component",
       "title": "Compare Slider",
@@ -797,6 +523,28 @@
           "path": "registry/compare-slider/compare-slider.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/compare-slider/compare-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "consequence-button",
+      "type": "registry:component",
+      "title": "Consequence Button",
+      "description": "A button that widens on hover or focus to show what a click will do, like Deploy · main → Production, so you read the outcome before you commit. On touch the first tap shows it.",
+      "categories": [
+        "buttons"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/consequence-button/consequence-button.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/consequence-button/consequence-button.tsx"
         }
       ]
     },
@@ -833,6 +581,29 @@
       ]
     },
     {
+      "name": "cookie-consent",
+      "type": "registry:component",
+      "title": "Cookie Consent",
+      "description": "A cookie consent banner that slides up after load, grows in place into per-category switches, remembers the visitor's choice in localStorage and reopens straight to their saved settings.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/cookie-consent/cookie-consent.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/cookie-consent/cookie-consent.tsx"
+        }
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:component",
       "title": "Copy Button",
@@ -852,47 +623,6 @@
           "path": "registry/copy-button/copy-button.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/copy-button/copy-button.tsx"
-        }
-      ]
-    },
-    {
-      "name": "crumble-to-sand",
-      "type": "registry:component",
-      "title": "Crumble to Sand",
-      "description": "The phrase crumbles into grains that rebuild the next one.",
-      "categories": [
-        "transitions"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/crumble-to-sand/crumble-to-sand.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/crumble-to-sand/crumble-to-sand.tsx"
-        }
-      ]
-    },
-    {
-      "name": "deploy-pipeline",
-      "type": "registry:block",
-      "title": "Deploy Pipeline",
-      "description": "A deploy card that runs itself: steps spin and check off down a filling rail, then the card turns Ready with the live URL.",
-      "categories": [
-        "cards"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/deploy-pipeline/deploy-pipeline.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/deploy-pipeline/deploy-pipeline.tsx"
         }
       ]
     },
@@ -948,6 +678,28 @@
       ]
     },
     {
+      "name": "disabled-reason",
+      "type": "registry:component",
+      "title": "Disabled Reason",
+      "description": "A disabled button that answers a press: it shakes, says why it's blocked, and moves focus to the field that needs fixing.",
+      "categories": [
+        "states"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/disabled-reason/disabled-reason.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/disabled-reason/disabled-reason.tsx"
+        }
+      ]
+    },
+    {
       "name": "dither-gradient",
       "type": "registry:component",
       "title": "Dither Gradient",
@@ -968,28 +720,6 @@
           "path": "registry/_shader-background/ShaderSurface.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        }
-      ]
-    },
-    {
-      "name": "domino-letters",
-      "type": "registry:component",
-      "title": "Domino Letters",
-      "description": "Letters topple one into the next like dominoes.",
-      "categories": [
-        "entrances"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/domino-letters/domino-letters.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/domino-letters/domino-letters.tsx"
         }
       ]
     },
@@ -1018,21 +748,26 @@
       ]
     },
     {
-      "name": "dotted-globe",
-      "type": "registry:block",
-      "title": "Dotted Globe",
-      "description": "A turning globe of dotted land in five modes: arcs flying between cities, people coming online, pulses of activity, routes with travelling packets, and labelled locations. Drag to spin it.",
+      "name": "download-button",
+      "type": "registry:component",
+      "title": "Download Button",
+      "description": "A download button whose arrow drops into its tray, fills with progress as the percentage counts up, then draws a check and offers Open.",
       "categories": [
-        "cards"
+        "states"
+      ],
+      "dependencies": [
+        "@number-flow/react@^0.6.2",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/dotted-globe/dotted-globe.tsx",
+          "path": "registry/download-button/download-button.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/dotted-globe/dotted-globe.tsx"
+          "target": "@components/uibrik/download-button/download-button.tsx"
         }
       ]
     },
@@ -1087,6 +822,30 @@
           "path": "registry/_overlay/overlay.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_overlay/overlay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "effort-dial",
+      "type": "registry:component",
+      "title": "Effort Dial",
+      "description": "A gauge for customer effort scores: a gradient arc fills from green toward red as the knob follows your finger, ticks light as it passes, it settles into the nearest answer, and a hard answer asks what got in the way.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/effort-dial/effort-dial.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/effort-dial/effort-dial.tsx"
         }
       ]
     },
@@ -1155,6 +914,29 @@
           "path": "registry/_app/app-kit.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_app/app-kit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "energy-flow",
+      "type": "registry:block",
+      "title": "Energy Flow",
+      "description": "A home energy card with solar, battery, grid and house as four nodes and dots that flow along the links at a speed set by the power in kW. Hovering or tapping a node dims every link it isn't part of and shows where its power comes from or goes; below, today's solar and home use curves scrub by the hour and the day's totals count up live.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/energy-flow/energy-flow.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/energy-flow/energy-flow.tsx"
         }
       ]
     },
@@ -1245,25 +1027,6 @@
       ]
     },
     {
-      "name": "ferrofluid-menu",
-      "type": "registry:component",
-      "title": "Ferrofluid Menu",
-      "description": "A glossy drop of ferrofluid that grows spikes toward the pointer, then pours out droplets that spread into a menu.",
-      "categories": [
-        "overlays"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ferrofluid-menu/ferrofluid-menu.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/ferrofluid-menu/ferrofluid-menu.tsx"
-        }
-      ]
-    },
-    {
       "name": "file-card",
       "type": "registry:block",
       "title": "File Card",
@@ -1318,33 +1081,6 @@
           "path": "registry/filter-grid/filter-grid.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/filter-grid/filter-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "flaming-todos",
-      "type": "registry:component",
-      "title": "Flaming Todos",
-      "description": "A todo list where finished items burn away in WebGL flames.",
-      "categories": [
-        "effects"
-      ],
-      "dependencies": [
-        "three@^0.186.1"
-      ],
-      "registryDependencies": [
-        "https://uibrik.com/r/squircle.json"
-      ],
-      "files": [
-        {
-          "path": "registry/flaming-todos/flaming-todos.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/flaming-todos/flaming-todos.tsx"
-        },
-        {
-          "path": "registry/flaming-todos/burn.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/flaming-todos/burn.ts"
         }
       ]
     },
@@ -1459,6 +1195,30 @@
       ]
     },
     {
+      "name": "follow-button",
+      "type": "registry:component",
+      "title": "Follow Button",
+      "description": "A follow button whose plus folds into a check as it turns to Following, and warns with Unfollow on hover before you undo it.",
+      "categories": [
+        "states"
+      ],
+      "dependencies": [
+        "@number-flow/react@^0.6.2",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/follow-button/follow-button.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/follow-button/follow-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "gauge-dial",
       "type": "registry:component",
       "title": "Gauge Dial",
@@ -1490,6 +1250,28 @@
           "path": "registry/gauge-dial/gauge-dial.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/gauge-dial/gauge-dial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gliding-tooltip",
+      "type": "registry:component",
+      "title": "Gliding Tooltip",
+      "description": "One tooltip shared by a row of icon buttons. It glides from button to button as the pointer moves, easing its width to each label, with a soft highlight gliding behind.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/gliding-tooltip/gliding-tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/gliding-tooltip/gliding-tooltip.tsx"
         }
       ]
     },
@@ -1538,35 +1320,6 @@
           "path": "registry/_shader-background/ShaderSurface.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        }
-      ]
-    },
-    {
-      "name": "halftone-horizon",
-      "type": "registry:component",
-      "title": "Halftone Horizon",
-      "description": "An arched horizon printed in halftone in the dark, where the dots grow with the light until they fuse into a smooth glow.",
-      "categories": [
-        "backgrounds"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/halftone-horizon/halftone-horizon.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/halftone-horizon/halftone-horizon.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
         }
       ]
     },
@@ -1711,35 +1464,6 @@
       ]
     },
     {
-      "name": "ink-plume",
-      "type": "registry:component",
-      "title": "Ink Plume",
-      "description": "A soft plume of black ink rising through white, split at its edges into ultramarine and vermilion, spreading to a haze as it climbs.",
-      "categories": [
-        "backgrounds"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/ink-plume/ink-plume.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/ink-plume/ink-plume.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
-        }
-      ]
-    },
-    {
       "name": "inline-confirm",
       "type": "registry:component",
       "title": "Inline Confirm",
@@ -1760,6 +1484,34 @@
           "path": "registry/inline-confirm/inline-confirm.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/inline-confirm/inline-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-connect",
+      "type": "registry:block",
+      "title": "Inline Connect",
+      "description": "A list of apps to link where Connect opens the row in place into a short consent panel, and once authorized the row folds away and its logo flies up into a strip of connected apps.",
+      "categories": [
+        "onboarding"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/inline-connect/inline-connect.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/inline-connect/inline-connect.tsx"
+        },
+        {
+          "path": "registry/_onboarding/onboarding-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/_onboarding/onboarding-kit.tsx"
         }
       ]
     },
@@ -1787,37 +1539,30 @@
       ]
     },
     {
-      "name": "integration-orbit",
+      "name": "interest-picker",
       "type": "registry:block",
-      "title": "Integration Orbit",
-      "description": "Your logo at the centre of two slow rings of app icons; pointing at one stops the rings, draws a line to the middle and names the app.",
+      "title": "Interest Picker",
+      "description": "Topic chips in a wrapping row that fly up into a tray of picks while the rest close the gap, with a rolling count and a continue button that wakes once enough are picked.",
       "categories": [
-        "features"
+        "onboarding"
       ],
       "dependencies": [
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/integration-orbit/integration-orbit.tsx",
+          "path": "registry/interest-picker/interest-picker.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/integration-orbit/integration-orbit.tsx"
+          "target": "@components/uibrik/interest-picker/interest-picker.tsx"
+        },
+        {
+          "path": "registry/_onboarding/onboarding-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/_onboarding/onboarding-kit.tsx"
         }
       ]
     },
@@ -1861,18 +1606,6 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
           "path": "registry/kpi-tile/kpi-tile.tsx",
@@ -2044,12 +1777,12 @@
       ]
     },
     {
-      "name": "live-cursors",
-      "type": "registry:block",
-      "title": "Live Cursors",
-      "description": "A shared document where three teammates' cursors select, type and drag a card at their own pace, to show real-time collaboration.",
+      "name": "live-kbd",
+      "type": "registry:component",
+      "title": "Live Kbd",
+      "description": "Shortcut keycaps that sink as you press the real keys, then fire the action, so people learn the shortcut by using it.",
       "categories": [
-        "cards"
+        "states"
       ],
       "dependencies": [
         "motion@^13.1.1"
@@ -2059,9 +1792,9 @@
       ],
       "files": [
         {
-          "path": "registry/live-cursors/live-cursors.tsx",
+          "path": "registry/live-kbd/live-kbd.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/live-cursors/live-cursors.tsx"
+          "target": "@components/uibrik/live-kbd/live-kbd.tsx"
         }
       ]
     },
@@ -2111,58 +1844,6 @@
       ]
     },
     {
-      "name": "mesh-gradient",
-      "type": "registry:component",
-      "title": "Mesh Gradient",
-      "description": "Six drifting points of colour melting into each other along soft, curling seams.",
-      "categories": [
-        "backgrounds"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/mesh-gradient/mesh-gradient.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/mesh-gradient/mesh-gradient.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
-        }
-      ]
-    },
-    {
-      "name": "mitosis-menu",
-      "type": "registry:component",
-      "title": "Mitosis Menu",
-      "description": "A round button that divides like a cell: each option buds off on a stretching neck of liquid that snaps, then fuses back in when the menu closes.",
-      "categories": [
-        "overlays"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/mitosis-menu/mitosis-menu.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/mitosis-menu/mitosis-menu.tsx"
-        }
-      ]
-    },
-    {
       "name": "morphing-popover",
       "type": "registry:component",
       "title": "Morphing Popover",
@@ -2185,39 +1866,38 @@
       ]
     },
     {
-      "name": "nested-sidebar",
-      "type": "registry:block",
-      "title": "Nested Sidebar",
-      "description": "A sidebar for deep navigation: items open in place beside a guide line, search (press /) filters the tree, and it folds to a rail of top-level icons.",
+      "name": "mute-toggle",
+      "type": "registry:component",
+      "title": "Mute Toggle",
+      "description": "A sound toggle whose waves fold away one at a time before a slash cuts through the speaker, and come back in reverse.",
       "categories": [
-        "sidebars"
+        "states"
       ],
       "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/nested-sidebar/nested-sidebar.tsx",
+          "path": "registry/mute-toggle/mute-toggle.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/nested-sidebar/nested-sidebar.tsx"
+          "target": "@components/uibrik/mute-toggle/mute-toggle.tsx"
         }
       ]
     },
     {
-      "name": "notification-center",
+      "name": "notification-bell",
       "type": "registry:component",
-      "title": "Notification Center",
-      "description": "A bell with an unread count that opens every notification in one panel: grouped by day, marked read as you open them, cleared one at a time or all at once.",
+      "title": "Notification Bell",
+      "description": "A notification bell that swings when something new arrives, rolls its badge count up, and drops the badge into the bell once read.",
       "categories": [
-        "overlays"
+        "states"
       ],
       "dependencies": [
         "@number-flow/react@^0.6.2",
-        "@tabler/icons-react@^3.46.0",
         "motion@^13.1.1"
       ],
       "registryDependencies": [
@@ -2225,14 +1905,9 @@
       ],
       "files": [
         {
-          "path": "registry/notification-center/notification-center.tsx",
+          "path": "registry/notification-bell/notification-bell.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/notification-center/notification-center.tsx"
-        },
-        {
-          "path": "registry/_overlay/overlay.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_overlay/overlay.tsx"
+          "target": "@components/uibrik/notification-bell/notification-bell.tsx"
         }
       ]
     },
@@ -2259,31 +1934,26 @@
       ]
     },
     {
-      "name": "oil-slick",
+      "name": "nps-strip",
       "type": "registry:component",
-      "title": "Oil Slick",
-      "description": "Light on a film of oil over dark water, folding slowly through blue, gold and coral, shot on grainy film.",
+      "title": "NPS Strip",
+      "description": "A 0 to 10 recommend score on one track: the pick slides between scores in its group's colour, a band below lights the group, and the follow-up question changes for detractors, passives and promoters.",
       "categories": [
-        "backgrounds"
+        "feedback"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/oil-slick/oil-slick.tsx",
+          "path": "registry/nps-strip/nps-strip.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/oil-slick/oil-slick.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
+          "target": "@components/uibrik/nps-strip/nps-strip.tsx"
         }
       ]
     },
@@ -2307,6 +1977,30 @@
           "path": "registry/on-this-page/on-this-page.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/on-this-page/on-this-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "open-source",
+      "type": "registry:block",
+      "title": "Open Source",
+      "description": "A repository card whose stars, forks and contributor count roll up digit by digit on view, with a sparkline that draws in, a language bar, contributor faces that slide in and fan open, and a live feed of commits, merges and releases.",
+      "categories": [
+        "community"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/open-source/open-source.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/open-source/open-source.tsx"
         }
       ]
     },
@@ -2355,25 +2049,6 @@
       ]
     },
     {
-      "name": "otp-input",
-      "type": "registry:component",
-      "title": "OTP Input",
-      "description": "One-time code field whose boxes merge and scramble into a pass or fail result.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
-      ],
-      "files": [
-        {
-          "path": "registry/otp-input/otp-input.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/otp-input/otp-input.tsx"
-        }
-      ]
-    },
-    {
       "name": "outline-fill",
       "type": "registry:component",
       "title": "Outline then Fill",
@@ -2392,6 +2067,29 @@
           "path": "registry/outline-fill/outline-fill.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/outline-fill/outline-fill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "package-tracker",
+      "type": "registry:block",
+      "title": "Package Tracker",
+      "description": "A parcel on its way, in one wide card. On the left, an isometric city with buildings, parks, traffic and drifting cloud shadows; the route is traced along the streets, numbered pins drop in as each stop is reached and a van drives from one to the next. At the door the van hands the parcel over, the house lights up and the card turns green, and on autoplay the run starts over. On the right, the delivery window narrows as stops go by and counts the drops before yours on the last street, with the driver (call and message), the parcel's details and tracking steps that tick off as the van arrives. Stacks on narrow screens.",
+      "categories": [
+        "cards"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/package-tracker/package-tracker.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/package-tracker/package-tracker.tsx"
         }
       ]
     },
@@ -2420,72 +2118,25 @@
       ]
     },
     {
-      "name": "paper-shredder",
+      "name": "pagination",
       "type": "registry:component",
-      "title": "Paper Shredder",
-      "description": "Drag a document into the slot and the motor pulls it through, out into strips that sway, drop and crumple onto the pile.",
+      "title": "Pagination",
+      "description": "Pagination that never changes width: the current-page pill slides between slots, page numbers roll like an odometer when the window shifts, and an ellipsis opens into a jump-to-page field.",
       "categories": [
-        "effects"
+        "navigation"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1",
-        "three@^0.186.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/paper-shredder/paper-shredder.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/paper-shredder/paper-shredder.tsx"
-        },
-        {
-          "path": "registry/paper-shredder/strips.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/paper-shredder/strips.ts"
-        }
-      ]
-    },
-    {
-      "name": "particle-logo",
-      "type": "registry:component",
-      "title": "Particle Logo",
-      "description": "A logo made of dots that gather in from across the frame, part around the pointer like sand and spring back, and scatter outward on a press.",
-      "categories": [
-        "logos"
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/particle-logo/particle-logo.tsx",
+          "path": "registry/pagination/pagination.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/particle-logo/particle-logo.tsx"
-        },
-        {
-          "path": "registry/_logo/logo-kit.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_logo/logo-kit.ts"
-        },
-        {
-          "path": "registry/_logo/logos.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_logo/logos.ts"
+          "target": "@components/uibrik/pagination/pagination.tsx"
         }
       ]
     },
@@ -2514,47 +2165,24 @@
       ]
     },
     {
-      "name": "pixel-bot",
+      "name": "password-peek",
       "type": "registry:component",
-      "title": "Pixel Bot",
-      "description": "A tiny pixel face that cycles through animated expressions.",
+      "title": "Password Peek",
+      "description": "A password field whose eye blinks as you toggle it, and whose characters rise into view left to right instead of snapping from dots.",
       "categories": [
-        "ai"
+        "states"
       ],
-      "files": [
-        {
-          "path": "registry/pixel-bot/pixel-grid.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/pixel-bot/pixel-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "pixel-burst",
-      "type": "registry:component",
-      "title": "Pixel Burst",
-      "description": "Square pixels burst from the centre or the edges in a checkerboard that pales into loose, flickering pixels, with a ring pulsing out now and then.",
-      "categories": [
-        "backgrounds"
+      "dependencies": [
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/pixel-burst/pixel-burst.tsx",
+          "path": "registry/password-peek/password-peek.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/pixel-burst/pixel-burst.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
+          "target": "@components/uibrik/password-peek/password-peek.tsx"
         }
       ]
     },
@@ -2577,6 +2205,29 @@
           "path": "registry/plucked-curve/plucked-curve.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/plucked-curve/plucked-curve.tsx"
+        }
+      ]
+    },
+    {
+      "name": "podcast-chapters",
+      "type": "registry:component",
+      "title": "Podcast Chapters",
+      "description": "An episode player whose waveform is split into chapters: the played part fills behind the playhead, the line being spoken writes itself in behind a two-colour gradient trail that settles into the text colour, hovering the waveform previews the time and chapter under the pointer, and the playhead drags with a grip that reads out where it will land. The transcript opens into a full list that follows along and seeks on click, bookmarks drop pins on the waveform, and the chapter list lights its stretch of the waveform on hover and fills as it plays; pass a src to drive it from real audio.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/podcast-chapters/podcast-chapters.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/podcast-chapters/podcast-chapters.tsx"
         }
       ]
     },
@@ -2608,43 +2259,48 @@
       ]
     },
     {
-      "name": "pricing-receipt",
-      "type": "registry:block",
-      "title": "Pricing Receipt",
-      "description": "Pick a plan and a receipt prints with the line items and total due today, then gets stamped.",
+      "name": "print-button",
+      "type": "registry:component",
+      "title": "Print Button",
+      "description": "A print button that feeds a sheet out of the printer for every page while the count ticks up, then drops the last sheet and cuts a check into the printer.",
       "categories": [
-        "pricing"
+        "states"
       ],
       "dependencies": [
         "@number-flow/react@^0.6.2",
-        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/print-button/print-button.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/print-button/print-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "priority-navbar",
+      "type": "registry:block",
+      "title": "Priority Navbar",
+      "description": "A navbar that keeps as many links in the bar as fit and folds the rest, one by one, into a More menu that counts them. The current page stays visible, and when nothing fits the same button becomes the menu.",
+      "categories": [
+        "navbars"
+      ],
+      "dependencies": [
         "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/pricing-receipt/pricing-receipt.tsx",
+          "path": "registry/priority-navbar/priority-navbar.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/pricing-receipt/pricing-receipt.tsx"
-        },
-        {
-          "path": "registry/_pricing/parts.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_pricing/parts.tsx"
+          "target": "@components/uibrik/priority-navbar/priority-navbar.tsx"
         }
       ]
     },
@@ -2652,7 +2308,7 @@
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",
-      "description": "Progress as a bar, a ring, a segmented breakdown and a list of steps. Values ease on a spring so fast updates never stutter, numbers roll, and finishing draws a check.",
+      "description": "A quiet card of work in flight: each row is the app's mark, what's happening and a thin bar, and opens like a dropdown into facts, steps or one bar per destination. Values ease on a spring, percentages count with the fill, and finishing draws a check.",
       "categories": [
         "loaders"
       ],
@@ -2695,12 +2351,12 @@
       ]
     },
     {
-      "name": "project-dashboard",
-      "type": "registry:block",
-      "title": "Project Dashboard",
-      "description": "A team overview with cycle progress, issues by status, workload per person, recently updated issues and an activity feed.",
+      "name": "progress-submit",
+      "type": "registry:component",
+      "title": "Progress Submit",
+      "description": "A submit button that fills as its form gets filled in and turns on when the fill reaches the end, then shows a spinner and a check while it submits. The label inverts exactly where the fill's edge passes through it.",
       "categories": [
-        "dashboards"
+        "buttons"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.46.0",
@@ -2709,32 +2365,11 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "scrollbar-thumb": "#d4d4d8",
-          "scrollbar-thumb-hover": "#a1a1aa",
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "scrollbar-thumb": "#52525b",
-          "scrollbar-thumb-hover": "#71717a",
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/project-dashboard/project-dashboard.tsx",
+          "path": "registry/progress-submit/progress-submit.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/project-dashboard/project-dashboard.tsx"
-        },
-        {
-          "path": "registry/_app/app-kit.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_app/app-kit.tsx"
+          "target": "@components/uibrik/progress-submit/progress-submit.tsx"
         }
       ]
     },
@@ -2796,6 +2431,50 @@
       ]
     },
     {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "A radio group where one dot travels to the option you choose instead of blinking, as plain rows or bordered cards with an outline that follows, with full arrow-key control.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/radio-group/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/radio-group/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "read-receipts",
+      "type": "registry:component",
+      "title": "Read Receipts",
+      "description": "A message bubble whose clock turns into one tick, then two, then fills with colour once the message is read.",
+      "categories": [
+        "states"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/read-receipts/read-receipts.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/read-receipts/read-receipts.tsx"
+        }
+      ]
+    },
+    {
       "name": "redact-reveal",
       "type": "registry:component",
       "title": "Redact and Reveal",
@@ -2818,6 +2497,51 @@
       ]
     },
     {
+      "name": "reject-drop-input",
+      "type": "registry:component",
+      "title": "Reject Drop Input",
+      "description": "A text input that lets go of characters it can't accept: a rejected letter appears where it was typed, blushes red, tips over its corner and drops out of the field under real gravity, fading as it falls, while a short hint says what the field takes.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/reject-drop-input/reject-drop-input.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/reject-drop-input/reject-drop-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-waterfall",
+      "type": "registry:component",
+      "title": "Request Waterfall",
+      "description": "A network waterfall without the noise: a type icon per request, bars that draw in the order requests started, and hovering one pulls it apart into DNS, connect, TLS, waiting and download, draws guides at its start and end and dims the rest. Opening a row lays out each phase on the same time axis, and hovering a marker dims every request that finished after it.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/request-waterfall/request-waterfall.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/request-waterfall/request-waterfall.tsx"
+        }
+      ]
+    },
+    {
       "name": "ripple-to-still",
       "type": "registry:component",
       "title": "Ripple to Still",
@@ -2833,6 +2557,35 @@
           "path": "registry/ripple-to-still/ripple-to-still.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/ripple-to-still/ripple-to-still.tsx"
+        }
+      ]
+    },
+    {
+      "name": "riso-flow",
+      "type": "registry:component",
+      "title": "Riso Flow",
+      "description": "A flowing gradient printed in grainy spot inks that drift slightly out of register.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/riso-flow/riso-flow.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/riso-flow/riso-flow.tsx"
+        },
+        {
+          "path": "registry/_shader-background/ShaderSurface.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
+        },
+        {
+          "path": "registry/_shader-background/shades.ts",
+          "type": "registry:lib",
+          "target": "@components/uibrik/_shader-background/shades.ts"
         }
       ]
     },
@@ -2972,65 +2725,6 @@
       ]
     },
     {
-      "name": "scrub-number",
-      "type": "registry:component",
-      "title": "Scrub Number",
-      "description": "A number field you drag sideways to change: a tick ruler opens out from the pointer with a magnified patch under the marker, notches every fifth tick, soft limits, faster steps on a quick drag, a finer step on Shift, typing on click and reset on double-click.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [
-        "@number-flow/react@^0.6.2",
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/scrub-number/scrub-number.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/scrub-number/scrub-number.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scrub-timeline",
-      "type": "registry:component",
-      "title": "Scrub Timeline",
-      "description": "A week-by-week ruler that swells under the pointer like a dock. Milestones pull the playhead in as you drag, ticks click past like detents, and a date pill grows into the milestone's card.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/scrub-timeline/scrub-timeline.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/scrub-timeline/scrub-timeline.tsx"
-        }
-      ]
-    },
-    {
       "name": "section-pill",
       "type": "registry:component",
       "title": "Section Pill",
@@ -3096,6 +2790,29 @@
           "path": "registry/send/send.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/send/send.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setup-checklist",
+      "type": "registry:block",
+      "title": "Setup Checklist",
+      "description": "An onboarding checklist beside a segmented ring: finishing a task draws its check, folds the row away and flies a dot into the ring, and the last one closes the ring into a done state.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/setup-checklist/setup-checklist.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/setup-checklist/setup-checklist.tsx"
         }
       ]
     },
@@ -3172,25 +2889,6 @@
       ]
     },
     {
-      "name": "siri-orb",
-      "type": "registry:component",
-      "title": "Siri Orb",
-      "description": "A glass assistant orb, black above and clear below, holding a twisting helix of light that splits into colour at the rim and winds wider while listening.",
-      "categories": [
-        "ai"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/siri-orb/siri-orb.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/siri-orb/siri-orb.tsx"
-        }
-      ]
-    },
-    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
@@ -3206,6 +2904,28 @@
           "path": "registry/skeleton/skeleton.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/skeleton/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sleep-stages",
+      "type": "registry:block",
+      "title": "Sleep Stages",
+      "description": "A week of sleep with a hypnogram per night: a block for every stretch of awake, REM, light and deep sleep, joined by a thin step, with the score and time asleep above. A strip of nights with score bars switches the chart, and the time asleep counts to each night. Each stage's share sits against its typical range; hovering a stage lifts its blocks, and scrubbing lifts the stretch under the cursor and reads its time and length.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/sleep-stages/sleep-stages.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/sleep-stages/sleep-stages.tsx"
         }
       ]
     },
@@ -3232,30 +2952,52 @@
       ]
     },
     {
-      "name": "smart-address",
+      "name": "smart-paste",
       "type": "registry:component",
-      "title": "Smart Address",
-      "description": "One address field that splits a pasted address into street, city, region, postcode and country, flying each word from where it was pasted into its own field.",
+      "title": "Smart Paste",
+      "description": "A link field where a pasted or typed URL folds into a chip with its favicon, title and domain, right where the text was, and Backspace unfolds it back into text to edit.",
       "categories": [
         "inputs"
       ],
       "dependencies": [
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/smart-address/smart-address.tsx",
+          "path": "registry/smart-paste/smart-paste.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/smart-address/smart-address.tsx"
+          "target": "@components/uibrik/smart-paste/smart-paste.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-avatar",
+      "type": "registry:component",
+      "title": "Social Avatar",
+      "description": "An avatar that fans the person's social accounts out of itself along an arc, with real brand logos that copy the handle or open the profile on press.",
+      "categories": [
+        "identity"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/social-avatar/social-avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/social-avatar/social-avatar.tsx"
         },
         {
-          "path": "registry/smart-address/parse.ts",
+          "path": "registry/_brands/brands.ts",
           "type": "registry:lib",
-          "target": "@components/uibrik/smart-address/parse.ts"
+          "target": "@components/uibrik/_brands/brands.ts"
         }
       ]
     },
@@ -3282,31 +3024,24 @@
       ]
     },
     {
-      "name": "soft-clouds",
+      "name": "spill-textarea",
       "type": "registry:component",
-      "title": "Soft Clouds",
-      "description": "A soft summer sky shot on grainy film, with billowing clouds drifting slowly on the wind.",
+      "title": "Spill Textarea",
+      "description": "A textarea with a character limit. A ring fills as you write and turns amber near the end; past the limit each new letter blushes red, tips over and falls out of the field, leaving an empty gap where it was, or stays red while a copy of it falls.",
       "categories": [
-        "backgrounds"
+        "inputs"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/soft-clouds/soft-clouds.tsx",
+          "path": "registry/spill-textarea/spill-textarea.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/soft-clouds/soft-clouds.tsx"
-        },
-        {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
+          "target": "@components/uibrik/spill-textarea/spill-textarea.tsx"
         }
       ]
     },
@@ -3371,18 +3106,6 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
           "path": "registry/split-bar/split-bar.tsx",
@@ -3443,15 +3166,37 @@
       ]
     },
     {
-      "name": "status-dashboard",
-      "type": "registry:block",
-      "title": "Status Dashboard",
-      "description": "An infrastructure status screen with overall health, 90-day uptime per service, live latency, region health and an incident timeline.",
+      "name": "stack-trace",
+      "type": "registry:component",
+      "title": "Stack Trace",
+      "description": "An error card that stays small until you need it: the error, how often it fired and a bar per hour, with the frame that threw on top. A click opens its source with the failing line marked, and the rest of the stack unfolds frame by frame with library frames folded away.",
       "categories": [
-        "dashboards"
+        "data"
       ],
       "dependencies": [
-        "@number-flow/react@^0.6.2",
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/stack-trace/stack-trace.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/stack-trace/stack-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:component",
+      "title": "Status Badge",
+      "description": "One status pill that moves between states: the tint eases to the new colour, the icon turns in, the label rolls and the pill glides to its new width.",
+      "categories": [
+        "identity"
+      ],
+      "dependencies": [
         "@tabler/icons-react@^3.46.0",
         "motion@^13.1.1",
         "react-use-measure@^2.1.7"
@@ -3459,37 +3204,11 @@
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "scrollbar-thumb": "#d4d4d8",
-          "scrollbar-thumb-hover": "#a1a1aa",
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "scrollbar-thumb": "#52525b",
-          "scrollbar-thumb-hover": "#71717a",
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/status-dashboard/status-dashboard.tsx",
+          "path": "registry/status-badge/status-badge.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/status-dashboard/status-dashboard.tsx"
-        },
-        {
-          "path": "registry/_app/app-kit.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_app/app-kit.tsx"
-        },
-        {
-          "path": "registry/_charts/chart-kit.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/_charts/chart-kit.tsx"
+          "target": "@components/uibrik/status-badge/status-badge.tsx"
         }
       ]
     },
@@ -3541,38 +3260,24 @@
       ]
     },
     {
-      "name": "streak-calendar",
+      "name": "story-ring",
       "type": "registry:component",
-      "title": "Streak Calendar",
-      "description": "An activity heatmap whose days lift under the pointer or arrow keys, with a tooltip that glides between them, a today cell that fills when logged, and a beat for a new record.",
+      "title": "Story Ring",
+      "description": "An avatar in a segmented story ring that spins into dashes while a story loads, then drains the arc you opened to grey.",
       "categories": [
-        "stats"
+        "identity"
       ],
       "dependencies": [
-        "@number-flow/react@^0.6.2",
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/streak-calendar/streak-calendar.tsx",
+          "path": "registry/story-ring/story-ring.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/streak-calendar/streak-calendar.tsx"
+          "target": "@components/uibrik/story-ring/story-ring.tsx"
         }
       ]
     },
@@ -3616,6 +3321,29 @@
           "path": "registry/swap-fields/swap-fields.tsx",
           "type": "registry:component",
           "target": "@components/uibrik/swap-fields/swap-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sync-button",
+      "type": "registry:component",
+      "title": "Sync Button",
+      "description": "A sync button whose arrows spin while it works, coast to a stop instead of halting, draw a check, and keep \"Synced 3 min ago\" up to date.",
+      "categories": [
+        "states"
+      ],
+      "dependencies": [
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/sync-button/sync-button.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/sync-button/sync-button.tsx"
         }
       ]
     },
@@ -3698,12 +3426,35 @@
       ]
     },
     {
-      "name": "terminal-demo",
-      "type": "registry:block",
-      "title": "Terminal Demo",
-      "description": "A terminal that plays a short session on view: the command types itself, output arrives line by line and a progress bar fills.",
+      "name": "tear-off-tabs",
+      "type": "registry:component",
+      "title": "Tear-off Tabs",
+      "description": "Tabs you drag to reorder, or pull down until one pops free and grows into a floating window. Carry a window back over the bar and it shrinks into a tab while a gap opens where it lands.",
       "categories": [
-        "cards"
+        "navigation"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/tear-off-tabs/tear-off-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/uibrik/tear-off-tabs/tear-off-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tech-stack",
+      "type": "registry:component",
+      "title": "Tech Stack",
+      "description": "A row of real brand logos for the tools behind a product that open into tinted pills naming each one as neighbours slide aside.",
+      "categories": [
+        "identity"
       ],
       "dependencies": [
         "motion@^13.1.1"
@@ -3713,9 +3464,14 @@
       ],
       "files": [
         {
-          "path": "registry/terminal-demo/terminal-demo.tsx",
+          "path": "registry/tech-stack/tech-stack.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/terminal-demo/terminal-demo.tsx"
+          "target": "@components/uibrik/tech-stack/tech-stack.tsx"
+        },
+        {
+          "path": "registry/_brands/brands.ts",
+          "type": "registry:lib",
+          "target": "@components/uibrik/_brands/brands.ts"
         }
       ]
     },
@@ -3754,77 +3510,25 @@
       ]
     },
     {
-      "name": "testimonial-orbit",
+      "name": "testimonial-notifications",
       "type": "registry:block",
-      "title": "Testimonial Orbit",
-      "description": "Customer photos on a slow ring around one quote; picking a face flies it into the middle while the quote cross-fades. On narrow screens the ring becomes an arch above the quote.",
+      "title": "Testimonial Notifications",
+      "description": "Testimonials arrive like lock-screen notifications: each new one drops in on top while the rest settle into a stack behind it, and hovering or tapping opens it over the page as a scrolling list, however many there are.",
       "categories": [
         "testimonials"
       ],
       "dependencies": [
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
+        "@tabler/icons-react@^3.46.0",
+        "motion@^13.1.1"
       ],
       "registryDependencies": [
         "utils"
       ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
       "files": [
         {
-          "path": "registry/testimonial-orbit/testimonial-orbit.tsx",
+          "path": "registry/testimonial-notifications/testimonial-notifications.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/testimonial-orbit/testimonial-orbit.tsx"
-        }
-      ]
-    },
-    {
-      "name": "testimonial-wall",
-      "type": "registry:block",
-      "title": "Testimonial Wall",
-      "description": "Columns or rows of quote cards that scroll endlessly at their own pace, neighbours running against each other; hovering a lane stops it so the quote can be read.",
-      "categories": [
-        "testimonials"
-      ],
-      "dependencies": [
-        "motion@^13.1.1",
-        "react-use-measure@^2.1.7"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "cssVars": {
-        "light": {
-          "edge-outer": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.03)",
-          "edge-inner": "inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.04)",
-          "edge-tile": "inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.7)"
-        },
-        "dark": {
-          "edge-outer": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.09)",
-          "edge-inner": "inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 2px rgb(0 0 0 / 0.5)",
-          "edge-tile": "inset 0 0 0 1px rgb(255 255 255 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.06)"
-        }
-      },
-      "files": [
-        {
-          "path": "registry/testimonial-wall/testimonial-wall.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/testimonial-wall/testimonial-wall.tsx"
-        },
-        {
-          "path": "registry/marquee/marquee.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/marquee/marquee.tsx"
+          "target": "@components/uibrik/testimonial-notifications/testimonial-notifications.tsx"
         }
       ]
     },
@@ -3946,24 +3650,21 @@
       ]
     },
     {
-      "name": "tray-navbar",
-      "type": "registry:block",
-      "title": "Tray Navbar",
-      "description": "A navbar whose links sit in an inset tray, with a raised pill that slides to the current page. Links left, centred or right; zero to two CTAs.",
+      "name": "tracking-in",
+      "type": "registry:component",
+      "title": "Tracking In",
+      "description": "Lines open with a wide gap after every letter, and the gaps close one by one until the text settles.",
       "categories": [
-        "navbars"
-      ],
-      "dependencies": [
-        "motion@^13.1.1"
+        "entrances"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/tray-navbar/tray-navbar.tsx",
+          "path": "registry/tracking-in/tracking-in.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/tray-navbar/tray-navbar.tsx"
+          "target": "@components/uibrik/tracking-in/tracking-in.tsx"
         }
       ]
     },
@@ -3991,26 +3692,6 @@
       ]
     },
     {
-      "name": "type-fighter",
-      "type": "registry:component",
-      "title": "Type Fighter",
-      "description": "A text field where each typed glyph flies in like a comet, or is written by pen.",
-      "categories": [
-        "inputs"
-      ],
-      "dependencies": [
-        "@chenglou/pretext@^0.0.9",
-        "motion@^13.1.1"
-      ],
-      "files": [
-        {
-          "path": "registry/type-fighter/type-fighter.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/type-fighter/type-fighter.tsx"
-        }
-      ]
-    },
-    {
       "name": "typewriter",
       "type": "registry:component",
       "title": "Typewriter",
@@ -4033,51 +3714,47 @@
       ]
     },
     {
-      "name": "viscosity-menu",
+      "name": "typing-dots",
       "type": "registry:component",
-      "title": "Viscosity Menu",
-      "description": "A dot that pours into a menu panel like a drop of liquid.",
+      "title": "Typing Dots",
+      "description": "A typing indicator whose bubble grows from three dots into the message itself, so the reply lands where the dots were.",
       "categories": [
-        "navigation"
+        "states"
       ],
       "dependencies": [
-        "@tabler/icons-react@^3.46.0",
-        "motion@^13.1.1"
-      ],
-      "files": [
-        {
-          "path": "registry/viscosity-menu/viscosity-menu.tsx",
-          "type": "registry:component",
-          "target": "@components/uibrik/viscosity-menu/viscosity-menu.tsx"
-        }
-      ]
-    },
-    {
-      "name": "voronoi-cells",
-      "type": "registry:component",
-      "title": "Voronoi Cells",
-      "description": "A living mesh of cells with waves of light hopping through it like signals across a network; the pointer lights the cells it passes.",
-      "categories": [
-        "backgrounds"
+        "motion@^13.1.1",
+        "react-use-measure@^2.1.7"
       ],
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/voronoi-cells/voronoi-cells.tsx",
+          "path": "registry/typing-dots/typing-dots.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/voronoi-cells/voronoi-cells.tsx"
-        },
+          "target": "@components/uibrik/typing-dots/typing-dots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "verified-badge",
+      "type": "registry:component",
+      "title": "Verified Badge",
+      "description": "A scalloped verified seal in blue, gold or grey that stamps in with a turn, draws its check and catches one pass of light.",
+      "categories": [
+        "identity"
+      ],
+      "dependencies": [
+        "motion@^13.1.1"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
         {
-          "path": "registry/_shader-background/ShaderSurface.tsx",
+          "path": "registry/verified-badge/verified-badge.tsx",
           "type": "registry:component",
-          "target": "@components/uibrik/_shader-background/ShaderSurface.tsx"
-        },
-        {
-          "path": "registry/_shader-background/shades.ts",
-          "type": "registry:lib",
-          "target": "@components/uibrik/_shader-background/shades.ts"
+          "target": "@components/uibrik/verified-badge/verified-badge.tsx"
         }
       ]
     },

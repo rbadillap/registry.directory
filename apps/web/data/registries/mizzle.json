@@ -8,6 +8,175 @@
   "resolvable": true,
   "items": [
     {
+      "name": "agent-fleet",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Fleet",
+      "description": "Every lead agent you have running, in one column, with the sub-agents of the one you pick drawn out beside it. Lines grow from the lead to each helper, a helper's own helpers hang below it, and a card that needs you gets an Answer button.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/card",
+        "@mizzle/text-swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-fleet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Handoff",
+      "description": "A team of agents in a row, each with what it is doing now, and the queues between them. Work handed from one agent to the next glides from queue to queue; the newest items sit on top and the rest fade out under the edge.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/card",
+        "@mizzle/use-slide"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-handoff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Inbox",
+      "description": "Every agent run in one place, sorted into Waiting on you, Running and Done. Flip between a board and a list and the cards glide to their new places; a run that changes state glides to its new column.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/card",
+        "@mizzle/tabs",
+        "@mizzle/use-slide"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-marks",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Marks",
+      "description": "The shared pieces of the agent components: marks for models and tools, an avatar tile, a row of tool marks, and a status pill with its spinner.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/text-swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-marks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-run",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Run",
+      "description": "One agent at work, small enough for a corner: the step it is on with its clock, a bar with a segment per step and a light that runs along the current one, the last steps it finished, and buttons to pause or stop it. Folds down to its header and bar.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/button",
+        "@mizzle/card",
+        "@mizzle/text-swap",
+        "@mizzle/use-content-height",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-run.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-steps",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Steps",
+      "description": "An agent's run as a timeline. Finished steps tick and join up along a rail, the current one spins with a live clock, and what it is doing right now branches off beneath it, one line at a time. A step that waits on you rings in amber and asks to be approved or denied.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/card",
+        "@mizzle/use-content-height"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Agent Tree",
+      "description": "An orchestrator and the agents it handed work to, joined by one bracket. Each agent with helpers of its own opens them below it on a branch, and folds them away again.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/agent-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bot-avatar",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Bot Avatar",
+      "description": "A flat little character for an agent: a coloured circle, squircle, triangle or pill with two tall eyes that glance away and blink now and then, each bot on its own clock. Three of them gather into a group for a shared thread.",
+      "categories": [
+        "ai"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/bot-avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "confirmation",
       "type": "registry:ui",
       "resolution": "gated",
@@ -23,6 +192,26 @@
       "files": [
         {
           "path": "registry/components/ai/confirmation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decision-tree",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Decision Tree",
+      "description": "A question an agent can't answer alone, with its options laid out as branches. The agent's suggestion is marked; choosing a branch glides its follow-up in beside it, and the numbers on the keys pick from the keyboard. Several waiting decisions page with the arrow keys.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/decision-tree.tsx",
           "type": "registry:ui"
         }
       ]
@@ -45,6 +234,27 @@
       "files": [
         {
           "path": "registry/components/ai/image-generation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "judge-bracket",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Judge Bracket",
+      "description": "Candidate fixes play off in a bracket. Scores roll in as each match is judged, winners carry forward along solid lines while losers dim behind dotted ones, and the two finalists sit side by side for the last call.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/judge-bracket.tsx",
           "type": "registry:ui"
         }
       ]
@@ -108,6 +318,28 @@
       ]
     },
     {
+      "name": "model-fallback",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Model Fallback",
+      "description": "One request routed down a list of models. A rate-limited model turns red and its wire goes dashed, the next one lights up with a signal flowing towards it, and the response node answers once a model gets through.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/shimmer",
+        "@mizzle/card",
+        "@mizzle/text-swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ai/model-fallback.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "orb",
       "type": "registry:ui",
       "resolution": "gated",
@@ -156,9 +388,9 @@
         "ai"
       ],
       "registryDependencies": [
-        "@mizzle/loader",
         "@mizzle/shimmer",
         "@mizzle/button",
+        "@mizzle/card",
         "@mizzle/text-swap",
         "@mizzle/use-content-height"
       ],
@@ -204,6 +436,7 @@
       ],
       "registryDependencies": [
         "@mizzle/button",
+        "@mizzle/card",
         "@mizzle/text-swap",
         "@mizzle/use-content-height"
       ],
@@ -288,6 +521,7 @@
       ],
       "registryDependencies": [
         "@mizzle/message",
+        "@mizzle/card",
         "@mizzle/use-content-height"
       ],
       "files": [
@@ -376,6 +610,66 @@
       ]
     },
     {
+      "name": "dither-field",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Dither Field",
+      "description": "A drifting field printed through an 8×8 ordered dither. Inks are mixed in OKLab from the page colour toward your accent, so it follows light and dark mode, and each cell snaps to whole device pixels so it stays crisp. The pointer is a lamp that thickens the ink.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-shader",
+        "@mizzle/glsl"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/dither-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "patterns",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Patterns",
+      "description": "Soft light seen through textured glass. A body of colour rises from below, mixed from your accents and the page behind it, so it follows light and dark mode and any theme. The glass is reeded, blocked, glazed or a mosaic, and the pointer presses the light aside.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-shader",
+        "@mizzle/glsl"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/patterns.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "silk",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Silk",
+      "description": "Light folded like cloth. A slow field of fabric is shaded from a five-colour ramp mixed in OKLab, so every fold passes through colours that belong to the palette, with a gloss along each crest. The pointer presses into it.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-shader",
+        "@mizzle/glsl"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/silk.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chat-divider",
       "type": "registry:ui",
       "resolution": "gated",
@@ -399,6 +693,9 @@
       "description": "Where a message is written. It grows with what you type, Enter sends, and the microphone turns into a send button as soon as there is something to send.",
       "categories": [
         "chat"
+      ],
+      "registryDependencies": [
+        "@mizzle/card"
       ],
       "files": [
         {
@@ -453,6 +750,7 @@
       ],
       "registryDependencies": [
         "@mizzle/message",
+        "@mizzle/card",
         "@mizzle/number-roll",
         "@mizzle/text-swap"
       ],
@@ -475,6 +773,24 @@
       "files": [
         {
           "path": "registry/components/chat/reaction-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "Presence with a shape for each status: a glowing dot that pulses when online, a crescent for away, a bar for do not disturb and a ring for offline. Changing status springs it into the new shape. StatusPill puts the dot and its name in a tinted chip.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chat/status-dot.tsx",
           "type": "registry:ui"
         }
       ]
@@ -529,6 +845,7 @@
         "chat"
       ],
       "registryDependencies": [
+        "@mizzle/message",
         "@mizzle/glow",
         "@mizzle/use-latest"
       ],
@@ -742,7 +1059,7 @@
       "type": "registry:ui",
       "resolution": "gated",
       "title": "Dissolve",
-      "description": "Make an element crumble into ash and drift off as smoke. A ragged edge crosses it, and everything the edge passes turns into fine grey dust, made from the element’s own text and icons, that lifts away on a slow swirl and thins out to nothing.",
+      "description": "Make an element come apart and drift away, in one of five looks: smoke, dust, pixels, vapor or embers. An edge crosses it, and what it passes breaks off in the element’s own colours, drawn sharp at screen resolution, then lifts away and thins out to nothing.",
       "categories": [
         "effects"
       ],
@@ -774,6 +1091,50 @@
       ]
     },
     {
+      "name": "engraving",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Engraving",
+      "description": "A picture cut in lines, like a banknote portrait. Parallel lines swell where the image is dark and thin out where it is light, bending a little over its forms, and a second set crosses them in the deepest shadows. The pointer is a loupe.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/engraving.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fluted-glass",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Fluted Glass",
+      "description": "A picture seen through ribbed glass. Each flute bends the image beside it, its edges catching a highlight and a shadow, in straight lines, waves, zigzags or a woven pattern.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/fluted-glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "glow",
       "type": "registry:ui",
       "resolution": "gated",
@@ -789,6 +1150,71 @@
       "files": [
         {
           "path": "registry/components/effects/glow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "halftone-dots",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Halftone Dots",
+      "description": "A picture screened in dots, after Paper Shaders. Each dot grows where the picture is dark, on a square or hexagonal grid, as crisp dots, soft ones, holes or gooey drops that run together, with a little grain over the paper.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/halftone-dots.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Heatmap",
+      "description": "A mark read as heat, after Paper Shaders. Its outline glows hot, a slow glow spreads around it and waves of heat roll through it, coloured along a ramp from cold to hot.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-metal",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Liquid Metal",
+      "description": "A logo or shape cast in liquid chrome. Bright and dark bands flow across it, bending around its edges and parting into a little red and blue where the light splits, as if poured.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/liquid-metal.tsx",
           "type": "registry:ui"
         }
       ]
@@ -834,6 +1260,50 @@
       ]
     },
     {
+      "name": "print-transition",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Print Transition",
+      "description": "One picture prints over another. Change the src and the new image arrives as a halftone screen: dots grow across the old one in a sweep, a bloom from the centre or a scatter, until they merge into the whole picture.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/print-transition.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "print",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Print",
+      "description": "A photograph printed the way a press prints it. The picture is split into cyan, magenta, yellow and black, and each ink is laid down as its own screen of dots at its own angle, so the dots grow, merge and leave rosettes. Edges are a little ragged, the plates sit slightly out of register, and the paper has tooth. The pointer is a loupe.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/print.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "progressive-blur",
       "type": "registry:ui",
       "resolution": "gated",
@@ -853,6 +1323,70 @@
       ]
     },
     {
+      "name": "risograph",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Risograph",
+      "description": "A photograph printed in two spot inks on a stencil duplicator. Each ink is worked out so the two together come as close to the picture as they can, then laid down as fine grain with patches where the ink ran thin. The plates sit out of register, and the pointer drags them further apart.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-picture",
+        "@mizzle/use-shader",
+        "@mizzle/glsl",
+        "@mizzle/picture"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/risograph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swarm-build",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Swarm Build",
+      "description": "Build content with a swarm of small multiplayer cursors. They gather, fan out and drag an outlined box over each marked block, with a live size badge and a soft placeholder, then the block fades in and the cursors drift off. It plays once as it scrolls into view, and the content stays in the page and readable the whole time.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-entrance",
+        "@mizzle/use-latest",
+        "@mizzle/use-merged-ref",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/effects/swarm-build.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Calendar",
+      "description": "A month grid for choosing a day or a range, written on Date and Intl with no date library. The selection glides to the next day, months travel in the direction you go, a range fills as you move toward its end, and the title opens a grid of months.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/forms/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "resolution": "gated",
@@ -867,6 +1401,27 @@
       "files": [
         {
           "path": "registry/components/forms/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A field that filters its list as you type. It has a clear button, a check on the chosen row, a No results state, and a multiple mode that shows the choices as chips in the field. Built on Base UI.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mizzle/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/forms/combobox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -944,6 +1499,27 @@
       "files": [
         {
           "path": "registry/components/forms/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "A one-time code made of separate slots. Typing moves on to the next slot, Backspace goes back, a paste fills them all, and each digit arrives with a short fade. Slots match Input. Built on Base UI.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mizzle/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/forms/otp-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1029,6 +1605,22 @@
       ]
     },
     {
+      "name": "bot-face",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Bot Face",
+      "description": "Two eyes on a coloured panel. They drift, glance around, blink now and then, follow the pointer, and squish and wink when clicked. Runs only while on screen.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/bot-face.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "diagram-glyphs",
       "type": "registry:ui",
       "resolution": "gated",
@@ -1063,6 +1655,22 @@
       "files": [
         {
           "path": "registry/components/illustrations/diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folder",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Folder",
+      "description": "A blue folder standing upright, three dark sheets standing out of it behind a frosted front pocket. On hover the pocket tips forward and each sheet rises and fans out on its own.",
+      "categories": [
+        "illustrations"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/folder.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1108,6 +1716,424 @@
       ]
     },
     {
+      "name": "isometric-app",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "App",
+      "description": "An app window with a sidebar and a content card. The card slides forward out of the window and settles back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-app.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-bolt",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Bolt",
+      "description": "A lightning bolt on a rounded tile. The bolt glows and fades back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-bolt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-camera",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Camera",
+      "description": "A camera with a viewfinder, a shutter button and a lens. The lens extends forward and retracts.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-camera.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-card",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Card",
+      "description": "A bank card with a chip and a contactless mark, resting on a pad. The card lifts off the pad and settles back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-chart",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Chart",
+      "description": "A bar chart on a plate. The last bar grows taller and drops back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-chip",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Chip",
+      "description": "A chip with a recessed die and pins on every side. The die lifts and glows, then settles back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-cloud",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Cloud",
+      "description": "A cloud with an upload arrow. The cloud lifts and the arrow rises inside it, then both settle.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-cloud.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-database",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Database",
+      "description": "A database drawn as three stacked discs. The top disc lifts off and lowers back on.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-database.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-envelope",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Envelope",
+      "description": "An envelope lying flat with a letter inside. The flap opens back and the letter lifts, then both settle.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-envelope.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-folder",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Folder",
+      "description": "A folder with a label and a sheet of paper. The sheet slides up out of the folder and back in.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-folder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-gears",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Gears",
+      "description": "Two meshing gears. They turn together and turn back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-gears.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-key",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Key",
+      "description": "A key lying flat. It lifts and slides forward as if into a lock, then sets back down.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-key.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-laptop",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Laptop",
+      "description": "A laptop with a keyboard, a trackpad and a screen. The lid tilts open a little further and settles back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-laptop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-padlock",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Padlock",
+      "description": "A padlock with a keyhole and a shackle. The shackle lifts out of the body and drops back in.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-padlock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-phone",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Phone",
+      "description": "A phone with a grid of apps. A notification fades in at the top and fades out.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-phone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-server",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Server",
+      "description": "Three rack units in a stack. The middle unit slides out on its rails, its light comes on, and it slides back in.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-server.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-shield",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Shield",
+      "description": "A shield with a check mark. The check wipes away and draws itself in again.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-shield.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-speaker",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Speaker",
+      "description": "A speaker with a woofer and a tweeter. The woofer cone pushes out and settles back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-speaker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-stopwatch",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Stopwatch",
+      "description": "A stopwatch with a dial and a single hand. The hand sweeps a quarter turn and returns.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-stopwatch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-toggle",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Toggle",
+      "description": "A switch with a round knob on a track. The knob slides across as the track lights up, then slides back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric-workflow",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Workflow",
+      "description": "Three connected steps on a plate. A packet travels from the first to the last and back.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric-workflow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isometric",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Isometric",
+      "description": "The engine behind the isometric drawings: solids drawn as thin coloured lines, posed, and played on hover. Each drawing installs it.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/isometrics/isometric.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pixel-reveal",
       "type": "registry:ui",
       "resolution": "gated",
@@ -1137,7 +2163,8 @@
         "media"
       ],
       "registryDependencies": [
-        "@mizzle/video-player"
+        "@mizzle/video-player",
+        "@mizzle/use-outgoing"
       ],
       "files": [
         {
@@ -1186,6 +2213,39 @@
       "files": [
         {
           "path": "registry/components/primitives/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture, with initials when there is none. The image fades in once it has loaded and carries a hairline outline so pale photos keep their edge. A group overlaps them with a ring in the background colour and can end in a +3. Built on Base UI.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label for a state or a count, in ink, tint, hairline or red, with an optional dot or icon. The selectable form is a filter chip: the whole chip is the hit area, the check draws in and the chip eases wider. It has a native checkbox underneath, so it works in a form.",
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1245,6 +2305,40 @@
       ]
     },
     {
+      "name": "group",
+      "type": "registry:ui",
+      "title": "Group",
+      "description": "Joins buttons, inputs and triggers into one object. Inner corners square off, the outer ones keep each child's own radius, neighbours share one edge, and the focused child's ring is never clipped by its neighbour. It works with any Button variant, Input, and Popover or Menu triggers.",
+      "categories": [
+        "primitives"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Kbd",
+      "description": "A keyboard key for showing shortcuts. KbdShortcut takes a combination as text and draws the caps for it, and each cap dips while that key is held on the keyboard, then springs back. Command shows as ⌘ on Apple platforms and Ctrl elsewhere.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-latest"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
@@ -1274,6 +2368,113 @@
       "files": [
         {
           "path": "registry/components/primitives/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A quiet gauge for a value in a known range, such as storage used or seats taken. A label on the left, the figure on the right, and a thin bar that eases to its fill the first time it is seen and whenever the value changes. Built on Base UI.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mizzle/number-roll",
+        "@mizzle/use-entrance",
+        "@mizzle/use-merged-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A panel that opens from a button and holds a small task, such as a form or a few options. It scales and fades in from the trigger, leaves faster than it arrives, and closes on Escape or an outside click. Built on Base UI, animated in CSS.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Meter's sibling for a task. A determinate bar eases to each new value, and a null value gives a calm sliding segment while the length is unknown. The figure turns to full ink when the task is complete. Built on Base UI.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-entrance",
+        "@mizzle/use-merged-ref",
+        "@mizzle/use-outgoing",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Sidebar",
+      "description": "A sidebar for an app: a workspace menu, quiet groups, collapsible sub-items and a user menu, in three arrangements. It collapses to a 48px icon rail with tooltips, scrolls its middle on its own, and becomes an off-canvas panel on small screens. [ and Ctrl/Cmd+B toggle it.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "squircle-card",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Squircle Card",
+      "description": "The Card with continuous corners. A plain squircle at the same radius looks sharper, so the radius grows by the depth a circle cuts divided by the depth the curve cuts, ×1.84 for a squircle; the corners line up with the round ones they replace and the nested gap stays even. Uses CSS corner-shape inside @supports, so browsers without it keep the regular round Card.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/squircle-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1321,6 +2522,24 @@
       ]
     },
     {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A row of toggle buttons that share one state. Pick one at a time or several, with icon or text items. Pressed items take a tinted fill and dip on press, and the arrow keys move focus along the row. Built on Base UI.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:ui",
       "resolution": "gated",
@@ -1354,6 +2573,24 @@
       "files": [
         {
           "path": "registry/components/primitives/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "verified-badge",
+      "type": "registry:ui",
+      "title": "Verified Badge",
+      "description": "The scalloped check that sits after a name. A soft glint passes over it every couple of seconds, and stays still for anyone who prefers less motion.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/primitives/verified-badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1399,6 +2636,26 @@
       ]
     },
     {
+      "name": "echo-text",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Echo Text",
+      "description": "Type with depth. Copies of the word stack behind it, each a step further back and a shade closer to the page, cut apart by a hairline of the page colour so the stack reads as a solid extrusion. They slide out from behind the word one after another. Pure CSS.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-entrance",
+        "@mizzle/use-merged-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/components/text/echo-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "highlight",
       "type": "registry:ui",
       "resolution": "gated",
@@ -1414,6 +2671,27 @@
       "files": [
         {
           "path": "registry/components/text/highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ink-bleed",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Ink Bleed",
+      "description": "Words that soak into the page. The ink arrives as a soft, ragged stain and draws itself together into crisp letters, the way ink spreads into paper and settles. The filter is removed once it has landed, so the text renders as plain text.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-entrance",
+        "@mizzle/use-merged-ref",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/text/ink-bleed.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1516,6 +2794,27 @@
       ]
     },
     {
+      "name": "sweep-text",
+      "type": "registry:ui",
+      "resolution": "gated",
+      "title": "Sweep Text",
+      "description": "A band of colour sweeps across the text and leaves it written behind it. Give it several lines and it moves on to the next after each sweep, the width easing to fit. The colours ride on the text itself, so it sits inside any heading.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/use-entrance",
+        "@mizzle/use-merged-ref",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/text/sweep-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
@@ -1574,11 +2873,25 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A button that copies a value to the clipboard. The copy icon swaps to a check with a quick blur and scale, a small Copied label rises above it and leaves, and it resets after a moment and tells screen readers. Pressing again restarts it. A failed copy shows nothing.",
+      "categories": [
+        "widgets"
+      ],
+      "files": [
+        {
+          "path": "registry/components/widgets/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "delete-button",
       "type": "registry:ui",
-      "resolution": "gated",
       "title": "Delete Button",
-      "description": "A delete button you press and hold. A fill sweeps across it while the bin’s lid lifts; let go early and it drains back, hold to the end and it deletes. Holding is the confirmation, so there is no dialog.",
+      "description": "A delete button you press and hold. A solid red fill sweeps in under a feathered edge, turning the label white as it passes, while the bin’s lid opens; let go early and it runs back, hold to the end and it deletes, shows a spinner while your promise runs, then a drawn check. Holding is the confirmation, so there is no dialog.",
       "categories": [
         "widgets"
       ],
@@ -1598,11 +2911,12 @@
       "type": "registry:ui",
       "resolution": "gated",
       "title": "Dynamic Island",
-      "description": "A black pill that changes shape to fit what it is showing. Give it a view key and some content: it springs to the new size, overshooting a touch when it grows, and cross-fades what is inside. No animation library.",
+      "description": "A pill that changes shape to fit what it is showing. Give it a view key and some content: it glides to the new size from rest, taking longer for longer trips, and dissolves what is inside. Larger views sit on a raised card surface that grows with it. No animation library.",
       "categories": [
         "widgets"
       ],
       "registryDependencies": [
+        "@mizzle/card",
         "@mizzle/use-latest",
         "@mizzle/use-merged-ref",
         "@mizzle/use-outgoing"
@@ -1624,6 +2938,7 @@
         "widgets"
       ],
       "registryDependencies": [
+        "@mizzle/card",
         "@mizzle/use-latest",
         "@mizzle/use-merged-ref",
         "@mizzle/use-outgoing"
@@ -1636,9 +2951,27 @@
       ]
     },
     {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like Button",
+      "description": "A heart that fills, dips and springs back when liked, throwing a spray of dots that lands differently every time, while the count rolls up. Unliking drains it quietly.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/number-roll",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/widgets/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "panel-menu",
       "type": "registry:ui",
-      "resolution": "gated",
       "title": "Panel Menu",
       "description": "A menu built from stacked glass panels. Closed, it is a single bar. Open, the label flips, a tall body wipes down beneath it, and the link and language rows settle in after. Built on Base UI, animated in CSS.",
       "categories": [
@@ -1677,9 +3010,44 @@
       ]
     },
     {
+      "name": "sound",
+      "type": "registry:ui",
+      "title": "Sound",
+      "description": "Every interface sound from @inklu/audio on one board, grouped by what it is for: press a name to hear it. The board plays in one of three themes, default, soft or mechanical. The sounds are synthesized, so there are no audio files to host.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "@inklu/audio"
+      ],
+      "files": [
+        {
+          "path": "registry/components/widgets/sound.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stamp",
+      "type": "registry:ui",
+      "title": "Stamp",
+      "description": "A rubber stamp for a decision: approved, paid, sent. The ink is worn in places, the frame is doubled, and it lands with a short press, from a little above and out of focus, without a bounce.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/speckle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/widgets/stamp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tick-slider",
       "type": "registry:ui",
-      "resolution": "gated",
       "title": "Tick Slider",
       "description": "A scroll progress indicator you can scrub. A slim red needle runs along a tray of hairline ticks as the page scrolls, and dragging the needle scrolls the page. Built on Base UI, animated in CSS.",
       "categories": [
@@ -1732,6 +3100,140 @@
       ]
     },
     {
+      "name": "agent-fleet-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Fleet Demo",
+      "description": "Example usage of Agent Fleet.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-fleet"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-fleet-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-handoff-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Handoff Demo",
+      "description": "Example usage of Agent Handoff.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-handoff",
+        "@mizzle/agent-marks"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-handoff-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Inbox Demo",
+      "description": "Example usage of Agent Inbox.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-inbox"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-inbox-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Run Demo",
+      "description": "Example usage of Agent Run.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-run"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-run-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-steps-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Steps Demo",
+      "description": "Example usage of Agent Steps.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-steps"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-steps-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Agent Tree Demo",
+      "description": "Example usage of Agent Tree.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-tree"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/agent-tree-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "bot-avatar-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Bot Avatar Demo",
+      "description": "Example usage of Bot Avatar.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/bot-avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/bot-avatar-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "confirmation-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -1747,6 +3249,25 @@
       "files": [
         {
           "path": "registry/demos/ai/confirmation-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "decision-tree-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Decision Tree Demo",
+      "description": "Example usage of Decision Tree.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/decision-tree"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/decision-tree-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -1804,6 +3325,26 @@
       "files": [
         {
           "path": "registry/demos/ai/image-generation-progress-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "judge-bracket-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Judge Bracket Demo",
+      "description": "Example usage of Judge Bracket.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/agent-marks",
+        "@mizzle/judge-bracket"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/judge-bracket-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -1904,6 +3445,25 @@
       "files": [
         {
           "path": "registry/demos/ai/message-scroller-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "model-fallback-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Model Fallback Demo",
+      "description": "Example usage of Model Fallback.",
+      "categories": [
+        "ai"
+      ],
+      "registryDependencies": [
+        "@mizzle/model-fallback"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/ai/model-fallback-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -2296,6 +3856,123 @@
       ]
     },
     {
+      "name": "dither-field-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dither Field Demo",
+      "description": "Example usage of Dither Field.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/dither-field"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/dither-field-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dither-field-shapes-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dither Field Shapes Demo",
+      "description": "Example usage of Dither Field.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/dither-field",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/dither-field-shapes-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "patterns-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Patterns Demo",
+      "description": "Example usage of Patterns.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/patterns",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/patterns-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "patterns-rise-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Patterns Rise Demo",
+      "description": "Example usage of Patterns.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/patterns-rise-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "silk-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Silk Demo",
+      "description": "Example usage of Silk.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/silk"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/silk-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "silk-palettes-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Silk Palettes Demo",
+      "description": "Example usage of Silk.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "@mizzle/silk",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/backgrounds/silk-palettes-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "chat-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2468,6 +4145,24 @@
       ]
     },
     {
+      "name": "status-dot-demo",
+      "type": "registry:block",
+      "title": "Status Dot Demo",
+      "description": "Example usage of Status Dot.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "@mizzle/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/chat/status-dot-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "typing-indicator-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2593,6 +4288,7 @@
         "effects"
       ],
       "registryDependencies": [
+        "@mizzle/message",
         "@mizzle/dissolve",
         "@mizzle/button"
       ],
@@ -2642,6 +4338,44 @@
       ]
     },
     {
+      "name": "engraving-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Engraving Demo",
+      "description": "Example usage of Engraving.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/engraving"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/engraving-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "fluted-glass-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Fluted Glass Demo",
+      "description": "Example usage of Fluted Glass.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/fluted-glass"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/fluted-glass-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "glow-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2675,6 +4409,63 @@
       "files": [
         {
           "path": "registry/demos/effects/glow-palettes-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "halftone-dots-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Halftone Dots Demo",
+      "description": "Example usage of Halftone Dots.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/halftone-dots"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/halftone-dots-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Heatmap Demo",
+      "description": "Example usage of Heatmap.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/heatmap"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/heatmap-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "liquid-metal-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Liquid Metal Demo",
+      "description": "Example usage of Liquid Metal.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/liquid-metal"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/liquid-metal-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -2739,6 +4530,65 @@
       ]
     },
     {
+      "name": "print-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Print Demo",
+      "description": "Example usage of Print.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/print"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/print-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "print-screens-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Print Screens Demo",
+      "description": "Example usage of Print.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/print",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/print-screens-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "print-transition-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Print Transition Demo",
+      "description": "Example usage of Print Transition.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/print-transition",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/print-transition-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "progressive-blur-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2777,6 +4627,130 @@
       ]
     },
     {
+      "name": "risograph-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Risograph Demo",
+      "description": "Example usage of Risograph.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/risograph"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/risograph-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "swarm-build-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Swarm Build Demo",
+      "description": "Example usage of Swarm Build.",
+      "categories": [
+        "effects"
+      ],
+      "registryDependencies": [
+        "@mizzle/swarm-build",
+        "@mizzle/button",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/effects/swarm-build-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Demo",
+      "description": "Example usage of Calendar.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/calendar",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/calendar-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-picker-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Picker Demo",
+      "description": "Example usage of Calendar.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/calendar",
+        "@mizzle/field",
+        "@mizzle/input",
+        "@mizzle/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/calendar-picker-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-presets-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Presets Demo",
+      "description": "Example usage of Calendar.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/calendar",
+        "@mizzle/button",
+        "@mizzle/card"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/calendar-presets-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "calendar-range-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Range Demo",
+      "description": "Example usage of Calendar.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/calendar",
+        "@mizzle/card",
+        "@mizzle/number-roll"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/calendar-range-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "checkbox-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2792,6 +4766,112 @@
       "files": [
         {
           "path": "registry/demos/forms/checkbox-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "combobox-demo",
+      "type": "registry:block",
+      "title": "Combobox Demo",
+      "description": "Example usage of Combobox.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/combobox",
+        "@mizzle/field"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/combobox-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "combobox-groups-demo",
+      "type": "registry:block",
+      "title": "Combobox Groups Demo",
+      "description": "Example usage of Combobox.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/combobox",
+        "@mizzle/field"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/combobox-groups-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "combobox-multiple-demo",
+      "type": "registry:block",
+      "title": "Combobox Multiple Demo",
+      "description": "Example usage of Combobox.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/combobox",
+        "@mizzle/field"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/combobox-multiple-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "combobox-schedule-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Combobox Schedule Demo",
+      "description": "Example usage of Combobox.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/checkbox",
+        "@mizzle/combobox",
+        "@mizzle/switch",
+        "@mizzle/button",
+        "@mizzle/popover",
+        "@mizzle/tooltip",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/combobox-schedule-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "combobox-team-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Combobox Team Demo",
+      "description": "Example usage of Combobox.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/combobox",
+        "@mizzle/field",
+        "@mizzle/avatar",
+        "@mizzle/badge",
+        "@mizzle/button",
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/combobox-team-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -2880,6 +4960,25 @@
       ]
     },
     {
+      "name": "otp-field-demo",
+      "type": "registry:block",
+      "title": "Otp Field Demo",
+      "description": "Example usage of OTP Field.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "@mizzle/field",
+        "@mizzle/otp-field"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/forms/otp-field-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "radio-group-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -2959,6 +5058,25 @@
       ]
     },
     {
+      "name": "bot-face-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Bot Face Demo",
+      "description": "Example usage of Bot Face.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "@mizzle/bot-face"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/illustrations/bot-face-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "diagram-cards-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3021,6 +5139,25 @@
       ]
     },
     {
+      "name": "folder-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Folder Demo",
+      "description": "Example usage of Folder.",
+      "categories": [
+        "illustrations"
+      ],
+      "registryDependencies": [
+        "@mizzle/folder"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/illustrations/folder-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "integrations-diagram-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3054,6 +5191,405 @@
       "files": [
         {
           "path": "registry/demos/illustrations/payments-diagram-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-app-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric App Demo",
+      "description": "Example usage of App.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-app"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-app-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-bolt-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Bolt Demo",
+      "description": "Example usage of Bolt.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-bolt"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-bolt-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-camera-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Camera Demo",
+      "description": "Example usage of Camera.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-camera"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-camera-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-card-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Card Demo",
+      "description": "Example usage of Card.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-card"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-card-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-chart-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Chart Demo",
+      "description": "Example usage of Chart.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-chart"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-chart-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-chip-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Chip Demo",
+      "description": "Example usage of Chip.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-chip"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-chip-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-cloud-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Cloud Demo",
+      "description": "Example usage of Cloud.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-cloud"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-cloud-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-database-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Database Demo",
+      "description": "Example usage of Database.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-database"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-database-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-envelope-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Envelope Demo",
+      "description": "Example usage of Envelope.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-envelope"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-envelope-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-folder-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Folder Demo",
+      "description": "Example usage of Folder.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-folder"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-folder-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-gears-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Gears Demo",
+      "description": "Example usage of Gears.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-gears"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-gears-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-key-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Key Demo",
+      "description": "Example usage of Key.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-key"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-key-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-laptop-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Laptop Demo",
+      "description": "Example usage of Laptop.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-laptop"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-laptop-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-padlock-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Padlock Demo",
+      "description": "Example usage of Padlock.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-padlock"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-padlock-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-phone-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Phone Demo",
+      "description": "Example usage of Phone.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-phone"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-phone-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-server-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Server Demo",
+      "description": "Example usage of Server.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-server"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-server-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-shield-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Shield Demo",
+      "description": "Example usage of Shield.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-shield"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-shield-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-speaker-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Speaker Demo",
+      "description": "Example usage of Speaker.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-speaker"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-speaker-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-stopwatch-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Stopwatch Demo",
+      "description": "Example usage of Stopwatch.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-stopwatch"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-stopwatch-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-toggle-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Toggle Demo",
+      "description": "Example usage of Toggle.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-toggle-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "isometric-workflow-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Isometric Workflow Demo",
+      "description": "Example usage of Workflow.",
+      "categories": [
+        "isometrics"
+      ],
+      "registryDependencies": [
+        "@mizzle/isometric-workflow"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/isometrics/isometric-workflow-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -3174,6 +5710,60 @@
       ]
     },
     {
+      "name": "avatar-demo",
+      "type": "registry:block",
+      "title": "Avatar Demo",
+      "description": "Example usage of Avatar.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/avatar-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:block",
+      "title": "Badge Demo",
+      "description": "Example usage of Badge.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/badge-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "badge-selectable-demo",
+      "type": "registry:block",
+      "title": "Badge Selectable Demo",
+      "description": "Example usage of Badge.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/badge-selectable-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "button-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3271,6 +5861,110 @@
       ]
     },
     {
+      "name": "group-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Group Demo",
+      "description": "Example usage of Group.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/group",
+        "@mizzle/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/group-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "group-fork-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Group Fork Demo",
+      "description": "Example usage of Group.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/badge",
+        "@mizzle/button",
+        "@mizzle/group",
+        "@mizzle/menu"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/group-fork-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "group-input-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Group Input Demo",
+      "description": "Example usage of Group.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/input",
+        "@mizzle/button",
+        "@mizzle/group"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/group-input-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "group-zoom-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Group Zoom Demo",
+      "description": "Example usage of Group.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/group",
+        "@mizzle/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/group-zoom-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kbd-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Kbd Demo",
+      "description": "Example usage of Kbd.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/kbd-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "link-demo",
       "type": "registry:block",
       "title": "Link Demo",
@@ -3342,6 +6036,208 @@
       "files": [
         {
           "path": "registry/demos/primitives/menu-options-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "meter-demo",
+      "type": "registry:block",
+      "title": "Meter Demo",
+      "description": "Example usage of Meter.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/meter"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/meter-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "meter-ticks-demo",
+      "type": "registry:block",
+      "title": "Meter Ticks Demo",
+      "description": "Example usage of Meter.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/meter"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/meter-ticks-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "popover-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Popover Demo",
+      "description": "Example usage of Popover.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/field",
+        "@mizzle/input",
+        "@mizzle/button",
+        "@mizzle/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/popover-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "progress-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Progress Demo",
+      "description": "Example usage of Progress.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/progress-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "progress-ticks-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Progress Ticks Demo",
+      "description": "Example usage of Progress.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/progress-ticks-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar Demo",
+      "description": "Example usage of Sidebar.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/avatar",
+        "@mizzle/menu",
+        "@mizzle/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/sidebar-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-fixed-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar Fixed Demo",
+      "description": "Example usage of Sidebar.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/avatar",
+        "@mizzle/menu",
+        "@mizzle/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/sidebar-fixed-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-floating-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar Floating Demo",
+      "description": "Example usage of Sidebar.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/avatar",
+        "@mizzle/menu",
+        "@mizzle/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/sidebar-floating-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "squircle-card-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Squircle Card Demo",
+      "description": "Example usage of Squircle Card.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/card",
+        "@mizzle/squircle-card"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/squircle-card-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "squircle-card-shape-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Squircle Card Shape Demo",
+      "description": "Example usage of Squircle Card.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/card",
+        "@mizzle/squircle-card",
+        "@mizzle/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/squircle-card-shape-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -3484,6 +6380,27 @@
       ]
     },
     {
+      "name": "toast-saved-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Toast Saved Demo",
+      "description": "Example usage of Toast.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/toast",
+        "@mizzle/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/toast-saved-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "toast-status-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3504,6 +6421,27 @@
       ]
     },
     {
+      "name": "toast-tooltip-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Toast Tooltip Demo",
+      "description": "Example usage of Toast.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/toast",
+        "@mizzle/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/toast-tooltip-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "toast-upsert-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3519,6 +6457,24 @@
       "files": [
         {
           "path": "registry/demos/primitives/toast-upsert-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-demo",
+      "type": "registry:block",
+      "title": "Toggle Group Demo",
+      "description": "Example usage of Toggle Group.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/toggle-group-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -3615,6 +6571,24 @@
       "files": [
         {
           "path": "registry/demos/primitives/tooltip-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "verified-badge-demo",
+      "type": "registry:block",
+      "title": "Verified Badge Demo",
+      "description": "Example usage of Verified Badge.",
+      "categories": [
+        "primitives"
+      ],
+      "registryDependencies": [
+        "@mizzle/verified-badge"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/primitives/verified-badge-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -3719,6 +6693,44 @@
       ]
     },
     {
+      "name": "echo-text-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Echo Text Demo",
+      "description": "Example usage of Echo Text.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/echo-text"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/text/echo-text-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "echo-text-hover-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Echo Text Hover Demo",
+      "description": "Example usage of Echo Text.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/echo-text"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/text/echo-text-hover-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "highlight-demo",
       "type": "registry:block",
       "resolution": "gated",
@@ -3733,6 +6745,25 @@
       "files": [
         {
           "path": "registry/demos/text/highlight-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "ink-bleed-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Ink Bleed Demo",
+      "description": "Example usage of Ink Bleed.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/ink-bleed"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/text/ink-bleed-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -3851,6 +6882,25 @@
       ]
     },
     {
+      "name": "sweep-text-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sweep Text Demo",
+      "description": "Example usage of Sweep Text.",
+      "categories": [
+        "text"
+      ],
+      "registryDependencies": [
+        "@mizzle/sweep-text"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/text/sweep-text-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "text-reveal-demo",
       "type": "registry:block",
       "title": "Text Reveal Demo",
@@ -3925,9 +6975,26 @@
       ]
     },
     {
+      "name": "copy-button-demo",
+      "type": "registry:block",
+      "title": "Copy Button Demo",
+      "description": "Example usage of Copy Button.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/copy-button-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "delete-button-demo",
       "type": "registry:block",
-      "resolution": "gated",
       "title": "Delete Button Demo",
       "description": "Example usage of Delete Button.",
       "categories": [
@@ -3953,6 +7020,7 @@
         "widgets"
       ],
       "registryDependencies": [
+        "@mizzle/button",
         "@mizzle/tabs",
         "@mizzle/number-roll",
         "@mizzle/dynamic-island"
@@ -3974,6 +7042,8 @@
         "widgets"
       ],
       "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/tabs",
         "@mizzle/number-roll",
         "@mizzle/expandable-tabs"
       ],
@@ -3985,9 +7055,26 @@
       ]
     },
     {
+      "name": "like-button-demo",
+      "type": "registry:block",
+      "title": "Like Button Demo",
+      "description": "Example usage of Like Button.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/like-button"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/like-button-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "panel-menu-demo",
       "type": "registry:block",
-      "resolution": "gated",
       "title": "Panel Menu Demo",
       "description": "Example usage of Panel Menu.",
       "categories": [
@@ -4018,6 +7105,81 @@
       "files": [
         {
           "path": "registry/demos/widgets/prediction-market-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sound-demo",
+      "type": "registry:block",
+      "title": "Sound Demo",
+      "description": "Example usage of Sound.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/sound"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/sound-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sound-mechanical-demo",
+      "type": "registry:block",
+      "title": "Sound Mechanical Demo",
+      "description": "Example usage of Sound.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/sound"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/sound-mechanical-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "sound-soft-demo",
+      "type": "registry:block",
+      "title": "Sound Soft Demo",
+      "description": "Example usage of Sound.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/sound"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/sound-soft-demo.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stamp-demo",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Stamp Demo",
+      "description": "Example usage of Stamp.",
+      "categories": [
+        "widgets"
+      ],
+      "registryDependencies": [
+        "@mizzle/button",
+        "@mizzle/card",
+        "@mizzle/stamp"
+      ],
+      "files": [
+        {
+          "path": "registry/demos/widgets/stamp-demo.tsx",
           "type": "registry:block"
         }
       ]
@@ -4127,12 +7289,37 @@
     {
       "name": "use-outgoing",
       "type": "registry:hook",
-      "resolution": "gated",
       "title": "Use Outgoing",
       "description": "Keeps the content that was just replaced for the length of its exit, so it can fade out in CSS while the new content fades in. Give it a key and what is shown under that key; it returns the previous pair until the duration has passed.",
       "files": [
         {
           "path": "registry/hooks/use-outgoing.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-picture",
+      "type": "registry:hook",
+      "resolution": "gated",
+      "title": "Use Picture",
+      "description": "Loads an image for WebGL with CORS, and hands it back only once it has loaded and only while it is still the image asked for, so a slow old picture never replaces a new one.",
+      "files": [
+        {
+          "path": "registry/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-raking-light",
+      "type": "registry:hook",
+      "resolution": "gated",
+      "title": "Use Raking Light",
+      "description": "Turns the pointer into a low lamp: writes --shade-x and --shade-y on an element, the direction its shadow falls, from anywhere on the page. Rests lit from the top left, ignores touch and reduced motion.",
+      "files": [
+        {
+          "path": "registry/hooks/use-raking-light.ts",
           "type": "registry:hook"
         }
       ]
@@ -4158,6 +7345,38 @@
       "files": [
         {
           "path": "registry/hooks/use-scroll-progress.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-shader",
+      "type": "registry:hook",
+      "resolution": "gated",
+      "title": "Use Shader",
+      "description": "Runs a full-screen WebGL 2 fragment shader on a canvas: builds it off the main thread where the browser can, sizes it to a pixel budget, draws only while it is on screen and something is changing, eases the pointer, re-reads colours when the theme changes, and survives a lost context.",
+      "registryDependencies": [
+        "@mizzle/use-latest"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-shader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-slide",
+      "type": "registry:hook",
+      "resolution": "gated",
+      "title": "Use Slide",
+      "description": "Slides keyed items from where they were to where they land when a list reorders or an item moves to another list, and eases the height of the lists that hold them, so nothing jumps. It animates with the Web Animations API on 500ms in-out and does nothing for reduced motion.",
+      "registryDependencies": [
+        "@mizzle/use-reduced-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-slide.ts",
           "type": "registry:hook"
         }
       ]
@@ -4219,6 +7438,44 @@
       "files": [
         {
           "path": "registry/utils/data-grid-filters.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "glsl",
+      "type": "registry:lib",
+      "resolution": "gated",
+      "title": "Glsl",
+      "description": "The shared start of every Mizzle background shader: standard uniforms, integer hashing that draws the same on every GPU, gradient noise, OKLab to screen colour with gamut fitting, dither and film grain. Also reads any CSS colour, variables included, as sRGB or OKLab.",
+      "files": [
+        {
+          "path": "registry/utils/glsl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "picture",
+      "type": "registry:lib",
+      "resolution": "gated",
+      "title": "Picture",
+      "description": "Puts a photograph into a WebGL 2 texture with mipmaps, and the GLSL that goes with it: sRGB decoding, cover fitting like object-fit, rotation, and a pointer loupe that magnifies what is under it.",
+      "files": [
+        {
+          "path": "registry/utils/picture.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "speckle",
+      "type": "registry:lib",
+      "title": "Speckle",
+      "description": "A tiling mask of fine paper noise as a CSS url(), for ink that did not take everywhere: letterpress, stamps, worn prints.",
+      "files": [
+        {
+          "path": "registry/utils/speckle.ts",
           "type": "registry:lib"
         }
       ]

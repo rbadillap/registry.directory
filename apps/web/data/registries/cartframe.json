@@ -1,0 +1,417 @@
+{
+  "key": "cartframe",
+  "entry": "Cartframe",
+  "name": "cartframe",
+  "homepage": "https://getcartframe.com",
+  "indexUrl": "https://getcartframe.com/r/registry.json",
+  "itemBase": "https://getcartframe.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:lib",
+      "title": "Cartframe core",
+      "description": "Provider-agnostic commerce contract, store config, catalog filter/sort/pagination, cart provider, demo adapter and the Northfold demo catalog. No images are bundled: put your own (or generated placeholders) at /demo/northfold/<file>.jpg, sizes as listed in the catalog file.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/lib/commerce.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/store.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/catalog.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/cart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/demo-adapter.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/demo-fixtures.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/cartframe/lib/styles.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "licenses/MIT-free-library.txt",
+          "type": "registry:file",
+          "target": "~/licenses/cartframe-MIT.txt"
+        }
+      ]
+    },
+    {
+      "name": "storefront",
+      "type": "registry:component",
+      "title": "Cartframe storefront components",
+      "description": "Price, stock badge, product card/grid, quick add, catalog filters, pagination, variant pills, quantity, media carousel, buy box with mobile sticky bar, product facts and accordions, cart drawer, order summary, campaign and split heroes, link provider.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/cart-alert.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/cart-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/catalog-filters.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/hero-campaign.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/link-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/media-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/order-summary.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/price.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/product-accordions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/product-buy-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/product-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/product-detail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/product-facts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/quantity-selector.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/quick-add.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/stock-badge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/cartframe/ui/variant-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-hero",
+      "type": "registry:block",
+      "title": "Hero block",
+      "description": "Full-bleed campaign hero, first products and category tiles.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core",
+        "@cartframe/storefront"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/campaign-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-catalog",
+      "type": "registry:block",
+      "title": "Catalog block",
+      "description": "Search, category, price, stock and sort filters in the URL, paginated grid, quick add; boutique, catalog and package layouts.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core",
+        "@cartframe/storefront"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/catalog-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-product",
+      "type": "registry:block",
+      "title": "Product page block",
+      "description": "Breadcrumb, gallery, variant pills, buy box with mobile sticky bar, facts, details, related items.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core",
+        "@cartframe/storefront"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/product-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-cart",
+      "type": "registry:block",
+      "title": "Cart page block",
+      "description": "Full cart page with quantity, remove, price/stock change notices and order summary.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core",
+        "@cartframe/storefront"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/cart-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "block-checkout-summary",
+      "type": "registry:block",
+      "title": "Checkout summary block",
+      "description": "Landing page for the demo checkout handoff. States that no payment is taken and no order is created.",
+      "registryDependencies": [
+        "utils",
+        "@cartframe/core",
+        "@cartframe/storefront"
+      ],
+      "files": [
+        {
+          "path": "registry/cartframe/ui/checkout-summary.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "theme-northfold",
+      "type": "registry:theme",
+      "title": "Northfold look",
+      "description": "Neutral white and near-black, Instrument Serif + Instrument Sans, photo-led 4:5 media. Light and dark.",
+      "dependencies": [
+        "@fontsource/instrument-serif@5.3.1",
+        "@fontsource-variable/instrument-sans@5.3.1"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-heading": "var(--cf-font-heading)",
+          "font-sans": "var(--cf-font-body)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.2 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.2 0 0)",
+          "muted": "oklch(0.965 0 0)",
+          "muted-foreground": "oklch(0.45 0 0)",
+          "primary": "oklch(0.2 0 0)",
+          "primary-foreground": "oklch(0.99 0 0)",
+          "border": "oklch(0.88 0 0)",
+          "ring": "oklch(0.2 0 0)",
+          "destructive": "oklch(0.5 0.17 27)",
+          "cf-highlight": "oklch(0.45 0 0)",
+          "cf-media-bg": "oklch(0.955 0 0)",
+          "cf-chrome": "oklch(1 0 0)",
+          "cf-chrome-foreground": "oklch(0.2 0 0)",
+          "radius": "0.25rem",
+          "cf-font-heading": "\"Instrument Serif\", Georgia, serif",
+          "cf-font-body": "\"Instrument Sans Variable\", ui-sans-serif, system-ui, sans-serif",
+          "cf-heading-weight": "400",
+          "cf-heading-tracking": "-0.01em",
+          "cf-heading-case": "none",
+          "cf-heading-leading": "1.1",
+          "cf-media-aspect": "4 / 5",
+          "cf-media-fit": "cover",
+          "cf-media-pad": "0%",
+          "cf-gap": "1rem",
+          "cf-section-y": "4rem",
+          "cf-card-min": "14rem"
+        },
+        "dark": {
+          "background": "oklch(0.17 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "card": "oklch(0.2 0 0)",
+          "card-foreground": "oklch(0.96 0 0)",
+          "muted": "oklch(0.23 0 0)",
+          "muted-foreground": "oklch(0.74 0 0)",
+          "primary": "oklch(0.96 0 0)",
+          "primary-foreground": "oklch(0.17 0 0)",
+          "border": "oklch(0.32 0 0)",
+          "ring": "oklch(0.96 0 0)",
+          "destructive": "oklch(0.72 0.16 25)",
+          "cf-highlight": "oklch(0.74 0 0)",
+          "cf-media-bg": "oklch(0.22 0 0)",
+          "cf-chrome": "oklch(0.17 0 0)",
+          "cf-chrome-foreground": "oklch(0.96 0 0)"
+        }
+      }
+    },
+    {
+      "name": "theme-corner-supply",
+      "type": "registry:theme",
+      "title": "Corner Supply look",
+      "description": "Clean catalog look: white, slate chrome bar, blue accent, Inter Tight + Inter, square media. Light and dark.",
+      "dependencies": [
+        "@fontsource-variable/inter-tight@5.3.1",
+        "@fontsource-variable/inter@5.3.1"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-heading": "var(--cf-font-heading)",
+          "font-sans": "var(--cf-font-body)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.27 0.01 260)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.27 0.01 260)",
+          "muted": "oklch(0.965 0.003 260)",
+          "muted-foreground": "oklch(0.47 0.01 260)",
+          "primary": "oklch(0.47 0.13 255)",
+          "primary-foreground": "oklch(0.99 0 0)",
+          "border": "oklch(0.9 0.005 260)",
+          "ring": "oklch(0.47 0.13 255)",
+          "destructive": "oklch(0.52 0.19 27)",
+          "cf-highlight": "oklch(0.47 0.13 255)",
+          "cf-media-bg": "oklch(0.97 0.003 260)",
+          "cf-chrome": "oklch(0.26 0.01 260)",
+          "cf-chrome-foreground": "oklch(0.97 0 0)",
+          "radius": "0.25rem",
+          "cf-font-heading": "\"Inter Tight Variable\", ui-sans-serif, system-ui, sans-serif",
+          "cf-font-body": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif",
+          "cf-heading-weight": "650",
+          "cf-heading-tracking": "-0.02em",
+          "cf-heading-case": "none",
+          "cf-heading-leading": "1.15",
+          "cf-media-aspect": "1 / 1",
+          "cf-media-fit": "cover",
+          "cf-media-pad": "0%",
+          "cf-gap": "1.5rem",
+          "cf-section-y": "2rem",
+          "cf-card-min": "12rem"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.008 260)",
+          "foreground": "oklch(0.95 0.003 260)",
+          "card": "oklch(0.23 0.01 260)",
+          "card-foreground": "oklch(0.95 0.003 260)",
+          "muted": "oklch(0.25 0.01 260)",
+          "muted-foreground": "oklch(0.74 0.01 260)",
+          "primary": "oklch(0.74 0.12 255)",
+          "primary-foreground": "oklch(0.18 0.03 255)",
+          "border": "oklch(0.33 0.01 260)",
+          "ring": "oklch(0.74 0.12 255)",
+          "destructive": "oklch(0.72 0.16 25)",
+          "cf-highlight": "oklch(0.74 0.12 255)",
+          "cf-media-bg": "oklch(0.24 0.01 260)",
+          "cf-chrome": "oklch(0.13 0.008 260)",
+          "cf-chrome-foreground": "oklch(0.97 0 0)"
+        }
+      }
+    },
+    {
+      "name": "theme-emberfall",
+      "type": "registry:theme",
+      "title": "Emberfall look",
+      "description": "Game-store look: cool neutrals, ember orange accent, Space Grotesk + Inter, square art tiles. Light and dark.",
+      "dependencies": [
+        "@fontsource-variable/space-grotesk@5.3.1",
+        "@fontsource-variable/inter@5.3.1"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-heading": "var(--cf-font-heading)",
+          "font-sans": "var(--cf-font-body)"
+        },
+        "light": {
+          "background": "oklch(0.97 0.004 250)",
+          "foreground": "oklch(0.2 0.02 250)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.2 0.02 250)",
+          "muted": "oklch(0.93 0.006 250)",
+          "muted-foreground": "oklch(0.46 0.02 250)",
+          "primary": "oklch(0.53 0.16 45)",
+          "primary-foreground": "oklch(0.99 0 0)",
+          "border": "oklch(0.86 0.01 250)",
+          "ring": "oklch(0.53 0.16 45)",
+          "destructive": "oklch(0.52 0.19 27)",
+          "cf-highlight": "oklch(0.45 0.09 200)",
+          "cf-media-bg": "oklch(0.22 0.02 250)",
+          "cf-chrome": "oklch(0.2 0.02 250)",
+          "cf-chrome-foreground": "oklch(0.97 0 0)",
+          "radius": "0.5rem",
+          "cf-font-heading": "\"Space Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+          "cf-font-body": "\"Inter Variable\", ui-sans-serif, system-ui, sans-serif",
+          "cf-heading-weight": "700",
+          "cf-heading-tracking": "-0.01em",
+          "cf-heading-case": "none",
+          "cf-heading-leading": "1.1",
+          "cf-media-aspect": "1 / 1",
+          "cf-media-fit": "cover",
+          "cf-media-pad": "0%",
+          "cf-gap": "1rem",
+          "cf-section-y": "2.5rem",
+          "cf-card-min": "13rem"
+        },
+        "dark": {
+          "background": "oklch(0.16 0.012 250)",
+          "foreground": "oklch(0.95 0.005 250)",
+          "card": "oklch(0.21 0.015 250)",
+          "card-foreground": "oklch(0.95 0.005 250)",
+          "muted": "oklch(0.25 0.015 250)",
+          "muted-foreground": "oklch(0.75 0.015 250)",
+          "primary": "oklch(0.74 0.16 55)",
+          "primary-foreground": "oklch(0.18 0.03 55)",
+          "border": "oklch(0.31 0.018 250)",
+          "ring": "oklch(0.74 0.16 55)",
+          "destructive": "oklch(0.72 0.16 25)",
+          "cf-highlight": "oklch(0.8 0.1 190)",
+          "cf-media-bg": "oklch(0.2 0.02 250)",
+          "cf-chrome": "oklch(0.12 0.01 250)",
+          "cf-chrome-foreground": "oklch(0.97 0 0)"
+        }
+      }
+    }
+  ]
+}

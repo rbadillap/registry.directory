@@ -145,6 +145,22 @@
       ]
     },
     {
+      "name": "autosave-scope",
+      "type": "registry:ui",
+      "title": "Autosave Scope",
+      "description": "Helper used by the Get IT Done components.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/autosave-status.json",
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/autosave-scope.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "autosave-status",
       "type": "registry:ui",
       "title": "Autosave Status",
@@ -154,7 +170,11 @@
         "lucide-react@^0.379.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/autosave-scope.json",
+        "https://zero-design.itdone.de/r/button.json",
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/popover.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -423,6 +443,7 @@
       "registryDependencies": [
         "https://zero-design.itdone.de/r/heading-tag.json",
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -485,6 +506,7 @@
         "https://zero-design.itdone.de/r/data-state-panel.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/recipes.json",
+        "https://zero-design.itdone.de/r/skill-category.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -800,6 +822,7 @@
       "registryDependencies": [
         "https://zero-design.itdone.de/r/button.json",
         "https://zero-design.itdone.de/r/edge.json",
+        "https://zero-design.itdone.de/r/empty-state.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
@@ -893,9 +916,11 @@
         "lucide-react@^0.379.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/autosave-scope.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/modal-inert.json",
         "https://zero-design.itdone.de/r/nested-layer.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/return-focus.json",
         "https://zero-design.itdone.de/r/sticky-inset.json",
         "https://zero-design.itdone.de/r/utils.json",
@@ -995,6 +1020,7 @@
         "lucide-react@^0.379.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/edge.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -1073,6 +1099,24 @@
       ]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field from the Get IT Done design system.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/input.json",
+        "https://zero-design.itdone.de/r/label.json",
+        "https://zero-design.itdone.de/r/utils.json",
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-icon",
       "type": "registry:ui",
       "title": "File Icon",
@@ -1140,6 +1184,25 @@
       ]
     },
     {
+      "name": "form-error-summary",
+      "type": "registry:ui",
+      "title": "Form Error Summary",
+      "description": "Form Error Summary from the Get IT Done design system.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/labels.json",
+        "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/link.json",
+        "https://zero-design.itdone.de/r/utils.json",
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/form-error-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "form-section",
       "type": "registry:ui",
       "title": "Form Section",
@@ -1148,6 +1211,7 @@
         "class-variance-authority@^0.7.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -1326,6 +1390,7 @@
       "title": "Inline Cta",
       "description": "Inline Cta from the Get IT Done design system.",
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -1450,6 +1515,7 @@
       "registryDependencies": [
         "https://zero-design.itdone.de/r/data-state-panel.json",
         "https://zero-design.itdone.de/r/heading-tag.json",
+        "https://zero-design.itdone.de/r/labels.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
@@ -1818,6 +1884,7 @@
         "https://zero-design.itdone.de/r/is-mobile.json",
         "https://zero-design.itdone.de/r/label.json",
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/nested-layer.json",
         "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/sheet.json",
         "https://zero-design.itdone.de/r/spacing.json",
@@ -2031,6 +2098,7 @@
         "@radix-ui/react-popover@^1.3.1"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/autosave-scope.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
@@ -2212,6 +2280,7 @@
         "@radix-ui/react-scroll-area@^1.4.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -2231,6 +2300,7 @@
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/progress.json",
         "https://zero-design.itdone.de/r/recipes.json",
+        "https://zero-design.itdone.de/r/row-scroll.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -2310,6 +2380,7 @@
         "class-variance-authority@^0.7.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -2387,13 +2458,18 @@
         "lucide-react@^0.379.0"
       ],
       "registryDependencies": [
+        "https://zero-design.itdone.de/r/autosave-scope.json",
         "https://zero-design.itdone.de/r/autosave-status.json",
         "https://zero-design.itdone.de/r/button.json",
         "https://zero-design.itdone.de/r/code-snippet.json",
+        "https://zero-design.itdone.de/r/first-focusable.json",
         "https://zero-design.itdone.de/r/heading-tag.json",
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/link.json",
         "https://zero-design.itdone.de/r/modal-inert.json",
         "https://zero-design.itdone.de/r/nested-layer.json",
+        "https://zero-design.itdone.de/r/opened-by-activation.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/return-focus.json",
         "https://zero-design.itdone.de/r/skeleton.json",
         "https://zero-design.itdone.de/r/sticky-inset.json",
@@ -2515,6 +2591,7 @@
         "https://zero-design.itdone.de/r/is-mobile.json",
         "https://zero-design.itdone.de/r/label.json",
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/nested-layer.json",
         "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/sheet.json",
         "https://zero-design.itdone.de/r/spacing.json",
@@ -2795,7 +2872,9 @@
         "https://zero-design.itdone.de/r/empty-state.json",
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/loading-spinner.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/skeleton.json",
+        "https://zero-design.itdone.de/r/stepper.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -2817,6 +2896,7 @@
       ],
       "registryDependencies": [
         "https://zero-design.itdone.de/r/labels-context.json",
+        "https://zero-design.itdone.de/r/row-scroll.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -2877,6 +2957,7 @@
       "registryDependencies": [
         "https://zero-design.itdone.de/r/labels-context.json",
         "https://zero-design.itdone.de/r/modal-inert.json",
+        "https://zero-design.itdone.de/r/recipes.json",
         "https://zero-design.itdone.de/r/utils.json",
         "https://zero-design.itdone.de/r/theme.json"
       ],
@@ -3084,6 +3165,21 @@
       ]
     },
     {
+      "name": "first-focusable",
+      "type": "registry:lib",
+      "title": "First Focusable",
+      "description": "Helper used by the Get IT Done components.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/first-focusable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "is-mobile",
       "type": "registry:lib",
       "title": "Is Mobile",
@@ -3129,6 +3225,21 @@
       ]
     },
     {
+      "name": "opened-by-activation",
+      "type": "registry:lib",
+      "title": "Opened By Activation",
+      "description": "Helper used by the Get IT Done components.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/opened-by-activation.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "recipes",
       "type": "registry:lib",
       "title": "Recipes",
@@ -3154,6 +3265,21 @@
       "files": [
         {
           "path": "registry/lib/return-focus.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "row-scroll",
+      "type": "registry:lib",
+      "title": "Row Scroll",
+      "description": "Helper used by the Get IT Done components.",
+      "registryDependencies": [
+        "https://zero-design.itdone.de/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/row-scroll.ts",
           "type": "registry:lib"
         }
       ]

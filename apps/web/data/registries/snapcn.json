@@ -577,6 +577,27 @@
       ]
     },
     {
+      "name": "prompt-mark",
+      "type": "registry:component",
+      "title": "Prompt Mark",
+      "description": "Prompt to logo reveal: a prompt types into a dark pill while the camera rides the caret, pans onto the send button, the arrow becomes the snapcn mark, the room flashes into the other mode inside an accent bloom, and the badge settles into a logo lockup. Camera, keystrokes and cursor measured frame by frame from a recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json",
+        "https://snapcn.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/prompt-mark/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/prompt-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-zoom",
       "type": "registry:component",
       "title": "Prompt Zoom",
@@ -727,6 +748,25 @@
       ]
     },
     {
+      "name": "portal-intro",
+      "type": "registry:component",
+      "title": "Portal Intro",
+      "description": "Sentence-to-picture intro. The lead words fade up one at a time, the line re-sets with a small rounded picture chip inside it and leans in until the chip takes the frame; a title types itself over the picture, lifts away, and the mark and the name arrive. Fitted frame by frame from a reference recording.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/portal-intro/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/portal-intro.tsx"
+        }
+      ]
+    },
+    {
       "name": "dot-bloom",
       "type": "registry:component",
       "title": "Dot Bloom",
@@ -743,21 +783,193 @@
       ]
     },
     {
-      "name": "portal-intro",
+      "name": "hello-zoom",
       "type": "registry:component",
-      "title": "Portal Intro",
-      "description": "Sentence-to-picture intro. The lead words fade up one at a time, the line re-sets with a small rounded picture chip inside it and leans in until the chip takes the frame; a title types itself over the picture, lifts away, and the mark and the name arrive. Fitted frame by frame from a reference recording.",
+      "title": "Hello Zoom",
+      "description": "Words flicker in place, one line types on, then the camera dives through its own letters into the next card",
       "dependencies": [
-        "remotion"
+        "remotion",
+        "@remotion/google-fonts"
       ],
       "registryDependencies": [
         "https://snapcn.dev/r/snap-cn-ui.json"
       ],
       "files": [
         {
-          "path": "registry/snap-cn/portal-intro/index.tsx",
+          "path": "registry/snap-cn/hello-zoom/index.tsx",
           "type": "registry:component",
-          "target": "components/snap-cn/portal-intro.tsx"
+          "target": "components/snap-cn/hello-zoom/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spec-sweep",
+      "type": "registry:component",
+      "title": "Spec Sweep",
+      "description": "A one-line spec slides in word by word while a highlight runs along it and an icon charges up",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/spec-sweep/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/spec-sweep/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/spec-sweep/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/spec-sweep/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "drop-line",
+      "type": "registry:component",
+      "title": "Drop Line",
+      "description": "Words cut past one card at a time, then the last word sinks out from under the dot of its own i",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/drop-line/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/drop-line/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/drop-line/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/drop-line/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "title-sweep",
+      "type": "registry:component",
+      "title": "Title Sweep",
+      "description": "An end title lit by a gradient that travels through the letters, cuts in the dark, and a second title takes over",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/title-sweep/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/title-sweep/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/title-sweep/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/title-sweep/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "cut-lockup",
+      "type": "registry:component",
+      "title": "Cut Lockup",
+      "description": "Logo reveal in hard cuts. The logo lands huge on grid paper, steps down in three cuts, pushes in, cuts to night where its construction lines and anchor points draw themselves, then a paper panel wipes up onto the resting lockup. Cuts, scales, push and wipe are measured frame by frame off a reference recording.",
+      "dependencies": [
+        "remotion"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/cut-lockup/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/cut-lockup/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/cut-lockup/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/cut-lockup/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "bloom-lockup",
+      "type": "registry:component",
+      "title": "Bloom Lockup",
+      "description": "Logo reveal in four seconds. A wall of finished work blooms outward from your logo, cuts in tight on it, then bends away through a lens and a flash while the logo rises to take its wordmark and tagline. Measured frame by frame off a reference recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/bloom-lockup/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/bloom-lockup/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/bloom-lockup/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/bloom-lockup/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "gather-lockup",
+      "type": "registry:component",
+      "title": "Gather Lockup",
+      "description": "Logo reveal in two and a half seconds. A wall of your work sits under a line of type. The line falls apart word by word, the wall cuts in to a row of four, and each slot swaps its picture and hands over to your mark and wordmark. Measured frame by frame off a reference recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/gather-lockup/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/gather-lockup/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/gather-lockup/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/gather-lockup/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "sky-lockup",
+      "type": "registry:component",
+      "title": "Sky Lockup",
+      "description": "Logo outro in under two seconds. A one-line promise takes itself apart word by word, the white page washes off to a soft sky, and the mark in the middle of the sentence slides over, turns white and picks up your wordmark. Measured frame by frame off a reference recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/sky-lockup/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/sky-lockup/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/sky-lockup/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/sky-lockup/data.ts"
         }
       ]
     },
@@ -886,6 +1098,31 @@
           "path": "registry/snap-cn/word-wheel/index.tsx",
           "type": "registry:component",
           "target": "components/snap-cn/word-wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-wheel",
+      "type": "registry:component",
+      "title": "Brand Wheel",
+      "description": "Rotating logos text: a lead word and a wheel of brand pills that rolls through the platforms you ship to, blurred rows above and below, then a cursor clicks the last one. Motion measured frame by frame from a recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "registry/snap-cn/brand-wheel/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/brand-wheel/index.tsx"
+        },
+        {
+          "path": "registry/snap-cn/brand-wheel/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/brand-wheel/data.ts"
         }
       ]
     },
@@ -1212,6 +1449,26 @@
       ]
     },
     {
+      "name": "glow-pullback",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Glow Pullback",
+      "description": "A line that opens in close and pulls back to the whole sentence. The camera starts tight on the first letter and pans along the first word, then backs off a step each time a new word slides in out of a blur, until the full line sits centred and still. Plain bold type on white by default; a blue sky, a glow and a hot arrival colour are one prop each.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "glow-pullback/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-pullback.tsx"
+        }
+      ]
+    },
+    {
       "name": "word-settle",
       "type": "registry:component",
       "resolution": "gated",
@@ -1397,6 +1654,137 @@
           "path": "agent-compose/index.tsx",
           "type": "registry:component",
           "target": "components/snap-cn/agent-compose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trend-type",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Trend Type",
+      "description": "Typewriter headline animation: gradient words type in while a trend line draws below. A headline types itself while a trend line draws underneath it. The camera follows the caret with a lag, marked words fill with their own gradients and the caret turns each word's colour a keystroke early, a wave with a white head runs ahead of the words with its fill fading in behind, and lavender and pink glows drift across the backdrop. Replayed from a screen recording measured frame by frame against its own render: camera, typing clock, caret blink, wave path and every colour are fitted tables.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "trend-type/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/trend-type.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hype-reel",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Hype Reel",
+      "description": "Viral post animation: a video card's views race up as comments and reactions spring in. A vertical video post going viral in three seconds: a close-up on its view count racing up, a cut out to the whole card under its caption, then avatars, chat bubbles and reactions spring in around it while the count tops out at 999k. The camera, the card's border and glow, every comment's place and the springs are measured frame by frame off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "hype-reel/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/hype-reel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "depth-swap",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Depth Swap",
+      "description": "Depth-of-field text swap: a headline cuts over a photo wall the camera dollies out of. A headline swaps inside a wall of pictures with real depth. The camera dollies back out of a defocused wall while the first line blurs up out of nothing and each picture comes into focus at its own distance; on the beat the line cuts to the second, sharp in the middle and blurred at its ends, and the camera slides sideways as the nearest picture swings across, growing. Replayed from a screen recording: one pinhole camera fitted to every card and both lines at once, each card's edge and picture blur, shadow and out-of-focus spill are measured tables.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "depth-swap/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/depth-swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "find-yours",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Find Yours",
+      "description": "Rolling word list animation: words roll past a fixed line with motion blur, then cut to your name. \"Find yours\" rises in word by word while a list of what you could make rolls up beside it through a soft fade: slow, then a motion-blurred rush, then a long brake onto one answer. A hard cut to the name, still drifting with the camera, which gains a dot and then its domain, and a last cut to the mark and wordmark. Replayed from a screen recording fitted frame by frame: the face and weight, every word's place, the list's offset, blur window, fade and each row's gradient are measured tables.",
+      "dependencies": [
+        "remotion"
+      ],
+      "files": [
+        {
+          "path": "find-yours/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/find-yours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "echo-stack",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Echo Stack",
+      "description": "Echo text animation: a word stacked with fading copies of itself above and below. One word with copies of itself stacked above and below in horizontal windows, fading as they go. The echoes open out from behind the word while the stack eases back, in one move on a flat field. The face, every echo's offset, opacity and window are measured off a screen recording.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "echo-stack/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/echo-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "column-cut",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Column Cut",
+      "description": "A four-line cascade with a square cursor beside its third line, a blue highlight running across that line letter by letter while the type drifts up — then a hard cut to a column of pictures that jumps one picture per beat, the beats tightening from five frames to four, while a sentence lands either side of it and the whole frame pans away left, faster and faster. Replayed from a screen recording measured frame by frame: the strip's twelve rects and per-frame offset, the drift, the pan and every letter's colour are the recording's own.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "column-cut/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/column-cut.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mood-board",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Mood Board",
+      "description": "Collage animation: tiles land as swatches, turn into pictures, under a two-line headline. A collage builds itself under a two-line headline. Each tile lands as a flat swatch and turns into its picture a few frames later, the words of the headline arrive one at a time and settle into place, and the camera rides across the board: easing in, a hard zoom-out cut, a long drift, then a run across a second cluster into large pictures that warm, glow and wash out one after another. Replayed from a screen recording measured frame by frame: the camera, every tile's swatch, colour, rect and timing, and each word's entrance are fitted tables.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "mood-board/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/mood-board.tsx"
         }
       ]
     },
@@ -2218,6 +2606,504 @@
           "path": "glass-prompt/index.tsx",
           "type": "registry:component",
           "target": "components/snap-cn/glass-prompt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "count-portal",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Count Portal",
+      "description": "Countdown animation: a dare in hard cuts, then 3 2 1 as holes you fall through. A lead word assembles out of order, words cut past and the last one slams and inverts. Then each digit of a countdown arrives as a hole in a new card, larger than the stage, and you fall through it into the previous card.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "count-portal/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/count-portal/index.tsx"
+        },
+        {
+          "path": "count-portal/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/count-portal/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "slam-type",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Slam Type",
+      "description": "Kinetic title animation: three hard-cut wide words lit by one travelling metal gradient. Three hard cuts of one ultra-wide black word, each larger than the last, with one hot-metal gradient travelling through all three while the type pushes in.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "slam-type/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/slam-type/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glow-frame",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Glow Frame",
+      "description": "Screen edge glow animation: a gradient line settles as light runs round the frame. A line of type scales up while a thin light enters at the edge of the screen, runs round all four sides and fades to a hairline, its colours drifting round the frame.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "glow-frame/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-frame/index.tsx"
+        },
+        {
+          "path": "glow-frame/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-frame/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "metal-chip",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Metal Chip",
+      "description": "Metal chip reveal: a silver chip with your mark un-tilts as light rolls over it. A brushed-metal chip with your mark embossed on its face pushes in and un-tilts in perspective while a soft light rolls over the surface.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "metal-chip/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/metal-chip/index.tsx"
+        },
+        {
+          "path": "metal-chip/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/metal-chip/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "spec-wall",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Spec Wall",
+      "description": "Scrolling text animation: spec lines type on, then invert and fly past too fast to read. A heading arrives word by word, spec lines type on underneath and the block scrolls, faster and faster, until the card inverts and the rest flies past too quickly to read.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "spec-wall/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/spec-wall/index.tsx"
+        },
+        {
+          "path": "spec-wall/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/spec-wall/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "pain-point",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Pain Point",
+      "description": "Launch video intro: a typed question as the camera pulls back through floating UI cards. The opening beat of a launch video: the viewer's pain, typed as a question, while the camera pulls back through the tools they are stuck in. A violet glow blooms out of black, the first line types itself with its newest characters running from white to violet, the camera dollies back and nine UI cards cut in at their own depths, a second line takes over, and the camera rushes back in. Replayed from a 4.5s screen recording measured frame by frame: a single dollying camera solved from nine tracked cards (0.26% scale error), the glow as fitted super-gaussian blobs, the type fitted for size, weight and tracking, and every reveal frame read off the capture.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "pain-point/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/pain-point/index.tsx"
+        },
+        {
+          "path": "pain-point/data.ts",
+          "type": "registry:lib",
+          "target": "components/snap-cn/pain-point/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "template-launch",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Launch Video Template",
+      "description": "A new era for your team: bright, fast cuts with a soft, low-saturation accent, from the pile of work to agents that ship.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "@snapcn/era-title",
+        "@snapcn/speed-pill",
+        "@snapcn/chip-marquee",
+        "@snapcn/device-wall",
+        "@snapcn/collage-caption",
+        "@snapcn/swoosh-arrow",
+        "@snapcn/table-rise",
+        "@snapcn/control-card",
+        "@snapcn/underline-pair",
+        "@snapcn/lockup-reveal"
+      ],
+      "files": [
+        {
+          "path": "templates/template-01/launch.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/templates/launch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-retype",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Search Retype",
+      "description": "A search field types its first query, the camera pushes in, the query deletes back to nothing and a new one types in. Every keystroke, deletion and caret blink lands on the frame it did in the reference recording; each new character arrives in the accent and settles to ink, and the field leaves on a sideways whip.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "search-retype/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/search-retype.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ember-reveal",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Ember Reveal",
+      "description": "Glow text reveal animation: a brush sweeps across and blooms into a glow that writes the line. A brush of colour sweeps across a blush backdrop, curls up and flicks back on itself, then blooms into a soft glow that writes the line right to left, the letters warm where the glow is hottest, before the line sinks into place under a soft halo. Blue by default; the recording's orange-on-blush is a few props away. Replayed from a screen recording measured frame by frame: the brush's centre line, width and end fades, the glow's shape and strength, the line's drift and settle, every letter's arrival and the backdrop are fitted tables.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "ember-reveal/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/ember-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spark-question",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Spark Question",
+      "description": "Kinetic typography question: a headline asked phrase by phrase, each landing huge as sparkles dart past. A question asked one phrase at a time: each phrase lands huge and settles while the camera keeps pulling back, its words blurring up into place one after another as small four-point sparkles dart past, and a hard cut swaps in the next. The last phrase lands over a soft circle backdrop whose rings drift outward. Timing and geometry are measured frame by frame off a screen recording: every phrase's ink box, the pull-back and each sparkle's flight are fitted tables.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "spark-question/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/spark-question/index.tsx"
+        },
+        {
+          "path": "spark-question/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/spark-question/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "blueprint-collage",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Blueprint Collage",
+      "description": "Photo collage animation: pictures hop around a cycling headline, then clear to the last word. A headline cycles through three phrases while five pictures and a disc hop around it in 15fps stop motion, the camera eases back, and the pictures clear away one by one to leave the last phrase fading from the accent to ink. Every picture's pose is fitted frame by frame off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "blueprint-collage/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/blueprint-collage/index.tsx"
+        },
+        {
+          "path": "blueprint-collage/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/blueprint-collage/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "prompt-roll",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Prompt Roll",
+      "description": "A prompt card is pushed in on while \"Make your own …\" types, cuts closer, and the last words wrap into a pill that rolls through what you can make, each in its own tint. The sentence finishes, the camera whips to a send button that draws itself in, a pointer presses it into a halo, and the arrow pulls free and flies off as the frame washes to white. Replayed from a 6.4s screen recording measured frame by frame: the push-in's card rect, the tracked pan, every keystroke, each roll step, the pointer's path and the press.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "prompt-roll/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/prompt-roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-dissolve",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Dot Dissolve",
+      "description": "LED dot-matrix transition: dots pop in across the frame in clumps until the matrix covers it, hold, then break up in clumps and let go, the last stragglers out bottom left. Each dot takes its tone off a drifting noise field mapped onto a calm dusk palette (slate, dusty blue, mist), so the matrix drifts like soft light through LEDs. It paints only its dots, so it lays over any cut: cut between your shots under it at DOT_DISSOLVE_CUT.",
+      "dependencies": [
+        "remotion"
+      ],
+      "files": [
+        {
+          "path": "dot-dissolve/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/dot-dissolve.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mark-grid",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Mark Grid",
+      "description": "App icon grid animation: a headline types around your logo, then a wall of app icons opens round it. The last scene wipes away and a line types itself in around your mark, lifts off word by word, and a staggered wall of tiles opens round the mark as the camera eases in. A dozen app icons fade into the wall and three name pills rise in beside them. The face, camera, wipe and every fade are measured off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "mark-grid/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/mark-grid/index.tsx"
+        },
+        {
+          "path": "mark-grid/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/mark-grid/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "pixel-peak",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Pixel Peak",
+      "description": "Pixel transition: the next shot climbs through the last as a stepped peak of blocks. Transition for @remotion/transitions: the next shot climbs up through the last one as a stepped peak of blocks. A 20 × 10 grid opens at the bottom middle, widens and climbs, its edge flickering with single frames of blue before each block cuts to the next shot; the top corners go last. Every block's flash frame, cut frame and colour is replayed from a screen recording (all 37 frames within 1.42/255). Only the transition: your two shots are the scenes either side of it in a TransitionSeries.",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "pixel-peak/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/pixel-peak/index.tsx"
+        },
+        {
+          "path": "pixel-peak/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/pixel-peak/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "lens-wall",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Lens Wall",
+      "description": "Photo wall animation: a grid of pictures zooms out, then a lens bends it and flashes. A wall of 18 pictures fades in tile by tile on a slow zoom-out, then a lens bends it: the edges stretch, the middle pulls back, flashes and cuts to the bare wall. Defaults to snapcn Pro scenes with the snapcn lockup in the middle. Replayed from a screen recording fitted on every frame: each picture's rect, each fade, the camera, the lens and the flash (all 56 recorded frames within 5.9/255, mean 3.4).",
+      "dependencies": [
+        "remotion"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "lens-wall/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/lens-wall/index.tsx"
+        },
+        {
+          "path": "lens-wall/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/lens-wall/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "flood-outro",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Flood Outro",
+      "description": "Logo outro animation: your wordmark writes in, then a gradient floods the frame. An end card: your mark and wordmark write in left to right over a warm wave, the wave sinks away, then a blue-to-orange gradient floods down the frame and the lockup turns white letter by letter. The wave contour, the reveals and the flood colours are measured frame by frame off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "flood-outro/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/flood-outro/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "word-insert",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Word Insert",
+      "description": "Kinetic text animation: a line grows from its last word as each new word lands bold and cools. A line that grows from its last word, in 12fps stop motion: each new word is slipped in ahead of it, landing bold and dark and settling to the line's ink while the words to its left glide aside, the words to its right step over and the underline stretches to fit, every word shaking on its own each pose. Timing, glide and shake are measured frame by frame off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "word-insert/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/word-insert/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-poster",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Prompt Poster",
+      "description": "AI prompt animation: a prompt is sent and the generated poster scrolls into view. A dark composer with an image attached finishes typing its request, a pointer glides in turning as it travels, presses send, and the page scrolls: the composer rides up and off while the generated poster rises in and settles. Push-in, pointer path, press and scroll are measured frame by frame off a screen recording.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "prompt-poster/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/prompt-poster/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glow-map",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Glow Map",
+      "description": "World map animation: a dotted map wipes in and points light up with pulsing rings. A light sweeps off the frame and a dotted world map wipes in west to east as it glides into place; points light up across it one after another and rings pulse out of them. No text. Pan, wipe, light and the order of every point are measured frame by frame off a screen recording; land is Natural Earth on a hex dot grid.",
+      "dependencies": [
+        "remotion"
+      ],
+      "files": [
+        {
+          "path": "glow-map/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-map/index.tsx"
+        },
+        {
+          "path": "glow-map/data.ts",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-map/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "glow-type",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Glow Type",
+      "description": "Glow text animation: type lights up word by word as the camera glides along the line. Dark type lights up word by word as the camera eases back, then slides off left; the camera dives into the second line, glides along it letter-size while each letter lights as it passes, and pulls back out. Crisp type, a soft glow under lit letters, every motion one eased curve.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "files": [
+        {
+          "path": "glow-type/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/glow-type/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clear-view",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Clear View",
+      "description": "A card of light under a dot matrix: a headline types in and settles smaller as it grows, cuts to a short answer while a glowing line chart draws in beneath it, and the camera drifts with the chart, then snaps forward to chase its last rise to a marker. Replayed from a 5.6s screen recording measured frame by frame: the light fitted as one moving gradient per frame, the dots' own field and lattice, every keystroke, the chart's path and the camera's track.",
+      "dependencies": [
+        "remotion",
+        "@remotion/google-fonts"
+      ],
+      "registryDependencies": [
+        "https://snapcn.dev/r/snap-cn-ui.json"
+      ],
+      "files": [
+        {
+          "path": "clear-view/index.tsx",
+          "type": "registry:component",
+          "target": "components/snap-cn/clear-view.tsx"
         }
       ]
     }

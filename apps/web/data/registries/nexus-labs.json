@@ -1,0 +1,4208 @@
+{
+  "key": "nexus-labs",
+  "entry": "Nexus UI Labs",
+  "name": "nexus-labs",
+  "homepage": "https://www.nexus-ui.com",
+  "indexUrl": "https://www.nexus-ui.com/r/registry.json",
+  "itemBase": "https://www.nexus-ui.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "nexus-font",
+      "type": "registry:font",
+      "title": "Nexus UI Inter Font",
+      "description": "Inter font setup used by Nexus UI components so installed components match the preview typography.",
+      "font": {
+        "family": "'Inter Variable', sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/inter",
+        "selector": "body"
+      }
+    },
+    {
+      "name": "ui-sounds",
+      "type": "registry:lib",
+      "title": "UI Sounds",
+      "description": "24 interface sound effects synthesised with the Web Audio API, a useSound hook and a remembered on/off switch. One file, no audio assets.",
+      "dependencies": [
+        "react"
+      ],
+      "files": [
+        {
+          "path": "next-ui/lib/ui-sounds.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "typing-sound",
+      "type": "registry:lib",
+      "title": "Typing Sound",
+      "description": "A key click for every character a component types, in sync: useTypedText, useTypingSound and a remembered on/off switch (useTypingSoundEnabled). Plays public/sounds/sound.ogg with its sprite-config.json when present, a synthesised click otherwise. Builds on ui-sounds.",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/lib/typing-sound.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress-bar",
+      "type": "registry:component",
+      "title": "Scroll Progress Bar",
+      "description": "A progress rail for long reads: the fill springs after your scroll, a bead rides its tip and stretches with your speed, and each milestone dot pops in as you pass it. It tracks the page, a section or a scrollable panel, runs vertical or horizontal, and optional chapter labels jump to their part of the page.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/scroll-progress-bar/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/scroll-progress-bar/scroll-progress-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wheel-selector",
+      "type": "registry:component",
+      "title": "Wheel Selector",
+      "description": "A radial selector: a ring of icon nodes you drag round, fling, scroll or step with the arrow keys. It coasts, snaps to the nearest stop with a little overshoot, and the node at the top swells and fills with its colour while the hub counter rolls and the side panel swaps to that item.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/wheel-selector/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/wheel-selector/wheel-selector.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cinematic-card-deck",
+      "type": "registry:component",
+      "title": "Cinematic Card Deck",
+      "description": "A deck of poster cards in 3D: the front card peels away on its bottom edge while the cards behind rise to take its place, leaning back as the deck moves and springing upright when it stops. Swipe or fling it, scroll the wheel over it, use the arrow keys or the progress pills, or set scrollLinked to deal it from page scroll.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/cinematic-card-deck/cinematic-card-deck.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/cinematic-card-deck/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cursor-text-reveal",
+      "type": "registry:component",
+      "title": "Cursor Text Reveal",
+      "description": "An ink lens follows the pointer across a card and shows a second sentence through it, dragging a tail of droplets on looser and looser springs so fast moves stretch into a drip. Press and hold (or Space) to flood the whole card with the reveal; it lets go with an overshoot.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/cursor-text-reveal/cursor-text-reveal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/cursor-text-reveal/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:component",
+      "title": "Phone Input",
+      "description": "A phone number field with a searchable country picker that formats the number in each country's own pattern. Digits drop into place with a small overshoot, a hairline fills toward a complete number, a check draws itself when it's valid and the country chip flips over when you change country.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/phone-input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/phone-input/phone-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nebula-glass-card",
+      "type": "registry:component",
+      "title": "Nebula Glass Card",
+      "description": "A frosted glass card floating over a slowly drifting nebula. It tilts toward the pointer on springs with its layers at different depths, a rim light runs round the edge on the pointer's side, and a press dips the card in and flashes the rim before it springs back.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/nebula-glass-card/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/nebula-glass-card/nebula-glass-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "depth-testimonials",
+      "type": "registry:component",
+      "title": "Depth Testimonials",
+      "description": "Testimonials stacked down a corridor: the front card reads clearly and the rest wait behind it, softer and further away. Next flies the front card past you while the deck surges forward and overshoots, and you can drag the deck to pull it through by hand.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/depth-testimonials/depth-testimonials.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/depth-testimonials/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "beam-sweep-field",
+      "type": "registry:component",
+      "title": "Beam Sweep Field",
+      "description": "A dark hero backdrop where columns of light sweep across a fine grid and light up the lines they pass. Move over it and the nearest beam swings onto the pointer, leans into the move and overshoots before drifting back into its sweep.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/beam-sweep-field/beam-sweep-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/beam-sweep-field/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "vector-tilt-scene",
+      "type": "registry:component",
+      "title": "Vector Tilt Scene",
+      "description": "A card that is really a little diorama: point at it and it tilts toward you while its paper-cut layers spring apart in depth, overshoot and settle. The layers then drift against the pointer for real parallax, and a sheen follows the pointer across the glass label.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/vector-tilt-scene/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/vector-tilt-scene/vector-tilt-scene.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glass-login-stack",
+      "type": "registry:component",
+      "title": "Glass Login Stack",
+      "description": "A frosted login card stacked on two ghost cards over a slow aurora: the stack tilts toward the pointer and the ghosts follow a beat late, so the layers peel apart in depth. Passkey first, then email and password with a remember switch; bad input shakes the card, and success swaps it for a drawn-check welcome.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/glass-login-stack/glass-login-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/glass-login-stack/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "signup-form",
+      "type": "registry:component",
+      "title": "Signup Form",
+      "description": "A signup card with floating labels that spring up as you type, password rules that tick green as they are met, and inline errors that shake the field that needs fixing. Submitting squeezes the button into a spinner and swells it back out in green; a matching LoginForm ships alongside it.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/signup-form/brand-icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/signup-form/form-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/signup-form/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/signup-form/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/signup-form/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/signup-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pulse-dashboard-kpis",
+      "type": "registry:component",
+      "title": "Pulse Dashboard KPIs",
+      "description": "A row of KPI cards with a period switcher. Switching period morphs every sparkline into its new shape on a spring, rolls each figure to its new value and flips the delta chips, which know when a drop is good news.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/pulse-dashboard-kpis/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/pulse-dashboard-kpis/pulse-dashboard-kpis.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "orbital-loader",
+      "type": "registry:component",
+      "title": "Orbital Loader",
+      "description": "A loader with a comet that laps the ring, speeding up and easing off each lap, its tail stretching with the speed and shrinking as it slows. Give it progress and the arc fills behind the comet; at 100% the ring pops, turns green and draws a tick. Also includes Step Loader: For long jobs: the current step sits centred, finished ones roll up with a tick, a ring shows progress, Cancel is always there, and it ends on the result.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/orbital-loader/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/orbital-loader/orbital-loader.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/orbital-loader/step-loader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "milestone-timeline",
+      "type": "registry:component",
+      "title": "Milestone Timeline",
+      "description": "A roadmap timeline. When it scrolls into view a glowing bead runs down the rail, drawing each finished milestone's check as it passes, overshoots the milestone in progress slightly and settles on it; clicking a milestone or using the arrow keys slides a raised card to it and opens its notes. Also includes Roadmap Scrubber, an edit-style timeline where you drag a playhead and every bar fills to that day. Also includes Commit Graph Roadmap, a roadmap drawn as git log --graph with release tags, branch lanes and a pulsing HEAD.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/milestone-timeline/commit-graph-roadmap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/milestone-timeline/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/milestone-timeline/milestone-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/milestone-timeline/roadmap-scrubber.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glow-button",
+      "type": "registry:component",
+      "title": "Glow Button",
+      "description": "A call-to-action link with a coloured light that lives on its rim. The brightest arc turns to face the pointer and the glow behind the button leans the same way, the button drifts a few pixels toward the cursor and the arrow springs ahead on hover. Also includes Magnetic Button: Leans toward your pointer with the label leaning further, ink floods in from where you enter and drains toward where you leave, and it squashes on press.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/glow-button/glow-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/glow-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/glow-button/magnetic-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "three-d-folder",
+      "type": "registry:component",
+      "title": "3D Folder Card",
+      "description": "A folder card that swings open when you hover, focus or tap it: the front flap falls forward on a spring and up to three papers fan up out of it, each settling with a wobble. Picking a paper grows its cover into a preview dialog you can page through with the arrow keys and close with Escape.",
+      "dependencies": [
+        "framer-motion",
+        "react",
+        "react-dom"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/three-d-folder/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/three-d-folder/three-d-folder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "draggable-card-stack",
+      "type": "registry:component",
+      "title": "Draggable Card Stack",
+      "description": "A pile of photo cards you can fling: grab the top card and throw it any direction and it leans into the throw, flies off, then tucks back under the pile while the next card pops up with a little overshoot. The right arrow sends the top card away and the left arrow pulls the bottom card back; images, videos or drawn scenes all work. Also includes Spread Deck, a photo pile that deals itself into a grid, then flies one photo to the front while the rest gather in the corner. Also includes Riffle Stack, a feature deck you shuffle like real cards: riffle bows two halves apart and falls them back in clumps, cut slides the top half under.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/draggable-card-stack/draggable-card-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/draggable-card-stack/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/draggable-card-stack/riffle-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/draggable-card-stack/spread-deck.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-carousel-3d",
+      "type": "registry:component",
+      "title": "3D Card Carousel",
+      "description": "Product cards standing round a 3D cylinder. Drag or fling it and it coasts, then clicks into place with the nearest card facing you; spin it fast and the cards swing outward and settle back in as it slows, with wheel, arrow keys, dots and a tap on any card also working.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/card-carousel-3d/card-carousel-3d.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/card-carousel-3d/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "real-time-cursors",
+      "type": "registry:component",
+      "title": "Real-Time Cursors",
+      "description": "A shared design board with teammates' cursors moving over it live: arrows glide between spots and lean with their speed, name tags trail behind and swing when they stop, stops land as clicks and now and then someone drops a comment. Your own pointer gets a You tag when it comes over the board.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/real-time-cursors/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/real-time-cursors/real-time-cursors.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "svg-noise-shader",
+      "type": "registry:component",
+      "title": "SVG Noise Shader",
+      "description": "A grainy gradient surface built from SVG feTurbulence: film grain that flickers over soft pools of colour leaning toward the pointer. Press and hold (or hold Space) and the surface melts through a displacement map; let go and it snaps back like jelly, overshooting before it settles.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/svg-noise-shader/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/svg-noise-shader/svg-noise-shader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tracing-spotlight-panel",
+      "type": "registry:component",
+      "title": "Tracing Spotlight Panel",
+      "description": "A panel with a light in it: point inside and a soft spotlight trails the pointer on a spring while the border glows wherever the light is closest. Leave and the light slides out to the edge and keeps running laps around the border, tracing the outline until you come back.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/tracing-spotlight-panel/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/tracing-spotlight-panel/tracing-spotlight-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey-input",
+      "type": "registry:component",
+      "title": "Gooey Search Input",
+      "description": "A search pill whose icon pinches off into its own bubble through an SVG goo filter when you open it, while the field grows with a springy overshoot. Pass suggestions and the matches drip out of the underside of the field through the same goo, with arrow-key navigation.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/gooey-input/gooey-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/gooey-input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/gooey-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Interactive Terminal",
+      "description": "A macOS-style terminal window that types a script of commands with human timing, shows a spinner while each runs and prints its output. Then the prompt is yours: click in and type help, ls, echo or any scripted command, with history, Tab completion and Ctrl+C.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/terminal/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/terminal/sprite-audio.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/terminal/terminal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/terminal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "squiggly-text",
+      "type": "registry:component",
+      "title": "RippleLine squiggly text",
+      "description": "Text that boils like a stop-motion pencil drawing: an SVG turbulence filter re-rolls its noise every few frames, and an optional hand-drawn underline draws itself in. Sweeping the pointer across it stirs the ink, which jumps with pointer speed and settles back on a spring.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/squiggly-text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/squiggly-text/squiggly-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/squiggly-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "floating-dock",
+      "type": "registry:component",
+      "title": "Nexus floating dock",
+      "description": "A macOS-style dock: tiles swell under the pointer and push their neighbours aside on springs, a tooltip names each one, and a click bounces the tile like a launching app before a running dot slides under it. Below md it turns into one glass button that springs the tiles up as a stack.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react",
+        "next"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/floating-dock/floating-dock-desktop.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/floating-dock/floating-dock-mobile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/floating-dock/floating-dock.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/floating-dock/icon-container.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/floating-dock/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/floating-dock/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/floating-dock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stateful-button",
+      "type": "registry:component",
+      "title": "Stateful message button",
+      "description": "A button that shows its own async work: idle, loading, success and error. Pressed it squashes, a light sweeps across while the promise runs and the label rolls with the width springing to fit; success turns it green with a small overshoot pop and a drawn check, failure turns it red and shakes.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/stateful-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/stateful-button/stateful-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/stateful-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sparkles",
+      "type": "registry:component",
+      "title": "Sparkles field",
+      "description": "A canvas layer of sparkles that pop in with a small overshoot, turn as they shine, drift and fade, then reappear elsewhere. With interactive on, the pointer leaves a sparkling trail and a click throws a burst that arcs down under gravity.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/sparkles/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/sparkles/sparkles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/sparkles.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-generate-effect",
+      "type": "registry:component",
+      "title": "Text Generate Effect",
+      "description": "Text that streams in like a model writing it: each word, character or line springs up out of a blur on its own beat and overshoots a hair before settling. A glowing caret rides on the newest token while it generates.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/text-generate-effect/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/text-generate-effect/text-generate-effect.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/text-generate-effect.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "background-gradient",
+      "type": "registry:component",
+      "title": "Background Gradient",
+      "description": "Wraps a card or button in a slowly turning conic-gradient ring with a soft glow underneath. Hover and the ring spins up while its centre leans toward the pointer; press and the card squashes, springs back past its size and the glow flashes.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/background-gradient/background-gradient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/background-gradient/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/background-gradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-effect",
+      "type": "registry:component",
+      "title": "Typewriter Effect",
+      "description": "A typewriter with a physical caret: each new character drops in and settles on a spring, the caret stretches on every keystroke and squashes on every delete, and it only blinks while it waits. Type one phrase, rotate through a list, or loop forever.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/typewriter-effect/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/typewriter-effect/typewriter-effect.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal-card",
+      "type": "registry:component",
+      "title": "Text Reveal Card",
+      "description": "A card where you scrub a divider across one sentence to swap it for another. The divider follows the pointer on a spring, leans into the direction you move and swings upright when you stop, sheds sparks from the seam, and bounces home when you leave.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/text-reveal-card/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/text-reveal-card/text-reveal-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glowing-effect-cards",
+      "type": "registry:component",
+      "title": "Glowing Effect Cards",
+      "description": "Cards wrapped in a hairline rim that lights up on the side nearest the pointer: the lit arc chases the pointer round the edge on a spring, neighbouring cards catch the light as the pointer nears them, and a press flares it. Ships as GlowingEffect (wrap anything), GlowingCard (icon, title, line, call to action) and GlowingCardsLayout (a 2-1-2 grid that stacks by container width). Also includes Lit Border: A wrapper for any element: <LitBorder> draws a thin border whose light band turns to face the pointer and brightens as it gets closer. Put several inside <LightGroup> and they share one light, shown here on pricing cards and a search field.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/glowing-effect-cards/GlowingCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/glowing-effect-cards/GlowingCardsLayout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/glowing-effect-cards/GlowingEffect.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/glowing-effect-cards/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/glowing-effect-cards/lit-border.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "infinite-moving-cards",
+      "type": "registry:component",
+      "title": "Infinite Moving Cards",
+      "description": "A belt of cards that cruises sideways forever and fades out at the edges. Hover and it eases to a stop; grab it and fling, and it coasts on your throw, leaning into the speed, before it settles back to cruising.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/infinite-moving-cards/InfiniteMovingCards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/infinite-moving-cards/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "meteors",
+      "type": "registry:component",
+      "title": "Meteor Effect",
+      "description": "A canvas layer of meteors that burn in, pick up speed and leave tapering trails across whatever sits behind it. The pointer bends passing meteors toward it, and a click calls one down to strike that spot in a ring of sparks.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/meteors/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/meteors/meteors.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "background-boxes",
+      "type": "registry:component",
+      "title": "Background Boxes",
+      "description": "An isometric grid drawn on canvas, set at any skew, scale and rotation. The cell under the pointer pops up like a key in one of the hover colours, overshoots and settles, while a ripple nudges the cells around it.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/background-boxes/background-boxes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/background-boxes/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "encrypted-text",
+      "type": "registry:component",
+      "title": "Encrypted Text",
+      "description": "Text that decodes itself: every character shuffles through a charset in a fixed-width cell so the line never jitters, then a lock wave runs left to right and each character drops into place with a spring pop. Start it on load, on hover, on click or when it scrolls into view, and loop it if you like.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/encrypted-text/encrypted-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/encrypted-text/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mac-keyboard",
+      "type": "registry:component",
+      "title": "Mac Keyboard",
+      "description": "A Mac keyboard drawn in HTML, in silver or space grey. Press a key and it sinks, squashes and springs back while a ring of backlight spreads out from it through the gaps; it can listen to the real keyboard, plays a recorded mechanical click for each key the instant it goes down, and shows what you type in a strip above.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/keyboard/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/keyboard/keyboard-key.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/keyboard/keyboard-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/keyboard/keyboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/keyboard/use-keyboard-sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/mac-keyboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/key-sound/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/key-sound/key-sound-slices.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/key-sound/key-sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/key-sound/use-key-sound.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "images-badge",
+      "type": "registry:component",
+      "title": "Images Badge",
+      "description": "A pill of overlapping avatars that fans open along a gentle arc on hover or focus, each face springing into place a beat after the last while the +N count rolls down. A name tag glides from face to face under the pointer or the arrow keys, and faces without a picture show initials.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/images-badge/images-badge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/images-badge/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:component",
+      "title": "Before / After Compare",
+      "description": "A before and after comparison for images or any two pieces of content. Press or drag anywhere and the divider springs to your finger with a little follow-through, the handle stretches in the direction it travels and each label fades as the divider reaches it; arrow keys move it too.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/compare/compare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/compare/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "expandable-cards",
+      "type": "registry:component",
+      "title": "Expandable Cards",
+      "description": "A grid of story cards where picking one grows it, in one continuous spring, into a full card with the long description and a call to action while the rest of the grid sinks back; closing shrinks it home into its slot. It can open over the grid itself or in a centred dialog over the page, and the columns follow the container's width.",
+      "dependencies": [
+        "framer-motion",
+        "react",
+        "react-dom"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/expandable-cards/expandable-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/expandable-cards/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "animated-select-headline",
+      "type": "registry:component",
+      "title": "Animated Select Headline",
+      "description": "A headline where one word sits inside a design-tool selection box, and every few seconds a different collaborator selects the next word. The box springs to the new width with an elastic overshoot, the size badge counts the pixels live, and the collaborator's cursor trails the corner on a softer spring.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/animated-select-headline/animated-select-headline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-select-headline/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "circular-carousel",
+      "type": "registry:component",
+      "title": "Circular Carousel",
+      "description": "Cards hung round the rim of a wheel, with the active card at the top and its neighbours tipping away down each side. Drag or fling the wheel and it coasts to the nearest card while the cards swing on their pins and settle, and the counter in the middle rolls to the new number; arrows, dots and keys work too.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/circular-carousel/circular-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/circular-carousel/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chat-messages",
+      "type": "registry:component",
+      "title": "Chat Messages",
+      "description": "A chat thread styled like a messaging app, with blue user bubbles, grey replies and a composer. With autoplay the conversation plays itself: user lines type into the composer and pop out, and the assistant's typing dots grow into each reply; visitors can then send their own messages. Also includes Composer Morph Chat, where the text in the composer lifts out of the field and morphs into the sent bubble, then the reply shimmers and streams in word by word. Also includes Chat Head, a chat that lives in a draggable floating head that flings to the nearest edge, peeks new messages, opens into a panel and can be dismissed on a target or with the keyboard.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/chat-messages/chat-head.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/chat-messages/chat-messages.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/chat-messages/composer-morph-chat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/chat-messages/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "A syntax-highlighted code block with a title bar, language badge, line numbers and a copy button. A soft bar glides between lines as the pointer moves, highlightLines marks lines with an accent bar, and copying turns the icon into a tick that draws itself.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/code-block/code-block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/code-block/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "card-stack-rotator",
+      "type": "registry:component",
+      "title": "Card Stack Rotator",
+      "description": "A stack of testimonial cards: flick the top card away and it flies out, drops behind the pile and slides home into the back slot with a wobble. The next card rises and its **highlighted** words get a fresh highlighter stroke. Also includes Rolodex Testimonials, quotes on a 3D rolodex drum that clicks to the next one, spins when dragged, coasts when flicked and always lands square on a card.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/card-stack-rotator/card-stack-rotator.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/card-stack-rotator/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/card-stack-rotator/rolodex-testimonials.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-reveal-text",
+      "type": "registry:component",
+      "title": "Scroll Reveal Text",
+      "description": "A paragraph that reads itself as you scroll: each word, character or line rises out of a blur and passes through the accent colour on its way from grey to ink, so a bright reading wave travels through the text. Scroll progress is smoothed by a spring, and it can track the page or any scrollable container.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/scroll-reveal-text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/scroll-reveal-text/scroll-reveal-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-countdown",
+      "type": "registry:component",
+      "title": "Animated Countdown",
+      "description": "Flip-style countdown timer with four variants — modern, digital, minimal, and classic. Smooth number transitions powered by Framer Motion. Also includes the Motion Kit Split-Flap Board variant. Also includes Watch Countdown, where days, hours, minutes and seconds empty around four concentric rings with glowing heads and rolling digits. Also includes Fuse Countdown, where a spark burns along a rope fuse at the pace of the clock and sets off a rocket and fireworks at zero.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/animated-countdown/animated-countdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-countdown/fuse-countdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-countdown/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/animated-countdown/split-flap-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-countdown/watch-countdown.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-countdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hover-highlight-text",
+      "type": "registry:component",
+      "title": "Hover Highlight Text",
+      "description": "A headline you read with a highlighter: words near the pointer turn from grey to ink and a marker stroke swipes in under each one with a small overshoot. As the pointer moves on, the strokes linger and retract one after another like a comet tail. Also includes Marker Annotations: Hand-drawn marks play over your copy in reading order as it scrolls in: a highlighter pass across line breaks, a scribbled underline, a loose circle and a strike-through.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/hover-highlight-text/hover-highlight-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/hover-highlight-text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/hover-highlight-text/marker-annotations.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/hover-highlight-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "motion-layer-scroller",
+      "type": "registry:component",
+      "title": "Motion Layer Scroller",
+      "description": "A landscape built from paper-cut layers inside its own scroll frame: scroll through it and each ridge rises at its own speed while the sun sinks behind them. When you stop, the layers settle on a soft spring with a small overshoot; pass your own layers to build any parallax scene.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/motion-layer-scroller/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/motion-layer-scroller/motion-layer-scroller.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spectra-frame",
+      "type": "registry:component",
+      "title": "Spectra Frame",
+      "description": "A photo grid that rests in black and white. Pointing at a photo blooms colour out from where the pointer came in while the photo widens, its row grows and the rest dim; moving off drains the colour back to where the pointer left.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/spectra-frame/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/spectra-frame/spectra-frame.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "profile-orbit",
+      "type": "registry:component",
+      "title": "Profile Orbit",
+      "description": "A profile card with the whole team orbiting it on a tilted ring. Dragging the ring, using the arrows or tapping a face spins that person round to the front, the card slides over to them and their avatar drops in with a bounce, while people at the back of the ring pass under the card.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/profile-orbit/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/profile-orbit/profile-orbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "Animated command palette that opens with ⌘K: a dimmed overlay, a search field that filters a list of commands, and Framer Motion enter and exit transitions. Also includes the Motion Kit Command Morph variant. Also includes Prism Command Palette, a palette that grows out of its own Command K pill, with a pane of glass and a thin prism sliding between results, a preview beside the list, and Enter folding it back into the pill with what happened.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "cmdk",
+        "@radix-ui/react-dialog",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "command"
+      ],
+      "files": [
+        {
+          "path": "next-ui/command-palette/command-morph.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/command-palette/command-palette.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/command-palette/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/command-palette/prism-command-palette.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:component",
+      "title": "Image Trail",
+      "description": "Move across the area and it deals out photos along your path: each lands with a small overshoot, tilted the way you were heading, carries a bit of your speed, then drops away under gravity, blurring as it fades. Turn on the magnetic effect and the pointer shoves the photos that are still lying there.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/image-trail/image-trail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/image-trail/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:component",
+      "title": "Avatar Group",
+      "description": "An overlapping stack of avatars that behaves like a dock: the face under the pointer swells and rises, its neighbours lean out of the way and a single name pill glides from face to face. Past a maximum a +N chip opens the rest, and every avatar is focusable from the keyboard.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/avatar-group/avatar-group.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/avatar-group/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feature-tools-card",
+      "type": "registry:component",
+      "title": "Feature Tools Card",
+      "description": "An integrations card: five tool icons ride a slow ring round your app's hub, each wired to it by a line that carries small packets inward. Bring the pointer near and the tools lean toward it like magnets, their line lights up and they snap back with a wobble when it moves away, while the whole card tilts toward the pointer.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/feature-tools-card/feature-tools-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/feature-tools-card/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:component",
+      "title": "Link Preview",
+      "description": "An inline link that lifts a preview card out of the text on hover or keyboard focus. The card rises with a stretch and settles, leans and slides as the pointer moves along the link, and draws its own cover from the title and site when no image is given. Also includes Cursor Card: A preview card trails your cursor through a project list, leans into your movement and swaps content row to row without disappearing.",
+      "dependencies": [
+        "framer-motion",
+        "react",
+        "react-dom",
+        "next"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/link-preview/cursor-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/link-preview/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/link-preview/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:component",
+      "title": "Toast Stack",
+      "description": "Notifications that rest in a tidy stack: a new toast drops onto the pile squashed and springs into shape, and hover or focus fans the stack into a list. Fling a toast sideways and it tilts and skids off; with a duration set, the front toast counts down along its bottom edge and waits while the stack is open. Also includes Undo Toast, where an archived row shrinks into the toast, a ring counts down around Undo, and undo drops the row back in place. Also includes Promise Toast, a pill that follows a deploy step by step with progress filling behind the words and lands on a live link or an error with a way to the logs. Also includes Timed Toast Stack, toasts that stack like cards with each one's time left running round its edge, swipe-away with momentum, an upload that turns into done in place and a delete with Undo.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/toast-stack/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/toast-stack/promise-toast.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/toast-stack/timed-toast-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/toast-stack/toast-stack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/toast-stack/undo-toast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "A six-box one-time-code field: digits spring in as you type, the boxes ripple while the code is checked, shake on a wrong code, and fold into a Verified pill on success. Also includes OTP Code, a field with no confirm button whose digits roll in and whose boxes slide together into one bar while it checks, then turn green or shake apart.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/otp-input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/otp-input/otp-autofill.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/otp-input/otp-code.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/otp-input/otp-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/otp-input/otp-line.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:component",
+      "title": "Radio Cards",
+      "description": "A plan picker built on real radio inputs: the selection ring glides between cards, the chosen card opens to show its features, and the button label rolls to the new plan.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/radio-cards/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/radio-cards/radio-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:component",
+      "title": "Password Strength",
+      "description": "A password field with a four-segment meter that fills and recolours as you type, a rolling strength label, rules that tick themselves off, and an eye toggle that draws its own slash. Also includes Password Reveal, a password field whose reveal is a small wave: the dots turn into letters one after another, left to right, while a slash draws across the eye.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/password-strength/crack-time-password.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/password-strength/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/password-strength/password-reveal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/password-strength/password-strength.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/password-strength/suggest-password.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:component",
+      "title": "Animated Tabs",
+      "description": "A settings panel with a sliding segmented control: rows slide in from the side you moved towards, the panel resizes to fit, and each row has an iOS-style switch whose knob stretches while pressed.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/animated-tabs/animated-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-tabs/document-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-tabs/elastic-tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-tabs/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "rotating-headline",
+      "type": "registry:component",
+      "title": "Rotating Headline",
+      "description": "A hero headline whose words arrive one by one out of a blur, ending on a word that keeps rolling to the next, with a subline that follows word by word and a replay button.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/rotating-headline/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/rotating-headline/rotating-headline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-pill",
+      "type": "registry:component",
+      "title": "Feedback Pill",
+      "description": "A small Feedback pill that morphs into a note form, shows a spinner in the Send button while it posts, then shrinks into a thank-you before folding back into the pill.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/feedback-pill/feedback-pill.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/feedback-pill/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stagger-menu",
+      "type": "registry:component",
+      "title": "Stagger Menu",
+      "description": "A share menu that unfolds from its button with the items arriving one after another, a highlight that glides between rows, arrow-key navigation, and a button label that rolls to confirm what you picked.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/stagger-menu/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/stagger-menu/stagger-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-stepper",
+      "type": "registry:component",
+      "title": "Elastic Stepper",
+      "description": "A plus / minus stepper whose number rolls up or down, with a dot track that stretches to the current value and a rubber-band bounce when you push past either limit.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/elastic-stepper/elastic-stepper.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/elastic-stepper/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "progress-button",
+      "type": "registry:component",
+      "title": "Progress Button",
+      "description": "A button that becomes its own progress bar: it stretches, fills as the work runs with a live percentage, then turns green with a drawn check and a new label.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/progress-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/progress-button/progress-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "Two copy controls: an ID chip whose icon morphs into a check under a ripple and a Copied tooltip, and a command line whose button rolls from Copy to Copied.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/copy-button/api-key-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/copy-button/copy-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/copy-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/copy-button/select-copy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "capsule-toggles",
+      "type": "registry:component",
+      "title": "Capsule Toggles",
+      "description": "Switches built as a ball sealed in a glass capsule. Flip one and the ball stretches into a pill mid-flight, then takes on the row's colour and glows as it lands.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/capsule-toggles/capsule-toggles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/capsule-toggles/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "venom-button",
+      "type": "registry:component",
+      "title": "Venom Button",
+      "description": "A glossy black pill that hunts for a host. Come near and pseudopods ooze out and feel toward the cursor; get close and they lunge, each one wrapping a finger of a cartoon glove. Pull away and they stretch, snap and melt back into the button, which wobbles and throws up a few spikes.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/venom-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/venom-button/venom-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "web-sling-button",
+      "type": "registry:component",
+      "title": "Web Sling Button",
+      "description": "A red call-to-action button on a light stage where the cursor is a web-shooter. Click anywhere and a line of silk splats onto the button in a burst of flung fibres and glue; hold and pull and it drags and tilts the button on stretching silk beaded with glue knots. Let go and the line dangles and swings, and pull too far and it snaps and frays. A web fluid meter drains with every shot and refills slowly, and a counter keeps score of shots fired.",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/web-sling-button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/web-sling-button/web-sling-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dust-snap",
+      "type": "registry:component",
+      "title": "Dust Snap",
+      "description": "A word that turns to dust when you snap, the way it happens on film. It shivers; then, from one end, the surface goes dark and grainy in creeping patches and gives way. It does not vanish as smoke: it becomes a dense cloud of dry, earthy specks that holds the word's shape for a beat before a wind carries it off to the right in wisps. Snap again and the dust is drawn back in against the wind, last gone first home. The sound is built from the animation itself: a dry finger snap, crackle and grains that follow the crumbling front, a breath of air that swells and thins with the cloud, and a soft knock when the word is whole again.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/dust-snap/dust-snap-sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/dust-snap/dust-snap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/dust-snap/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "shredder-delete",
+      "type": "registry:component",
+      "title": "Shredder Delete",
+      "description": "Delete files by feeding them to an office shredder. Drag a document onto the machine, or press Delete on a focused row: it becomes a printed sheet, the cutters pull it down through the throat and it comes out as thin curling strips that flutter into a smoked bin and pile up. Undo within five seconds runs the machine in reverse. It sounds like one too: the motor, the cutters and the strips rustling are driven by the machine itself, so what you hear is what you see. An Auto switch in the card plays the whole thing by itself.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/shredder-delete/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/shredder-delete/shredder-delete.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/shredder-delete/shredder-sound.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dart-rating",
+      "type": "registry:component",
+      "title": "Dart Rating",
+      "description": "Rate something from 1 to 10 by throwing a dart. Press and hold on the board to aim: the reticle wobbles more the longer you hold while a power meter fills, and letting go throws. The ring the dart lands in is the rating, a score and a word appear under the board, and throwing again pulls the old dart out. Number and arrow keys throw a perfect dart straight to that ring, and the board is a real slider for screen readers.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/dart-rating/dart-rating.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/dart-rating/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "domino-progress",
+      "type": "registry:component",
+      "title": "Domino Progress",
+      "description": "A deploy pipeline drawn as a line of standing dominoes. Each completed step tips the current tile onto the next, which wobbles from the hit and lights up as the active step. Pause opens a gap so the falling tile lands flat on the table, Resume slides the next tile in and the chain carries on to Live, and Reset ripples every tile back upright. Buttons, status text and a live region keep it usable without the animation.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/domino-progress/domino-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/domino-progress/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pumpkin-reveal",
+      "type": "registry:component",
+      "title": "Pumpkin Reveal",
+      "description": "Trick or treat with a real 3D jack-o'-lantern hanging from a dead branch. It turns on its rope, every hit grows glowing cracks where you struck it, and the third splits it along its ribs into curved shell pieces. Then whatever was inside gets out: sheet ghosts with cut-out faces fly out and keep circling the night, bats burst out, and black widows scuttle across the card while one drops on a thread from the branch. Then the offer flies out on a torn, bloodied slip with a cobweb and its spider, and lands ready to copy. The sounds are synthesised, off until the visitor switches them on, and an optional track can play as it bursts.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/pumpkin-reveal/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/pumpkin-reveal/pumpkin-reveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "catch-undo",
+      "type": "registry:component",
+      "title": "Catch Undo",
+      "description": "An Undo that catches. Delete a file and the row comes loose, drops out of the list and time slows as it falls into the dark. Hit Undo and a web shoots from the button: a twisted rope of silk fibres that frays open into a hand as it flies, wraps the row, stretches to slow it down gently and reels it back into its slot. Miss it and the row is simply gone. A slow-hand switch gives you more time, and an onCue callback exposes each stage for your own sound layer.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/catch-undo/catch-undo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/catch-undo/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-morph",
+      "type": "registry:component",
+      "title": "Status Morph",
+      "description": "An iPhone-style status bar (signal, Wi-Fi, battery) that takes itself apart to connect. Tap it and the battery drains, amber then red, before its outline rounds itself into a ring around the Wi-Fi. The signal bars sink into dots, swing under the ring and slide into its gap, and the ring spins while the Wi-Fi arcs ripple outward. When it connects, the spin coasts to rest, the ring closes over the dots with a soft pulse and the arcs fill in one by one. Tap again and it all folds back into the bar, this time charging, with a bolt.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/ui-sounds"
+      ],
+      "files": [
+        {
+          "path": "next-ui/status-morph/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/status-morph/status-morph-sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/status-morph/status-morph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-accordion",
+      "type": "registry:component",
+      "title": "Animated Accordion",
+      "description": "A free React accordion that opens on a spring. The open entry lifts onto its own tile, its height eases to fit the text, the text follows a beat later and the plus turns into a minus. Single or multiple open, light or dark, with real buttons inside headings and Up, Down, Home and End to move between titles.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/animated-accordion/animated-accordion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/animated-accordion/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dither-field",
+      "type": "registry:component",
+      "title": "Dither Field",
+      "description": "A free React dither background: a field of dots that shimmers between two colours the way old screens faked shades. Move the pointer to light the dots under it, press to send out a ring, or let the ghost pointer run the demo. Drop a headline on top and it becomes a hero.",
+      "dependencies": [
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/dither-field/dither-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/dither-field/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "count-up-digits",
+      "type": "registry:component",
+      "title": "Count Up Digits",
+      "description": "A free React count-up animation that rolls its digits like an odometer. Every column runs on its own spring, so digits far from their target spin fast and settle with a small overshoot. It starts when scrolled into view, counts again when pressed, and keeps the final number in the page text for screen readers.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/count-up-digits/count-up-digits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/count-up-digits/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:component",
+      "title": "Bento Grid",
+      "description": "A free React bento grid in Tailwind CSS: tiles of different sizes where one soft light follows the pointer across all of them, so the grid reads as a single surface. Tiles rise in one after another when scrolled into view, lift on hover, and take any React node as their visual. Light or dark.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/bento-grid/bento-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/bento-grid/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "typing-indicator",
+      "type": "registry:component",
+      "title": "Typing Indicator",
+      "description": "A free React typing indicator for chat. Three liquid dots ride a wave inside a bubble, then fold away and the same bubble opens into the message, word by word. Names under the bubble say who is typing, avatars stack when several people are, and the wave quickens with the crowd.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/typing-indicator/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/typing-indicator/typing-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "status-cards",
+      "type": "registry:component",
+      "title": "Status Cards",
+      "description": "Free React status page cards. Each service shows its state, uptime and a live response-time line that redraws as new samples arrive, with a 30-day strip you can scrub. A banner above sums up the worst state. Press a status to simulate an incident and the colours, numbers and line all answer.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/status-cards/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/status-cards/status-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-loader",
+      "type": "registry:component",
+      "title": "Skeleton Loader",
+      "description": "A free React skeleton loader that behaves. One highlight sweeps across the whole layout as a single wave instead of every block shimmering alone, the real content blurs in when it arrives, and screen readers hear Loading and then Loaded through a polite live region with aria-busy on the wrapper. Build placeholders from Skeleton, SkeletonText and SkeletonAvatar.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/skeleton-loader/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/skeleton-loader/skeleton-loader.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "A line and area chart you can run your finger along. One hairline finds the nearest point while a dot rides each line to get there, and a small readout gives every value. Press a name to hide its line and the scale glides to fit what is left; new data morphs in the same way. It reads with the arrow keys, follows dark mode and needs no chart library.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/line-chart/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/line-chart/line-chart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A stat card with its trend: one number, how far it moved, and the line that got it there. Move along the line and the figure counts back to that day; let go and it returns to now. Say when a rise is bad news and the colours swap. The bare line comes with it, for table rows and sentences.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/sparkline/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/sparkline/sparkline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nox-glaze",
+      "type": "registry:component",
+      "title": "Nox Glaze",
+      "description": "A calendar widget of glass and night. The left half is frosted glass that bends the scene behind it, with today, its events and to-dos, and reminders you can tick; the right half is a dark month with what is coming up. Press a day and the orange mark glides to it; the glass leans toward the pointer and its rim catches the light.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/nox-glaze/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/nox-glaze/nox-glaze.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ask-first",
+      "type": "registry:component",
+      "title": "Ask First",
+      "description": "An agent asking before it acts, in one sentence. The parts that matter are underlined: press one to allow less than was asked for, a smaller amount or a narrower choice. Allow it and the card folds into a one-line receipt of exactly what was agreed, with a few seconds to take it back. Nothing is sent until those have passed.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/ask-first/ask-first.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/ask-first/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-trail",
+      "type": "registry:component",
+      "title": "Tool Trail",
+      "description": "Everything an agent did to get an answer, in one line. While it works the line says what it is doing now; when it stops, the same line becomes a sentence that adds it all up. Open it for each call in order, and open a call for what went in and what came back. One that failed says so in the line, with a way to try again.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/tool-trail/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/tool-trail/tool-trail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-history",
+      "type": "registry:component",
+      "title": "Chat History",
+      "description": "The list of chats down the side of an assistant, with nothing on it you don't need yet. Titles only, under the days they are from. Point at one for its menu: pin it and it travels to the top, rename it where it stands, or delete it and have a few seconds to change your mind. Search filters as you type and marks what matched. The arrow keys walk the list, F2 renames and Delete deletes.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/chat-history/chat-history.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/chat-history/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "quick-question",
+      "type": "registry:component",
+      "title": "Quick Question",
+      "description": "An agent that asks before it guesses. One question at a time, answered with a press, a number key or a few typed words. The answer you give slides up and joins a short list of what has been settled, and the next question takes its place. Press any settled answer to change it: the rest stay as they were.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/quick-question/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/quick-question/quick-question.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-versions",
+      "type": "registry:component",
+      "title": "Message Versions",
+      "description": "A message you can send again without losing the first try. Edit turns the bubble into a field where it stands, and sending makes a new version with its own answer. Step between versions and the message and its answer change together, and for a moment the words that are different light up, so you can see what you changed and what it did.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/message-versions/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/message-versions/message-versions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cinematic-logo-cloud",
+      "type": "registry:component",
+      "title": "Cinematic Logo Cloud",
+      "description": "Social proof with a cinematic entrance: each logo blurs into view in turn, then a soft spotlight follows the pointer and the logos it passes resolve from grey into crisp ink and lift. The marquee variants drift on their own, ease off under the pointer, and can be dragged and flung.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/cinematic-logo-cloud/cinematic-logo-cloud.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/cinematic-logo-cloud/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/cinematic-logo-cloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "step-flow",
+      "type": "registry:component",
+      "title": "Step Flow",
+      "description": "A process section with numbered steps beside a deck of cards. Picking a step by hover, click or arrow keys slides the highlight to it on a spring and deals its card to the front while the old card tucks under the back of the deck; with autoplay a progress bar fills under the active step.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/step-flow/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/step-flow/step-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "float-glass-navbar",
+      "type": "registry:component",
+      "title": "Float Glass Navbar",
+      "description": "A floating glass navigation bar: a soft lens slides under the link you point at, thinning as it travels and stretching as it lands, then glides back to the active link. Once the page scrolls it tucks itself into a compact pill, and when the links no longer fit they fold into a springy menu.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/float-glass-navbar/float-glass-navbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/float-glass-navbar/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "orbit-footer",
+      "type": "registry:component",
+      "title": "Orbit Footer",
+      "description": "A complete site footer with brand, a newsletter signup, link columns with badges, a live status pill and social links. Under it a giant ghost wordmark rises from behind the legal bar, and its letters lift and ink in like a wave following the pointer.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/orbit-footer/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/orbit-footer/orbit-footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-pricing-pro",
+      "type": "registry:component",
+      "title": "Toggle Pricing",
+      "description": "Pricing cards with a monthly and yearly switch. The knob squashes and stretches with its own speed as it slides, the saving badge pops in, and every price rolls digit by digit to its new figure with a small overshoot.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/toggle-pricing-pro/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/toggle-pricing-pro/toggle-pricing-pro.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-signup-convert",
+      "type": "registry:component",
+      "title": "Split Signup Convert",
+      "description": "A two-panel signup: a lit value panel with the pitch and benefits, and a short form with Google and GitHub buttons, an email that confirms itself, and a password whose four-segment strength meter pops each segment in. As the form fills, the benefits on the left tick themselves off and a progress line grows under them.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/split-signup-convert/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/split-signup-convert/split-signup-convert.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workbench-sidebar",
+      "type": "registry:component",
+      "title": "Workbench Sidebar",
+      "description": "A product sidebar with a workspace switcher, a search that filters the list as you type, a highlight that springs between rows, projects, a usage meter and the signed-in user. Collapsing springs it down to an icon rail while the labels trail after the width one row at a time.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/workbench-sidebar/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/workbench-sidebar/workbench-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lattice-feature-grid",
+      "type": "registry:component",
+      "title": "Lattice Feature Grid",
+      "description": "A feature grid drawn on a hairline lattice. The hairlines catch a soft blue light that follows the pointer, and the tile under it plays its small illustration: colour swatches fan out, a spring ball lands and settles, a focus ring hops between buttons and a search result climbs to first place.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/lattice-feature-grid/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/lattice-feature-grid/lattice-feature-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "motion-faq-disclosure",
+      "type": "registry:component",
+      "title": "Motion FAQ Disclosure",
+      "description": "A two-column FAQ with a heading and support card on one side and an accessible accordion on the other. Opening a question lifts it out of the list into a raised card with a slight overshoot, spins its plus into a minus and unfolds the answer a sentence at a time.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/motion-faq-disclosure/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/motion-faq-disclosure/motion-faq-disclosure.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "editorial-blog-rail",
+      "type": "registry:component",
+      "title": "Editorial Blog Rail",
+      "description": "A magazine-style blog rail: a featured story with generated cover art beside a numbered list of recent posts. Pointing at or focusing a post turns the featured slot into its preview: the cover blooms into that post's colours, the title and excerpt slide in, and the lines on the cover drift with the pointer.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/editorial-blog-rail/editorial-blog-rail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/editorial-blog-rail/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "split-contact-glass",
+      "type": "registry:component",
+      "title": "Split Contact Glass",
+      "description": "A contact section in two panes: a glass panel with the team's local time on a springy analog clock, a one-tap copyable email and the reply time, and a form with name, email, topic chips and a message whose count ring fills as you type. Sending launches the paper plane off the button and swaps the form for a thank-you.",
+      "dependencies": [
+        "framer-motion",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/split-contact-glass/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/split-contact-glass/split-contact-glass.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-screen",
+      "type": "registry:component",
+      "title": "Settings Screen",
+      "description": "Account settings with a short index: photo, name, email, time zone, language, notifications and theme. Every change drops a slip into a tray with the old and new value; press one to put back only that change, and Save folds them into one tick.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react",
+        "react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/app-screens/settings-screen/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/blocks/app-screens/settings-screen/settings-screen.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-section",
+      "type": "registry:component",
+      "title": "Pricing Section",
+      "description": "Four interactive pricing layouts with radio selection, animated monthly and yearly billing transitions, and configurable feature lists.",
+      "dependencies": [
+        "react",
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/pricing-section/billing-pricing-variants.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/pricing-section/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/blocks/pricing-section/radio-plan-pricing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-clouds",
+      "type": "registry:component",
+      "title": "Brand Logo Animation",
+      "description": "A complete set of animated logo cloud layouts including flip, marquee, spotlight, swapping, shelf, and blur variants.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-blur.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-marquee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-shelf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-single-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-spotlight.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logo-cloud-swap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logos-blur-flip.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/logo-clouds/logos.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "Simple, collapsible, and grouped animated sidebar navigation layouts.",
+      "dependencies": [
+        "react",
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/sidebar/collapsible-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/sidebar/grouped-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/sidebar/simple-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-page",
+      "type": "registry:component",
+      "title": "Contact Page",
+      "description": "Contact block variants with forms, social links, imagery, and the included Nexus mark.",
+      "dependencies": [
+        "react",
+        "framer-motion",
+        "lucide-react",
+        "topojson-client"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/contact-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-content-sections",
+      "type": "registry:component",
+      "title": "Blog Content Sections",
+      "description": "Centered article, table-of-contents, editorial, featured post, and hover-card blog sections.",
+      "dependencies": [
+        "react",
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "next-ui/blocks/blog-content-sections/blog-content-centered.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/blog-content-sections/blog-content-editorial.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/blog-content-sections/blog-content-with-toc.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/blog-content-sections/blog-header-featured-posts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/blog-content-sections/blog-hover-image-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "next-ui/blocks/blog-content-sections/index.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-blocks",
+      "type": "registry:component",
+      "title": "Footer Blocks",
+      "description": "A site footer with link columns, newsletter, status and a lit wordmark.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font"
+      ],
+      "files": [
+        {
+          "path": "next-ui/orbit-footer/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/orbit-footer/orbit-footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "signup-blocks",
+      "type": "registry:component",
+      "title": "Sign-up Blocks",
+      "description": "A split sign-up page with a self-ticking checklist and a strength meter.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://www.nexus-ui.com/api/registry/nexus-font",
+        "https://www.nexus-ui.com/api/registry/typing-sound"
+      ],
+      "files": [
+        {
+          "path": "next-ui/split-signup-convert/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "next-ui/split-signup-convert/split-signup-convert.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-arc-spinner",
+      "type": "registry:component",
+      "title": "Arc Spinner Icon",
+      "description": "A ring with an arc that grows and shrinks as it turns, the classic loading spinner.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/arc-spinner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-tick-spinner",
+      "type": "registry:component",
+      "title": "Tick Spinner Icon",
+      "description": "Eight ticks that light up in turn and fade behind, like the activity indicator on a phone. The leading tick takes the accent colour.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/tick-spinner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-wave-dots",
+      "type": "registry:component",
+      "title": "Wave Dots Icon",
+      "description": "Three dots that bounce one after another in a rolling wave, the middle one in the accent colour.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/wave-dots.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pulse-dots",
+      "type": "registry:component",
+      "title": "Pulse Dots Icon",
+      "description": "Three dots that swell and fade in sequence.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/pulse-dots.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-ripple",
+      "type": "registry:component",
+      "title": "Ripple Icon",
+      "description": "Rings that spread out from a dot and fade, one after the other.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/ripple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-orbit",
+      "type": "registry:component",
+      "title": "Orbit Icon",
+      "description": "A small dot that circles a ring around a beating centre.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/orbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bouncing-ball",
+      "type": "registry:component",
+      "title": "Bouncing Ball Icon",
+      "description": "A ball that falls, squashes on the ground and bounces back, with a shadow that follows.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/bouncing-ball.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-hourglass",
+      "type": "registry:component",
+      "title": "Hourglass Icon",
+      "description": "An hourglass whose sand runs down, then flips over and starts again.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/hourglass.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-clock",
+      "type": "registry:component",
+      "title": "Clock Icon",
+      "description": "A clock face whose hands sweep round at different speeds, the minute hand in the accent colour.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/clock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-wifi-scan",
+      "type": "registry:component",
+      "title": "Wi-Fi Scan Icon",
+      "description": "Wi-Fi arcs that light up from the dot outward, as if searching for a network.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/wifi-scan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bell",
+      "type": "registry:component",
+      "title": "Bell Icon",
+      "description": "A bell that winds up, swings and rings, while a notification badge pops onto it.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/bell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-heart",
+      "type": "registry:component",
+      "title": "Heart Icon",
+      "description": "A heart that beats and fills in, while three little hearts float away from it.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/heart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-search",
+      "type": "registry:component",
+      "title": "Search Icon",
+      "description": "A magnifying glass that tilts as it looks, with a glint that sweeps across the lens.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-mail",
+      "type": "registry:component",
+      "title": "Mail Icon",
+      "description": "An envelope whose flap opens to show the letter inside.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/mail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-home",
+      "type": "registry:component",
+      "title": "Home Icon",
+      "description": "A house that hops, opens its door and switches its windows on.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/home.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-download",
+      "type": "registry:component",
+      "title": "Download Icon",
+      "description": "An arrow that drops into a tray, which lights up as it lands, then comes back for the next file.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/download.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-share",
+      "type": "registry:component",
+      "title": "Share Icon",
+      "description": "An arrow that lifts out of a box, ready to be sent somewhere.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/share.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-check-circle",
+      "type": "registry:component",
+      "title": "Check Circle Icon",
+      "description": "A circled tick that pops, draws itself in and sends out a ring.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/check-circle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-copy",
+      "type": "registry:component",
+      "title": "Copy Icon",
+      "description": "A second sheet that slides out from behind and ticks to say it is copied.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/copy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-settings",
+      "type": "registry:component",
+      "title": "Settings Icon",
+      "description": "Two gears that mesh and turn against each other, the small one in the accent colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-trash",
+      "type": "registry:component",
+      "title": "Trash Icon",
+      "description": "A bin whose lid opens, catches a crumpled paper and closes again.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/trash.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-shopping-cart",
+      "type": "registry:component",
+      "title": "Shopping Cart Icon",
+      "description": "A cart that rolls forward as an item drops in.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/shopping-cart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-camera",
+      "type": "registry:component",
+      "title": "Camera Icon",
+      "description": "A camera whose lens snaps shut and open, followed by a burst of flash.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/camera.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-send",
+      "type": "registry:component",
+      "title": "Send Icon",
+      "description": "A paper plane that takes off, leaves a trail and flies back in for the next message.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/send.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-lock",
+      "type": "registry:component",
+      "title": "Lock Icon",
+      "description": "A padlock that shakes, springs its shackle open and lights a green dot to say it is unlocked.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/lock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-eye",
+      "type": "registry:component",
+      "title": "Eye Icon",
+      "description": "An eye that blinks, then glances left and right before looking straight ahead.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/eye.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-shield",
+      "type": "registry:component",
+      "title": "Shield Icon",
+      "description": "A shield that takes a hit, flashes a ring and draws a tick to say you are protected.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/shield.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-user",
+      "type": "registry:component",
+      "title": "User Icon",
+      "description": "A person who hops to say hello, with a green dot that pops to show they are online.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/user.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-info",
+      "type": "registry:component",
+      "title": "Info Icon",
+      "description": "An info circle whose dot drops in and bounces while the stem draws itself.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/info.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-alert-triangle",
+      "type": "registry:component",
+      "title": "Alert Triangle Icon",
+      "description": "A warning triangle that shakes and flashes amber, twice, to get your attention.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/alert-triangle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-calendar",
+      "type": "registry:component",
+      "title": "Calendar Icon",
+      "description": "A calendar whose rings click, whose days light up in turn and whose today dot pops in red.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/calendar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-toggle",
+      "type": "registry:component",
+      "title": "Toggle Icon",
+      "description": "A switch whose knob slides over with a stretch while the track fills with colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/toggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-star",
+      "type": "registry:component",
+      "title": "Star Icon",
+      "description": "A star that spins a full turn while it fills with gold and throws off three sparkles.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/star.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-folder",
+      "type": "registry:component",
+      "title": "Folder Icon",
+      "description": "A folder that tips its front open as a sheet of paper rises out of it, then tucks back in.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/folder.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-cloud-upload",
+      "type": "registry:component",
+      "title": "Cloud Upload Icon",
+      "description": "An arrow that rises out of a cloud and dissolves into it, then comes back up for the next file.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/cloud-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-volume",
+      "type": "registry:component",
+      "title": "Volume Icon",
+      "description": "A speaker whose cone pumps while sound waves roll out of it, twice.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/volume.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-mic",
+      "type": "registry:component",
+      "title": "Mic Icon",
+      "description": "A microphone that starts recording, with level bars bouncing inside and a red record light blinking.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/mic.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-sun",
+      "type": "registry:component",
+      "title": "Sun Icon",
+      "description": "A sun that warms up, fills with gold and turns its rays a notch.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/sun.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-moon",
+      "type": "registry:component",
+      "title": "Moon Icon",
+      "description": "A crescent moon that rocks gently while two stars twinkle on, like a lullaby.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/moon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-credit-card",
+      "type": "registry:component",
+      "title": "Credit Card Icon",
+      "description": "A card that taps to pay: it dips, its chip glows and three contactless waves ripple out.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/credit-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-message",
+      "type": "registry:component",
+      "title": "Message Icon",
+      "description": "A chat bubble that pops open and shows three typing dots bouncing in turn.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-thumbs-up",
+      "type": "registry:component",
+      "title": "Thumbs Up Icon",
+      "description": "A thumbs-up that winds back, then snaps forward and throws off a burst of sparks.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/thumbs-up.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-arrow-right",
+      "type": "registry:component",
+      "title": "Arrow Right Icon",
+      "description": "An arrow that shoots off to the right, leaving a trail, and slides back in from the left.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/arrow-right.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-refresh",
+      "type": "registry:component",
+      "title": "Refresh Icon",
+      "description": "Two arrows chasing each other round a circle, turning half a turn on a spring and ratcheting into place.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/refresh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-undo",
+      "type": "registry:component",
+      "title": "Undo Icon",
+      "description": "A curved arrow that winds back, as if rewinding, and snaps home.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/undo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-pencil",
+      "type": "registry:component",
+      "title": "Pencil Icon",
+      "description": "A pencil that scribbles, leaving an orange line written underneath it.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/pencil.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-link",
+      "type": "registry:component",
+      "title": "Link Icon",
+      "description": "Two halves of a chain that pull apart and click back together with a spark.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/link.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-paperclip",
+      "type": "registry:component",
+      "title": "Paperclip Icon",
+      "description": "A paperclip that hops and wobbles as it clips onto something.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/paperclip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-sliders",
+      "type": "registry:component",
+      "title": "Sliders Icon",
+      "description": "Three sliders whose knobs slide to new settings and settle.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/sliders.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-code",
+      "type": "registry:component",
+      "title": "Code Icon",
+      "description": "Code brackets that spread apart and snap back around a slash that writes itself in.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/code.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-plus",
+      "type": "registry:component",
+      "title": "Plus Icon",
+      "description": "A plus that spins a quarter turn with a pop and a ring of green.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/plus.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-close",
+      "type": "registry:component",
+      "title": "Close Icon",
+      "description": "An X that turns a quarter and shrinks away, then settles back.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/close.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-menu",
+      "type": "registry:component",
+      "title": "Menu Icon",
+      "description": "Three lines that shorten and slide in a quick wave, the middle one in colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bar-chart",
+      "type": "registry:component",
+      "title": "Bar Chart Icon",
+      "description": "Three bars that grow up from the baseline one after another, the tallest in colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/bar-chart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-play-pause",
+      "type": "registry:component",
+      "title": "Play Pause Icon",
+      "description": "A play triangle that morphs into pause bars on a spring, with a ring that pulses out.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/play-pause.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-skip-forward",
+      "type": "registry:component",
+      "title": "Skip Forward Icon",
+      "description": "A skip button whose triangle lunges ahead with speed lines, the bar nudging after it.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/skip-forward.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-image",
+      "type": "registry:component",
+      "title": "Image Icon",
+      "description": "A picture frame where the mountains draw themselves in and the sun pops into the sky.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-tag",
+      "type": "registry:component",
+      "title": "Tag Icon",
+      "description": "A price tag that swings from its hole like it has just been hung up.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/tag.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-file",
+      "type": "registry:component",
+      "title": "File Icon",
+      "description": "A document whose fold flicks open as the lines of text are written in.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/file.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-save",
+      "type": "registry:component",
+      "title": "Save Icon",
+      "description": "A floppy disk whose label tray slips up and clicks back down as it saves.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/save.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-filter",
+      "type": "registry:component",
+      "title": "Filter Icon",
+      "description": "A bar of colour inside the funnel narrows as it slides down the taper, drops through the stem, splashes flat on the end and fades while a fresh bar re-forms at the top.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-grid",
+      "type": "registry:component",
+      "title": "Grid Icon",
+      "description": "Four tiles that pop one after another, the first in colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-list",
+      "type": "registry:component",
+      "title": "List Icon",
+      "description": "Three list rows whose lines shrink and slide back in turn, the bullets popping.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-more",
+      "type": "registry:component",
+      "title": "More Icon",
+      "description": "Three dots that hop in a wave, the middle one in colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/more.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-external-link",
+      "type": "registry:component",
+      "title": "External Link Icon",
+      "description": "An arrow that hops out of its window towards the corner and comes back.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/external-link.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-arrow-up",
+      "type": "registry:component",
+      "title": "Arrow Up Icon",
+      "description": "An arrow that shoots up, leaving a trail, and slides back in from below.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/arrow-up.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-bookmark",
+      "type": "registry:component",
+      "title": "Bookmark Icon",
+      "description": "A ribbon that drops in, squashes a little and fills with colour.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/bookmark.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-arrow-down",
+      "type": "registry:component",
+      "title": "Arrow Down Icon",
+      "description": "An arrow that drops onto a floor line with a little squash, and the floor flashes on impact.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/arrow-down.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-arrow-left",
+      "type": "registry:component",
+      "title": "Arrow Left Icon",
+      "description": "An arrow that stretches back like elastic, then snaps home against a stop line.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/arrow-left.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-chevron-down",
+      "type": "registry:component",
+      "title": "Chevron Down Icon",
+      "description": "Two stacked chevrons that nod downwards one after the other, like a ripple.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/chevron-down.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-chevron-right",
+      "type": "registry:component",
+      "title": "Chevron Right Icon",
+      "description": "A chevron that steps to the right, leaving a ghost of itself behind that fades away.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/chevron-right.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-check",
+      "type": "registry:component",
+      "title": "Check Icon",
+      "description": "The tick draws itself in one stroke, then pops while a ring of green sweeps once around it and fades.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/check.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-minus",
+      "type": "registry:component",
+      "title": "Minus Icon",
+      "description": "A bar that splits in two, slides apart with a dot between, and joins back together.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/minus.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-maximize",
+      "type": "registry:component",
+      "title": "Maximize Icon",
+      "description": "Four corner brackets that push outward while a little square inside swells to fill the space.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/maximize.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "icon-help-circle",
+      "type": "registry:component",
+      "title": "Help Circle Icon",
+      "description": "A question mark that tilts curiously while its dot hops up and down like a ball.",
+      "dependencies": [
+        "react",
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "next-ui/icons/help-circle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

@@ -85,7 +85,7 @@
       "name": "elements-href",
       "type": "registry:component",
       "title": "Elements Href",
-      "description": "Link safety for the elements family: reducing a model's or a tool's URL to a target a browser can follow without running script.",
+      "description": "Link safety for the elements family: reducing a model's or a tool's URL to a target a browser can follow without running script, and deciding which URLs may load before the user acts.",
       "files": [
         {
           "path": "components/assistant-ui/utils/href.ts",
@@ -99,7 +99,7 @@
       "title": "Elements Task",
       "description": "Shared task state, labels, timing, and elapsed time for task elements.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "files": [
         {
@@ -857,7 +857,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://r.assistant-ui.com/elements-surfaces.json"
+        "https://r.assistant-ui.com/elements-surfaces.json",
+        "https://r.assistant-ui.com/elements-href.json"
       ],
       "files": [
         {
@@ -967,7 +968,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://r.assistant-ui.com/elements-surfaces.json"
+        "https://r.assistant-ui.com/elements-surfaces.json",
+        "https://r.assistant-ui.com/elements-href.json"
       ],
       "files": [
         {
@@ -1106,7 +1108,7 @@
       "name": "elements-edit-message",
       "type": "registry:component",
       "title": "Edit a sent message",
-      "description": "Rewrite a turn in place, told up front how many replies the edit throws away.",
+      "description": "Rewrite a turn in place as a new branch, told up front how many replies stay behind on the old one.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1971,7 +1973,7 @@
       "title": "AI SDK Quick Start",
       "description": "Assistant page wired to the AI SDK chat route, with the thread component installed.",
       "dependencies": [
-        "@assistant-ui/ai-sdk@^0.0.16"
+        "@assistant-ui/ai-sdk@^0.0.20"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/ai-sdk-backend.json",
@@ -1993,7 +1995,7 @@
       "dependencies": [
         "ai",
         "@ai-sdk/openai",
-        "@assistant-ui/ai-sdk@^0.0.16"
+        "@assistant-ui/ai-sdk@^0.0.20"
       ],
       "files": [
         {
@@ -2011,8 +2013,8 @@
       "dependencies": [
         "ai",
         "@ai-sdk/openai",
-        "@assistant-ui/ai-sdk@^0.0.16",
-        "assistant-stream@^0.3.55",
+        "@assistant-ui/ai-sdk@^0.0.20",
+        "assistant-stream@^0.3.59",
         "next"
       ],
       "files": [
@@ -2039,13 +2041,13 @@
       "title": "Eve Chat",
       "description": "Chat page for an Eve agent, rendering the session through an assistant-ui thread.",
       "dependencies": [
-        "@assistant-ui/eve@^0.0.24",
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/eve@^0.0.28",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react",
         "zustand",
         "class-variance-authority",
         "tw-shimmer@^0.4.14",
-        "@assistant-ui/react-markdown@^0.14.24",
+        "@assistant-ui/react-markdown@^0.14.26",
         "remark-gfm",
         "radix-ui"
       ],
@@ -2101,6 +2103,11 @@
           "target": "components/assistant-ui/utils/useIsomorphicLayoutEffect.ts"
         },
         {
+          "path": "components/assistant-ui/utils/href.ts",
+          "type": "registry:file",
+          "target": "components/assistant-ui/utils/href.ts"
+        },
+        {
           "path": "components/assistant-ui/elements/follow-up-suggestions.aui.tsx",
           "type": "registry:file",
           "target": "components/assistant-ui/elements/follow-up-suggestions.aui.tsx"
@@ -2109,11 +2116,6 @@
           "path": "components/assistant-ui/elements/image.tsx",
           "type": "registry:file",
           "target": "components/assistant-ui/elements/image.tsx"
-        },
-        {
-          "path": "components/assistant-ui/utils/href.ts",
-          "type": "registry:file",
-          "target": "components/assistant-ui/utils/href.ts"
         },
         {
           "path": "components/assistant-ui/elements/markdown-text.tsx",
@@ -2198,7 +2200,7 @@
       "title": "Eve Ask Question",
       "description": "Renders Eve's built-in ask_question tool as a standalone question with answer controls, outside the collapsed tool group.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/tool-fallback.json"
@@ -2216,7 +2218,7 @@
       "title": "Thread",
       "description": "Chat container with message list, composer, auto scroll, and accessibility built in.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2302,7 +2304,7 @@
       "title": "Voice",
       "description": "Realtime voice session controls with connect, mute, and a status indicator.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2323,7 +2325,7 @@
       "title": "Voice conversation",
       "description": "The live call screen bound to the thread's voice session: orb, caption, transcript, mute, and end call.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-voice-conversation.json"
@@ -2341,7 +2343,7 @@
       "title": "Task card",
       "description": "A runtime task card with nested transcripts, timing, results, and grouped task lanes.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-task-card.json",
@@ -2362,7 +2364,7 @@
       "title": "Agent status",
       "description": "A runtime task summary chip with an optional tray for every task in the thread.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-agent-status.json",
@@ -2395,8 +2397,8 @@
       "title": "Markdown Text",
       "description": "Render assistant markdown with headings, lists, links, and code blocks.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
-        "@assistant-ui/react-markdown@^0.14.24",
+        "@assistant-ui/react@^0.15.38",
+        "@assistant-ui/react-markdown@^0.14.26",
         "lucide-react",
         "remark-gfm"
       ],
@@ -2417,7 +2419,7 @@
       "title": "Reasoning",
       "description": "Collapsible panel for assistant reasoning and thinking content.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-reasoning.json",
@@ -2436,7 +2438,7 @@
       "title": "Conversation Map",
       "description": "Runtime-backed thread rail: a tick per turn, the turn being read marked and the ones on screen deepened, a hover preview, and a click that scrolls there.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-conversation-map.json"
@@ -2478,7 +2480,7 @@
       "title": "Message Timing",
       "description": "Badge with streaming stats: time to first token, total time, and tokens per second.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "tooltip"
@@ -2496,8 +2498,8 @@
       "title": "Context Display",
       "description": "Token usage against a model's context window as a ring, bar, or text, with a hover popover.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
-        "@assistant-ui/ai-sdk@^0.0.16"
+        "@assistant-ui/react@^0.15.38",
+        "@assistant-ui/ai-sdk@^0.0.20"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-context-display.json"
@@ -2515,7 +2517,7 @@
       "title": "Thread List",
       "description": "Sidebar or dropdown for switching conversations, with search and active selection.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2536,8 +2538,8 @@
       "title": "MCP Config Dialog",
       "description": "Dialog listing MCP connectors and custom servers, with OAuth and bearer auth controls.",
       "dependencies": [
-        "@assistant-ui/react-mcp@^0.1.26",
-        "@assistant-ui/store@^0.3.22",
+        "@assistant-ui/react-mcp@^0.1.29",
+        "@assistant-ui/store@^0.3.25",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2562,8 +2564,8 @@
       "title": "Elements MCP Config State",
       "description": "Shared focus and announcement state for MCP config dialogs.",
       "dependencies": [
-        "@assistant-ui/react-mcp@^0.1.26",
-        "@assistant-ui/store@^0.3.22"
+        "@assistant-ui/react-mcp@^0.1.29",
+        "@assistant-ui/store@^0.3.25"
       ],
       "files": [
         {
@@ -2578,7 +2580,7 @@
       "title": "Use Attachment Src",
       "description": "Resolve an image attachment to a preview source URL.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "zustand"
       ],
       "files": [
@@ -2594,7 +2596,7 @@
       "title": "Elements Attachment State",
       "description": "Shared attachment status and preview state.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/use-attachment-src.json"
@@ -2612,7 +2614,7 @@
       "title": "Attachment",
       "description": "Attach files from the composer and view them inside messages.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2635,7 +2637,7 @@
       "title": "Follow Up Suggestions",
       "description": "Prompt chips rendered from runtime generated follow up suggestions.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "files": [
         {
@@ -2670,7 +2672,7 @@
       "description": "Code block highlighting powered by react-syntax-highlighter.",
       "dependencies": [
         "@assistant-ui/react-syntax-highlighter@^0.14.7",
-        "@assistant-ui/react-markdown@^0.14.24",
+        "@assistant-ui/react-markdown@^0.14.26",
         "react-syntax-highlighter",
         "@types/react-syntax-highlighter"
       ],
@@ -2699,7 +2701,7 @@
       "title": "Assistant Modal",
       "description": "Floating chat bubble for support widgets and help desks, with a thread list and a resizable window.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2721,7 +2723,7 @@
       "title": "Assistant Sidebar",
       "description": "Side panel chat for copilot experiences and inline assistance.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "resizable",
@@ -2740,7 +2742,7 @@
       "title": "Tool Fallback",
       "description": "Default renderer for tool calls that have no dedicated UI.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react",
         "tw-shimmer@^0.4.14"
       ],
@@ -2762,7 +2764,7 @@
       "title": "Tool Group",
       "description": "Collapsible wrapper around consecutive tool calls.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react",
         "class-variance-authority",
         "tw-shimmer@^0.4.14"
@@ -2785,8 +2787,8 @@
       "dependencies": [
         "react-shiki",
         "shiki",
-        "@assistant-ui/react@^0.15.32",
-        "@assistant-ui/react-markdown@^0.14.24"
+        "@assistant-ui/react@^0.15.38",
+        "@assistant-ui/react-markdown@^0.14.26"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-shiki-highlighter.json"
@@ -2820,8 +2822,8 @@
       "title": "Mermaid Diagram",
       "description": "Render Mermaid diagrams in messages, including while they stream.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
-        "@assistant-ui/react-markdown@^0.14.24"
+        "@assistant-ui/react@^0.15.38",
+        "@assistant-ui/react-markdown@^0.14.26"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-mermaid-diagram.json"
@@ -2857,7 +2859,7 @@
       "dependencies": [
         "diff",
         "parse-diff",
-        "@assistant-ui/react-markdown@^0.14.24",
+        "@assistant-ui/react-markdown@^0.14.26",
         "class-variance-authority",
         "lucide-react"
       ],
@@ -2900,7 +2902,7 @@
       "title": "Quote",
       "description": "Select and quote message text with a floating toolbar and a composer preview.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "files": [
@@ -2914,9 +2916,9 @@
       "name": "sources",
       "type": "registry:component",
       "title": "Sources",
-      "description": "Display URL sources with favicon, title, and an external link.",
+      "description": "Display URL sources with a domain initial or an opt-in favicon, title, and an external link.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2936,7 +2938,7 @@
       "title": "Image",
       "description": "Display image parts with preview, loading states, and a fullscreen dialog.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react",
         "class-variance-authority"
       ],
@@ -2956,7 +2958,7 @@
       "title": "File",
       "description": "Display file parts with icon, name, size, and a download button, playing audio and video inline.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react",
         "class-variance-authority"
       ],
@@ -2976,7 +2978,7 @@
       "title": "Model Selector",
       "description": "Model picker with reasoning effort levels, search, and runtime integration.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-model-selector.json"
@@ -3162,7 +3164,7 @@
       "title": "Composer Trigger Popover",
       "description": "Character triggered picker for @ mentions, / commands, and similar popovers.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32",
+        "@assistant-ui/react@^0.15.38",
         "lucide-react"
       ],
       "files": [
@@ -3178,7 +3180,7 @@
       "title": "Directive Text",
       "description": "Render mention directives as inline chips in user messages.",
       "dependencies": [
-        "@assistant-ui/react@^0.15.32"
+        "@assistant-ui/react@^0.15.38"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-directive-text.json"
@@ -3224,18 +3226,36 @@
       }
     },
     {
+      "name": "elements-generative-markdown",
+      "type": "registry:component",
+      "title": "Generative Markdown",
+      "description": "Render streamed Markdown and nested generative UI content.",
+      "dependencies": [
+        "react-markdown",
+        "remark-gfm"
+      ],
+      "registryDependencies": [
+        "https://r.assistant-ui.com/generative-ui-style.json"
+      ],
+      "files": [
+        {
+          "path": "components/assistant-ui/elements/generative-markdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "generative-ui",
       "type": "registry:component",
       "title": "Generative UI",
       "description": "Styled component library for rendering generative UI output.",
       "dependencies": [
-        "@assistant-ui/generative-ui@^0.0.8",
-        "react-markdown",
-        "remark-gfm",
+        "@assistant-ui/generative-ui@^0.0.13",
         "zod"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/generative-ui-style.json",
+        "https://r.assistant-ui.com/elements-generative-markdown.json",
         "https://r.assistant-ui.com/elements-mermaid-diagram.json",
         "https://r.assistant-ui.com/elements-geo-map.json"
       ],

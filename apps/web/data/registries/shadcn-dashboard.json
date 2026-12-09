@@ -1984,6 +1984,83 @@
       ]
     },
     {
+      "name": "agent-run-console",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "AI Ops 04 - Agent Run Console",
+      "description": "An interactive agent run console. Pick one of four tasks and watch thoughts and tool calls stream in on a connected timeline, with pulsing step nodes that turn into checkmarks. Filter the run by tool calls, approvals or skipped steps, expand any tool call to see and copy its input and output, and approve or deny risky steps such as a push to main, a refund or a rollback, with the decision stamped on the step. Live token, cost and step counters animate as they climb, the token budget bar turns amber then red near its limit, and any finished run can be replayed at 1x, 2x or 4x or skipped straight to the result. Ideal for AI agent observability, LLM ops and human-in-the-loop dashboards.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "empty",
+        "progress",
+        "select",
+        "separator",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/ai-ops-04/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-header.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-header.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-stats.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-stats.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-timeline.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/step-item.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/step-item.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-history.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/run-history.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/use-agent-run.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/use-agent-run.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/types.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/utils.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/ai-ops/ai-ops-04/utils.ts"
+        }
+      ]
+    },
+    {
       "name": "login-block-1",
       "type": "registry:block",
       "title": "Login Form 01 - Standard Card Layout",
@@ -2224,6 +2301,118 @@
       ]
     },
     {
+      "name": "login-block-10",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Login 10 - Split Login with Circuit Lines",
+      "description": "A split sign in page with a sign in card on one side and a headline panel on the other. Thin circuit lines with pulsing corner nodes and a travelling light run behind the headline, with a scrolling row of trusted brand logos below.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input-group",
+        "label",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/login-10/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-10/login.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/login/login-10/login.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-block-9",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Login 09 - Split Headline Login with Fluid Cursor",
+      "description": "A dark sign in page with a sign in card beside a large headline. A fluid simulation follows the cursor and blooms dye that drifts through a color palette, and the colors change while you type.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input-group",
+        "label",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/login-09/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-09/login.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/login/login-09/login.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/fluid-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/fluid-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "login-block-8",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Login 08 - Animated Split Login with OTP Verification",
+      "description": "A split login card with floating animated stat cards on a warm gradient panel and a sign in form that flows into an OTP verification step.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "input-group",
+        "checkbox",
+        "label",
+        "separator",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/login-08/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/login/login-08/login.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/login/login-08/login.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/glassy-motion.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/glassy-motion.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/interference-ribbons.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/interference-ribbons.tsx"
+        }
+      ]
+    },
+    {
       "name": "signup-01",
       "type": "registry:block",
       "title": "Signup Form 01 - Essential Centered Card",
@@ -2456,6 +2645,46 @@
       ]
     },
     {
+      "name": "signup-08",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Signup 08 - Animated Split Register with OTP Verification",
+      "description": "A split register card with a flowing ribbon animation and a glassy mascot, plus a sign up form that flows into an OTP email verification step.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group",
+        "checkbox",
+        "label",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/signup/signup-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup-08/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/signup/signup-08/register.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/signup/signup-08/register.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/glassy-motion.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/glassy-motion.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/interference-ribbons.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/interference-ribbons.tsx"
+        }
+      ]
+    },
+    {
       "name": "otp-01",
       "type": "registry:block",
       "title": "OTP Form 01 - Minimal Verification Card",
@@ -2674,6 +2903,43 @@
           "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-08",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "OTP 08 - Animated Split Verification with Glassy Mascot",
+      "description": "A split two factor card with a flowing ribbon animation and a glassy mascot that reacts to a 6 digit authenticator code form, ending in a verified success state.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/otp/otp-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/otp-08/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/otp/otp-08/two-factor-auth.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/otp/otp-08/two-factor-auth.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/glassy-motion.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/glassy-motion.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/interference-ribbons.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/interference-ribbons.tsx"
         }
       ]
     },
@@ -2902,6 +3168,45 @@
           "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password-08",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Forgot Password 08 - Animated Split Recovery with OTP Verification",
+      "description": "A split forgot password card with a flowing ribbon animation and a glassy mascot, plus an email form that flows into a reset code verification step.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group",
+        "label",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/forgot-password/forgot-password-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/forgot-password-08/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/forgot-password/forgot-password-08/forgot-password.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/forgot-password/forgot-password-08/forgot-password.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/glassy-motion.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/glassy-motion.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/interference-ribbons.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/interference-ribbons.tsx"
         }
       ]
     },
@@ -3321,7 +3626,7 @@
       ]
     },
     {
-      "name": "application-shell-02",
+      "name": "notes-application-01",
       "type": "registry:block",
       "title": "Notes Application Shell 01",
       "description": "Organize note taking experiences with structured layouts for navigation, editing, and content management. Customize the shell to build documentation tools, personal note apps, or knowledge management platforms faster.",
@@ -3342,44 +3647,385 @@
       ],
       "files": [
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/page.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/page.tsx",
           "type": "registry:page",
-          "target": "app/application-shell-02/page.tsx"
+          "target": "app/notes-application-01/page.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/index.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/index.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/index.tsx"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/index.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/notes-sidebar.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/notes-sidebar.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/notes-sidebar.tsx"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/notes-sidebar.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/notes-list.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/notes-list.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/notes-list.tsx"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/notes-list.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/note-content.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/note-content.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/note-content.tsx"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/note-content.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/add-notes.tsx",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/add-notes.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/add-notes.tsx"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/add-notes.tsx"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/data.ts",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/data.ts",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/data.ts"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/data.ts"
         },
         {
-          "path": "src/components/shadcn-dashboard/blocks/application-shell/application-shell-02/types.ts",
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/notes-application-01/types.ts",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/blocks/application-shell/application-shell-02/types.ts"
+          "target": "components/shadcn-dashboard/blocks/application-shell/notes-application-01/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "invoice-application-01",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Invoice Application Shell 01 - Invoice Builder with PDF Export",
+      "description": "An invoice builder that opens as a finished, prefilled invoice. Click any value to change it in place: logo, sender and client, invoice number and dates, line items, a usage note, deposit, payment terms and currency. Once something changes, Create Invoice appears and downloads a real PDF in the same layout, with a mint Total Due bar, made by a small built-in PDF writer with no PDF library.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "canvas-confetti"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "calendar",
+        "checkbox",
+        "input",
+        "label",
+        "popover",
+        "select",
+        "separator",
+        "textarea",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/invoice-application-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/invoice-paper.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/invoice-paper.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/inline-fields.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/inline-fields.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/invoice-logo.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/invoice-logo.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/types.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/utils.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/utils.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/invoice-application-01/pdf.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/invoice-application-01/pdf.ts"
+        }
+      ]
+    },
+    {
+      "name": "mail-application-01",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Mail Application Shell 01 - Mail Inbox with Bulk Actions",
+      "description": "A complete mail inbox app with folders and animated message counts, labels, search, an All or Unread filter, a message list and a reading pane in resizable panels. Check several messages to archive, delete, mark as read or label them from a floating toolbar, write messages with attachments and drafts in a compose dialog, and press J to open the next message.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "dropdown-menu",
+        "empty",
+        "field",
+        "input",
+        "kbd",
+        "resizable",
+        "scroll-area",
+        "separator",
+        "textarea",
+        "toast",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/mail-application-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-folders.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-folders.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-list.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-list.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-reader.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/mail-reader.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/bulk-action-bar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/bulk-action-bar.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/compose-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/compose-dialog.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/types.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/mail-application-01/utils.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/mail-application-01/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "calendar-application-01",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Application Shell 01 - Event Calendar with Drag and Drop",
+      "description": "A complete event calendar app with month, week and day views and animated view switching. Drag on the grid to create an event, drag events to move them with 15 minute snapping, and drag the bottom edge to change the end time. Includes a mini calendar, color categories you can show or hide, an up next list and an event dialog with undo for every change.",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "@dnd-kit/core",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "checkbox",
+        "dialog",
+        "field",
+        "input",
+        "label",
+        "native-select",
+        "scroll-area",
+        "separator",
+        "textarea",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-application-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/calendar-header.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/calendar-header.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/calendar-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/calendar-sidebar.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/month-view.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/month-view.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/time-grid-view.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/time-grid-view.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/event-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/event-dialog.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/types.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-01/utils.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-01/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "calendar-application-02",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Calendar Application Shell 02 - Content Scheduling Calendar",
+      "description": "A content scheduling calendar with avatar account filters, status and channel dropdowns, search, week, two-week and month views, drag-and-drop rescheduling, overflow popovers, keyboard shortcuts, and sheets to create, edit and manage posts and accounts.",
+      "dependencies": [
+        "lucide-react",
+        "date-fns",
+        "@dnd-kit/core"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "switch",
+        "tooltip",
+        "alert",
+        "toggle",
+        "separator",
+        "card",
+        "button",
+        "avatar",
+        "badge",
+        "input",
+        "input-group",
+        "popover",
+        "sheet",
+        "select",
+        "calendar",
+        "textarea",
+        "label",
+        "checkbox",
+        "skeleton",
+        "scroll-area",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-application-02/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/account-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/account-sheet.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-grid.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-grid.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-skeleton.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-skeleton.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/calendar-toolbar.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/filter-bar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/filter-bar.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/platform-icon.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/platform-icon.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-card.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-card.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-form-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-form-sheet.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/post-sheet.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/types.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/application-shell/calendar-application-02/utils.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/application-shell/calendar-application-02/utils.ts"
         }
       ]
     },
@@ -4814,6 +5460,194 @@
       ]
     },
     {
+      "name": "datatable-20",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Datatable 20 - Weekly Attendance Table",
+      "description": "A weekly team attendance datatable/tanstack table with click-and-drag day marking, teams grouped into collapsible sections, live hours and pace tracking, leave balances, timesheet approvals, column visibility, and CSV export.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "dialog",
+        "dropdown-menu",
+        "field",
+        "input",
+        "input-group",
+        "select",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/datatable-20/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-20/datatable.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/datatable/datatable-20/datatable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "datatable-21",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Datatable 21 - Help Desk Ticket Table",
+      "description": "A help desk support ticket datatable/tanstack table with live SLA countdowns, tickets grouped by SLA health, inline priority, status and assignee editing, a ticket detail sheet with conversation, replies and internal notes, status tabs, awaiting-reply filter, bulk assign and resolve, new ticket dialog, and CSV export.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "dialog",
+        "dropdown-menu",
+        "field",
+        "input",
+        "input-group",
+        "label",
+        "select",
+        "switch",
+        "tabs",
+        "sheet",
+        "textarea",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/datatable-21/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-21/datatable.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/datatable/datatable-21/datatable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "datatable-22",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Datatable 22 - Resizable Columns Table",
+      "description": "A customer accounts table with drag-to-resize columns built on TanStack Table. Drag any column edge to resize, double-click to reset a column, switch between live and on-release resizing, and reset all widths. Custom widths are remembered in the browser. Useful for admin tables with long text like notes and descriptions.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "table",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/datatable-22/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-22/datatable.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/datatable/datatable-22/datatable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "datatable-24",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Datatable 24 - Editable Team Workload Table",
+      "description": "An editable datatable/tanstack table for team workload with member avatars, inline cell editing, keyboard cell navigation, undo and redo history, per column filter row with number expressions like >30 or 10-40, sortable column headers with hide, column visibility toggle, density, column lines and row stripes settings, animated colored utilization bars with hover details, role dropdown, availability switch, numbered pagination with rows per page, add member, reset view and CSV export.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dropdown-menu",
+        "input",
+        "input-group",
+        "label",
+        "select",
+        "switch",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-24/page.tsx",
+          "type": "registry:page",
+          "target": "app/datatable-24/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-24/datatable.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/datatable/datatable-24/datatable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "datatable-23",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Datatable 23 - Server Side Invoice Table",
+      "description": "A server-side datatable/tanstack table with URL synced page, page size, search, sort and status filter, debounced search, faceted status filter, sortable column headers with hide, column visibility toggle, row selection that persists across pages, skeleton loading rows, empty state, full pagination footer and a floating bulk action bar with CSV export and delete.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "command",
+        "dropdown-menu",
+        "input-group",
+        "label",
+        "popover",
+        "select",
+        "separator",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-23/page.tsx",
+          "type": "registry:page",
+          "target": "app/datatable-23/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/datatable/datatable-23/datatable.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/datatable/datatable-23/datatable.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar-01",
       "type": "registry:block",
       "title": "Sidebar 01 - Classic Admin Sidebar",
@@ -5181,6 +6015,97 @@
       ]
     },
     {
+      "name": "sidebar-11",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar 11 - Command Dock Sidebar",
+      "description": "A floating icon dock with spring magnification on hover, a sliding active indicator and keyboard shortcuts. Each icon opens a flyout panel with page links, a quick action and recent items.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "tooltip",
+        "button",
+        "badge",
+        "avatar",
+        "kbd",
+        "separator",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-11/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-11/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/sidebar/sidebar-11/app-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-12",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar 12 - Pinned Peek Sidebar",
+      "description": "A borderless floating icon rail that peeks open on hover and can be pinned to push the content. Includes drag-to-reorder pinned pages, collapsible groups, recent items and a sliding hover highlight.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "avatar",
+        "collapsible",
+        "kbd",
+        "scroll-area",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-12/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-12/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/sidebar/sidebar-12/app-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-13",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Sidebar 13 - Dark Pill Dock Sidebar",
+      "description": "A dark pill-shaped icon sidebar with a separate round logo above it. A light circle slides between icons while a smooth bump on the pill's right edge follows it on hover.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "avatar",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-13/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/sidebar/sidebar-13/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/sidebar/sidebar-13/app-sidebar.tsx"
+        }
+      ]
+    },
+    {
       "name": "no-data-empty-state",
       "type": "registry:block",
       "title": "Empty State 01 - No Data Empty State",
@@ -5316,6 +6241,75 @@
       ]
     },
     {
+      "name": "upload-first-file-empty-state",
+      "type": "registry:block",
+      "title": "Empty State 07 - Upload First File",
+      "description": "A drag-and-drop upload empty state for file libraries and document pages. Highlights the drop zone on drag, validates file size, and shows each upload with a progress bar and remove action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "empty",
+        "progress",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/empty-state/upload-first-file-empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/empty-state/upload-first-file-empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "no-access-empty-state",
+      "type": "registry:block",
+      "title": "Empty State 08 - No Access / Request Access",
+      "description": "A permission empty state for private pages that shows the owner, lets users add a note and request access, and switches to a request-sent confirmation after submitting.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "card",
+        "empty",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/empty-state/no-access-empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/empty-state/no-access-empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-empty-state",
+      "type": "registry:block",
+      "title": "Empty State 09 - Something Went Wrong",
+      "description": "An error empty state for failed pages and widgets with a retry button and loading state, a contact support action, and collapsible error details (status, request ID, time) with copy to clipboard.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "collapsible",
+        "empty",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/empty-state/error-empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/empty-state/error-empty-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "dashboard-footer-1",
       "type": "registry:block",
       "resolution": "gated",
@@ -5424,6 +6418,96 @@
           "path": "src/components/shadcn-dashboard/blocks/account-setting/account-setting-2.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/account-setting/account-setting-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "account-setting-4",
+      "type": "registry:block",
+      "title": "Account Setting 04 - Team Members & Roles",
+      "description": "A colourful, animated team page. A seat meter and invite button sit in the header, with a members table that has a live search (Ctrl or Cmd + K), inline role changes, online status, pending invites with resend and revoke, and a remove-member confirmation. Four role cards with member avatars explain what each role can do. Rows and cards animate in and respond to hover.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dialog",
+        "field",
+        "input",
+        "input-group",
+        "kbd",
+        "progress",
+        "select",
+        "table",
+        "toast",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/account-setting/account-setting-4.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/account-setting/account-setting-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "account-setting-5",
+      "type": "registry:block",
+      "title": "Account Setting 05 - Notification Preferences",
+      "description": "A complete notification preferences page with channel switches for email, push, and in-app, an event-by-channel matrix grouped by category, locked security notifications, email digest frequency, quiet hours, and save or reset with unsaved-change tracking.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "label",
+        "select",
+        "switch",
+        "toast",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/account-setting/account-setting-5.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/account-setting/account-setting-5.tsx"
+        }
+      ]
+    },
+    {
+      "name": "account-setting-3",
+      "type": "registry:block",
+      "title": "Account Setting 03 - Two-Factor Authentication Setup",
+      "description": "A complete two-factor authentication setup flow: choose authenticator app or SMS, scan a QR code or copy the setup key, verify a 6-digit code with error handling, then save recovery codes with copy and download. Includes an enabled state with change method, regenerate codes, and a confirmation before turning 2FA off.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "field",
+        "input",
+        "input-otp",
+        "label",
+        "toast",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/account-setting/account-setting-3.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/account-setting/account-setting-3.tsx"
         }
       ]
     },
@@ -5550,6 +6634,122 @@
       ]
     },
     {
+      "name": "kanban-application-03",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Kanban Application 03 - Bug Tracker Board",
+      "description": "A Jira and Linear style bug tracker board with Triage, In Progress, In Review, and Fixed columns. Bug cards show IDs, color-coded severity, area and environment tags, linked pull request status, comments, and assignee. Includes drag and drop, search, severity and assignee filters, critical counts, and a report bug dialog.",
+      "dependencies": [
+        "lucide-react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "dialog",
+        "field",
+        "input",
+        "select",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/kanban-application-03/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/kanban-column.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/kanban-column.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/bug-card.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/bug-card.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/report-bug-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/report-bug-dialog.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-03/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-03/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "kanban-application-04",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Kanban Application 04 - Swimlane Board with WIP Limits",
+      "description": "A sprint board with swimlanes you can group by assignee or priority, To Do, In Progress, In Review, and Done columns, and WIP limits that warn when a column is over capacity. Drag tasks between lanes and columns to reassign them, collapse or expand lanes, and track sprint progress by story points.",
+      "dependencies": [
+        "lucide-react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "collapsible",
+        "progress",
+        "select",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/kanban-application-04/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-04/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/swimlane.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-04/swimlane.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/task-card.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-04/task-card.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-04/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/kanban-application-04/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/kanban-application-04/types.ts"
+        }
+      ]
+    },
+    {
       "name": "dashboard-shell-01",
       "type": "registry:block",
       "title": "Dashboard Shell 01 - Ecommerce Overview",
@@ -5578,6 +6778,11 @@
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-01/index.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-01/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-01/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-01/use-shell-animations.tsx"
         },
         {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-01/OverviewTabCode.tsx",
@@ -5657,6 +6862,11 @@
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-02/index.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-02/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-02/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-02/use-shell-animations.tsx"
         },
         {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-02/WrappixelStoreCode.tsx",
@@ -5751,6 +6961,11 @@
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-03/index.tsx"
         },
         {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-03/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-03/use-shell-animations.tsx"
+        },
+        {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-03/ReportBannerCode.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-03/ReportBannerCode.tsx"
@@ -5837,6 +7052,11 @@
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-04/index.tsx"
         },
         {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-04/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-04/use-shell-animations.tsx"
+        },
+        {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-04/SaasHeaderCode.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-04/SaasHeaderCode.tsx"
@@ -5903,6 +7123,11 @@
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-05/index.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-05/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-05/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-05/use-shell-animations.tsx"
         },
         {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-05/school-header.tsx",
@@ -5985,6 +7210,11 @@
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-06/index.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-06/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-06/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-06/use-shell-animations.tsx"
         },
         {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-06/health-header.tsx",
@@ -6096,6 +7326,11 @@
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-07/index.tsx"
         },
         {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-07/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-07/use-shell-animations.tsx"
+        },
+        {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-07/pos-header.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-07/pos-header.tsx"
@@ -6170,6 +7405,11 @@
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-08/index.tsx"
         },
         {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-08/use-shell-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-08/use-shell-animations.tsx"
+        },
+        {
           "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-08/HeaderBlockCode.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-08/HeaderBlockCode.tsx"
@@ -6218,6 +7458,86 @@
           "path": "src/common/divider/index.tsx",
           "type": "registry:component",
           "target": "common/divider/index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-shell-09",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dashboard Shell 09 - HR & Employee Management Dashboard",
+      "description": "An HR and employee management dashboard shell with headcount stats, leave approvals, payroll tracking, a live interview countdown, working format rings, and a weekly HR schedule.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "avatar",
+        "input",
+        "label",
+        "native-select",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard-shell-09/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/use-hr-animations.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/use-hr-animations.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-header.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-header.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-metric-cards.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-metric-cards.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/quick-stats.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/quick-stats.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/interview-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/interview-tracker.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/working-format.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/working-format.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/work-activity.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/work-activity.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/leave-requests.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/leave-requests.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/departments.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/departments.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboardshell/dashboard-shell-09/hr-calendar.tsx"
         }
       ]
     },
@@ -6634,7 +7954,7 @@
       "name": "user-profile-02",
       "type": "registry:block",
       "resolution": "gated",
-      "title": "User Profile 02- Invitations",
+      "title": "User Profile 02 - Invitations",
       "description": "An invitations manager with search, status filtering, and pagination, built as grouped rows instead of a data table. Each invite shows role, inviter, sent date, an expiry countdown, and a status badge, with row actions to resend, copy the invite link, or revoke, plus an invite-people dialog.",
       "dependencies": [
         "lucide-react"
@@ -6686,6 +8006,895 @@
       ]
     },
     {
+      "name": "user-profile-03",
+      "type": "registry:block",
+      "title": "User Profile 03 - Public Profile",
+      "description": "A public user profile page with a cover banner, avatar, verified badge, bio, and follow, message, and share actions. Shows stats for projects, followers, following, and contributions, plus tabs for an activity timeline, project cards, and searchable connections, with an about sidebar showing location, links, and skills.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "input",
+        "tabs",
+        "toast"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/user-profile/user-profile-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/user-profile-03/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/user-profile/user-profile-03/user-profile-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/user-profile/user-profile-03/user-profile-03.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/user-profile/user-profile-03/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/user-profile/user-profile-03/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/user-profile/user-profile-03/types.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/user-profile/user-profile-03/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-01",
+      "type": "registry:block",
+      "title": "Dialog 01 - Newsletter Subscription Dialog",
+      "description": "A modern modal popup for capturing newsletter signups with a friendly hero image, email field, opt-out checkbox, and clear call-to-action to boost conversions.",
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "input",
+        "field",
+        "checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-01/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-01/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-02",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 02 - Sign Up Dialog",
+      "description": "A modern sign up dialog with a branded left panel featuring key benefits and a right-side form with social login, name, email, password fields, and terms acceptance.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dialog",
+        "button",
+        "input",
+        "field",
+        "checkbox",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-02/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-02/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-02/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-03",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 03 - Sign In Dialog",
+      "description": "A modern sign in dialog with a branded left panel featuring key benefits and a right-side form with social login, email, and password fields.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dialog",
+        "button",
+        "input",
+        "field",
+        "checkbox",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-03/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-03/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-03/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-04",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 04 - Invite Dialog",
+      "description": "A collaborative invite dialog featuring a scrollable team member list with role management, quick copy-link functionality, and an email invitation form.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dialog",
+        "button",
+        "input",
+        "field",
+        "checkbox",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-04/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-04/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-04/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-05",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 05 - Refer and Earn Dialog",
+      "description": "A premium refer-and-earn dialog featuring an animated referral code box with one-click copy and a redeem input for invite codes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "dialog",
+        "button",
+        "input",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-05/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-05/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-05/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-06",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 06 - Terms and Conditions Dialog",
+      "description": "A clean terms and conditions dialog with a scrollable content area covering key policy sections, an agreement checkbox, and Accept & Decline actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "checkbox",
+        "scroll-area",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-06/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-06/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-06/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-07",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Dialog 07 - Feedback Dialog",
+      "description": "An interactive feedback dialog with a 5-star rating, multi-select category tags, and an optional message textarea - with a thank-you confirmation state on submit.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dialog",
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-07/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-07/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-07/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-08",
+      "type": "registry:block",
+      "title": "Dialog 08 - Delete Confirmation Dialog",
+      "description": "A destructive delete confirmation dialog with a warning icon, a summary of everything that will be removed, type-the-name-to-confirm protection, a loading state while deleting, and a success state when done.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "field",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-08/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-08/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-08/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-block-09",
+      "type": "registry:block",
+      "title": "Dialog 09 - Keyboard Shortcuts Dialog",
+      "description": "A searchable keyboard shortcuts reference grouped into General, Navigation, Dashboards, and Editing sections. Switch between Mac and Windows key labels, see key sequences like G then D, and open it from anywhere by pressing the ? key.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "kbd",
+        "scroll-area",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/dialog-block-09/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dialog/dialog-block-09/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dialog/dialog-block-09/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-header-01",
+      "type": "registry:block",
+      "title": "Dashboard Header 01 - Dashboard Page Header with Tabs & Actions",
+      "description": "A dashboard page header with breadcrumb, title, live status badge, last-updated time, a date range picker, data refresh, export to CSV, PDF, or PNG, share and layout actions, and sub-navigation tabs for Overview, Revenue, Customers, Products, and Reports.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "breadcrumb",
+        "button",
+        "dropdown-menu",
+        "select",
+        "separator",
+        "sidebar",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboard-header/dashboard-header-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard-header-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboard-header/dashboard-header-01/dashboard-header-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboard-header/dashboard-header-01/dashboard-header-01.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/dashboard-header/dashboard-header-01/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/dashboard-header/dashboard-header-01/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "workflow-builder-01",
+      "type": "registry:block",
+      "resolution": "gated",
+      "title": "Workflow Builder 01 - Automation Canvas",
+      "description": "An n8n style automation canvas with a form trigger, an AI Agent node with chat model, memory and tool slots, an If branch and app actions. Drag nodes, connect handles, add steps from a searchable picker, edit parameters in a side panel and execute the workflow to watch each node run with item counts on the edges.",
+      "dependencies": [
+        "lucide-react",
+        "@xyflow/react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "input",
+        "label",
+        "scroll-area",
+        "select",
+        "separator",
+        "switch",
+        "tabs",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/workflow-builder-01/page.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/index.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/index.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/canvas-controls.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/canvas-controls.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/data.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/data.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/executions-list.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/executions-list.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/node-inspector.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/node-inspector.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/node-picker.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/node-picker.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/workflow-context.ts",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/workflow-context.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/workflow-edge.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/workflow-edge.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/blocks/workflow-builder-01/workflow-node.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/blocks/workflow-builder-01/workflow-node.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-01",
+      "type": "registry:component",
+      "title": "Color Picker 01 - Full Picker",
+      "description": "Color picker card with a saturation area, eyedropper, hue and opacity sliders, HEX, RGB, HSL, HSB and OKLCH inputs, and saved swatches",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-01.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-02",
+      "type": "registry:component",
+      "title": "Color Picker 02 - Minimal Picker",
+      "description": "Compact color picker with a preview swatch, eyedropper, hue and opacity sliders, and a color format input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-02.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-03",
+      "type": "registry:component",
+      "title": "Color Picker 03 - Swatch Grid",
+      "description": "Swatch color picker with a large preview, a preset color grid, and a custom hex input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-03.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-04",
+      "type": "registry:component",
+      "title": "Color Picker 04 - Brand Swatches",
+      "description": "Brand color picker built from the Tailwind CSS palette with a family grid, shade strip, and class name preview",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-04.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-05",
+      "type": "registry:component",
+      "title": "Color Picker 05 - Gray Swatches",
+      "description": "Gray scale picker that switches between Slate, Gray, Zinc, Neutral, and Stone with every shade from 50 to 950",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-05.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-06",
+      "type": "registry:component",
+      "title": "Color Picker 06 - Saved Swatches Small",
+      "description": "Small saved swatches row with a popover to add new colors and a saved color limit",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "popover",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-06.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-07",
+      "type": "registry:component",
+      "title": "Color Picker 07 - Saved Swatches Medium",
+      "description": "Medium saved swatches with names, hex labels, remove buttons, and a hex input to add colors",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "popover",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-07.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-08",
+      "type": "registry:component",
+      "title": "Color Picker 08 - Hue Slider",
+      "description": "Standalone hue slider across the full color spectrum with a live swatch preview and degree value",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-08.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-09",
+      "type": "registry:component",
+      "title": "Color Picker 09 - Transparency Slider",
+      "description": "Standalone opacity slider over a checkered background with a live swatch preview and rgba output",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-09.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-10",
+      "type": "registry:component",
+      "title": "Color Picker 10 - Palette Picker",
+      "description": "Full Tailwind CSS palette grid with an opacity slider and a class name output like blue-500/60",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "scroll-area",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-10.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/tailwind-palette.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-11",
+      "type": "registry:component",
+      "title": "Color Picker 11 - Input Field",
+      "description": "Form field with a swatch trigger that opens a full color picker popover next to an editable hex input",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "popover",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-11.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-12",
+      "type": "registry:component",
+      "title": "Color Picker 12 - Gradient Picker",
+      "description": "Linear gradient builder with two color stops, a swap action, an angle slider, and copy to CSS",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-12.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker-13",
+      "type": "registry:component",
+      "title": "Color Picker 13 - Contrast Checker",
+      "description": "WCAG contrast checker with text and background color pickers, a live preview, ratio, and AA and AAA results",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "input",
+        "popover",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-picker-13.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-picker-13.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/color-primitives.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/color-picker/color-primitives.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/color-picker/lib/color-utils.ts",
+          "type": "registry:lib",
+          "target": "components/shadcn-dashboard/color-picker/lib/color-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dialog-13",
+      "type": "registry:component",
+      "title": "Dialog 13 - Food Order Dialog",
+      "description": "A wide food order dialog with a live preview panel, pizza picker, size and crust radio cards, extra topping checkboxes, a quantity stepper, delivery or pickup, a running total and a success screen.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "dialog",
+        "input",
+        "label",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/dialog/dialog-13.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/dialog/dialog-13.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog-14",
+      "type": "registry:component",
+      "title": "Dialog 14 - Appointment Booking Dialog",
+      "description": "A wide booking dialog with a plan summary panel, plan radio cards, home or lab visit choice, a date calendar, time slots, contact fields, a live total and a success screen.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "dialog",
+        "input",
+        "label",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/dialog/dialog-14.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/dialog/dialog-14.tsx"
+        }
+      ]
+    },
+    {
       "name": "animated-list-01",
       "type": "registry:component",
       "title": "Animated List 01 - Default",
@@ -6698,6 +8907,360 @@
           "path": "src/components/shadcn-dashboard/animated-list/animated-list-01.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/animated-list/animated-list-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs-17",
+      "type": "registry:component",
+      "title": "Tabs 17 - Liquid Bar",
+      "description": "Bottom tab bar where a breathing wave of liquid flows to the active tab, splashes as it lands, and sends up a drop that fills the icon with color",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/tabs/tabs-17.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/tabs/tabs-17.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-12",
+      "type": "registry:component",
+      "title": "Switch 12 - Bedside Lamp",
+      "description": "Sleepy bedside lamp switch: pull the cord or flip the switch and the lamp hops up, opens its eyes and glows warm, then slumps back to sleep when turned off",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "switch",
+        "label",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/switch/switch-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/switch/switch-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-10",
+      "type": "registry:component",
+      "title": "Slider 10 - Spice Level",
+      "description": "Spice level slider with a heat gradient track, a colored knob that pulses on every step, a level pill with a counting heat number and heat marks under each step",
+      "dependencies": [
+        "motion",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/slider/slider-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/slider/slider-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-04",
+      "type": "registry:component",
+      "title": "Rating 04 - Review Summary",
+      "description": "A review summary card with average score, star breakdown bars, and an inline write-a-review star picker that updates the totals.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "progress",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/rating/rating-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/rating/rating-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-list-07",
+      "type": "registry:component",
+      "title": "Animated List 07 - Swipe to Delete",
+      "description": "Message list built with the Item primitive where you swipe a row left to reveal a delete action, the trash icon tips over past the threshold, the row slides out and an undo link restores it",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "item",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-list/animated-list-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-list/animated-list-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-14",
+      "type": "registry:component",
+      "title": "Input OTP 14 - Safe Dial",
+      "description": "Six-digit verification code drawn as a safe whose dial spins to each digit, turning left and right like a real combination, and swings the handle open on the right code",
+      "dependencies": [
+        "input-otp",
+        "motion"
+      ],
+      "registryDependencies": [
+        "input-otp",
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-otp/input-otp-14.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-otp/input-otp-14.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-13",
+      "type": "registry:component",
+      "title": "Input OTP 13 - Seal",
+      "description": "Four-digit verification code where each digit rolls into its box, a wrong code shakes and drops out, and a right code turns the boxes into dots that land on a ring and form a verified seal",
+      "dependencies": [
+        "input-otp",
+        "motion"
+      ],
+      "registryDependencies": [
+        "input-otp",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-otp/input-otp-13.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-otp/input-otp-13.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-25",
+      "type": "registry:component",
+      "title": "Input 25 - Morph Search",
+      "description": "Round search button that stretches into a search field with a spring, tucks the magnifier handle away, spins in a close button and drops down matching suggestions",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input/input-25.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input/input-25.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-05",
+      "type": "registry:component",
+      "title": "Card 05 - Weather Forecast",
+      "description": "Weather card with a living sky for sun, clouds, rain, storm and snow that changes when you pick a day in the forecast strip, with a counting temperature and a weekly range bar per day",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/card/card-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/card/card-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-04",
+      "type": "registry:component",
+      "title": "Card 04 - Team Carousel",
+      "description": "3D team carousel where the centre person is in colour and the rest turn away in grey, with drag, wheel, keyboard, arrows and autoplay",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "card",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/card/card-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/card/card-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group-07",
+      "type": "registry:component",
+      "title": "Button Group 07 - Toss to Trash",
+      "description": "Recent files card where a deleted file crumples into a paper ball and is tossed into a bin that fills up, with stacked undo bars and a storage meter that counts the freed space down",
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "card",
+        "badge",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button-group/button-group-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button-group/button-group-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-28",
+      "type": "registry:component",
+      "title": "Button 28 - Add to Cart",
+      "description": "Chunky push-style add to cart button that presses down on click, hops the cart icon, flips to Added and bumps a count badge",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-28.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-28.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-27",
+      "type": "registry:component",
+      "title": "Button 27 - Pay Button",
+      "description": "Pay button that closes into a Face ID scan while the payment runs, then springs open with a green paid or red declined result",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-27.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-27.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-26",
+      "type": "registry:component",
+      "title": "Button 26 - Parachute Download",
+      "description": "Download button where the ring opens into a progress bar and the arrow parachutes down onto it, with cancel and a drawn check on completion",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-26.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-26.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-25",
+      "type": "registry:component",
+      "title": "Button 25 - Reading List Ribbon",
+      "description": "Add to reading list button where an orange ribbon drops from the top edge and hangs over the button with a little swing, the icon flips to a check and the label rolls to saved",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-25.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-25.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-24",
+      "type": "registry:component",
+      "title": "Button 24 - Attach Button",
+      "description": "Attach pill that stretches open to reveal Photo, File and Camera, then uploads in place with a sky progress line and counting percent, fills with a rising sky liquid wave and a drawn check, and shrinks back with a count badge",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-24.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-24.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-23",
+      "type": "registry:component",
+      "title": "Button 23 - Share",
+      "description": "Share button where five channel bubbles fan out on an arc, the picked one hops back home, then the button takes its color and bursts with confetti dots",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-23.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-23.tsx"
         }
       ]
     },
@@ -9194,7 +11757,7 @@
     {
       "name": "area-chart-01",
       "type": "registry:component",
-      "title": "Area Chart 01- Default",
+      "title": "Area Chart 01 - Default",
       "description": "A multi-series area chart with year comparison",
       "dependencies": [
         "recharts"
@@ -9213,7 +11776,7 @@
     {
       "name": "area-chart-02",
       "type": "registry:component",
-      "title": "Area Chart 02- Composed",
+      "title": "Area Chart 02 - Composed",
       "description": "A composed chart with bar and line series",
       "dependencies": [
         "recharts"
@@ -9232,7 +11795,7 @@
     {
       "name": "area-chart-03",
       "type": "registry:component",
-      "title": "Area Chart 03- Series Markers",
+      "title": "Area Chart 03 - Series Markers",
       "description": "A profit area chart with two series",
       "dependencies": [
         "recharts"
@@ -9251,7 +11814,7 @@
     {
       "name": "area-chart-04",
       "type": "registry:component",
-      "title": "Area Chart 04- Settlements",
+      "title": "Area Chart 04 - Settlements",
       "description": "A settlements area chart with gradient fill",
       "dependencies": [
         "recharts",
@@ -9272,7 +11835,7 @@
     {
       "name": "area-chart-05",
       "type": "registry:component",
-      "title": "Area Chart 05- Linear",
+      "title": "Area Chart 05 - Linear",
       "description": "A linear area chart",
       "dependencies": [
         "recharts"
@@ -9291,7 +11854,7 @@
     {
       "name": "area-chart-06",
       "type": "registry:component",
-      "title": "Area Chart 06- Step",
+      "title": "Area Chart 06 - Step",
       "description": "A stacked area chart with expand stacking",
       "dependencies": [
         "recharts"
@@ -9310,7 +11873,7 @@
     {
       "name": "area-chart-07",
       "type": "registry:component",
-      "title": "Area Chart 07- Stacked",
+      "title": "Area Chart 07 - Stacked",
       "description": "A step area chart with two series and animation",
       "dependencies": [
         "recharts"
@@ -9323,6 +11886,119 @@
           "path": "src/components/shadcn-dashboard/area-chart/area-chart-07.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/area-chart/area-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-08",
+      "type": "registry:component",
+      "title": "Area Chart 08 - Interactive",
+      "description": "Area chart with a 7 day, 30 day and 3 month range switcher, total visitors summary, and two colored series.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-09",
+      "type": "registry:component",
+      "title": "Area Chart 09 - Period Comparison",
+      "description": "Revenue area chart comparing this year against last year as a dashed outline, with a percentage change badge.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-10",
+      "type": "registry:component",
+      "title": "Area Chart 10 - Sparkline Cards",
+      "description": "Three KPI stat cards with colored mini area charts and up or down change badges.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-11",
+      "type": "registry:component",
+      "title": "Area Chart 11 - Threshold",
+      "description": "CPU load area chart with a dashed threshold reference line and a warning badge for readings above it.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-11.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-12",
+      "type": "registry:component",
+      "title": "Area Chart 12 - 3D Traffic Sources",
+      "description": "3D layered area chart of traffic sources with perspective depth planes, faded curtain fills, hover focus with totals, and clickable legend chips to show or hide each source.",
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-13",
+      "type": "registry:component",
+      "title": "Area Chart 13 - Orders Overview",
+      "description": "Orders and revenue card with two metric tabs, a gradient hatched area chart, previous-day tooltip comparison, and an update status footer.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/area-chart/area-chart-13.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/area-chart/area-chart-13.tsx"
         }
       ]
     },
@@ -9348,67 +12024,10 @@
       ]
     },
     {
-      "name": "bar-chart-03",
+      "name": "bar-chart-02",
       "type": "registry:component",
       "title": "Bar Chart 02 - Negative",
       "description": "A bar chart with positive and negative values",
-      "dependencies": [
-        "recharts"
-      ],
-      "registryDependencies": [
-        "chart"
-      ],
-      "files": [
-        {
-          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-03.tsx",
-          "type": "registry:component",
-          "target": "components/shadcn-dashboard/bar-chart/bar-chart-03.tsx"
-        }
-      ]
-    },
-    {
-      "name": "bar-chart-06",
-      "type": "registry:component",
-      "title": "Bar Chart 03- Negative Values",
-      "description": "A bar chart with profit/loss and negative values",
-      "dependencies": [
-        "recharts"
-      ],
-      "registryDependencies": [
-        "chart"
-      ],
-      "files": [
-        {
-          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-06.tsx",
-          "type": "registry:component",
-          "target": "components/shadcn-dashboard/bar-chart/bar-chart-06.tsx"
-        }
-      ]
-    },
-    {
-      "name": "bar-chart-07",
-      "type": "registry:component",
-      "title": "Bar Chart 04- Stacked",
-      "description": "A stacked bar chart with legend",
-      "dependencies": [
-        "recharts"
-      ],
-      "registryDependencies": [
-        "chart"
-      ],
-      "files": [
-        {
-          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-07.tsx",
-          "type": "registry:component",
-          "target": "components/shadcn-dashboard/bar-chart/bar-chart-07.tsx"
-        }
-      ]
-    },
-    {
-      "name": "bar-chart-02",
-      "type": "registry:component",
-      "title": "Bar Chart 05 - Active",
-      "description": "A bar chart with active state highlighting",
       "dependencies": [
         "recharts"
       ],
@@ -9424,10 +12043,29 @@
       ]
     },
     {
+      "name": "bar-chart-03",
+      "type": "registry:component",
+      "title": "Bar Chart 03 - Negative Values",
+      "description": "A bar chart with profit/loss and negative values",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-03.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-04",
       "type": "registry:component",
-      "title": "Bar Chart 06 - Horizontal",
-      "description": "A horizontal bar chart",
+      "title": "Bar Chart 04 - Stacked",
+      "description": "A stacked bar chart with legend",
       "dependencies": [
         "recharts"
       ],
@@ -9445,8 +12083,8 @@
     {
       "name": "bar-chart-05",
       "type": "registry:component",
-      "title": "Bar Chart 07 - Multiple",
-      "description": "A grouped bar chart with multiple series",
+      "title": "Bar Chart 05 - Active",
+      "description": "A bar chart with active state highlighting",
       "dependencies": [
         "recharts"
       ],
@@ -9462,13 +12100,169 @@
       ]
     },
     {
-      "name": "line-chart-02",
+      "name": "bar-chart-06",
       "type": "registry:component",
-      "title": "Line Chart 01- Markers",
+      "title": "Bar Chart 06 - Horizontal",
+      "description": "A horizontal bar chart",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-07",
+      "type": "registry:component",
+      "title": "Bar Chart 07 - Multiple",
+      "description": "A grouped bar chart with multiple series",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-08",
+      "type": "registry:component",
+      "title": "Bar Chart 08 - Interactive",
+      "description": "Daily visitors bar chart with header tabs that switch between desktop and mobile series and show each total.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-09",
+      "type": "registry:component",
+      "title": "Bar Chart 09 - Target",
+      "description": "Monthly sales bars colored by whether they beat a dashed target line, with a months-hit badge and target difference in the tooltip.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-10",
+      "type": "registry:component",
+      "title": "Bar Chart 10 - Top Products",
+      "description": "Horizontal ranking of top products with colored bars, names inside the bars and revenue labels at the end.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-11",
+      "type": "registry:component",
+      "title": "Bar Chart 11 - Year over Year",
+      "description": "Grouped bars comparing this year against last year by month, with a year-to-date total and percentage change.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-11.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-12",
+      "type": "registry:component",
+      "title": "Bar Chart 12 - Task Status",
+      "description": "Stacked weekly task bars for done, in progress and blocked, with a completion rate badge.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/bar-chart/bar-chart-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/bar-chart/bar-chart-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-01",
+      "type": "registry:component",
+      "title": "Line Chart 01 - Markers",
       "description": "A line chart with event markers using reference lines",
       "dependencies": [
         "recharts",
         "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/line-chart/line-chart-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-02",
+      "type": "registry:component",
+      "title": "Line Chart 02 - Language Trends",
+      "description": "An area chart with actual vs forecast and target reference line",
+      "dependencies": [
+        "recharts"
       ],
       "registryDependencies": [
         "chart"
@@ -9484,8 +12278,8 @@
     {
       "name": "line-chart-03",
       "type": "registry:component",
-      "title": "Line Chart 02- Forecast",
-      "description": "An area chart with actual vs forecast and target reference line",
+      "title": "Line Chart 03 - Dashed Comparison",
+      "description": "An area line chart with BTC and ETH trends",
       "dependencies": [
         "recharts"
       ],
@@ -9501,28 +12295,9 @@
       ]
     },
     {
-      "name": "line-chart-01",
-      "type": "registry:component",
-      "title": "Line Chart 03- Area",
-      "description": "An area line chart with BTC and ETH trends",
-      "dependencies": [
-        "recharts"
-      ],
-      "registryDependencies": [
-        "chart"
-      ],
-      "files": [
-        {
-          "path": "src/components/shadcn-dashboard/line-chart/line-chart-01.tsx",
-          "type": "registry:component",
-          "target": "components/shadcn-dashboard/line-chart/line-chart-01.tsx"
-        }
-      ]
-    },
-    {
       "name": "line-chart-04",
       "type": "registry:component",
-      "title": "Line Chart 04- Language Trends",
+      "title": "Line Chart 04 - Weekly Comparison",
       "description": "A 4-line overlapping area chart showing tech language usage trends",
       "dependencies": [
         "recharts"
@@ -9539,66 +12314,109 @@
       ]
     },
     {
-      "name": "pie-chart-03",
+      "name": "line-chart-05",
       "type": "registry:component",
-      "title": "Pie Chart 01- Multi Ring",
-      "description": "A concentric multi-ring progress chart with center label and legend",
+      "title": "Line Chart 05 - Interactive",
+      "description": "Line chart with Revenue, Users and Sessions tabs that show each total and change, switching a single blue series.",
       "dependencies": [
-        "recharts"
+        "recharts",
+        "lucide-react"
       ],
       "registryDependencies": [
         "chart"
       ],
       "files": [
         {
-          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-03.tsx",
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-05.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/pie-chart/pie-chart-03.tsx"
+          "target": "components/shadcn-dashboard/line-chart/line-chart-05.tsx"
         }
       ]
     },
     {
-      "name": "pie-chart-04",
+      "name": "line-chart-06",
       "type": "registry:component",
-      "title": "Pie Chart 02- Gradients",
-      "description": "A donut chart with radial gradient fills on each slice",
+      "title": "Line Chart 06 - Forecast",
+      "description": "Actual values as a solid line continuing into a dashed forecast with a shaded confidence range and a today marker.",
       "dependencies": [
-        "recharts"
+        "recharts",
+        "lucide-react"
       ],
       "registryDependencies": [
         "chart"
       ],
       "files": [
         {
-          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-04.tsx",
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-06.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/pie-chart/pie-chart-04.tsx"
+          "target": "components/shadcn-dashboard/line-chart/line-chart-06.tsx"
         }
       ]
     },
     {
-      "name": "pie-chart-05",
+      "name": "line-chart-07",
       "type": "registry:component",
-      "title": "Pie Chart 03- Separator None",
-      "description": "A pie chart with no separator",
+      "title": "Line Chart 07 - Response Time",
+      "description": "Step line of API response time with a dashed SLA limit and red dots on readings above it.",
       "dependencies": [
-        "recharts"
+        "recharts",
+        "lucide-react"
       ],
       "registryDependencies": [
         "chart"
       ],
       "files": [
         {
-          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-05.tsx",
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-07.tsx",
           "type": "registry:component",
-          "target": "components/shadcn-dashboard/pie-chart/pie-chart-05.tsx"
+          "target": "components/shadcn-dashboard/line-chart/line-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-08",
+      "type": "registry:component",
+      "title": "Line Chart 08 - Sparkline Row",
+      "description": "Three KPI sparklines in one divided card with end-point dots and up or down change badges.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/line-chart/line-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-09",
+      "type": "registry:component",
+      "title": "Line Chart 09 - Dual Axis",
+      "description": "Revenue and conversion rate on separate left and right axes, with summary values in the header.",
+      "dependencies": [
+        "recharts",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/line-chart/line-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/line-chart/line-chart-09.tsx"
         }
       ]
     },
     {
       "name": "pie-chart-01",
       "type": "registry:component",
-      "title": "Pie Chart 04- Simple",
+      "title": "Pie Chart 01 - Simple",
       "description": "A simple pie chart",
       "dependencies": [
         "recharts"
@@ -9617,7 +12435,7 @@
     {
       "name": "pie-chart-02",
       "type": "registry:component",
-      "title": "Pie Chart 05- Half Donut",
+      "title": "Pie Chart 02 - Half Donut",
       "description": "A half donut chart with clipped bottom",
       "dependencies": [
         "recharts"
@@ -9634,9 +12452,162 @@
       ]
     },
     {
+      "name": "pie-chart-03",
+      "type": "registry:component",
+      "title": "Pie Chart 03 - Multi Ring",
+      "description": "A concentric multi-ring progress chart with center label and legend",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-04",
+      "type": "registry:component",
+      "title": "Pie Chart 04 - Donut",
+      "description": "A thin donut chart with four segments and an average score in the center",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-05",
+      "type": "registry:component",
+      "title": "Pie Chart 05 - Separator None",
+      "description": "A pie chart with no separator",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-06",
+      "type": "registry:component",
+      "title": "Pie Chart 06 - Traffic Sources",
+      "description": "Traffic sources donut with a center source count, growth badge, and a side legend listing visitors and share per source.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-07",
+      "type": "registry:component",
+      "title": "Pie Chart 07 - Hover Focus",
+      "description": "Sales by category donut that dims other slices on hover and shows the hovered category's share in the center, with hoverable legend chips.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-08",
+      "type": "registry:component",
+      "title": "Pie Chart 08 - Labeled Expenses",
+      "description": "Operating expenses pie with percentage labels on leader lines, a budget usage badge, and a bottom legend.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-09",
+      "type": "registry:component",
+      "title": "Pie Chart 09 - Nested Rings",
+      "description": "Two-level pie with device type on the inner ring and operating system on the outer ring, plus a grouped breakdown list.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-10",
+      "type": "registry:component",
+      "title": "Pie Chart 10 - Period Switcher",
+      "description": "Support ticket status donut with a week, month and quarter switcher, resolved rate in the center, and a status summary row.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/pie-chart/pie-chart-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/pie-chart/pie-chart-10.tsx"
+        }
+      ]
+    },
+    {
       "name": "radar-chart-01",
       "type": "registry:component",
-      "title": "Radar Chart 01- Basic",
+      "title": "Radar Chart 01 - Basic",
       "description": "A basic radar chart",
       "dependencies": [
         "recharts"
@@ -9655,7 +12626,7 @@
     {
       "name": "radar-chart-02",
       "type": "registry:component",
-      "title": "Radar Chart 02- Triangle",
+      "title": "Radar Chart 02 - Triangle",
       "description": "A triangle radar chart with 3 axes comparing multiple series",
       "dependencies": [
         "recharts"
@@ -9674,7 +12645,7 @@
     {
       "name": "radar-chart-03",
       "type": "registry:component",
-      "title": "Radar Chart 03- No Stroke",
+      "title": "Radar Chart 03 - No Stroke",
       "description": "A polygon radar chart with multiple overlapping areas and no data-point dots",
       "dependencies": [
         "recharts"
@@ -9693,7 +12664,7 @@
     {
       "name": "radar-chart-04",
       "type": "registry:component",
-      "title": "Radar Chart 04- Circle Grid",
+      "title": "Radar Chart 04 - Circle Grid",
       "description": "A circular radar chart with border dots and active dot on hover",
       "dependencies": [
         "recharts"
@@ -9712,7 +12683,7 @@
     {
       "name": "radar-chart-05",
       "type": "registry:component",
-      "title": "Radar Chart 05- With Marker",
+      "title": "Radar Chart 05 - With Marker",
       "description": "A radar chart with a glowing stroke effect on the primary series",
       "dependencies": [
         "recharts"
@@ -9731,7 +12702,7 @@
     {
       "name": "radar-chart-06",
       "type": "registry:component",
-      "title": "Radar Chart 06- Glow",
+      "title": "Radar Chart 06 - Glow",
       "description": "A radar chart with a glowing stroke effect on the primary series",
       "dependencies": [
         "recharts"
@@ -9748,9 +12719,105 @@
       ]
     },
     {
+      "name": "radar-chart-07",
+      "type": "registry:component",
+      "title": "Radar Chart 07 - Team Performance",
+      "description": "Team health radar comparing this quarter against last quarter as a dashed outline, with an average score and change badge.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radar-chart/radar-chart-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radar-chart/radar-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-08",
+      "type": "registry:component",
+      "title": "Radar Chart 08 - Competitor Benchmark",
+      "description": "Feature benchmark radar with a 0 to 10 radius axis comparing your product against the competitor average.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radar-chart/radar-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radar-chart/radar-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-09",
+      "type": "registry:component",
+      "title": "Radar Chart 09 - Weekly Activity",
+      "description": "Sessions by weekday on a circular grid with a this week and last week switcher and a busiest day summary.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radar-chart/radar-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radar-chart/radar-chart-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-10",
+      "type": "registry:component",
+      "title": "Radar Chart 10 - Region Health",
+      "description": "Outline-only radar comparing infrastructure health across three regions, with clickable chips to show or hide each region.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radar-chart/radar-chart-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radar-chart/radar-chart-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-11",
+      "type": "registry:component",
+      "title": "Radar Chart 11 - Value Labels",
+      "description": "Customer satisfaction radar with each score printed under its axis label and low scores highlighted in red.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radar-chart/radar-chart-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radar-chart/radar-chart-11.tsx"
+        }
+      ]
+    },
+    {
       "name": "radial-chart-01",
       "type": "registry:component",
-      "title": "Radial Chart 01- Default",
+      "title": "Radial Chart 01 - Default",
       "description": "A semi-circle radial bar chart with clipped bottom half",
       "dependencies": [
         "recharts"
@@ -9769,7 +12836,7 @@
     {
       "name": "radial-chart-02",
       "type": "registry:component",
-      "title": "Radial Chart 02- Semi",
+      "title": "Radial Chart 02 - Semi",
       "description": "A semi-circle radial bar chart with clipped bottom half",
       "dependencies": [
         "recharts"
@@ -9788,7 +12855,7 @@
     {
       "name": "radial-chart-03",
       "type": "registry:component",
-      "title": "Radial Chart 03- Gradient",
+      "title": "Radial Chart 03 - Gradient",
       "description": "A radial bar chart with multi-stop gradient fills on each bar",
       "dependencies": [
         "recharts"
@@ -9807,7 +12874,7 @@
     {
       "name": "radial-chart-04",
       "type": "registry:component",
-      "title": "Radial Chart 04- KPI Rings",
+      "title": "Radial Chart 04 - KPI Rings",
       "description": "Concentric KPI progress rings with center average score",
       "dependencies": [
         "recharts"
@@ -9826,7 +12893,7 @@
     {
       "name": "radial-chart-05",
       "type": "registry:component",
-      "title": "Radial Chart 05- Gauge",
+      "title": "Radial Chart 05 - Gauge",
       "description": "A semicircle gauge chart with gradient fill and center label",
       "dependencies": [
         "recharts"
@@ -9839,6 +12906,102 @@
           "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-05.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/radial-chart/radial-chart-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-06",
+      "type": "registry:component",
+      "title": "Radial Chart 06 - Goal Progress",
+      "description": "Full ring progress toward a sales target with the percentage in the center and remaining amount and days left below.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radial-chart/radial-chart-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-07",
+      "type": "registry:component",
+      "title": "Radial Chart 07 - Stacked Revenue",
+      "description": "Semicircle stacked radial chart splitting revenue into subscriptions and one-time payments, with the recurring share in the center.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radial-chart/radial-chart-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-08",
+      "type": "registry:component",
+      "title": "Radial Chart 08 - KPI Cards",
+      "description": "Three KPI cards, each with a small progress ring and an up or down change indicator.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radial-chart/radial-chart-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-09",
+      "type": "registry:component",
+      "title": "Radial Chart 09 - Labeled Bars",
+      "description": "Concentric radial bars of open rate by channel with channel names printed inside each bar and a best channel badge.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radial-chart/radial-chart-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-chart-10",
+      "type": "registry:component",
+      "title": "Radial Chart 10 - Storage Threshold",
+      "description": "Disk usage gauge that turns green, amber or red as usage crosses alert thresholds, with a server switcher.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "chart",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radial-chart/radial-chart-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radial-chart/radial-chart-10.tsx"
         }
       ]
     },
@@ -15106,6 +18269,1383 @@
           "path": "src/components/shadcn-dashboard/dialog/dialog-12.tsx",
           "type": "registry:component",
           "target": "components/shadcn-dashboard/dialog/dialog-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion-08",
+      "type": "registry:component",
+      "title": "Accordion 08 - Onboarding Checklist",
+      "description": "A setup checklist accordion with a progress bar, done states, and a mark as done action that opens the next step.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "button",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/accordion/accordion-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/accordion/accordion-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion-09",
+      "type": "registry:component",
+      "title": "Accordion 09 - Searchable FAQ",
+      "description": "An FAQ accordion with a search field that filters questions, highlights matches, and opens every result.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/accordion/accordion-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/accordion/accordion-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion-10",
+      "type": "registry:component",
+      "title": "Accordion 10 - Role Permissions",
+      "description": "A permissions accordion with a switch per action and an enabled count badge on each section.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "accordion",
+        "badge",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/accordion/accordion-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/accordion/accordion-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam-01",
+      "type": "registry:component",
+      "title": "Animated Beam 01 - Fan Out",
+      "description": "Beams leave one cloud source and land on four devices, each tile flashing on arrival.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-01.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-01.css",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-01.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam-02",
+      "type": "registry:component",
+      "title": "Animated Beam 02 - Deploy Pipeline",
+      "description": "A commit, build, test, and deploy pipeline where the pulse moves stage by stage and lights each step.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-02.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-02.css",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-02.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-beam-03",
+      "type": "registry:component",
+      "title": "Animated Beam 03 - Request and Response",
+      "description": "A client and server pair with a request beam out and a response beam back on curved paths.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-03.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animated-beam/animated-beam-03.css",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-beam/animated-beam-03.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-list-04",
+      "type": "registry:component",
+      "title": "Animated List 04 - Live Transactions",
+      "description": "A live transaction feed where new payments, costs, and refunds spring in at the top.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-list/animated-list-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-list/animated-list-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-list-05",
+      "type": "registry:component",
+      "title": "Animated List 05 - Assistant Chat",
+      "description": "A chat that plays back a conversation with typing dots and spring animated message bubbles.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-list/animated-list-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-list/animated-list-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-list-06",
+      "type": "registry:component",
+      "title": "Animated List 06 - Animated Todo",
+      "description": "A todo list with animated add, complete, reorder, and delete transitions.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/animated-list/animated-list-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animated-list/animated-list-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apple-dock-01",
+      "type": "registry:component",
+      "title": "Apple Dock 01 - Tooltips and Open Apps",
+      "description": "A magnifying dock with hover labels and running indicators you toggle by clicking an app.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/apple-dock/apple-dock-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/apple-dock/apple-dock-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apple-dock-02",
+      "type": "registry:component",
+      "title": "Apple Dock 02 - Vertical Side Dock",
+      "description": "A vertical side dock that magnifies along the Y axis, with side labels and an active page.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/apple-dock/apple-dock-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/apple-dock/apple-dock-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apple-dock-03",
+      "type": "registry:component",
+      "title": "Apple Dock 03 - Launch Bounce and Badges",
+      "description": "A dock with notification badges, a group divider, and a bounce when you launch an app.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/apple-dock/apple-dock-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/apple-dock/apple-dock-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge-10",
+      "type": "registry:component",
+      "title": "Badge 10 - Live Status Dots",
+      "description": "Status badges with pulsing dots for live and deploying states, shown in a deployments list.",
+      "registryDependencies": [
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/badge/badge-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/badge/badge-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge-11",
+      "type": "registry:component",
+      "title": "Badge 11 - Trend Change",
+      "description": "Metric cards with up, down, and flat trend badges that know when a lower number is better.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/badge/badge-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/badge/badge-11.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge-12",
+      "type": "registry:component",
+      "title": "Badge 12 - Icon Count Indicator",
+      "description": "Icon buttons with count badges that cap at 99+, a dot indicator, and click to clear.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/badge/badge-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/badge/badge-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-07",
+      "type": "registry:component",
+      "title": "Breadcrumb 07 - Team and Project Switcher",
+      "description": "A breadcrumb where the team and project segments open dropdown menus to switch context.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/breadcrumb/breadcrumb-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/breadcrumb/breadcrumb-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-08",
+      "type": "registry:component",
+      "title": "Breadcrumb 08 - File Path with Copy",
+      "description": "A monospace file path breadcrumb with folder and file icons and a copy path button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/breadcrumb/breadcrumb-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/breadcrumb/breadcrumb-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-09",
+      "type": "registry:component",
+      "title": "Breadcrumb 09 - Checkout Steps",
+      "description": "A checkout step breadcrumb with completed, current, and upcoming states plus back and continue buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "breadcrumb",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/breadcrumb/breadcrumb-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/breadcrumb/breadcrumb-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-20",
+      "type": "registry:component",
+      "title": "Button 20 - Paper Dart Send",
+      "description": "A send button whose sheet folds into a paper dart and flies off with speed lines before showing Sent.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-20.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-20.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-21",
+      "type": "registry:component",
+      "title": "Button 21 - Download Progress",
+      "description": "A download button that fills with progress, can be cancelled, and confirms when saved.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-21.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-21.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-22",
+      "type": "registry:component",
+      "title": "Button 22 - Trash Can Delete",
+      "description": "A delete button whose trash can lid swings open like a door, swallows each letter of the label, then shuts and leaves a round icon button.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/button/button-22.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/button/button-22.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-01",
+      "type": "registry:component",
+      "title": "Card 01 - Rotating Card Ring",
+      "description": "A ring of image cards that slowly rotates along an arc, with hover lift and a pause control.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/card/card-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/card/card-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-02",
+      "type": "registry:component",
+      "title": "Card 02 - Swipe Card Stack",
+      "description": "A draggable card stack you swipe left or right, with like and pass stamps and button controls.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/card/card-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/card/card-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-03",
+      "type": "registry:component",
+      "title": "Card 03 - Expanding Panels Gallery",
+      "description": "Image panels that expand on hover or focus to reveal the title, with vertical labels when collapsed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/card/card-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/card/card-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox-07",
+      "type": "registry:component",
+      "title": "Combobox 07 - Assignee Picker",
+      "description": "A searchable assignee combobox with initials avatars, roles, and an unassigned option.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "command",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/combobox/combobox-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/combobox/combobox-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox-08",
+      "type": "registry:component",
+      "title": "Combobox 08 - Tag Multi Select",
+      "description": "A multi select tag combobox with colored dots, a selection limit, and removable badges.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "command",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/combobox/combobox-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/combobox/combobox-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox-09",
+      "type": "registry:component",
+      "title": "Combobox 09 - Phone Country Code",
+      "description": "A phone number input with a searchable country code combobox showing flags and dial codes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "input",
+        "label",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/combobox/combobox-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/combobox/combobox-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-01",
+      "type": "registry:component",
+      "title": "Field 01 - Public Profile Form",
+      "description": "A profile form with avatar actions, username availability check, and a bio character counter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/field/field-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/field/field-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-02",
+      "type": "registry:component",
+      "title": "Field 02 - Password Strength",
+      "description": "A password field with a show toggle, four step strength meter, and live requirement checklist.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "field",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/field/field-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/field/field-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-03",
+      "type": "registry:component",
+      "title": "Field 03 - Payment Details",
+      "description": "A card payment form with formatted card number, expiry, and CVC fields plus a save card option.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/field/field-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/field/field-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group-01",
+      "type": "registry:component",
+      "title": "Input Group 01 - URL Slug with Copy",
+      "description": "A URL input with a fixed domain prefix, slug cleanup, and a copy to clipboard button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-group/input-group-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-group/input-group-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group-02",
+      "type": "registry:component",
+      "title": "Input Group 02 - Search with Shortcut",
+      "description": "A search input with a keyboard shortcut hint that turns into a clear button while typing.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-group/input-group-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-group/input-group-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group-03",
+      "type": "registry:component",
+      "title": "Input Group 03 - Amount Stepper",
+      "description": "A currency amount input with plus and minus steppers, limits, and quick preset buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input-group",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-group/input-group-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-group/input-group-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-mask-04",
+      "type": "registry:component",
+      "title": "Input Mask 04 - Phone Number",
+      "description": "A US phone number mask with a country prefix and a digits remaining hint.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-mask/input-mask-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-mask/input-mask-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-mask-05",
+      "type": "registry:component",
+      "title": "Input Mask 05 - Date of Birth",
+      "description": "A DD / MM / YYYY mask that checks for real dates, future dates, and a minimum age.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-mask/input-mask-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-mask/input-mask-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-mask-06",
+      "type": "registry:component",
+      "title": "Input Mask 06 - IBAN",
+      "description": "An IBAN mask that groups characters, detects the country, and validates the checksum.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-mask/input-mask-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-mask/input-mask-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-10",
+      "type": "registry:component",
+      "title": "Input OTP 10 - Email Verification with Resend",
+      "description": "An email verification card with six separate OTP boxes and a resend countdown timer.",
+      "dependencies": [
+        "lucide-react",
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "input-otp",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-otp/input-otp-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-otp/input-otp-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-11",
+      "type": "registry:component",
+      "title": "Input OTP 11 - Auto Verify Status",
+      "description": "An OTP input that verifies on completion and shows checking, success, and error states.",
+      "dependencies": [
+        "lucide-react",
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "input-otp",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-otp/input-otp-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-otp/input-otp-11.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp-12",
+      "type": "registry:component",
+      "title": "Input OTP 12 - Masked PIN",
+      "description": "A four digit PIN input with masked dots, a show and hide toggle, and an unlock button.",
+      "dependencies": [
+        "lucide-react",
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "input-otp",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/input-otp/input-otp-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/input-otp/input-otp-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd-06",
+      "type": "registry:component",
+      "title": "KBD 06 - Shortcut Cheat Sheet",
+      "description": "A grouped keyboard shortcut reference with key combos and then sequences.",
+      "registryDependencies": [
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/kbd/kbd-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/kbd/kbd-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd-07",
+      "type": "registry:component",
+      "title": "KBD 07 - Live Key Press Viewer",
+      "description": "A live viewer that lights up held modifier keys and shows the combination you press.",
+      "registryDependencies": [
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/kbd/kbd-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/kbd/kbd-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd-08",
+      "type": "registry:component",
+      "title": "KBD 08 - Menu with OS Shortcuts",
+      "description": "An action menu with shortcut hints that switch between macOS symbols and Windows key names.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/kbd/kbd-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/kbd/kbd-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label-07",
+      "type": "registry:component",
+      "title": "Label 07 - Required and Optional",
+      "description": "Labels that mark a required field with an accessible asterisk and an optional field with a hint.",
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/label/label-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/label/label-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label-08",
+      "type": "registry:component",
+      "title": "Label 08 - With Character Counter",
+      "description": "A label row with a remaining character count and a progress bar under the input.",
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/label/label-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/label/label-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label-09",
+      "type": "registry:component",
+      "title": "Label 09 - With Inline Link",
+      "description": "A sign in form where the password label carries a forgot password link on the right.",
+      "registryDependencies": [
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/label/label-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/label/label-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-01",
+      "type": "registry:component",
+      "title": "Marquee 01 - Integrations Rows",
+      "description": "Two opposite scrolling rows of integration tiles with faded edges.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/marquee/marquee-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/marquee/marquee-01.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-02",
+      "type": "registry:component",
+      "title": "Marquee 02 - Announcement Ticker",
+      "description": "A slim announcement bar with a label and linked updates that pause on hover.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/marquee/marquee-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/marquee/marquee-02.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-03",
+      "type": "registry:component",
+      "title": "Marquee 03 - Tag Cloud Rows",
+      "description": "Three rows of tag pills scrolling at different speeds and directions.",
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/marquee/marquee-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/marquee/marquee-03.tsx"
+        },
+        {
+          "path": "src/components/shadcn-dashboard/animations/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/animations/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire-01",
+      "type": "registry:component",
+      "title": "Questionnaire 01 - Workspace Onboarding",
+      "description": "An onboarding survey with single and multiple choice steps, a text answer, and a summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "questionnaire"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/questionnaire/questionnaire-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/questionnaire/questionnaire-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire-02",
+      "type": "registry:component",
+      "title": "Questionnaire 02 - NPS Survey",
+      "description": "A 0 to 10 recommendation survey with a follow up question and promoter result.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "questionnaire"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/questionnaire/questionnaire-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/questionnaire/questionnaire-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire-03",
+      "type": "registry:component",
+      "title": "Questionnaire 03 - Plan Finder Quiz",
+      "description": "A three question quiz that tallies answers and recommends the best matching plan.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "questionnaire"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/questionnaire/questionnaire-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/questionnaire/questionnaire-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-07",
+      "type": "registry:component",
+      "title": "Radio Group 07 - Delivery Method Cards",
+      "description": "Radio cards for choosing a delivery method, each with an icon, delivery estimate, and price.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radio-group/radio-group-07.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radio-group/radio-group-07.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-08",
+      "type": "registry:component",
+      "title": "Radio Group 08 - Billing Period Segmented",
+      "description": "A segmented radio group for monthly or yearly billing with a savings badge and live price.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "radio-group",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radio-group/radio-group-08.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radio-group/radio-group-08.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group-09",
+      "type": "registry:component",
+      "title": "Radio Group 09 - Product Color and Size",
+      "description": "Product variant pickers with color swatch radios and size radios that show low stock and sold out sizes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/radio-group/radio-group-09.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/radio-group/radio-group-09.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-01",
+      "type": "registry:component",
+      "title": "Rating 01 - Review Summary",
+      "description": "A review summary with an average score, partial star fill, and a five row breakdown.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/rating/rating-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/rating/rating-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-02",
+      "type": "registry:component",
+      "title": "Rating 02 - Helpful Feedback",
+      "description": "A thumbs up and down page feedback widget with reason chips and an optional comment.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/rating/rating-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/rating/rating-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-03",
+      "type": "registry:component",
+      "title": "Rating 03 - Multi Criteria Rating",
+      "description": "An order review card with separate star ratings per criterion and a live overall score.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/rating/rating-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/rating/rating-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-01",
+      "type": "registry:component",
+      "title": "Resizable 01 - Collapsible Sidebar",
+      "description": "A resizable layout whose sidebar collapses to icons by dragging or with a toggle button.",
+      "dependencies": [
+        "lucide-react",
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "button",
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/resizable/resizable-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/resizable/resizable-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-02",
+      "type": "registry:component",
+      "title": "Resizable 02 - Editor and Preview",
+      "description": "A code editor and live preview split with a percentage readout for each side.",
+      "registryDependencies": [
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/resizable/resizable-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/resizable/resizable-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-03",
+      "type": "registry:component",
+      "title": "Resizable 03 - Three Pane Mail",
+      "description": "A three pane mail layout with folders, message list, and reading pane, each with size limits.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "resizable"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/resizable/resizable-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/resizable/resizable-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-04",
+      "type": "registry:component",
+      "title": "Scroll Area 04 - Horizontal Filter Chips",
+      "description": "A horizontally scrolling row of filter chips that filters the list below it.",
+      "registryDependencies": [
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/scroll-area/scroll-area-04.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/scroll-area/scroll-area-04.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-05",
+      "type": "registry:component",
+      "title": "Scroll Area 05 - Read to Accept Terms",
+      "description": "A terms panel that tracks reading progress and enables Accept once you scroll to the end.",
+      "registryDependencies": [
+        "button",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/scroll-area/scroll-area-05.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/scroll-area/scroll-area-05.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area-06",
+      "type": "registry:component",
+      "title": "Scroll Area 06 - Sticky Header Table",
+      "description": "An invoice table that scrolls in both directions with a sticky header row.",
+      "registryDependencies": [
+        "badge",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/scroll-area/scroll-area-06.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/scroll-area/scroll-area-06.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-10",
+      "type": "registry:component",
+      "title": "Select 10 - Currency Amount Select",
+      "description": "A currency select attached to an amount input, with symbol badges and currency names.",
+      "registryDependencies": [
+        "select",
+        "input",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/select/select-10.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/select/select-10.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-11",
+      "type": "registry:component",
+      "title": "Select 11 - Inline Sentence Select",
+      "description": "Ghost select triggers placed inside a sentence for natural language notification settings.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "select"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/select/select-11.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/select/select-11.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-12",
+      "type": "registry:component",
+      "title": "Select 12 - Grouped Model Select",
+      "description": "A grouped select for choosing a model, with icons, two line descriptions, and status badges.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "select",
+        "badge",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/select/select-12.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/select/select-12.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-01",
+      "type": "registry:component",
+      "title": "Separator 01 - Stats Row",
+      "description": "A stats row divided by vertical separators between each metric.",
+      "registryDependencies": [
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/separator/separator-01.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/separator/separator-01.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-02",
+      "type": "registry:component",
+      "title": "Separator 02 - Or Continue With",
+      "description": "A sign in card with social buttons and an or continue with email separator.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/separator/separator-02.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/separator/separator-02.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator-03",
+      "type": "registry:component",
+      "title": "Separator 03 - Chat Day Dividers",
+      "description": "A message feed with day separators and a highlighted new messages divider.",
+      "registryDependencies": [
+        "avatar",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/separator/separator-03.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/separator/separator-03.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs-14",
+      "type": "registry:component",
+      "title": "Tabs 14 - Chart Time Range",
+      "description": "Segmented tabs that switch an SVG area chart between 1D, 1W, 1M, and 1Y with live change.",
+      "registryDependencies": [
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/tabs/tabs-14.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/tabs/tabs-14.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs-15",
+      "type": "registry:component",
+      "title": "Tabs 15 - Preview and Code",
+      "description": "Docs style Preview and Code tabs with a file name header and a copy button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/tabs/tabs-15.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/tabs/tabs-15.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs-16",
+      "type": "registry:component",
+      "title": "Tabs 16 - Metric Card Tabs",
+      "description": "Large metric cards act as tab triggers and swap the monthly bar chart below.",
+      "registryDependencies": [
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "src/components/shadcn-dashboard/tabs/tabs-16.tsx",
+          "type": "registry:component",
+          "target": "components/shadcn-dashboard/tabs/tabs-16.tsx"
         }
       ]
     }

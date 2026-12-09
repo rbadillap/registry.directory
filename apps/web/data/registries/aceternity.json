@@ -4284,6 +4284,22 @@
       ]
     },
     {
+      "name": "hero-with-generated-prompt",
+      "type": "registry:block",
+      "resolution": "gated",
+      "description": "Blue gradient hero with a prompt box that draws itself as a dotted wireframe before it appears, a border beam announcement pill, and a staggered logo row",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "block/hero-with-generated-prompt.tsx",
+          "type": "registry:block",
+          "target": "block/hero-with-generated-prompt.tsx"
+        }
+      ]
+    },
+    {
       "name": "saas-landing-page",
       "type": "registry:block",
       "resolution": "gated",
@@ -4580,6 +4596,93 @@
       ]
     },
     {
+      "name": "ai-visibility-landing-page",
+      "type": "registry:block",
+      "resolution": "gated",
+      "description": "Light and dark landing page for Cited, an AI visibility tool, with a live dashboard hero, an arc of AI answers, a features bento, how it works, an isometric ladder with stats, testimonials, pricing, FAQ, CTA and footer",
+      "dependencies": [
+        "motion",
+        "@tabler/icons-react"
+      ],
+      "files": [
+        {
+          "path": "page/ai-visibility-landing-page/page.tsx",
+          "type": "registry:page",
+          "target": "app/ai-visibility-landing-page/page.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/navbar.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/navbar.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/hero.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/hero.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/answers.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/answers.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/features.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/features.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/how-it-works.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/ladder.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/ladder.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/testimonials.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/testimonials.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/pricing.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/pricing.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/faq.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/faq.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/cta-footer.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/cta-footer.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/ui.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/ui.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/faux.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/faux.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/logos.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/logos.tsx"
+        },
+        {
+          "path": "page/ai-visibility-landing-page/components/product-panel.tsx",
+          "type": "registry:component",
+          "target": "components/ai-visibility-landing-page/product-panel.tsx"
+        }
+      ]
+    },
+    {
       "name": "image-particles",
       "type": "registry:component",
       "resolution": "gated",
@@ -4845,6 +4948,104 @@
       "files": [
         {
           "path": "interactions/image-wave.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "direction-aware-selection",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Direction Aware Selection",
+      "description": "An intro paragraph where each name and its logo select like layers in a design tool. A frame with resize handles and a live size tag slides between them, and the logo fills with color from the edge your pointer came in.",
+      "categories": [
+        "interactions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "interactions/direction-aware-selection.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pixel-prompt-button",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Pixel Prompt Button",
+      "description": "A pill button made of tiny pixels that light up around your pointer and ripple out when you press it. It twinkles while it writes a prompt, copies it to the clipboard, and swaps in a check.",
+      "categories": [
+        "interactions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "interactions/pixel-prompt-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-carousel",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Liquid Carousel",
+      "description": "An image carousel where each slide is a sheet of liquid. On next it ripples, pulls off the card with a gooey edge and drops that break away, and shows the next slide below. Click, swipe or use the arrow keys. Built on WebGL.",
+      "categories": [
+        "interactions"
+      ],
+      "dependencies": [
+        "motion",
+        "three",
+        "torph"
+      ],
+      "files": [
+        {
+          "path": "interactions/liquid-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "burn-carousel",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Burn Carousel",
+      "description": "An image carousel where each slide burns away. A hole with a glowing, charred edge eats through the image, throwing off burned flakes, and grows until the next slide shows. Click the image to light it where you click, or use the buttons, a swipe or the arrow keys. Built on WebGL.",
+      "categories": [
+        "interactions"
+      ],
+      "dependencies": [
+        "motion",
+        "three"
+      ],
+      "files": [
+        {
+          "path": "interactions/burn-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "preview-slider",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Preview Slider",
+      "description": "A ticked slider where a round image bubble pulls out of the track like a drop of goo on hover and swings with your drag speed. The reasoning effort level rolls in under the bar.",
+      "categories": [
+        "interactions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "interactions/preview-slider.tsx",
           "type": "registry:component"
         }
       ]

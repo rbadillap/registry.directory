@@ -626,6 +626,7 @@
         "button",
         "calendar",
         "field",
+        "input-group",
         "popover"
       ],
       "files": [
@@ -690,6 +691,7 @@
         "button",
         "calendar",
         "field",
+        "input-group",
         "popover"
       ],
       "files": [
@@ -885,7 +887,7 @@
       "name": "row",
       "type": "registry:component",
       "title": "Row",
-      "description": "A formdef structure slot that places its fields side by side once its own container has room.",
+      "description": "A formdef structure slot that places its fields side by side once its own container has room, with an optional description below them.",
       "categories": [
         "form",
         "layout"
@@ -894,11 +896,19 @@
         "@formdef/core@>=0.5.0",
         "cn"
       ],
+      "registryDependencies": [
+        "field"
+      ],
       "files": [
         {
           "path": "components/formdef/row.tsx",
           "type": "registry:component",
           "target": "@components/formdef/row.tsx"
+        },
+        {
+          "path": "lib/formdef/field-labels.ts",
+          "type": "registry:lib",
+          "target": "@lib/formdef/field-labels.ts"
         }
       ]
     },
