@@ -1,3 +1,4 @@
+import { encodeItemsFile, ITEMS_FILE_LIMIT_BYTES } from "@/lib/items-file"
 import { fetchAllRegistryItems } from "@/lib/registry-items"
 import { loadDirectory } from "@/lib/resolve-registry"
 
@@ -14,8 +15,16 @@ export const dynamic = "force-static"
 
 export async function GET(): Promise<Response> {
   const items = await fetchAllRegistryItems(await loadDirectory())
+  const body = JSON.stringify(encodeItemsFile(items))
 
-  return new Response(JSON.stringify({ items }), {
+  const bytes = Buffer.byteLength(body)
+  if (bytes > ITEMS_FILE_LIMIT_BYTES) {
+    throw new Error(
+      `items.json is ${(bytes / 1024 / 1024).toFixed(1)} MB, over the ${ITEMS_FILE_LIMIT_BYTES / 1024 / 1024} MB build limit (Vercel refuses 20 MB). Make it smaller before shipping.`
+    )
+  }
+
+  return new Response(body, {
     headers: {
       "Content-Type": "application/json",
       "X-Content-Type-Options": "nosniff",

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useRef, useState } from "react"
+import { decodeItemsFile } from "@/lib/items-file"
 import type { IndexedItem } from "@/lib/items-index"
 
 export type ItemIndexStatus = "idle" | "loading" | "ready" | "error"
@@ -35,8 +36,8 @@ export function useItemIndex(): {
         if (!response.ok) throw new Error(`items.json responded ${response.status}`)
         return response.json()
       })
-      .then((data: { items?: IndexedItem[] }) => {
-        setItems(data.items ?? [])
+      .then((data: unknown) => {
+        setItems(decodeItemsFile(data))
         setStatus("ready")
       })
       .catch(() => {
