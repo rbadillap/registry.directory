@@ -1,0 +1,29 @@
+{
+  "name": "@workspace/brand",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./color": "./src/color.ts",
+    "./dark": "./src/dark.ts",
+    "./design": "./src/design.ts",
+    "./presets": "./src/presets.ts",
+    "./theme": "./src/theme.ts"
+  },
+  "scripts": {
+    "build:skill": "node build-skill.mjs",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "culori": "4.0.2"
+  },
+  "devDependencies": {
+    "@google/design.md": "0.4.0",
+    "@types/culori": "4.0.1",
+    "@types/node": "^20.19.26",
+    "@workspace/typescript-config": "workspace:*",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dark mode parameters",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vividness": {
+      "description": "Brand intensity: multiplier on the brand's OKLCH chroma.",
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1,
+      "default": 0.8
+    },
+    "neutralTint": {
+      "description": "Gray tone: the hue and chroma of the grays.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hue": {
+          "description": "OKLCH hue. Leave it out to use the brand's hue.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "chroma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.03,
+          "default": 0.012
+        }
+      }
+    },
+    "depth": {
+      "description": "Darkness: the background's OKLCH lightness and the step between surfaces.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "number",
+          "minimum": 0.13,
+          "maximum": 0.22,
+          "default": 0.16
+        },
+        "step": {
+          "type": "number",
+          "minimum": 0.03,
+          "maximum": 0.06,
+          "default": 0.04
+        }
+      }
+    }
+  }
+}

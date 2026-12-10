@@ -19,6 +19,8 @@ export function ThemeToggle() {
         !e.altKey &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement) &&
+        // Typing in a list jumps to an option, like D for "DM Sans".
+        !(e.target instanceof HTMLSelectElement) &&
         !(e.target as HTMLElement)?.isContentEditable
       ) {
         setTheme(resolvedTheme === "dark" ? "light" : "dark")

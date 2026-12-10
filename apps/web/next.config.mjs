@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@workspace/ui", "@workspace/organizations"],
+  transpilePackages: [
+    "@workspace/ui",
+    "@workspace/brand",
+    "@workspace/feedback",
+    "@workspace/organizations",
+  ],
+  // The DESIGN.md linter reads its configuration from its own folder when it
+  // loads, so it has to stay a real package instead of being bundled.
+  serverExternalPackages: ["@google/design.md"],
   // next dev and next build corrupt each other when they share .next —
   // separate dirs let a production build run while the dev server is up
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
@@ -22,6 +30,11 @@ const nextConfig = {
     '/r/\\[...path\\]': ['./data/**'],
     '/sitemap.xml': ['./data/**'],
     '/llms.txt': ['./data/**'],
+    // The linter's configuration, which it reads at run time.
+    '/dashboard/**': ['./node_modules/@google/design.md/dist/linter/*.{yaml,md}'],
+    '/api/dashboard/**': ['./node_modules/@google/design.md/dist/linter/*.{yaml,md}'],
+    // The notices /about/licenses shows, the same file the dark-mode skill ships.
+    '/about/licenses': ['../../skills/dark-mode/scripts/THIRD_PARTY_LICENSES.txt'],
   },
   async rewrites() {
     return {

@@ -113,6 +113,14 @@ describe("the pool", () => {
   })
 })
 
+describe("the pool's listeners", () => {
+  it("are exactly one, for errors", () => {
+    const source = readFileSync(DB, "utf8")
+    assert.equal(source.match(/\.on\(/g)?.length, 1)
+    assert.equal(source.match(/created\.on\("error", /g)?.length, 1)
+  })
+})
+
 describe("the tests themselves", () => {
   it("fail if the pool's error listener is removed", async () => {
     // Next to the real file, so it resolves its imports the same way. Deleted afterwards.

@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import "@workspace/ui/globals.css"
 import { Providers } from "@/components/providers"
 import { JsonLd } from "@/components/json-ld"
+import { SiteMeasurement } from "@/components/site-measurement"
 import {
   buildOrganizationSchema,
   buildWebSiteSchema,
@@ -107,8 +106,7 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
-        <Analytics />
-        <SpeedInsights />
+        <SiteMeasurement />
       </body>
     </html>
   );

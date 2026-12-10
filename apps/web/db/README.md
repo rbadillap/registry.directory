@@ -46,6 +46,10 @@ drizzle-kit applies the pending migrations in a transaction and records them in
 folder, which only `db:migrate` and `db:first-admin` load. The app's variables
 are apart, in `apps/web/.env.schema`.
 
+Never put `DATABASE_OWNER_URL` in an `.env` file that Next.js loads (`.env`,
+`.env.local`, `.env.development`): Next.js reads those itself, so neither
+Varlock's filter nor `env -u` can stop it from reaching the app.
+
 Then, once per environment, the first platform Admin. The Auth0 subject is an
 argument, so no identifier is written into this repository:
 

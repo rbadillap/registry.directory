@@ -271,7 +271,7 @@ describe("row-level security", () => {
     const me = await orgs.signIn("auth0|rupert")
     const other = await orgs.signIn("auth0|sybil")
     const insert = (tx: Transaction, teamId: string | null) =>
-      tx.query("insert into feedback.events (team_id, kind, name) values ($1, 'track', 'brand_saved')", [teamId])
+      tx.query("insert into feedback.events (team_id, kind, name) values ($1, 'track', 'upload_checked')", [teamId])
 
     await asUser(me.userId, (tx) => insert(tx, me.teamId))
     await asUser(null, (tx) => insert(tx, null))
