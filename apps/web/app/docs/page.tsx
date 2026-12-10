@@ -33,7 +33,7 @@ const SURFACES = [
   {
     href: "/items.json",
     label: "items.json",
-    text: "The cross-registry component index: every item's name, type, description, and which registry has it.",
+    text: "The cross-registry component index: every item's name, type, description, and which registry has it. Each registry is listed once, and every item points to it by position.",
   },
 ]
 
