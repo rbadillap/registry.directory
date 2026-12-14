@@ -92,6 +92,18 @@
       ]
     },
     {
+      "name": "funnel",
+      "type": "registry:component",
+      "title": "Funnel",
+      "description": "Where people drop off, step by step: one shape that narrows, each step's share and reason under it, all of it blue, the biggest drop named in bold, and a share to drag to see what fixing it is worth.",
+      "files": [
+        {
+          "path": "components/funnel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:component",
       "title": "Donut chart",
@@ -195,6 +207,42 @@
       "files": [
         {
           "path": "components/thinking-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "eval-scorecard",
+      "type": "registry:component",
+      "title": "Eval scorecard",
+      "description": "One eval run against the last version: the pass rate in a sentence, each metric as a bar, left when worse and right when better, and the cases that broke, with only what got worse in red.",
+      "files": [
+        {
+          "path": "components/eval-scorecard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spend-breakdown",
+      "type": "registry:component",
+      "title": "Spend breakdown",
+      "description": "What one agent run cost, a bar per step split by model, each step starting where the last one ended, against a budget whose tick runs down every row.",
+      "files": [
+        {
+          "path": "components/spend-breakdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-map",
+      "type": "registry:component",
+      "title": "Agent map",
+      "description": "Who calls whom in a team of agents: what waits for you asked first, then the lead, its agents and their tools, each with its status and time, busy links wider and pulsing.",
+      "files": [
+        {
+          "path": "components/agent-map.tsx",
           "type": "registry:component"
         }
       ]
