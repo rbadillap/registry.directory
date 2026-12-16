@@ -8,6 +8,8 @@ export interface RouteTestState {
   client: PGlite | null
   /** The Auth0 subject of whoever is signed in, or null for nobody. */
   subject: string | null
+  /** Other ID token claims in the session, such as name and email. */
+  claims: Record<string, unknown>
   /** Tasks passed to after(), in order, until the test runs them. */
   afterTasks: Array<() => unknown>
   /** When set, the next query that matches it fails, as a dropped database would. */
@@ -20,6 +22,7 @@ const global = globalThis as unknown as Record<symbol, RouteTestState | undefine
 export const state: RouteTestState = (global[KEY] ??= {
   client: null,
   subject: null,
+  claims: {},
   afterTasks: [],
   failQuery: null,
 })

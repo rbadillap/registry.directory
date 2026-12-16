@@ -8,7 +8,7 @@ export const DIRECTORY_KEYS: ReadonlySet<string> = new Set()
 export function auth0() {
   return {
     async getSession() {
-      return state.subject ? { user: { sub: state.subject } } : null
+      return state.subject ? { user: { ...state.claims, sub: state.subject } } : null
     },
   }
 }

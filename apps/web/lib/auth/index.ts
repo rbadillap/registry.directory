@@ -11,6 +11,7 @@ import {
 import { logFailure, report } from "@workspace/organizations/report"
 import { auth0, DIRECTORY_KEYS } from "./auth0"
 import { database } from "./db"
+import { profileFrom } from "./session-claims"
 import { dashboardEnabled } from "./flag"
 
 // The app's side of authorization. Authentication (who you are) comes from
@@ -33,9 +34,9 @@ function organizations(): Organizations {
 export const getIdentity = cache(async (): Promise<Identity | null> => {
   if (!dashboardEnabled()) return null
 
-  let subject: string | undefined
+  let user: Record<string, unknown> | undefined
   try {
-    subject = (await auth0().getSession())?.user.sub
+    user = (await auth0().getSession())?.user
   } catch (error) {
     // Next's own errors, such as the one that marks a page as dynamic, have to
     // keep going. Anything else means nobody is signed in.
@@ -43,6 +44,7 @@ export const getIdentity = cache(async (): Promise<Identity | null> => {
     report(logFailure, "auth: could not read the session", error)
     return null
   }
+  const subject = typeof user?.sub === "string" ? user.sub : undefined
   if (!subject) return null
 
   try {
@@ -52,7 +54,9 @@ export const getIdentity = cache(async (): Promise<Identity | null> => {
     )
     const userId =
       rows[0]?.id ??
-      (await organizations().signIn(subject, { directoryKeys: DIRECTORY_KEYS })).userId
+      // With the session's name and email, so the profile isn't empty until
+      // the next sign-in.
+      (await organizations().signIn(subject, { directoryKeys: DIRECTORY_KEYS }, profileFrom(user))).userId
     return { kind: "user", userId }
   } catch (error) {
     report(logFailure, "auth: could not resolve the signed-in person", error)

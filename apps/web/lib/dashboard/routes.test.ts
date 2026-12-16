@@ -106,6 +106,7 @@ after(() => state.client?.close())
 beforeEach(() => {
   process.env.DASHBOARD_ENABLED = "true"
   state.subject = null
+  state.claims = {}
   state.afterTasks = []
   state.failQuery = null
 })
@@ -200,6 +201,31 @@ describe("saving the brand", () => {
     assert.equal(response.status, 200)
     assert.equal(await brandRows(owner.teamId), 1)
     await state.client!.query("delete from dashboard.brands where team_id = $1", [owner.teamId])
+  })
+})
+
+describe("a person signed in to Auth0 whose sign-in wasn't recorded", () => {
+  async function profileOf(subject: string) {
+    const { rows } = await state.client!.query<{ name: string | null; email: string | null }>(
+      `select p.name, p.email from organizations.profiles p
+       join organizations.users u on u.id = p.user_id where u.auth0_subject = $1`,
+      [subject]
+    )
+    return rows
+  }
+
+  it("is recorded on their first request, with the session's name and verified email", async () => {
+    signIn("auth0|route-late-verified")
+    state.claims = { name: "Made Up Late", email: "late@example.invalid", email_verified: true, picture: "https://example.invalid/x.png" }
+    assert.equal((await get(MISSING)).status, 404)
+    assert.deepEqual(await profileOf("auth0|route-late-verified"), [{ name: "Made Up Late", email: "late@example.invalid" }])
+  })
+
+  it("keeps an unverified email out", async () => {
+    signIn("auth0|route-late-unverified")
+    state.claims = { name: "Made Up Unverified", email: "unverified@example.invalid", email_verified: false }
+    assert.equal((await get(MISSING)).status, 404)
+    assert.deepEqual(await profileOf("auth0|route-late-unverified"), [{ name: "Made Up Unverified", email: null }])
   })
 })
 

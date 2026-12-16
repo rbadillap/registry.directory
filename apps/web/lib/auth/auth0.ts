@@ -8,6 +8,7 @@ import { directoryKeys } from "@/lib/directory-keys"
 import type { DirectoryEntry } from "@/lib/types"
 import { database } from "./db"
 import { appBaseUrl, AUTH_ROUTES, safeReturnTo } from "./gate"
+import { keepSessionClaims, profileFrom } from "./session-claims"
 
 const DIRECTORY_KEYS = directoryKeys((directory as { registries: DirectoryEntry[] }).registries)
 
@@ -35,6 +36,10 @@ export function auth0(): Auth0Client {
     // Identity only: the subject, and the name and email teammates see in
     // Members. Nothing else from the profile is kept.
     authorizationParameters: { scope: "openid profile email" },
+    // The cookie keeps only the subject, name, email and email_verified.
+    async beforeSessionSaved(session) {
+      return keepSessionClaims(session)
+    },
 
     // The first sign-in creates the person's team, with an automatic handle
     // and the Owner role. Later sign-ins find it.
@@ -53,7 +58,7 @@ export function auth0(): Auth0Client {
         await createOrganizations({ db: database() }).signIn(
           session.user.sub,
           { directoryKeys: DIRECTORY_KEYS },
-          { name: session.user.name, email: session.user.email, emailVerified: session.user.email_verified }
+          profileFrom(session.user)
         )
         // Only a Dashboard path, checked again here. Anything else goes home.
         const target = (ctx.returnTo && safeReturnTo(ctx.returnTo, base)) || "/"
