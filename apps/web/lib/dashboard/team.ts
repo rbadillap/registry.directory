@@ -26,12 +26,16 @@ export async function firstTeam(): Promise<Team | null> {
 /**
  * The team with this handle, or null. A team the person doesn't belong to and
  * a team that doesn't exist are the same answer, so callers reply 404 to both.
+ *
+ * Membership opens the team, never a permission: roles are data, and a role
+ * without some permission must not lock its members out of their own team.
+ * The database decides it, because findTeam runs as the person under the
+ * teams policy, which only shows teams they belong to.
  */
 export const loadTeam = cache(async (handle: string): Promise<Team | null> => {
   const userId = await currentUserId()
   if (!userId) return null
-  const team = await asUser(userId, (db) => findTeam(db, handle))
-  return team && (await can("items:read", toRef(team))) ? team : null
+  return asUser(userId, (db) => findTeam(db, handle))
 })
 
 export function toRef(team: Team) {
