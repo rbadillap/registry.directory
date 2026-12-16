@@ -78,14 +78,18 @@ are in English.
 | Sidebar | Phrase | What it is |
 |---|---|---|
 | Overview | "What are we using?" | The team's home, fed by what `/r` serves to the team |
-| Components | "Find me a component" | Filters: Saved, Ours, Inconsistencies ("What doesn't match?") |
 | Brand | "This is our look" | The team's presets, and "Show it as a client" to preview another one |
+| Items | "What do we have?" | The team's items: type (component, theme, design file), where it comes from, and how many times it's installed. Inside: Inconsistencies ("What doesn't match?"). Later: Free catalog |
 | Agent rules | "Teach my agent" | Written on the web, read by the agent in the MCP App |
-| Settings | | Invite, Roles, Tokens, Custom handle, Activity |
+| Connect | "Connect my agent" | Connecting Claude to the team: **Connect agent** in the MCP App, **Connect project** in the CLI |
+| Activity | "What changed?" | Who did what |
+| Members | "Bring in my team" | Who's in, invitations by link, and each person's role |
+| Settings | | Tokens, Custom handle |
 | Admin › Analytics | | Platform only: where a person decides each Improve |
 
 - Navigation names say what's inside, never how it's built. Not "Inventory",
-  "Private registry" or "Tenant themes".
+  "Private registry" or "Tenant themes". A theme and a design file are items
+  too, so the section is "Items", not "Components".
 - **Save to team** is a button next to any component, not a section. Without
   an account it leads to sign-in and comes back already saved. Toast: "Saved
   to your team".
@@ -107,7 +111,7 @@ are in English.
 ## The MCP App, stage 1
 
 Claude only. It's where people work; anything administrative links to the
-exact web screen ("Invite teammates →" opens Settings › Invite). This section
+exact web screen ("Invite teammates →" opens Members). This section
 moves to the MCP App's own folder once it has one.
 
 A person asks in their own words ("a pricing section that looks like our
