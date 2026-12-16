@@ -1,0 +1,475 @@
+{
+  "key": "danfisher85",
+  "entry": "SportyBlocks",
+  "name": "sportyblocks",
+  "homepage": "https://sportyblocks.com",
+  "indexUrl": "https://sportyblocks.com/r/registry.json",
+  "itemBase": "https://sportyblocks.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "SportyBlocks theme",
+      "description": "Colour, font size and radius tokens used by every SportyBlocks component: team colours, grays and status colours for sports websites.",
+      "cssVars": {
+        "theme": {
+          "text-2xs": "0.6875rem",
+          "text-2xs--line-height": "1.125rem",
+          "text-2xs--letter-spacing": "0.005em",
+          "text-xs-md": "0.8125rem",
+          "text-xs-md--line-height": "1.5rem",
+          "text-xs-md--letter-spacing": "-0.0025em",
+          "radius-2-5xl": "1.25rem"
+        },
+        "light": {
+          "custom-gray-100": "#f9f9f9",
+          "custom-gray-150": "#f2f2f2",
+          "custom-gray-200": "#e1e1e1",
+          "custom-gray-400": "#97a2c6",
+          "custom-gray": "#7b8294",
+          "custom-gray-600": "#3a4662",
+          "custom-gray-700": "#252e44",
+          "custom-gray-800": "#1f2638",
+          "custom-gray-900": "#252831",
+          "custom-gray-950": "#161a25",
+          "custom-green-200": "#6ffffd",
+          "custom-green-300": "#28ffdb",
+          "custom-green-350": "#00e2bc",
+          "custom-green": "#00d4cf",
+          "custom-green-500": "#04c3a3",
+          "custom-yellow-300": "#fff400",
+          "custom-yellow": "#ffcc00",
+          "custom-orange": "#ff5411",
+          "custom-red": "#ff2c4f",
+          "custom-blue": "#2380ff",
+          "team-golden-primary": "#ffba00",
+          "team-golden-secondary": "#ff9000",
+          "team-emerald-primary": "#00d3af",
+          "team-emerald-secondary": "#00b394",
+          "team-crimson-primary": "#ff2b4f",
+          "team-crimson-secondary": "#c70021",
+          "team-blue-400": "#0085ff",
+          "team-blue-500": "#005bc6",
+          "team-blue-primary": "#285bff",
+          "team-blue-secondary": "#0330c1",
+          "team-purple-300": "#ff0cf5",
+          "team-purple-400": "#e547ff",
+          "team-purple-primary": "#9147ff",
+          "team-purple-secondary": "#9147ff",
+          "team-green-primary": "#95ec0b",
+          "team-green-secondary": "#67a504",
+          "team-aqua-300": "#b4f9ff",
+          "team-aqua-400": "#00f0ff",
+          "team-aqua-primary": "#00c6ff",
+          "team-aqua-secondary": "#007ea1",
+          "team-silver-primary": "#b0b7c1",
+          "team-silver-secondary": "#5f656f"
+        }
+      }
+    },
+    {
+      "name": "scoreboard-1",
+      "type": "registry:block",
+      "title": "Scoreboard 1",
+      "description": "Match result scoreboard card: both teams with crests, names, cities and scores, plus the league and date. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "scoreboards"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/scoreboard-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/scoreboard-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "scoreboard-9",
+      "type": "registry:block",
+      "title": "Scoreboard 9",
+      "description": "One-row scoreboard between two team-colour bars: crests and short names, the score, the league and the start time. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "scoreboards"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/scoreboard-9.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/scoreboard-9.jsx"
+        }
+      ]
+    },
+    {
+      "name": "player-card-1",
+      "type": "registry:block",
+      "title": "Player card 1",
+      "description": "Player profile card with photo, shirt number, name, position and a wins, losses and points summary. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "player-cards"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/player-card-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/player-card-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "player-card-3",
+      "type": "registry:block",
+      "title": "Player card 3",
+      "description": "Player profile card with photo, team crest, shirt number, name and position, plus country, age, height and weight. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "player-cards"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/player-card-3.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/player-card-3.jsx"
+        }
+      ]
+    },
+    {
+      "name": "standings-1",
+      "type": "registry:block",
+      "title": "Standings 1",
+      "description": "Compact league standings table for a sidebar: eight teams with crests, wins, losses, draws, points and goal difference. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "standings"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/standings-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/standings-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "standings-4",
+      "type": "registry:block",
+      "title": "Standings 4",
+      "description": "Full league table: eight teams with crests, names and cities, wins, losses, draws, points, goal difference, current streak, six more stat columns and a total. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "standings"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/standings-4.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/standings-4.jsx"
+        }
+      ]
+    },
+    {
+      "name": "match-schedule-1",
+      "type": "registry:block",
+      "title": "Match schedule 1",
+      "description": "Fixtures list for the month: each match with day and weekday, both teams with crests, venue and league, broadcaster and kickoff time. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "match-schedules"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/match-schedule-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/match-schedule-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "match-schedule-2",
+      "type": "registry:block",
+      "title": "Match schedule 2",
+      "description": "Next match card: both teams with crests and team colours, kickoff time and time zone, venue, broadcaster, league and date. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "match-schedules"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/match-schedule-2.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/match-schedule-2.jsx"
+        }
+      ]
+    },
+    {
+      "name": "latest-results-1",
+      "type": "registry:block",
+      "title": "Latest results 1",
+      "description": "Latest results grouped by competition and date: both teams with crests and names, the score and an arrow at the winner. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "latest-results"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/latest-results-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/latest-results-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "player-stats-1",
+      "type": "registry:block",
+      "title": "Player stats 1",
+      "description": "Player profile banner: photo, name, position and status, team, hometown, birthdate, nationality and experience, plus age, height, weight, shirt number and games. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "player-stats"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/player-stats-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/player-stats-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "featured-player-1",
+      "type": "registry:block",
+      "title": "Featured player 1",
+      "description": "Featured player card: photo, name, position, shirt number, age and games, wins, losses and points for the season and career, and three shooting accuracy rings. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "featured-players"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/featured-player-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/featured-player-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "head-to-head-1",
+      "type": "registry:block",
+      "title": "Head to head 1",
+      "description": "Head-to-head match stats for two teams: fouls, yellow and red cards, shots on goal, offsides and corners, compared side by side. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "head-to-head"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/head-to-head-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/head-to-head-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "player-matchup-1",
+      "type": "registry:block",
+      "title": "Player matchup 1",
+      "description": "Player matchup: two players from opposing teams with photos, names and positions, comparing goals, assists and fouls on team-colour bars. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "player-matchups"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/player-matchup-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/player-matchup-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-card-1",
+      "type": "registry:block",
+      "title": "Team card 1",
+      "description": "Team card with a large crest, team name and city, and a wins, losses and games summary. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "team-cards"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/team-card-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/team-card-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-lineup-1",
+      "type": "registry:block",
+      "title": "Team lineup 1",
+      "description": "Team line-up list: the starting players with shirt numbers, photos, names, positions and match events such as cards, goals and substitutions, plus the substitutes. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "team-lineups"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/team-lineup-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/team-lineup-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-roster-1",
+      "type": "registry:block",
+      "title": "Team roster 1",
+      "description": "Team roster table: players by position with shirt number, photo, name, age, height, weight, wins, losses, cards, points and status, plus substitutes and staff. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "team-rosters"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/team-roster-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/team-roster-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-stats-1",
+      "type": "registry:block",
+      "title": "Team stats 1",
+      "description": "Team stats banner: large crest, team name and city, country flag and social links, plus wins, losses, games and championships. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "team-stats"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/team-stats-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/team-stats-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-tactic-1",
+      "type": "registry:block",
+      "title": "Team tactic 1",
+      "description": "Team tactics board: a 4-3-3 formation on a football pitch with each player's photo, shirt number and name. For football (soccer) clubs and leagues.",
+      "categories": [
+        "sports",
+        "team-tactics"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/team-tactic-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/team-tactic-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "ticket-1",
+      "type": "registry:block",
+      "title": "Ticket 1",
+      "description": "Match ticket card with team crests, kickoff date and time, a buy tickets button and a live countdown to kickoff. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "tickets"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/ticket-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/ticket-1.jsx"
+        }
+      ]
+    },
+    {
+      "name": "match-overview-1",
+      "type": "registry:block",
+      "title": "Match overview 1",
+      "description": "Match overview card: highlights video thumbnail, final score, league and date, and a team comparison of wins, losses and points. For football, soccer, basketball, hockey and other team sports.",
+      "categories": [
+        "sports",
+        "match-overviews"
+      ],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "https://sportyblocks.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/sportyblocks/match-overview-1.jsx",
+          "type": "registry:component",
+          "target": "components/sportyblocks/match-overview-1.jsx"
+        }
+      ]
+    }
+  ]
+}
