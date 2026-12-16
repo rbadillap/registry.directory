@@ -1,6 +1,7 @@
 import {
   isPlatformPermission,
   isTeamPermission,
+  TEAM_PERMISSIONS,
   type Permission,
   type TeamPermission,
 } from "./permissions.ts"
@@ -84,6 +85,12 @@ export interface SignInResult {
 
 export interface Organizations {
   can(identity: Identity | null | undefined, permission: string, team?: TeamRef): Promise<boolean>
+  /**
+   * Every team permission the identity holds in the team, in one query,
+   * resolved from the database the same way as can(). Empty on any doubt. It
+   * only decides what to show: every action still goes through requireCan.
+   */
+  permissionsIn(identity: Identity | null | undefined, team: TeamRef): Promise<ReadonlySet<TeamPermission>>
   requireCan(identity: Identity | null | undefined, permission: string, team?: TeamRef): Promise<void>
   signIn(subject: string, check?: HandleCheck): Promise<SignInResult>
 }
@@ -137,6 +144,30 @@ export function createOrganizations({ db, log = logFailure }: OrganizationsOptio
       // Without the permission's name: it's whatever text the caller passed.
       report(log, "organizations: a permission check failed, denying", error)
       return false
+    }
+  }
+
+  // The same question as can(), asked once for the whole list. A token gets
+  // only its own team, only its scopes, and never more than its creator can
+  // still do today.
+  async function permissionsIn(identity: Identity | null | undefined, team: TeamRef) {
+    const none: ReadonlySet<TeamPermission> = new Set()
+    if (!identity || !team?.teamId) return none
+    const asked = identity.kind === "user" ? [...TEAM_PERMISSIONS] : identity.scopes.filter(isTeamPermission)
+    if (identity.kind === "token" && identity.teamId !== team.teamId) return none
+    if (asked.length === 0) return none
+    try {
+      const { rows } = await db.query<{ permission: string }>(
+        `select p as permission from unnest($2::text[]) as p
+         where organizations.has_permission($1, p, $3)`,
+        [team.teamId, asked, identity.kind === "user" ? identity.userId : identity.createdBy]
+      )
+      // Only names we asked about, even if the database answered more.
+      const held = new Set(rows.map((row) => row.permission))
+      return new Set(asked.filter((permission) => held.has(permission)))
+    } catch (error) {
+      report(log, "organizations: a permission check failed, denying", error)
+      return none
     }
   }
 
@@ -219,7 +250,7 @@ export function createOrganizations({ db, log = logFailure }: OrganizationsOptio
     throw new Error("Could not find a free team handle")
   }
 
-  return { can, requireCan, signIn }
+  return { can, permissionsIn, requireCan, signIn }
 }
 
 // The code and the exact constraint, only compared here and never passed on.

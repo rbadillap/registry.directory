@@ -7,6 +7,7 @@
 import { strict as assert } from "node:assert"
 import { describe, it, mock } from "node:test"
 import { createOrganizations, type Database } from "./access.ts"
+import { TEAM_PERMISSIONS } from "./permissions.ts"
 
 const SUBJECT = "auth0|madeup-subject-7e1"
 const URL = "postgresql://madeup_user:madeup_password_7e2@madeup-host.invalid/madeup_db"
@@ -158,5 +159,68 @@ describe("logging", () => {
       process.off("unhandledRejection", onUnhandled)
     }
     assert.deepEqual(unhandled, [])
+  })
+})
+
+describe("permissionsIn", () => {
+  const USER = { kind: "user", userId: "u1" } as const
+  const TEAM = { teamId: "t1", handle: "acme" }
+
+  /** A fake database that records each query and answers with these permissions. */
+  function answering(held: string[]) {
+    const queries: { text: string; params: unknown[] }[] = []
+    const db: Database = {
+      query: async (text, params = []) => {
+        queries.push({ text, params })
+        return { rows: held.map((permission) => ({ permission })) } as never
+      },
+    }
+    return { orgs: createOrganizations({ db, log: silent }), queries }
+  }
+
+  it("asks for every team permission in one query, for the person", async () => {
+    const { orgs, queries } = answering(["items:read", "presets:write"])
+    const held = await orgs.permissionsIn(USER, TEAM)
+    assert.deepEqual([...held].sort(), ["items:read", "presets:write"])
+    assert.equal(queries.length, 1)
+    assert.match(queries[0]!.text, /organizations\.has_permission\(\$1, p, \$3\)/)
+    assert.deepEqual(queries[0]!.params, ["t1", [...TEAM_PERMISSIONS], "u1"])
+  })
+
+  it("keeps only names it asked about, whatever the database answers", async () => {
+    const { orgs } = answering(["items:read", "analytics:read", "madeup-permission"])
+    assert.deepEqual([...(await orgs.permissionsIn(USER, TEAM))], ["items:read"])
+  })
+
+  it("is empty without an identity or a team, and asks nothing", async () => {
+    const { orgs, queries } = answering(["items:read"])
+    assert.equal((await orgs.permissionsIn(null, TEAM)).size, 0)
+    assert.equal((await orgs.permissionsIn(undefined, TEAM)).size, 0)
+    assert.equal((await orgs.permissionsIn(USER, { teamId: "" })).size, 0)
+    assert.equal(queries.length, 0)
+  })
+
+  it("gives a token only its own team, only its scopes, checked against its creator", async () => {
+    const { orgs, queries } = answering(["items:read", "presets:write"])
+    const token = {
+      kind: "token",
+      tokenId: "k1",
+      teamId: "t1",
+      createdBy: "u9",
+      scopes: ["items:read"],
+    } as const
+    assert.deepEqual([...(await orgs.permissionsIn(token, TEAM))], ["items:read"])
+    assert.deepEqual(queries[0]!.params, ["t1", ["items:read"], "u9"])
+    assert.equal((await orgs.permissionsIn({ ...token, teamId: "t2" }, TEAM)).size, 0)
+    assert.equal((await orgs.permissionsIn({ ...token, scopes: [] }, TEAM)).size, 0)
+    assert.equal(queries.length, 1)
+  })
+
+  it("is empty when the database fails, and logs only the fixed message and code", async () => {
+    const calls: unknown[][] = []
+    const failing: Database = { query: async () => { throw dbError("57P01") } }
+    const orgs = createOrganizations({ db: failing, log: (...args) => void calls.push(args) })
+    assert.equal((await orgs.permissionsIn(USER, TEAM)).size, 0)
+    assert.deepEqual(calls, [["organizations: a permission check failed, denying", "57P01"]])
   })
 })
