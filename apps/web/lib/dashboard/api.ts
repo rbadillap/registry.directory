@@ -83,12 +83,13 @@ export async function readJson(request: Request): Promise<Record<string, unknown
 /**
  * Records an event after responding, so it never makes the person wait. The
  * person's id only opens their transaction: what's stored is the team.
+ * `subject` is what it happened to, from a fixed list of ours, never a person.
  */
-export function track({ team, userId }: TeamRequest, name: string, props?: Props): void {
+export function track({ team, userId }: TeamRequest, name: string, props?: Props, subject?: string): void {
   const feedback = createFeedback({
     store: { write: (event) => asUser(userId, (db) => writeEvent(db, event)) },
     // The message is one of our fixed texts; the error only gives its listed code.
     log: (message, error) => report(logFailure, message, queryError(error)),
   })
-  after(() => feedback.track(name, { teamId: team.id, props }))
+  after(() => feedback.track(name, { teamId: team.id, props, subject }))
 }

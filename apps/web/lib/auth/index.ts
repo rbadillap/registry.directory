@@ -5,6 +5,7 @@ import {
   createOrganizations,
   type Identity,
   type Organizations,
+  type TeamPermission,
   type TeamRef,
 } from "@workspace/organizations"
 import { logFailure, report } from "@workspace/organizations/report"
@@ -62,6 +63,14 @@ export const getIdentity = cache(async (): Promise<Identity | null> => {
 /** Yes or no. Deny by default. */
 export async function can(permission: string, team?: TeamRef, identity?: Identity | null): Promise<boolean> {
   return organizations().can(identity === undefined ? await getIdentity() : identity, permission, team)
+}
+
+/**
+ * Every team permission the person holds in the team, in one query. Only for
+ * deciding what to show: every action still checks with requireCan.
+ */
+export async function permissionsIn(team: TeamRef, identity?: Identity | null): Promise<ReadonlySet<TeamPermission>> {
+  return organizations().permissionsIn(identity === undefined ? await getIdentity() : identity, team)
 }
 
 /**

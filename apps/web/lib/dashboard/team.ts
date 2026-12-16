@@ -1,10 +1,11 @@
 import "server-only"
 import { cache } from "react"
 import { asUser } from "@/lib/auth/db"
-import { can, getIdentity } from "@/lib/auth"
+import { can, getIdentity, permissionsIn } from "@/lib/auth"
 import { checkDesign } from "@/lib/brand/check-design"
 import { findTeam, getBrand, listTeams, type Team } from "@/lib/brand/store"
 import type { SavedBrand } from "@/lib/brand/types"
+import { visibleSections, type SectionView } from "./sections"
 
 // What the Dashboard's pages and its API both read, so every face answers the
 // same way. Components never query the database themselves.
@@ -50,6 +51,15 @@ export async function loadBrand(team: Team): Promise<SavedBrand | null> {
   const check = checkDesign(brand.designMd)
   return { ...brand, name: check.status === "checked" ? check.name : "Your brand" }
 }
+
+/**
+ * The sections the person sees in this team, for the sidebar and the
+ * Overview, from one read of their permissions. Only for showing: each page
+ * and action checks again.
+ */
+export const teamSections = cache(async (team: Team): Promise<SectionView[]> => {
+  return visibleSections(team.handle, await permissionsIn(toRef(team)))
+})
 
 /** Whether the person can save the team's brand. */
 export function canEditBrand(team: Team): Promise<boolean> {

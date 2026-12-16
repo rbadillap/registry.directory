@@ -8,11 +8,12 @@
 
 import { strict as assert } from "node:assert"
 import { register } from "node:module"
-import { after, before, beforeEach, describe, it } from "node:test"
+import { after, before, beforeEach, describe, it, mock } from "node:test"
 import { createOrganizations, type SignInResult } from "@workspace/organizations"
 import { testDatabase } from "../../db/test-db.ts"
 import { SAMPLE_DESIGN_MD } from "../brand/sample.ts"
-import { state } from "./route-test-doubles/state.ts"
+import { runAfterTasks, state } from "./route-test-doubles/state.ts"
+import { WANTABLE } from "./sections.ts"
 
 register("../auth/test-hooks.mjs", import.meta.url)
 register("./route-test-hooks.mjs", import.meta.url)
@@ -20,7 +21,9 @@ register("./route-test-hooks.mjs", import.meta.url)
 // Loaded after the hooks, so the app's modules get the doubles.
 const brandRoute = await import("../../app/api/dashboard/[handle]/brand/route.ts")
 const checkRoute = await import("../../app/api/dashboard/[handle]/brand/check/route.ts")
+const wantedRoute = await import("../../app/api/dashboard/[handle]/wanted/route.ts")
 const { requireTeam } = await import("./page.ts")
+const { loadTeam, teamSections } = await import("./team.ts")
 
 type Handler = (request: Request, context: { params: Promise<{ handle: string }> }) => Promise<Response>
 
@@ -201,5 +204,180 @@ describe("membership opens the team, whatever the role holds", () => {
   it("but can't save its brand", async () => {
     signIn("auth0|route-no-read")
     assert.equal((await put(owner.handle)).status, 403)
+  })
+})
+
+describe("what each role sees", () => {
+  async function seen(subject: string) {
+    signIn(subject)
+    const team = await loadTeam(owner.handle)
+    assert.ok(team)
+    return teamSections(team)
+  }
+  const keys = (sections: { key: string }[]) => sections.map((section) => section.key)
+
+  it("an Owner sees all eight sections, in order, and can create the brand", async () => {
+    const sections = await seen("auth0|route-owner")
+    assert.deepEqual(keys(sections), [
+      "overview",
+      "brand",
+      "items",
+      "agent-rules",
+      "connect",
+      "activity",
+      "members",
+      "settings",
+    ])
+    assert.equal(sections.find((section) => section.key === "brand")?.canAct, true)
+  })
+
+  it("a Member sees seven, no Settings, and the brand read-only", async () => {
+    const sections = await seen("auth0|route-member")
+    assert.deepEqual(keys(sections), ["overview", "brand", "items", "agent-rules", "connect", "activity", "members"])
+    assert.equal(sections.find((section) => section.key === "brand")?.canAct, false)
+  })
+
+  it("a Viewer sees Overview, Brand, Items, Connect and Members", async () => {
+    const sections = await seen("auth0|route-viewer")
+    assert.deepEqual(keys(sections), ["overview", "brand", "items", "connect", "members"])
+    assert.equal(sections.find((section) => section.key === "brand")?.canAct, false)
+  })
+
+  it("a role with no permission still sees what membership gives", async () => {
+    assert.deepEqual(keys(await seen("auth0|route-no-read")), ["overview", "brand", "members"])
+  })
+
+  it("only built sections have a page", async () => {
+    for (const section of await seen("auth0|route-owner")) {
+      assert.equal(section.href !== null, section.built, section.key)
+      if (section.href) assert.ok(section.href.startsWith(`/dashboard/${owner.handle}`))
+    }
+  })
+
+  it("nothing reaches the client but plain values: no role and no permission names", async () => {
+    const text = JSON.stringify(await seen("auth0|route-owner"))
+    assert.doesNotMatch(text, /"(Owner|Member|Viewer|Guest)"|[a-z]+:(read|write|save|mark|manage|configure)/)
+  })
+})
+
+describe("I want this", () => {
+  const want = (handle: string, body: unknown) =>
+    call(wantedRoute.POST as Handler, handle, body)
+
+  // Events are insert-only, even here, so each test only looks at the ones
+  // recorded after it started.
+  let earlier = new Set<string>()
+
+  async function allWanted() {
+    const { rows } = await state.client!.query<{ id: string; team_id: string | null; subject: string | null; props: unknown }>(
+      "select id, team_id, subject, props from feedback.events where name = 'feature_wanted' order by created_at"
+    )
+    return rows.filter((row) => !earlier.has(row.id))
+  }
+
+  async function wanted(teamId: string) {
+    return (await allWanted())
+      .filter((row) => row.team_id === teamId)
+      .map(({ subject, props }) => ({ subject, props }))
+  }
+
+  async function clearWanted() {
+    earlier = new Set((await allWanted()).map((row) => row.id).concat([...earlier]))
+  }
+
+  for (const section of WANTABLE) {
+    for (const from of ["overview", "sidebar"] as const) {
+      it(`records exactly one event for ${section} from the ${from}, with nothing else`, async () => {
+        await clearWanted()
+        signIn("auth0|route-owner")
+        const response = await want(owner.handle, { section, from })
+        assert.deepEqual(await answer(response), { status: 200, body: '{"message":"Noted. Thanks."}' })
+        assert.deepEqual(await wanted(owner.teamId), [], "recorded before answering")
+        await runAfterTasks()
+        const rows = await wanted(owner.teamId)
+        assert.equal(rows.length, 1)
+        assert.equal(rows[0]!.subject, section)
+        assert.deepEqual(rows[0]!.props, { from })
+      })
+    }
+  }
+
+  it("refuses a built section, an unknown one or an unknown place with 400, and records nothing", async () => {
+    await clearWanted()
+    signIn("auth0|route-owner")
+    for (const body of [
+      { section: "brand", from: "overview" },
+      { section: "overview", from: "overview" },
+      { section: "madeup", from: "overview" },
+      { section: "Items", from: "overview" },
+      { section: ["items"], from: "overview" },
+      { from: "overview" },
+      { section: "items", from: "email" },
+      { section: "items" },
+    ]) {
+      assert.equal((await want(owner.handle, body)).status, 400, JSON.stringify(body))
+    }
+    await runAfterTasks()
+    assert.deepEqual(await allWanted(), [])
+  })
+
+  it("answers 404 for another team's handle and records nothing, even with the person's own team id", async () => {
+    await clearWanted()
+    signIn("auth0|route-stranger")
+    const response = await want(owner.handle, { section: "items", from: "overview", teamId: stranger.teamId })
+    assert.deepEqual(await answer(response), { status: 404, body: '{"message":"Not found."}' })
+    await runAfterTasks()
+    assert.deepEqual(await wanted(owner.teamId), [])
+    assert.deepEqual(await wanted(stranger.teamId), [])
+  })
+
+  it("records for the team in the URL, ignoring another team's id in the request", async () => {
+    await clearWanted()
+    signIn("auth0|route-owner")
+    await want(owner.handle, { section: "items", from: "overview", teamId: stranger.teamId, team_id: stranger.teamId })
+    await runAfterTasks()
+    assert.equal((await wanted(owner.teamId)).length, 1)
+    assert.deepEqual(await wanted(stranger.teamId), [])
+  })
+
+  it("can be said by a Viewer", async () => {
+    await clearWanted()
+    signIn("auth0|route-viewer")
+    assert.equal((await want(owner.handle, { section: "members", from: "sidebar" })).status, 200)
+    await runAfterTasks()
+    assert.equal((await wanted(owner.teamId)).length, 1)
+  })
+
+  it("stores nothing about the person", async () => {
+    await clearWanted()
+    signIn("auth0|route-member")
+    await want(owner.handle, { section: "items", from: "overview", email: "madeup@example.invalid", note: "free text" })
+    await runAfterTasks()
+    const ids = (await allWanted()).map((row) => row.id)
+    assert.equal(ids.length, 1)
+    const { rows } = await state.client!.query("select * from feedback.events where id = $1", [ids[0]])
+    const text = JSON.stringify(rows)
+    for (const marker of [member.userId, "auth0|route-member", "madeup@example.invalid", "free text"]) {
+      assert.ok(!text.includes(marker), "the event carries something about the person")
+    }
+  })
+
+  it("answers the same when the record fails, and logs only a fixed line", async () => {
+    await clearWanted()
+    signIn("auth0|route-owner")
+    const printed = mock.method(console, "error", () => {})
+    try {
+      const response = await want(owner.handle, { section: "items", from: "overview" })
+      assert.deepEqual(await answer(response), { status: 200, body: '{"message":"Noted. Thanks."}' })
+      state.failQuery = /insert/
+      await runAfterTasks()
+    } finally {
+      printed.mock.restore()
+    }
+    assert.deepEqual(
+      printed.mock.calls.map((c) => c.arguments),
+      [['feedback: could not record "feature_wanted" (57P01)']]
+    )
+    assert.deepEqual(await wanted(owner.teamId), [])
   })
 })
