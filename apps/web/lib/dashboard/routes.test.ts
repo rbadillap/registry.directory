@@ -48,7 +48,16 @@ function call(handler: Handler, handle: string, body?: unknown, method = "POST")
 const get = (handle: string) => call(brandRoute.GET, handle)
 const put = (handle: string) => call(brandRoute.PUT, handle, { designMd: SAMPLE_DESIGN_MD }, "PUT")
 const check = (handle: string) => call(checkRoute.POST, handle, { designMd: SAMPLE_DESIGN_MD })
-const ROUTES = { "GET brand": get, "PUT brand": put, "POST brand/check": check }
+const wantItems = (handle: string) => call(wantedRoute.POST, handle, { section: "items", from: "overview" })
+const ROUTES = { "GET brand": get, "PUT brand": put, "POST brand/check": check, "POST wanted": wantItems }
+
+async function teamEvents(teamId: string): Promise<number> {
+  const { rows } = await state.client!.query<{ n: number }>(
+    "select count(*)::int as n from feedback.events where team_id = $1",
+    [teamId]
+  )
+  return rows[0]!.n
+}
 
 /** The status and the exact bytes of the body. */
 async function answer(response: Response) {
@@ -194,6 +203,33 @@ describe("saving the brand", () => {
   })
 })
 
+describe("checking a DESIGN.md", () => {
+  for (const [who, subject] of [
+    ["a Viewer", "auth0|route-viewer"],
+    ["a Member", "auth0|route-member"],
+    ["a role with no permission", "auth0|route-no-read"],
+  ] as const) {
+    it(`is refused to ${who} with a 403 that says why, and nothing runs or is recorded`, async () => {
+      signIn(subject)
+      const before = await teamEvents(owner.teamId)
+      const response = await call(checkRoute.POST as Handler, owner.handle, { designMd: "# Not a design\n" })
+      assert.equal(response.status, 403)
+      assert.deepEqual(await response.json(), {
+        message: `You can't change the brand of ${owner.handle}. Ask an Owner of ${owner.handle} for access.`,
+        permission: "presets:write",
+      })
+      assert.deepEqual(state.afterTasks, [], "something was queued to record")
+      await runAfterTasks()
+      assert.equal(await teamEvents(owner.teamId), before)
+    })
+  }
+
+  it("works for an Owner", async () => {
+    signIn("auth0|route-owner")
+    assert.equal((await check(owner.handle)).status, 200)
+  })
+})
+
 describe("membership opens the team, whatever the role holds", () => {
   it("a member whose role holds no permission still opens their team", async () => {
     signIn("auth0|route-no-read")
@@ -231,9 +267,9 @@ describe("what each role sees", () => {
     assert.equal(sections.find((section) => section.key === "brand")?.canAct, true)
   })
 
-  it("a Member sees seven, no Settings, and the brand read-only", async () => {
+  it("a Member sees six, no Activity or Settings, and the brand read-only", async () => {
     const sections = await seen("auth0|route-member")
-    assert.deepEqual(keys(sections), ["overview", "brand", "items", "agent-rules", "connect", "activity", "members"])
+    assert.deepEqual(keys(sections), ["overview", "brand", "items", "agent-rules", "connect", "members"])
     assert.equal(sections.find((section) => section.key === "brand")?.canAct, false)
   })
 
@@ -340,13 +376,28 @@ describe("I want this", () => {
     assert.deepEqual(await wanted(stranger.teamId), [])
   })
 
-  it("can be said by a Viewer", async () => {
-    await clearWanted()
-    signIn("auth0|route-viewer")
-    assert.equal((await want(owner.handle, { section: "members", from: "sidebar" })).status, 200)
-    await runAfterTasks()
-    assert.equal((await wanted(owner.teamId)).length, 1)
-  })
+  // Each role can ask only for what it sees. A hidden section, even sent by
+  // hand, gets the same 400 as an unknown one.
+  for (const [who, subject, visible, hidden] of [
+    ["an Owner", "auth0|route-owner", "settings", []],
+    ["a Member", "auth0|route-member", "agent-rules", ["activity", "settings"]],
+    ["a Viewer", "auth0|route-viewer", "members", ["agent-rules", "activity", "settings"]],
+    ["a role with no permission", "auth0|route-no-read", "members", ["items", "connect", "agent-rules"]],
+  ] as const) {
+    it(`lets ${who} ask only for a section they see`, async () => {
+      await clearWanted()
+      signIn(subject)
+      assert.equal((await want(owner.handle, { section: visible, from: "sidebar" })).status, 200)
+      for (const section of hidden) {
+        assert.deepEqual(await answer(await want(owner.handle, { section, from: "overview" })), {
+          status: 400,
+          body: '{"message":"That isn\'t a section you can ask for."}',
+        }, section)
+      }
+      await runAfterTasks()
+      assert.deepEqual(await wanted(owner.teamId), [{ subject: visible, props: { from: "sidebar" } }])
+    })
+  }
 
   it("stores nothing about the person", async () => {
     await clearWanted()

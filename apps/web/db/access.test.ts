@@ -195,7 +195,7 @@ describe("requireCan", () => {
     await assert.rejects(orgs.requireCan({ kind: "user", userId: viewer.userId }, "tokens:manage", team), (e: AccessDenied) => {
       assert.equal(e.status, 403)
       assert.deepEqual(e.toJSON(), {
-        message: "You can't create tokens for acme. Ask an Owner of acme for access.",
+        message: "You can't manage the tokens of acme. Ask an Owner of acme for access.",
         permission: "tokens:manage",
       })
       return true

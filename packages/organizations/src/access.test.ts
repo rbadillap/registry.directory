@@ -47,6 +47,33 @@ function clean(error: unknown) {
 }
 
 describe("signIn", () => {
+  it("sends the name, and the email only when it's verified, dropping anything unusable", async () => {
+    const sent: unknown[][] = []
+    const db: Database = {
+      query: async (_text, params) => {
+        sent.push((params ?? []).slice(2))
+        return { rows: [ROW] } as never
+      },
+    }
+    const orgs = createOrganizations({ db, log: silent })
+    await orgs.signIn(SUBJECT, {}, { name: "  Made Up  ", email: "madeup@example.invalid", emailVerified: true })
+    await orgs.signIn(SUBJECT, {}, { name: "Made Up", email: "madeup@example.invalid", emailVerified: false })
+    await orgs.signIn(SUBJECT, {}, { name: "Made Up", email: "madeup@example.invalid", emailVerified: "true" })
+    await orgs.signIn(SUBJECT, {}, { name: "x".repeat(201), email: `${"x".repeat(320)}@x`, emailVerified: true })
+    await orgs.signIn(SUBJECT, {}, { name: 42, email: ["madeup@example.invalid"], emailVerified: true })
+    await orgs.signIn(SUBJECT, {}, { name: "   " })
+    await orgs.signIn(SUBJECT)
+    assert.deepEqual(sent, [
+      ["Made Up", "madeup@example.invalid"],
+      ["Made Up", null],
+      ["Made Up", null],
+      [null, null],
+      [null, null],
+      [null, null],
+      [null, null],
+    ])
+  })
+
   it("tries another handle when the handle is taken, by code and exact constraint", async () => {
     const { db, calls } = fakeDb([dbError("23505"), dbError("23505"), "row"])
     const result = await createOrganizations({ db, log: silent }).signIn(SUBJECT)

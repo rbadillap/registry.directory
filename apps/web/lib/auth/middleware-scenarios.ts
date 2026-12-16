@@ -313,7 +313,7 @@ async function main() {
       const client = new Auth0Client({
         appBaseUrl: BASE,
         routes: { login: "/api/auth/login", logout: "/api/auth/logout", callback: "/api/auth/callback" },
-        authorizationParameters: { scope: "openid" },
+        authorizationParameters: { scope: "openid profile email" },
         async customFetch(input: RequestInfo | URL, init?: RequestInit) {
           const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
           if (headers.has("user-agent")) headers.set("user-agent", MADE_UP.ua)

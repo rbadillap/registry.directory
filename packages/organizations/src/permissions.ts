@@ -11,10 +11,18 @@ export const TEAM_PERMISSIONS = [
   "activity:read",
   "presets:write",
   "members:manage",
+  "tokens:create",
   "tokens:manage",
   "settings:write",
   "feedback:configure",
 ] as const
+
+// A token can carry any team permission except making tokens: a token never
+// mints another one. The database's CHECK on tokens.scopes holds the same list.
+const TOKEN_MINTING = ["tokens:create", "tokens:manage"] as const
+export const TOKEN_SCOPES = TEAM_PERMISSIONS.filter(
+  (permission) => !(TOKEN_MINTING as readonly string[]).includes(permission)
+) as readonly Exclude<TeamPermission, (typeof TOKEN_MINTING)[number]>[]
 
 // Platform permissions belong to the Admin role only. No team role holds them.
 export const PLATFORM_PERMISSIONS = [
@@ -31,6 +39,10 @@ export type Permission = TeamPermission | PlatformPermission
 
 export function isTeamPermission(value: string): value is TeamPermission {
   return (TEAM_PERMISSIONS as readonly string[]).includes(value)
+}
+
+export function isTokenScope(value: string): value is (typeof TOKEN_SCOPES)[number] {
+  return (TOKEN_SCOPES as readonly string[]).includes(value)
 }
 
 export function isPlatformPermission(value: string): value is PlatformPermission {

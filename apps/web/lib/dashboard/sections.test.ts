@@ -38,6 +38,15 @@ describe("sections", () => {
     assert.equal(keys([...TEAM_PERMISSIONS]).length, 8)
   })
 
+  it("follow the default roles", () => {
+    const owner = keys([...TEAM_PERMISSIONS])
+    const member = keys(["items:read", "items:save", "items:mark", "rules:read", "rules:write", "tokens:create"])
+    const viewer = keys(["items:read"])
+    assert.deepEqual(owner, ["overview", "brand", "items", "agent-rules", "connect", "activity", "members", "settings"])
+    assert.deepEqual(member, ["overview", "brand", "items", "agent-rules", "connect", "members"])
+    assert.deepEqual(viewer, ["overview", "brand", "items", "connect", "members"])
+  })
+
   it("offer the quick action only with its permission", () => {
     const brand = (held: TeamPermission[]) =>
       visibleSections("acme", new Set(held)).find((section) => section.key === "brand")!

@@ -32,8 +32,9 @@ export function auth0(): Auth0Client {
     },
     // We only need who you are, never a token to call another API from the browser.
     enableAccessTokenEndpoint: false,
-    // Identity only: openid gives the subject, which is all we keep.
-    authorizationParameters: { scope: "openid" },
+    // Identity only: the subject, and the name and email teammates see in
+    // Members. Nothing else from the profile is kept.
+    authorizationParameters: { scope: "openid profile email" },
 
     // The first sign-in creates the person's team, with an automatic handle
     // and the Owner role. Later sign-ins find it.
@@ -47,9 +48,13 @@ export function auth0(): Auth0Client {
           : new NextResponse("Sign-in isn't available right now.", { status: 503 })
       if (error || !session || !base) return failed()
       try {
-        await createOrganizations({ db: database() }).signIn(session.user.sub, {
-          directoryKeys: DIRECTORY_KEYS,
-        })
+        // From the verified ID token in the session, never from the request.
+        // The email is kept only when Auth0 says it's verified.
+        await createOrganizations({ db: database() }).signIn(
+          session.user.sub,
+          { directoryKeys: DIRECTORY_KEYS },
+          { name: session.user.name, email: session.user.email, emailVerified: session.user.email_verified }
+        )
         // Only a Dashboard path, checked again here. Anything else goes home.
         const target = (ctx.returnTo && safeReturnTo(ctx.returnTo, base)) || "/"
         return NextResponse.redirect(new URL(target, base))

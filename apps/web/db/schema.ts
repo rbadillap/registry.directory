@@ -17,11 +17,12 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core"
-import { RESERVED_HANDLES, TEAM_PERMISSIONS } from "@workspace/organizations"
+import { RESERVED_HANDLES, TEAM_PERMISSIONS, TOKEN_SCOPES } from "@workspace/organizations"
 
 // Literal SQL lists from the lists in code, so a CHECK always matches them.
 const sqlList = (values: readonly string[]) => sql.raw(values.map((v) => `'${v.replaceAll("'", "''")}'`).join(", "))
 const TEAM_PERMISSIONS_SQL = sqlList(TEAM_PERMISSIONS)
+const TOKEN_SCOPES_SQL = sqlList(TOKEN_SCOPES)
 const RESERVED_SQL = sqlList(RESERVED_HANDLES)
 
 const id = () => uuid("id").primaryKey().defaultRandom()
@@ -37,6 +38,22 @@ export const users = organizations.table("users", {
   auth0Subject: text("auth0_subject").notNull().unique("users_auth0_subject_key"),
   createdAt: createdAt(),
 })
+
+// Kept apart from users so the Auth0 subject stays visible only to its own
+// person, while teammates can read a name and email. Written only by sign_in.
+export const profiles = organizations.table(
+  "profiles",
+  {
+    userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+    name: text("name"),
+    email: text("email"),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    check("profiles_name_check", sql`length(${t.name}) between 1 and 200`),
+    check("profiles_email_check", sql`length(${t.email}) between 1 and 320`),
+  ]
+)
 
 export const teams = organizations.table(
   "teams",
@@ -133,7 +150,8 @@ export const tokens = organizations.table(
     check("tokens_name_check", sql`length(${t.name}) between 1 and 80`),
     check(
       "tokens_scopes_check",
-      sql`cardinality(${t.scopes}) > 0 and ${t.scopes} <@ array[${TEAM_PERMISSIONS_SQL}]::text[]`
+      // Never tokens:create or tokens:manage: a token doesn't mint tokens.
+      sql`cardinality(${t.scopes}) > 0 and ${t.scopes} <@ array[${TOKEN_SCOPES_SQL}]::text[]`
     ),
   ]
 )

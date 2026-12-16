@@ -51,6 +51,7 @@ export const SECTIONS = [
     label: "Items",
     path: "/items",
     see: ["items:read"],
+    act: "items:save",
     built: false,
     phrase: "What do we have?",
     line: "Every component, theme and design file your team uses, where it comes from and how often it's installed.",
@@ -60,6 +61,7 @@ export const SECTIONS = [
     label: "Agent rules",
     path: "/agent-rules",
     see: ["rules:read"],
+    act: "rules:write",
     built: false,
     phrase: "Teach my agent",
     line: "Write your team's rules here, and your agent reads them in Claude.",
@@ -68,8 +70,10 @@ export const SECTIONS = [
     key: "connect",
     label: "Connect",
     path: "/connect",
-    // Pending a decision: whether a Member creates their own tokens.
+    // Everyone who reads items sees how to connect. tokens:create makes your
+    // own tokens; tokens:manage sees and revokes everyone's.
     see: ["items:read"],
+    act: "tokens:create",
     built: false,
     phrase: "Connect my agent",
     line: "Connect Claude and the shadcn CLI to your team.",
@@ -78,8 +82,8 @@ export const SECTIONS = [
     key: "activity",
     label: "Activity",
     path: "/activity",
-    // Pending a decision: whether Member holds activity:read by default. That's
-    // a row in the database, not this table.
+    // Only Owners hold activity:read by default. A team can give it to another
+    // role: that's a row in the database, not this table.
     see: ["activity:read"],
     built: false,
     phrase: "What changed?",
@@ -89,8 +93,10 @@ export const SECTIONS = [
     key: "members",
     label: "Members",
     path: "/members",
-    // Pending a decision: what the list shows for each person.
+    // Every member sees the list: name, email and role. members:manage
+    // invites, removes and changes roles.
     see: "member",
+    act: "members:manage",
     built: false,
     phrase: "Bring in my team",
     line: "Who's in, invitations by link, and each person's role.",
@@ -146,7 +152,8 @@ export function visibleSections(handle: string, held: ReadonlySet<TeamPermission
     label: section.label,
     href: section.built ? `${home}${section.path}` : null,
     built: section.built,
-    canAct: section.act ? held.has(section.act) : false,
+    // Only a built section has a quick action to offer.
+    canAct: section.built && section.act ? held.has(section.act) : false,
     phrase: section.phrase ?? null,
     line: section.line,
   }))

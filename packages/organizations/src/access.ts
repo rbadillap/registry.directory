@@ -47,7 +47,8 @@ const ACTIONS: Record<TeamPermission, string> = {
   "activity:read": "see the activity of",
   "presets:write": "change the brand of",
   "members:manage": "manage the members of",
-  "tokens:manage": "create tokens for",
+  "tokens:create": "create tokens for",
+  "tokens:manage": "manage the tokens of",
   "settings:write": "change the settings of",
   "feedback:configure": "change how often questions are asked in",
 }
@@ -83,6 +84,26 @@ export interface SignInResult {
   teamCreated: boolean
 }
 
+/**
+ * What sign-in takes from the identity provider's verified ID token, never
+ * from the request. The values are claims, so anything that isn't a usable
+ * string is dropped. The email is kept only when it's verified.
+ */
+export interface SignInProfile {
+  name?: unknown
+  email?: unknown
+  emailVerified?: unknown
+}
+
+const NAME_MAX = 200
+const EMAIL_MAX = 320
+
+function claim(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null
+  const text = value.trim()
+  return text.length > 0 && text.length <= max ? text : null
+}
+
 export interface Organizations {
   can(identity: Identity | null | undefined, permission: string, team?: TeamRef): Promise<boolean>
   /**
@@ -92,7 +113,8 @@ export interface Organizations {
    */
   permissionsIn(identity: Identity | null | undefined, team: TeamRef): Promise<ReadonlySet<TeamPermission>>
   requireCan(identity: Identity | null | undefined, permission: string, team?: TeamRef): Promise<void>
-  signIn(subject: string, check?: HandleCheck): Promise<SignInResult>
+  /** Records a sign-in, and refreshes the person's name and email every time. */
+  signIn(subject: string, check?: HandleCheck, profile?: SignInProfile): Promise<SignInResult>
 }
 
 export interface OrganizationsOptions {
@@ -221,8 +243,10 @@ export function createOrganizations({ db, log = logFailure }: OrganizationsOptio
   // automatic handle that is neither reserved nor a directory key; if another
   // team took it in the meantime, try another. What it throws never includes
   // the database's error, not even as its cause.
-  async function signIn(subject: string, check: HandleCheck = {}): Promise<SignInResult> {
+  async function signIn(subject: string, check: HandleCheck = {}, profile: SignInProfile = {}): Promise<SignInResult> {
     if (!subject) throw new Error("signIn needs the Auth0 subject")
+    const name = claim(profile.name, NAME_MAX)
+    const email = profile.emailVerified === true ? claim(profile.email, EMAIL_MAX) : null
     for (let attempt = 0; attempt < HANDLE_ATTEMPTS; attempt++) {
       const handle = generateHandle()
       if (checkHandle(handle, check)) continue
@@ -232,7 +256,7 @@ export function createOrganizations({ db, log = logFailure }: OrganizationsOptio
           team_id: string
           handle: string
           team_created: boolean
-        }>("select * from organizations.sign_in($1, $2)", [subject, handle])
+        }>("select * from organizations.sign_in($1, $2, $3, $4)", [subject, handle, name, email])
         const row = rows[0]
         if (!row) throw new Error("sign_in returned nothing")
         return {

@@ -128,14 +128,14 @@ describe("only the exact sign-in requests reach Auth0", () => {
 })
 
 describe("sign-in, end to end", () => {
-  it("sends login to Auth0 with only openid, and never the request's host", async (t) => {
+  it("sends login to Auth0 asking only for openid, profile and email, and never the request's host", async (t) => {
     const run = await scenario("login")
     assert.equal(run.code, 0)
     const { login, withReturnTo, madeUpHost } = run.result
     assert.ok(login.status >= 300 && login.status < 400)
     assert.equal(login.origin, "https://auth0.madeup-9e1.test")
     assert.equal(login.pathname, "/authorize")
-    assert.equal(login.scope, "openid")
+    assert.equal(login.scope, "openid profile email")
     assert.equal(login.redirectUri, "http://localhost:3000/api/auth/callback")
     for (const name of ["audience", "connection", "organization", "prompt", "max_age", "returnTo", "challengeMode"]) {
       assert.ok(!login.params.includes(name), name)
