@@ -35,6 +35,18 @@ export async function createPresetAction(input: PresetInput) {
 }
 ```
 
+To decide what to show, `permissionsIn()` returns every team permission an
+identity holds in a team, in one query. It only hides things: every action
+still calls `requireCan()`.
+
+```ts
+const held = await permissionsIn(identity, team)
+
+if (held.has("tokens:create")) {
+  // show "New token"
+}
+```
+
 The `identity` comes from your auth adapter (Auth0 today). This package never
 signs anyone in; it only decides what that identity may do.
 
@@ -80,16 +92,27 @@ await removeMember(team.id, userId)
 | `items:read` | ✓ | ✓ | ✓ |
 | `items:save`, `items:mark` | ✓ | ✓ | |
 | `rules:read`, `rules:write` | ✓ | ✓ | |
-| `activity:read` | ✓ | ✓ | |
+| `tokens:create` | ✓ | ✓ | |
+| `activity:read` | ✓ | | |
 | `presets:write` | ✓ | | |
 | `members:manage` | ✓ | | |
 | `tokens:manage` | ✓ | | |
 | `settings:write` | ✓ | | |
 | `feedback:configure` | ✓ | | |
 
+`tokens:create` lets a person create and revoke their own tokens.
+`tokens:manage` lets them see and revoke every token in the team.
+
+`activity:read` is the Owner's by default, because the activity log shows who
+was denied what. A team can give it to Member, or to a role of its own.
+
 `feedback:configure` lets a team change how often its people are asked
 questions, or turn them off. It's separate from `settings:write` so a custom
 role can grant it without granting all of Settings.
+
+These are only the defaults each new team starts with. They're rows, so a
+team can change them, and changing the defaults later never rewrites a team's
+own roles.
 
 A Viewer sees and installs what the team has, for example to prepare a demo
 with a client's brand. Owner can't be edited or deleted and always holds every
@@ -114,8 +137,9 @@ someone, if they don't hold that permission themselves.
 
 ## Tokens
 
-The CLI and agents authenticate with a team token. A token carries scopes, and
-those scopes can never be more than its creator's permissions:
+The CLI and agents authenticate with a team token. Each person creates their
+own, with `tokens:create`. A token carries scopes, and those scopes can never
+be more than its creator's permissions:
 
 ```ts
 const { token, secret } = await createToken(team.id, ["items:read"], expiresAt)
@@ -123,6 +147,14 @@ const { token, secret } = await createToken(team.id, ["items:read"], expiresAt)
 
 await revokeToken(token.id)
 ```
+
+- **Capped by its creator, always.** If the creator loses a permission, so
+  does the token. If they leave the team, it stops working.
+- **A token can't create tokens.** Its scopes never include `tokens:create`
+  or `tokens:manage`.
+- **Revoking is final.** A revoked token can't be turned back on.
+- **Who sees which tokens:** you see the tokens you created. `tokens:manage`
+  sees and revokes all of the team's.
 
 The team puts the secret in its `components.json`:
 
@@ -183,6 +215,22 @@ didn't exist, so nobody can find out which teams are there.
 Even if the app got the check wrong, the database wouldn't return another
 team's rows: row-level security is the second guard.
 
+## What we store about a person
+
+- **`organizations.users`** holds only our id and the person's Auth0 subject.
+  Only the person can see their own subject.
+- **`organizations.profiles`** holds the name and email from Auth0, so
+  teammates can tell who's who in Members. The email is stored only when Auth0
+  says it's verified, and a value that's too long isn't stored. Nothing else
+  from Auth0 is stored.
+- **Who sees a profile:** the person, and the people they share a team with.
+  When they no longer share a team, it disappears. A request with only a
+  token sees no profiles.
+- **Who writes it:** only signing in. Each sign-in overwrites the name and
+  email with what Auth0 has, so a change shows up after the person's next
+  sign-in. Nobody can edit someone else's profile.
+- **Never anywhere else:** not in logs, the audit log, product events or URLs.
+
 ## Behavior components
 
 Components in `@workspace/organizations/react` bring the behavior and leave
@@ -228,7 +276,9 @@ Platform permissions (`submissions:review`, `origins:read`, `home:edit`,
 `analytics:read` and `feedback:manage`, which covers feedback goals and
 wording) belong to one role, Admin, which belongs to the platform and
 not to any team. No team Owner can grant it; only another Admin or a database
-migration can, and the platform is never left without one.
+migration can. The app can't write the Admin list at all: it has no grant to.
+Every Admin added or removed is audited, and the platform is never left
+without one.
 
 ## What it doesn't do
 

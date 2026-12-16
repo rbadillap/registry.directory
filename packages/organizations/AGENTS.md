@@ -17,17 +17,24 @@ Never break these. If a change needs to, stop and ask.
    `team_id`, `items:read` is checked against it, and the handle in the URL
    must match that `team_id`.
 3. **A token never outranks its creator.** Its scopes are a subset of the
-   creator's permissions at the moment it's created.
-4. **Token secrets are stored hashed** and shown once, at creation.
+   creator's permissions at the moment it's created, and it's checked against
+   what the creator holds each time it's used. Its scopes never include
+   `tokens:create` or `tokens:manage`, so a token can't create tokens.
+4. **Token secrets are stored hashed** and shown once, at creation. Revoking a
+   token is one-way: once `revoked_at` is set, a trigger refuses any change
+   to it.
 5. **The audit log is insert-only.** No update or delete, enforced by grants
    or a trigger. It records every denial and every sensitive change.
 6. **Admin is a platform role, kept apart from team roles.** `setRole`
    handles only a team's own roles, and no Owner can grant Admin. Only
-   another Admin or a database migration assigns it: a trigger blocks any
-   other path, and every assignment is audited. The platform is never left
-   without an Admin, just as a team is never left without an Owner.
+   another Admin or a database migration assigns it. `app_user` has no write
+   grant on `platform_admins`, so the app can't. Any later feature goes
+   through a database function that checks for an Admin. A trigger records
+   every Admin added or removed, and stops the last one from being removed.
 7. **Every team table has `team_id` and forced row-level security.** The app
-   connects with a `NOBYPASSRLS` role.
+   connects with a `NOBYPASSRLS` role. `users` and `profiles` hold people,
+   not teams, so they have no `team_id`, but their row-level security is
+   forced too.
 8. **Handles are unique** and respect the reserved list shared with the site's
    routes. That list includes the name of every package of ours (`feedback`,
    `organizations` and any future one), because their kits install at the same
@@ -48,7 +55,7 @@ Never break these. If a change needs to, stop and ask.
     permission:
     - "You can't install private components from acme. Ask an Owner of acme
       for access."
-    - "Only Owners of acme can create tokens."
+    - "You can't create tokens for acme. Ask an Owner of acme for access."
 
     The technical permission goes in a separate field of the response
     (`"permission": "items:read"`) and in the log, for debugging.
@@ -58,10 +65,22 @@ Never break these. If a change needs to, stop and ask.
     check.
 12. **Owner is immutable.** It can't be edited or deleted and always holds
     every team permission. The system roles (Owner, Member, Viewer) are
-    created with each team and can't be deleted.
+    created with each team and can't be deleted. A new team permission needs
+    a migration that adds it to every Owner role, and a test checks that each
+    Owner role holds exactly `team_permissions()`.
 13. **A custom role holds only team permissions,** never platform ones.
 14. **Nobody grants what they don't hold,** whether building a role, assigning
     one or creating a token.
+15. **Default roles are only defaults.** `sign_in` creates them for each new
+    team. Once a team can edit its roles, a change to the defaults never
+    rewrites a team's own roles.
+16. **Name and email live only in `profiles`.** Only `sign_in` writes them,
+    from the verified ID token: the email only when Auth0 marks it verified.
+    `app_user` can only read them, through a policy that shows a person to
+    themselves and to people they share a team with. They never go in logs,
+    the audit log's `detail`, product events or URLs, and responses that
+    include them are `Cache-Control: private, no-store`. A person's Auth0
+    subject stays visible only to that person.
 
 ## Boundaries
 
