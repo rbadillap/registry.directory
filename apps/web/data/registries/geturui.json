@@ -1,0 +1,2310 @@
+{
+  "key": "geturui",
+  "entry": "GetUrUI",
+  "name": "geturui",
+  "homepage": "https://geturui.com",
+  "indexUrl": "https://geturui.com/r/registry.json",
+  "itemBase": "https://geturui.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:file",
+      "title": "GetUrUI theme",
+      "description": "Design tokens"
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline alert that stays in the page flow in six tones, as a floating card or full-width banner; it unrolls with a spring, each tone icon moves once, and dismissing folds it away.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Animated Badge",
+      "description": "Small uppercase status label in nine tones, with an optional pulsing dot for live states and a lock glyph on Pro.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Animated Context Menu",
+      "description": "Right-click or long-press menu that opens at the pointer: it scales from the nearest corner, items stagger in, a highlight glides between rows and submenus slide in beside their item.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/menu-core.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menu-core.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar in six sizes with an image to initials to icon fallback chain, presence, verified and logo corners, plus a stack that fans out on hover; photos blur up into focus.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-cards",
+      "type": "registry:component",
+      "title": "Blog cards",
+      "description": "Four ways to present a post — editorial cover, compact list, featured series and author-led quote — each with its own motion moment, from layered parallax to a gliding row highlight.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/blog-cards/editorial.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/editorial.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/blog-cards/compact-list.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/compact-list.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/blog-cards/featured-split.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/featured-split.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/blog-cards/author.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/author.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-cards-editorial",
+      "type": "registry:component",
+      "title": "Blog cards · Editorial",
+      "description": "Cover card with a drawn type specimen whose layers drift under the pointer, plus category, excerpt and byline.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/blog-cards/editorial.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/editorial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-cards-compact-list",
+      "type": "registry:component",
+      "title": "Blog cards · Compact list",
+      "description": "List of posts with reading-progress rings, a highlight that glides between rows and arrow-key navigation.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/blog-cards/compact-list.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/compact-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-cards-featured-split",
+      "type": "registry:component",
+      "title": "Blog cards · Featured series",
+      "description": "Split card for a multi-part series: step through parts while the art and copy crossfade in the direction of travel.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/blog-cards/featured-split.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/featured-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-cards-author",
+      "type": "registry:component",
+      "title": "Blog cards · Author-led",
+      "description": "Byline-first card with a pull quote, a bookmark that pops and ticks its count, and a copy-link action.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/blog-cards/author.tsx",
+          "type": "registry:component",
+          "target": "components/examples/blog-cards/author.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-sheet",
+      "type": "registry:ui",
+      "title": "Bottom Sheet",
+      "description": "Draggable glass sheet with snap points; release velocity is projected forward to pick the detent and the scrim fades with the sheet's height.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/bottom-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bottom-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Bouncy Accordion",
+      "description": "Single-open accordion whose panels open on a weighted height spring while the body rises out of a blur and the plus turns into a cross.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Location trail with chevron, slash or dot separators, a home crumb and long middles collapsed into a menu; in button style a hover pill glides between crumbs.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/breadcrumbs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumbs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Pill button in twelve styles and five sizes with a spring press, leading and trailing icons, inline links whose underline draws in, a Spinner loading state, an async state machine and a magnetic hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/button-classes.ts",
+          "type": "registry:ui",
+          "target": "components/ui/button-classes.ts"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Month grid for a single date or a range, one or two months wide; months slide in with a blur in the direction of travel and the range band sweeps out from the start day.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-input",
+      "type": "registry:ui",
+      "title": "Card Input",
+      "description": "Card number, expiry and CVC in one well: digits group as you type, the brand is detected from the prefix and its mark flips in, focus advances field to field, and it stacks to two rows when narrow.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/card-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubbles",
+      "type": "registry:component",
+      "title": "Chat bubbles",
+      "description": "Four message threads — support with typing indicator, group chat with reactions, file and voice attachments, and delivery receipts — where every new message springs in.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/chat-bubbles/support-thread.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/support-thread.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/chat-bubbles/group-reactions.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/group-reactions.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/chat-bubbles/attachments.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/attachments.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/chat-bubbles/delivery-states.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/delivery-states.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubbles-support-thread",
+      "type": "registry:component",
+      "title": "Chat bubbles · Support thread",
+      "description": "Support conversation with grouped bubbles, quick-reply chips and a typing indicator before each answer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/chat-bubbles/support-thread.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/support-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubbles-group-reactions",
+      "type": "registry:component",
+      "title": "Chat bubbles · Group reactions",
+      "description": "Group chat with grouped senders, toggleable reaction pills whose counts roll and an inline reaction picker.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/chat-bubbles/group-reactions.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/group-reactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubbles-attachments",
+      "type": "registry:component",
+      "title": "Chat bubbles · Attachments",
+      "description": "File message with a ring-progress download and a voice note with a seekable waveform and speed control.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/chat-bubbles/attachments.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/attachments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-bubbles-delivery-states",
+      "type": "registry:component",
+      "title": "Chat bubbles · Delivery states",
+      "description": "Direct-message thread where sent messages animate through sending, sent, delivered and read, with retry on failure.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/chat-bubbles/delivery-states.tsx",
+          "type": "registry:component",
+          "target": "components/examples/chat-bubbles/delivery-states.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Native checkbox whose tick draws itself with a spring, morphs to a dash when indeterminate, and groups under a select-all parent.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:component",
+      "title": "Citations",
+      "description": "Inline numbered citation chips that open a source card with a spring on hover or focus, plus a sources list that highlights the cited item.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ai/citations.tsx",
+          "type": "registry:component",
+          "target": "components/ai/citations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "AI-style code block with filename header, copy button, line numbers, line highlights and a tiny highlighter; long code collapses behind a height spring.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ai/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/ai/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Type-to-filter combobox: matched text lights up in volt, a create row offers what you typed, async results load behind a spinner, and an empty state wobbles in when nothing matches.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field",
+        "@geturui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/listbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/listbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "A ⌘K palette on frosted glass with fuzzy search and grouped results; a spring highlight glides to the active row as you arrow through.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Icon button that copies a value to the clipboard and morphs its glyph into a check with a scale-and-blur swap.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-banner",
+      "type": "registry:block",
+      "title": "CTA Banner",
+      "description": "Large rounded call-to-action panel on a faded dot grid with a headline, two buttons and a soft volt spotlight that trails the cursor.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/badge",
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/cta-banner.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cta-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Date and range pickers on a sunken trigger: a popover holds the calendar, presets like Last 7 days and Apply/Cancel, plus a segmented date field whose digits roll as you step them.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/calendar",
+        "@geturui/field",
+        "@geturui/popover",
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/date-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible base modal with a featured icon, four widths and stacked phone actions; it springs in over a blurred scrim and turns into a drag-to-dismiss bottom sheet below 640px.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A macOS-style dock whose icons swell on springs as the cursor nears; labels rise above and the active dot glides between apps.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/dock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut Chart",
+      "description": "Donut whose arcs sweep in on springs; hovering a segment or legend row expands it and swaps the rolling centre total for that segment's share.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@geturui/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/charts/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A side panel that springs in from the left or right over a blurred scrim; drag it toward its edge, press Escape or click outside to dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu button with button, icon, avatar or account-card triggers, an account header or filtering search, sections, checkbox and radio rows and submenus; it springs open from the trigger and a highlight glides between rows.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/dropdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/menu-core.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menu-core.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-section",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "FAQ section with a heading, a spring accordion of questions and a \"still have questions\" contact card whose avatar stack pops in.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/accordion",
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/faq-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature Grid",
+      "description": "Bento grid of six features where each tile runs a small live micro-animation — a typing command, a theme toggle, a moving focus ring, a rolling counter, springy bars and a clicking cursor — and lifts on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/number-ticker",
+        "@geturui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/feature-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, control and hint line with ids wired for screen readers; errors shake the control once and blur in under it.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Collapsible file tree where folders spring open, chevrons rotate, indent guides light up for the active folder and a selection pill glides between rows.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/file-tree.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-block",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Site footer with a brand blurb, four link columns, a newsletter field that swaps to an inline success state, and a base row with legal links and a pulsing status dot.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/badge",
+        "@geturui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/footer-block.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footer-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:component",
+      "title": "Funnel Chart",
+      "description": "Horizontal funnel whose centred bars grow in stage by stage, with conversion from the top and drop-off labelled between stages.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/charts/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/funnel-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-section",
+      "type": "registry:block",
+      "title": "Hero",
+      "description": "Marketing hero with a pulsing announcement pill, a word-by-word headline with a volt-marked word, two CTAs, a copyable install command and a floating product shot of animated UI cards.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/badge",
+        "@geturui/button",
+        "@geturui/copy-button",
+        "@geturui/number-ticker",
+        "@geturui/text-animation"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/hero-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text field on a sunken well in three sizes with a volt focus halo, leading icon, joined text, select and button add-ons, a help tooltip, a clear button and a single shake when an error appears.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field",
+        "@geturui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-cards",
+      "type": "registry:component",
+      "title": "Integration cards",
+      "description": "App connect grid, single-integration consent and sync health cards — optimistic connect, spring permission switches and a failed sync that heals on retry.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/integration-cards/connect-grid.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/connect-grid.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/integration-cards/detail.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/detail.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/integration-cards/sync-status.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/sync-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-cards-connect-grid",
+      "type": "registry:component",
+      "title": "Integration cards · Connect grid",
+      "description": "Grid of apps with All and Connected filters, a connect flow that spins then springs to Connected, and layout-animated filtering.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/integration-cards/connect-grid.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/connect-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-cards-detail",
+      "type": "registry:component",
+      "title": "Integration cards · Integration consent",
+      "description": "Two linked marks, a permissions list with spring switches and locked required scopes, and an authorize flow that ends in a drawn check.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/integration-cards/detail.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-cards-sync-status",
+      "type": "registry:component",
+      "title": "Integration cards · Sync status",
+      "description": "Sync health with run-history bars, a failure notice that collapses on retry, a live record counter and an auto-sync switch.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/integration-cards/sync-status.tsx",
+          "type": "registry:component",
+          "target": "components/examples/integration-cards/sync-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-charts",
+      "type": "registry:component",
+      "title": "Line charts",
+      "description": "Four hand-drawn SVG line charts — multi-series, single metric, period comparison and annotated steps — that reveal left to right, morph with springs and read out values on hover or arrow keys.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/line-charts/multi-series.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/multi-series.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/line-charts/gradient-metric.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/gradient-metric.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/line-charts/period-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/period-comparison.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/line-charts/step-annotations.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/step-annotations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-charts-multi-series",
+      "type": "registry:component",
+      "title": "Line charts · Multi-series",
+      "description": "Up to four series, volt first and the rest neutral or dashed; legend toggles rescale the axis with a spring morph and the crosshair reads every visible line.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/line-charts/multi-series.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/multi-series.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-charts-gradient-metric",
+      "type": "registry:component",
+      "title": "Line charts · Gradient metric",
+      "description": "One metric under a volt gradient with labelled peak and low markers, an average guide, a glowing latest point and a headline that follows the crosshair.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/line-charts/gradient-metric.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/gradient-metric.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-charts-period-comparison",
+      "type": "registry:component",
+      "title": "Line charts · Period comparison",
+      "description": "This period in solid volt against the last in dashed neutral, the gap shaded, with week, month and quarter tabs that morph both lines together.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/line-charts/period-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/period-comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-charts-step-annotations",
+      "type": "registry:component",
+      "title": "Line charts · Step with annotations",
+      "description": "A step line for values that change in jumps, a dashed plan limit and numbered notes that pop a callout on hover or focus and step with arrow keys.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/line-charts/step-annotations.tsx",
+          "type": "registry:component",
+          "target": "components/examples/line-charts/step-annotations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo Cloud",
+      "description": "Customer logo strip of text wordmarks in varied weights and spacing, as an endless marquee or a bordered grid where each logo lifts to reveal a caption on hover.",
+      "registryDependencies": [
+        "@geturui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/logo-cloud.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/logo-cloud.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Infinite horizontal scroller with faded edges that loops any content, runs in either direction and pauses on hover.",
+      "files": [
+        {
+          "path": "registry/geturui/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "masonry-gallery",
+      "type": "registry:block",
+      "title": "Masonry Gallery",
+      "description": "Masonry wall of tiles with mixed aspect ratios that keeps source order left to right, with category chips that filter the wall and tiles that glide into their new places.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/masonry-gallery.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/masonry-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-bubble",
+      "type": "registry:component",
+      "title": "Message Bubble",
+      "description": "User and assistant chat bubbles that spring in, group consecutive messages and reveal copy, retry and feedback actions on hover or focus.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ai/message-bubble.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morph-label",
+      "type": "registry:ui",
+      "title": "Morph Label",
+      "description": "A button that confirms in place: its label and icon morph through pending, done or error (Add to cart → Added → back) while the width springs to fit, plus a SwapSlot for any value that changes.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/morph-label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morph-label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "Number field with steppers on both sides or stacked on the right, min/max/step, full keyboard control and press-and-hold that speeds up; digits roll to each new value on a spring.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/number-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Odometer Number",
+      "description": "Number that rolls each digit on its own spring reel, staggered left to right, when it scrolls into view or the value changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/number-ticker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/number-ticker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-modal",
+      "type": "registry:ui",
+      "title": "Origin Modal",
+      "description": "A multi-view modal that opens from the button that launched it and returns there on close; the panel height springs between views and content crossfades through a blur.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/morphing-modal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "A one-time-code field where a focus ring glides between slots and digits roll in; wrong codes shake, right ones draw a check.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pure page-window engine plus numbered, compact, card-footer and carousel-dot paginators; the volt marker glides to the active page and numbers slide as the window shifts.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "Password field with an eye toggle that blinks and draws its slash, a four-segment strength meter that springs in, and an optional requirements checklist.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/password-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/password-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Click-to-open panel anchored to its trigger that scales from the trigger edge with a spring and flips above or below to stay in the viewport.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-section",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Pricing table with a volt billing toggle, a seat slider with volume-discount tiers and plan prices that roll digit by digit whenever billing or seats change; the featured plan glows.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/badge",
+        "@geturui/button",
+        "@geturui/number-ticker",
+        "@geturui/range-slider",
+        "@geturui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/pricing-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "Chat composer with an auto-growing textarea, model picker and attachment chips; the send button morphs into a stop button while a reply streams.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ai/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Single-choice group with roving focus and a selected dot that glides between options on a spring; card mode turns options into tiles a volt ring slides across.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range Slider",
+      "description": "Slider with a volt fill, step ticks and a bar-shaped thumb that springs to each step and stretches while you drag.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/range-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/range-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards",
+      "type": "registry:component",
+      "title": "Review cards",
+      "description": "Five review cards — rating summary, standout quote, review composer, compact list and photo review — with count-ups, star pops, rolling vote counts and a shared-element photo viewer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/summary.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/summary.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/review-cards/quote.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/quote.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/review-cards/write.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/write.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/review-cards/compact.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/compact.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/review-cards/photos.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/photos.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards-summary",
+      "type": "registry:component",
+      "title": "Review cards · Rating summary",
+      "description": "Average that counts up over a star histogram whose bars grow in and filter the list.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/summary.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards-quote",
+      "type": "registry:component",
+      "title": "Review cards · Standout quote",
+      "description": "Single verified review with popping stars, a body that springs open with Read more, and a helpful toggle.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/quote.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/quote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards-write",
+      "type": "registry:component",
+      "title": "Review cards · Write a review",
+      "description": "Star radio group with hover preview and spring pop, quick tags, counted text box and a thank-you crossfade.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/write.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/write.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards-compact",
+      "type": "registry:component",
+      "title": "Review cards · Compact list",
+      "description": "Dense rows with star lines and optimistic helpful votes whose counts roll.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/compact.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/compact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-cards-photos",
+      "type": "registry:component",
+      "title": "Review cards · Photo review",
+      "description": "Review with a drawn photo strip; a thumbnail grows into an in-card viewer with arrow keys and Escape.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/review-cards/photos.tsx",
+          "type": "registry:component",
+          "target": "components/examples/review-cards/photos.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Single-choice select on the field well with avatars, status dots, icons, groups and an optional search box; a volt highlight glides between options and the panel springs open, flipping above near the viewport edge.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/listbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/listbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composition-chart",
+      "type": "registry:component",
+      "title": "Share of Total Chart",
+      "description": "100% stacked bars or areas showing each series' share per period; toggling between them re-stacks with springs, with a period tooltip and a legend that hides series.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/charts/composition-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/composition-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-form",
+      "type": "registry:block",
+      "title": "Sign Up Form",
+      "description": "Sign-up card with a GitHub button, an email field that validates and shakes, an animated password-strength meter, a stateful submit and a success state that morphs in with a drawn check.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/button",
+        "@geturui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/sign-up-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/sign-up-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-posts",
+      "type": "registry:component",
+      "title": "Social posts",
+      "description": "Four feed posts — text, photo grid, poll and link preview — with optimistic toggles, rolling counts, a shared-layout photo viewer and results that count up.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/social-posts/text-post.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/text-post.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/social-posts/image-grid.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/image-grid.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/social-posts/poll.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/poll.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/social-posts/link-preview.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/link-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-posts-text-post",
+      "type": "registry:component",
+      "title": "Social posts · Text post",
+      "description": "Text post with optimistic like, repost and bookmark: icons pop, the like bursts and counts roll.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/social-posts/text-post.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/text-post.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-posts-image-grid",
+      "type": "registry:component",
+      "title": "Social posts · Photo grid",
+      "description": "Photo post whose drawn grid tiles expand into a viewer with a shared-layout morph, arrow paging and Escape to close.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/social-posts/image-grid.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/image-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-posts-poll",
+      "type": "registry:component",
+      "title": "Social posts · Poll",
+      "description": "Poll post where voting grows the result bars and counts percentages up, with your choice marked and undo.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/social-posts/poll.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/poll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-posts-link-preview",
+      "type": "registry:component",
+      "title": "Social posts · Link preview",
+      "description": "Post with an expandable body and a rich link preview whose drawn image drifts on hover, plus like and copy link.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/social-posts/link-preview.tsx",
+          "type": "registry:component",
+          "target": "components/examples/social-posts/link-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline-stats",
+      "type": "registry:component",
+      "title": "Sparkline Stats",
+      "description": "KPI cards with rolling numbers, an up/down delta badge and a sparkline that draws in, with a crosshair on hover or arrow keys.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/charts/sparkline-stats.tsx",
+          "type": "registry:component",
+          "target": "components/charts/sparkline-stats.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Loading indicator as a ring, dots or equaliser bars in five sizes; it announces itself as a status and slows to a pulse for reduced motion.",
+      "files": [
+        {
+          "path": "registry/geturui/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards",
+      "type": "registry:component",
+      "title": "Stat cards",
+      "description": "Four metric cards — headline KPI, scrubbable sparkline, goal ring and two-period comparison — with count-ups, redrawn lines, springing arcs and bars.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/stat-cards/kpi.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/kpi.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/stat-cards/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/sparkline.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/stat-cards/goal.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/goal.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/stat-cards/comparison.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards-kpi",
+      "type": "registry:component",
+      "title": "Stat cards · KPI",
+      "description": "Headline figure that counts up with its delta, and a breakdown that springs open into a stacked bar.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/stat-cards/kpi.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/kpi.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards-sparkline",
+      "type": "registry:component",
+      "title": "Stat cards · Sparkline",
+      "description": "Period tabs redraw the line; pointer or arrow keys scrub to any point and the figure crossfades.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/stat-cards/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards-goal",
+      "type": "registry:component",
+      "title": "Stat cards · Goal ring",
+      "description": "Progress ring and percentage spring to each logged step; milestones tick and the goal swaps to a done state.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/stat-cards/goal.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/goal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards-comparison",
+      "type": "registry:component",
+      "title": "Stat cards · Comparison",
+      "description": "Metric tabs swap two period bars that spring to new lengths while the delta crossfades.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/stat-cards/comparison.tsx",
+          "type": "registry:component",
+          "target": "components/examples/stat-cards/comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stats-section",
+      "type": "registry:block",
+      "title": "Stats",
+      "description": "Four headline numbers that roll in digit by digit, each with a sparkline that draws itself, fills its area and drops an end dot when scrolled into view.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/number-ticker"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/stats-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/stats-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Progress steps, horizontal or vertical, with number, icon, dot or bar markers; connectors fill with a spring, numbers morph into drawn checks and the current step breathes.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle switch whose thumb slides on a stiff spring and stretches while pressed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-cards",
+      "type": "registry:component",
+      "title": "Switch cards",
+      "description": "Three settings cards built on a springy switch — notification preferences with a saved cue, plan features with dependent options and a save bar, and privacy toggles that ask before turning protection off.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/switch-cards/notifications.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/notifications.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/switch-cards/plan-features.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/plan-features.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/switch-cards/privacy.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/privacy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-cards-notifications",
+      "type": "registry:component",
+      "title": "Switch cards · Notifications",
+      "description": "Email and push preferences in labelled groups; the thumb stretches on press and a Saved chip blurs in after each change.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/switch-cards/notifications.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/notifications.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-cards-plan-features",
+      "type": "registry:component",
+      "title": "Switch cards · Plan features",
+      "description": "Workspace feature toggles where child options unlock with their parent, a locked row names its plan, and a save bar springs in once anything changes.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/switch-cards/plan-features.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/plan-features.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch-cards-privacy",
+      "type": "registry:component",
+      "title": "Switch cards · Privacy",
+      "description": "Privacy and security switches with a Protected or At risk badge; turning off a sensitive one opens an inline confirmation first.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/switch-cards/privacy.tsx",
+          "type": "registry:component",
+          "target": "components/examples/switch-cards/privacy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Segmented tabs in pill, volt and underline styles; a shared spring indicator glides to the active tab and resizes to fit it.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-group",
+      "type": "registry:ui",
+      "title": "Tag group",
+      "description": "Chips with dots, avatars, flags, icons, counts and remove buttons, selectable singly or in sets; a removed chip blurs out while its neighbours slide closed.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tag-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Text field that turns entries into chips on Enter, comma or paste, validates each one, and springs new chips in while removed ones slide out.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@geturui/field",
+        "@geturui/tag-group"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-select",
+      "type": "registry:ui",
+      "title": "Tag select",
+      "description": "Multi-select whose picks become chips in the field: chips pop in with a spring and fold into “+N”, options tick a drawn checkbox, arrows walk the chips and Backspace removes them, with Reset and Select all in the footer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/field",
+        "@geturui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tag-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-select.tsx"
+        },
+        {
+          "path": "registry/geturui/ui/listbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/listbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-wall",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Wall of quote cards with initials avatars: two marquee rows drifting in opposite directions, or a masonry layout whose cards blur up into view.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/blocks/testimonials-wall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/testimonials-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-animation",
+      "type": "registry:ui",
+      "title": "Text Animation",
+      "description": "Four text effects: a word-by-word blur reveal with a volt underline, a shimmer sweep, a glyph scramble and a rotating word swap.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/text-animation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-animation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line field on the sunken well that grows with a spring between min and max rows, with a ring-gauge character counter, a resize handle and a toolbar slot.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@geturui/field"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switchers",
+      "type": "registry:component",
+      "title": "Theme switchers",
+      "description": "Three appearance controls — a light/dark/system segmented switch with a sliding thumb, an appearance card with live mini previews, and an accent and density picker — that report changes without touching your site.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/theme-switchers/segmented.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/segmented.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/theme-switchers/appearance-card.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/appearance-card.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/theme-switchers/accent-density.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/accent-density.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switchers-segmented",
+      "type": "registry:component",
+      "title": "Theme switchers · Segmented",
+      "description": "Light, dark and system options with a thumb that slides between them and an icon that turns as it lands; text or icon-only.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/theme-switchers/segmented.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/segmented.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switchers-appearance-card",
+      "type": "registry:component",
+      "title": "Theme switchers · Appearance card",
+      "description": "Theme cards with tiny app windows drawn in each theme's real tokens, a check that pops onto the chosen one and a stepped text-size slider.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/theme-switchers/appearance-card.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/appearance-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-switchers-accent-density",
+      "type": "registry:component",
+      "title": "Theme switchers · Accent and density",
+      "description": "Accent swatches and a density control beside a live preview whose rows re-space with a layout spring and repaint in the chosen accent.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/theme-switchers/accent-density.tsx",
+          "type": "registry:component",
+          "target": "components/examples/theme-switchers/accent-density.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "A sun/moon button that flips the whole page between dark and light with a View Transition reveal from the button, as a circle or staggered slats.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "A card that tilts in 3D toward the pointer on a spring, with a glare that tracks the cursor and layers that float at different depths.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tilt-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tilt-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toasts",
+      "description": "Imperative toasts that stack in the corner, fan out on hover, update in place from loading to done, and blur away on dismiss.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-response",
+      "type": "registry:component",
+      "title": "Token Stream",
+      "description": "Renders an AI reply token by token from a string or async stream, fading each chunk in behind a blinking caret, with safe markdown.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ai/streaming-response.tsx",
+          "type": "registry:component",
+          "target": "components/ai/streaming-response.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Hover and focus label rendered in a portal: it scales in from its trigger on a soft spring, flips to the side with room, carries a title, description, arrow and shortcut, and hands off instantly between neighbours.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-menus",
+      "type": "registry:component",
+      "title": "User menus",
+      "description": "Three account menus — an avatar dropdown with workspace switcher and theme row, a sidebar footer menu that opens upward, and a searchable command-style profile menu — each springing from its trigger.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/user-menus/avatar-dropdown.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/avatar-dropdown.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/user-menus/sidebar-footer.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/sidebar-footer.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/user-menus/command-profile.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/command-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-menus-avatar-dropdown",
+      "type": "registry:component",
+      "title": "User menus · Avatar dropdown",
+      "description": "Top-bar avatar menu with a workspace switcher whose check glides between rows, a light/dark/system row and shortcut hints.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/user-menus/avatar-dropdown.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/avatar-dropdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-menus-sidebar-footer",
+      "type": "registry:component",
+      "title": "User menus · Sidebar footer",
+      "description": "User button for the bottom of a sidebar; the menu opens upward with a seat meter, and ArrowUp opens it on the last item.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/user-menus/sidebar-footer.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/sidebar-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-menus-command-profile",
+      "type": "registry:component",
+      "title": "User menus · Command profile",
+      "description": "Profile menu with a search field: type to filter grouped actions, a highlight slides between rows and every action shows its shortcut.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/user-menus/command-profile.tsx",
+          "type": "registry:component",
+          "target": "components/examples/user-menus/command-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-cards",
+      "type": "registry:component",
+      "title": "Welcome cards",
+      "description": "Three dashboard welcome cards — today at a glance, onboarding checklist and what’s new — with staggered count-ups, one-at-a-time steps and a swipeable release carousel.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/welcome-cards/today.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/today.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/welcome-cards/onboarding.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/onboarding.tsx"
+        },
+        {
+          "path": "registry/geturui/examples/welcome-cards/whats-new.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/whats-new.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-cards-today",
+      "type": "registry:component",
+      "title": "Welcome cards · Today",
+      "description": "Time-aware greeting, today’s numbers counting up in a stagger and an up-next strip you can step through.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/welcome-cards/today.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/today.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-cards-onboarding",
+      "type": "registry:component",
+      "title": "Welcome cards · Onboarding checklist",
+      "description": "One step open at a time; completing a step ticks, fills its segment and advances, then the card celebrates.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/welcome-cards/onboarding.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/onboarding.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-cards-whats-new",
+      "type": "registry:component",
+      "title": "Welcome cards · What’s new",
+      "description": "Swipeable release carousel with drawn art; a Pro feature turns the button into an ember upgrade.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/geturui/examples/welcome-cards/whats-new.tsx",
+          "type": "registry:component",
+          "target": "components/examples/welcome-cards/whats-new.tsx"
+        }
+      ]
+    },
+    {
+      "name": "recipe-saas-landing-lite",
+      "type": "registry:block",
+      "title": "SaaS landing (lite)",
+      "description": "A complete SaaS landing page from free GetUrUI blocks: header, hero, logos, features, numbers, pricing, FAQ, call to action and footer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@geturui/hero-section",
+        "@geturui/logo-cloud",
+        "@geturui/feature-grid",
+        "@geturui/stats-section",
+        "@geturui/pricing-section",
+        "@geturui/testimonials-wall",
+        "@geturui/faq-section",
+        "@geturui/cta-banner",
+        "@geturui/footer-block"
+      ],
+      "files": [
+        {
+          "path": "registry/recipes/saas-landing-lite/page.tsx",
+          "type": "registry:block",
+          "target": "components/recipes/saas-landing-lite.tsx"
+        }
+      ]
+    }
+  ]
+}
