@@ -49,6 +49,8 @@ interface DirectoryListProps {
   githubStats?: Record<string, Omit<GitHubStats, "fetchedAt">>;
   affiliates?: Record<string, AffiliateConfig>;
   itemResults?: IndexedItem[];
+  /** Only premium results are being shown, so an empty list says so. */
+  premiumOnly?: boolean;
   /** Whether the item index behind itemResults has arrived yet. */
   itemsStatus?: ItemIndexStatus;
   onResultClick?: (data: ResultClickData, target: ResultTarget) => void;
@@ -59,7 +61,7 @@ interface DirectoryListProps {
   sites?: Map<string, RegistrySite>;
 }
 
-export function DirectoryList({ entries, searchTerm = '', addCardLabel, showViewButton = false, stats, githubStats, affiliates, itemResults = [], itemsStatus = 'ready', onResultClick, itemsInitiallyExpanded, onItemsExpandedChange, sites }: DirectoryListProps) {
+export function DirectoryList({ entries, searchTerm = '', addCardLabel, showViewButton = false, stats, githubStats, affiliates, itemResults = [], premiumOnly = false, itemsStatus = 'ready', onResultClick, itemsInitiallyExpanded, onItemsExpandedChange, sites }: DirectoryListProps) {
   const { trackHomeRegistryVisit } = useAnalytics();
   const showAddCard = !searchTerm && addCardLabel;
   const hasItems = itemResults.length > 0;
@@ -73,7 +75,9 @@ export function DirectoryList({ entries, searchTerm = '', addCardLabel, showView
         ? 'Searching components…'
         : itemsStatus === 'error'
           ? 'Components could not be searched right now. Registries above still match.'
-          : `No entries found matching "${searchTerm}"`
+          : premiumOnly
+            ? `Nothing premium matches "${searchTerm}". Turn off Premium only to see the rest.`
+            : `No entries found matching "${searchTerm}"`
       : 'No entries available';
 
     return (

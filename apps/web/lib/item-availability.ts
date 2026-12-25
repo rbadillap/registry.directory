@@ -63,6 +63,13 @@ export function availabilityGroup(availability: ItemAvailability | undefined): A
   return needsAccess(availability) ? "closed" : "unconfirmed"
 }
 
+/** What each group is called, wherever the site separates them. */
+export const GROUP_LABELS: Record<AvailabilityGroup, string> = {
+  open: "Free",
+  closed: "Premium",
+  unconfirmed: "Not confirmed",
+}
+
 /** How access to a registry's closed items is asked for on its own site. */
 export const ACCESS_ACTIONS = {
   license: "Get a license",

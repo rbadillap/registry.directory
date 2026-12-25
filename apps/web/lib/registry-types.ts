@@ -53,6 +53,8 @@ export interface RegistryListingItem {
   description?: string
   /** Where the list shows it. Absent for an item anyone can install. */
   group?: Exclude<AvailabilityGroup, "open">
+  /** Its registry asks for a free account and nothing else. */
+  freeAccount?: true
   /** Zero files, or exactly the first one. */
   files?: [] | [RegistryListingFile]
 }
@@ -83,4 +85,5 @@ export type ViewerItem = Pick<
 > & {
   files?: readonly ViewerFile[]
   group?: RegistryListingItem["group"]
+  freeAccount?: RegistryListingItem["freeAccount"]
 }

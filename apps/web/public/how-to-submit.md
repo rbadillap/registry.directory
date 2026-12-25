@@ -28,11 +28,11 @@ Some or all of your items can ask for an account or a license. Say so on each on
 
 | `meta.access` | Use it when | What people see |
 |---|---|---|
-| `"public"` | Anyone can install it, no account needed | Listed under "Install now" |
-| `"account"` | A free account is enough | Listed under your registry's name, with "Sign up at" your site |
-| `"license"` | It takes a paid license | Listed under your registry's name, with "Get a license at" your site |
+| `"public"` | Anyone can install it, no account needed | Listed under "Free" |
+| `"account"` | A free account is enough | Listed under "Premium" and your registry's name, marked "Free account" |
+| `"license"` | It takes a paid license | Listed under "Premium" and your registry's name |
 
-The directory asks your server for every item without credentials. Whether an item is open is decided by what your server answers; `meta.access` says what a closed one asks for. A closed item that declares nothing is listed under your registry's name with "Get access at" your site. When your closed items don't all ask for the same thing, that is what the button says too.
+The directory asks your server for every item without credentials. Whether an item is open is decided by what your server answers; `meta.access` says what a closed one asks for. A closed item that declares nothing is listed under "Premium" too, so declare `"account"` where a free account is enough.
 
 Every item can be closed. The directory then lists your catalog and sends people to your site where the install command would go: to the item's own page when your `sitemap.xml` names one, and to your homepage otherwise. Items that ask for an account or a license are never offered through `@registrydirectory`, because the shadcn CLI could not install them from there.
 

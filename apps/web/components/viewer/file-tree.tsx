@@ -23,6 +23,7 @@ import { normalizeForSearch, searchTerms } from "@/lib/search-utils"
 import type { SourceStatus, ViewerFile, ViewerItem } from "@/lib/registry-types"
 import { getFileName, getTargetPath } from "@/lib/path-utils"
 import { REGISTRY_TYPE_LABELS } from "@/lib/registry-mappings"
+import { AVAILABILITY_LABELS, GROUP_LABELS } from "@/lib/item-availability"
 import { useAnalytics } from "@/hooks/use-analytics"
 
 type RegistryFile = ViewerFile
@@ -38,8 +39,6 @@ interface FileTreeProps {
   /** Whether the item's files have arrived. An item with no files yet and an
    *  item with no files at all look the same until this says which it is. */
   sourceStatus?: SourceStatus
-  /** Names the part of a category that the registry gives access to itself. */
-  registryName: string
 }
 
 type TreeNode = {
@@ -111,7 +110,7 @@ function buildPathTree(items: ViewerItem[]): PathTree {
   return root
 }
 
-export function FileTree({ items, selectedItem, selectedFile, onSelectFile, currentCategory, basePath, sourceStatus = "ready", registryName }: FileTreeProps) {
+export function FileTree({ items, selectedItem, selectedFile, onSelectFile, currentCategory, basePath, sourceStatus = "ready" }: FileTreeProps) {
   const analytics = useAnalytics()
 
   const [openFolders, setOpenFolders] = useState<Set<string>>(
@@ -511,15 +510,15 @@ export function FileTree({ items, selectedItem, selectedFile, onSelectFile, curr
     // The same three places the registry's own page separates.
     const sorted = [...filteredItems].sort((a, b) => a.name.localeCompare(b.name))
     const groups = [
-      { id: "open", label: "Install now", items: sorted.filter((item) => !item.group) },
+      { id: "open", label: GROUP_LABELS.open, items: sorted.filter((item) => !item.group) },
       {
         id: "closed",
-        label: `At ${registryName}`,
+        label: GROUP_LABELS.closed,
         items: sorted.filter((item) => item.group === "closed"),
       },
       {
         id: "unconfirmed",
-        label: "Not confirmed",
+        label: GROUP_LABELS.unconfirmed,
         items: sorted.filter((item) => item.group === "unconfirmed"),
       },
     ].filter((group) => group.items.length > 0)
@@ -606,6 +605,11 @@ export function FileTree({ items, selectedItem, selectedFile, onSelectFile, curr
                           {item.title && item.title.toLowerCase() !== item.name.toLowerCase() && (
                             <span className="block truncate text-xs font-mono text-muted-foreground">
                               {item.name}
+                            </span>
+                          )}
+                          {item.freeAccount && (
+                            <span className="block text-xs font-medium text-foreground">
+                              {AVAILABILITY_LABELS.account}
                             </span>
                           )}
                           {item.description && (

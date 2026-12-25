@@ -17,7 +17,7 @@ export interface ItemRow {
   command?: string
   /** Its page on the registry's own site, already tagged. */
   demoHref?: string
-  /** Why nobody can promise it installs, when that is the case. */
+  /** Said beside the name: why it is not confirmed, or that it takes a free account. */
   availability?: ItemAvailability
 }
 

@@ -141,8 +141,8 @@ that declare nothing, and the ones declared public that the origin refuses.
 Any other value counts as not declared.
 
 `lib/item-availability.ts` turns the two into where the site shows an item:
-under "Install now" when the origin served it to an anonymous request, under
-its registry's name when it is closed, and under "Not confirmed" when it was
+under "Free" when the origin served it to an anonymous request, under
+"Premium" and its registry's name when it is closed, and under "Not confirmed" when it was
 never asked about or is gone.
 
 **Reused views are re-probed when the index failed definitively** (404, a

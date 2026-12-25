@@ -16,7 +16,7 @@ import { cn } from "@workspace/ui/lib/utils";
 import type { AffiliateConfig } from "@/lib/types";
 import type { IndexedItem } from "@/lib/items-index";
 import { accessHref, demoHref } from "@/lib/demo-link";
-import { ACCESS_ACTIONS, AVAILABILITY_LABELS } from "@/lib/item-availability";
+import { ACCESS_ACTIONS, AVAILABILITY_LABELS, GROUP_LABELS } from "@/lib/item-availability";
 import { sectionResults, type ClosedRegistry, type RankedItem } from "@/lib/search-sections";
 import { REGISTRY_TYPE_LABELS, REGISTRY_TYPE_ICONS } from "@/lib/registry-mappings";
 import { useAnalytics, type DemoSurface } from "@/hooks/use-analytics";
@@ -85,7 +85,7 @@ export function ItemResults({
         <section>
           {split ? (
             <SectionHeading
-              title="Install now"
+              title={GROUP_LABELS.open}
               count={countOf(open.length, "component")}
               description="No account needed."
             />
@@ -129,9 +129,9 @@ export function ItemResults({
       {closed.length > 0 && (
         <section>
           <SectionHeading
-            title="Available on their site"
+            title={GROUP_LABELS.closed}
             count={countOf(closedCount, "component")}
-            description="Sign up or buy there to use them."
+            description="Get these from each registry."
           />
           <ul className="border border-border-subtle divide-y divide-border">
             {registriesShown.map((entry) => (
@@ -156,7 +156,7 @@ export function ItemResults({
       {unconfirmed.length > 0 && (
         <section>
           <SectionHeading
-            title="Not confirmed"
+            title={GROUP_LABELS.unconfirmed}
             count={countOf(unconfirmed.length, "component")}
             description="Not checked yet, or no longer served by their registry."
           />
@@ -341,7 +341,6 @@ function ClosedRegistryResults({
             </h3>
             <p className="truncate text-xs tabular-nums text-muted-foreground">
               {countOf(items.length, "component")}
-              {ask !== "gated" && ` · ${AVAILABILITY_LABELS[ask]}`}
             </p>
           </div>
         </div>
@@ -386,6 +385,13 @@ function ClosedRegistryResults({
                   {item.title || item.name}
                 </span>
                 <span className="block truncate text-xs text-muted-foreground">
+                  {/* A free account costs nothing, and Premium alone would
+                      suggest that it does. */}
+                  {item.availability === "account" && (
+                    <span className="font-medium text-foreground">
+                      {AVAILABILITY_LABELS.account} ·{" "}
+                    </span>
+                  )}
                   {item.description || item.name}
                 </span>
               </Link>

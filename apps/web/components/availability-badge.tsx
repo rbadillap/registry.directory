@@ -5,9 +5,9 @@ import {
 } from "@/lib/item-availability"
 import { cn } from "@workspace/ui/lib/utils"
 
-// Why nobody can promise that an item installs, beside its name: it hasn't
-// been checked, or its registry no longer serves it. Items a registry gives
-// access to don't need it: they are listed under the registry's own name.
+// What the name of an item's group leaves out: why it isn't confirmed (not
+// checked, or no longer served), or that a premium one only takes a free
+// account. The rest need no badge: the group they are listed in says it.
 export function AvailabilityBadge({
   availability,
   className,

@@ -87,19 +87,19 @@ export function SourceUnavailable({
     // their word, a refusal could be either.
     license: {
       title: `${itemLabel} needs a ${registryName} license`,
-      description: `Buy at ${registryName} to use it.`,
+      description: `Get it from ${registryName} to see its source and install it.`,
       primary: visit(`Get a license at ${registryName}`, "default"),
       secondary: null,
     },
     account: {
       title: `${itemLabel} needs a free ${registryName} account`,
-      description: `Sign up at ${registryName} to use it.`,
+      description: `Sign up at ${registryName} to see its source and install it.`,
       primary: visit(`Sign up at ${registryName}`, "default"),
       secondary: null,
     },
     gated: {
       title: `${itemLabel} needs access from ${registryName}`,
-      description: `Sign up or buy at ${registryName} to use it.`,
+      description: `Get it from ${registryName} to see its source and install it.`,
       primary: visit(`Get access at ${registryName}`, "default"),
       secondary: null,
     },

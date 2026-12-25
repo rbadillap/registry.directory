@@ -5,6 +5,7 @@ import { getInstallCommand } from "@/lib/install-command"
 import { sortByTypeRelevance } from "@/lib/registry-mappings"
 import type { RegistryViewItem } from "@/lib/registry-data"
 import {
+  GROUP_LABELS,
   availabilityGroup,
   itemAvailability,
   type AvailabilityGroup,
@@ -111,7 +112,10 @@ export function RegistryLanding({
                 }),
                 ...(group === "closed" &&
                   demo && { demoHref: demoHref(demo, "registry_access", affiliate) }),
-                ...(group === "unconfirmed" && { availability: itemAvailability(item) }),
+                // Why it is not confirmed, or that all it takes is a free account.
+                ...((group === "unconfirmed" || itemAvailability(item) === "account") && {
+                  availability: itemAvailability(item),
+                }),
               }
             })}
           />
@@ -131,10 +135,10 @@ export function RegistryLanding({
     }
 
     const all: AccessTab[] = [
-      { id: "install", label: "Install now", count: groups.open.length, content: panel("open") },
+      { id: "install", label: GROUP_LABELS.open, count: groups.open.length, content: panel("open") },
       {
         id: "access",
-        label: `At ${registry.name}`,
+        label: GROUP_LABELS.closed,
         count: groups.closed.length,
         content: (
           <>
@@ -150,7 +154,7 @@ export function RegistryLanding({
       },
       {
         id: "unconfirmed",
-        label: "Not confirmed",
+        label: GROUP_LABELS.unconfirmed,
         count: groups.unconfirmed.length,
         content: (
           <>

@@ -6,12 +6,6 @@ import { AffiliateTag } from "@/components/affiliate-tag"
 import { useAnalytics } from "@/hooks/use-analytics"
 import { ACCESS_ACTIONS, type AvailabilitySummary } from "@/lib/item-availability"
 
-const HOW = {
-  license: "Buy",
-  account: "Sign up",
-  gated: "Sign up or buy",
-} as const
-
 // What to do to use these items, above the list of them. The registry is the
 // one that gives access, so its name is in every part of it.
 export function AccessBanner({
@@ -32,7 +26,7 @@ export function AccessBanner({
   return (
     <div className="flex flex-col items-start gap-3 bg-secondary px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-pretty text-foreground">
-        {HOW[ask]} at {registryName} to use these.
+        Get these from {registryName}{ask === "account" && " with a free account"}.
       </p>
       <div className="flex shrink-0 items-center gap-3">
         <Button asChild size="sm">

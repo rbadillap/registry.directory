@@ -360,7 +360,6 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
             onSelectFile={handleSelectFile}
             currentCategory={currentCategory}
             basePath={basePath}
-            registryName={registry.name}
             sourceStatus={sourceState.status}
           />
         </div>
@@ -389,7 +388,6 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
               onSelectFile={handleSelectFile}
               currentCategory={currentCategory}
               basePath={basePath}
-              registryName={registry.name}
               sourceStatus={sourceState.status}
             />
           </Panel>

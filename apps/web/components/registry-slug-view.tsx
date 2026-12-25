@@ -58,13 +58,15 @@ function forListing(item: RegistryViewItem): RegistryListingItem {
   // would leak every field added to RegistryItem later; naming the ones it
   // does read means a new field has to be asked for before it can travel.
   const first = item.files?.[0]
-  const group = availabilityGroup(itemAvailability(item))
+  const availability = itemAvailability(item)
+  const group = availabilityGroup(availability)
   return {
     name: item.name,
     type: item.type,
     ...(item.title ? { title: item.title } : {}),
     ...(item.description ? { description: item.description } : {}),
     ...(group === "open" ? {} : { group }),
+    ...(availability === "account" ? { freeAccount: true as const } : {}),
     // Only the first file, and only where it installs: that is what a row
     // shows and what the grouping logic reads. Its contents are the whole
     // reason a category is heavy, and a row never displays them.
