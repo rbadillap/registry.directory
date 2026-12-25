@@ -112,7 +112,7 @@ export function SourceUnavailable({
       secondary: visit(`Visit ${registryName}`, "outline"),
     },
     unverified: {
-      title: "Not checked yet",
+      title: "Access not checked yet",
       description: `We haven't been able to ask ${registryName} for ${itemLabel} yet, so it may need a login or a license. Its source will show here if it doesn't.`,
       primary: visit(`Visit ${registryName}`, "default"),
       secondary: null,

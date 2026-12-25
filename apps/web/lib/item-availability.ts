@@ -33,7 +33,7 @@ export const AVAILABILITY_LABELS: Record<ItemAvailability, string> = {
   license: "License",
   account: "Free account",
   gated: "Login or license",
-  unverified: "Not checked",
+  unverified: "Access not checked",
   gone: "Unavailable",
 }
 
@@ -42,7 +42,7 @@ export const AVAILABILITY_DESCRIPTIONS: Record<ItemAvailability, string> = {
   license: "Its registry asks for a license to install it",
   account: "Its registry asks for a free account to install it",
   gated: "Its registry asks for a login or a license to install it",
-  unverified: "Not checked yet: it may ask for a login or a license",
+  unverified: "Access not checked yet: it may ask for a login or a license",
   gone: "Listed by its registry, which no longer serves it",
 }
 
