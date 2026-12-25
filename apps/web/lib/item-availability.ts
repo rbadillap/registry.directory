@@ -66,7 +66,7 @@ export function availabilityGroup(availability: ItemAvailability | undefined): A
 /** How access to a registry's closed items is asked for on its own site. */
 export const ACCESS_ACTIONS = {
   license: "Get a license",
-  account: "Sign in",
+  account: "Sign up",
   gated: "Get access",
 } as const
 

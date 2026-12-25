@@ -86,8 +86,8 @@ export function ItemResults({
           {split ? (
             <SectionHeading
               title="Install now"
-              count={countOf(open.length, "result")}
-              description="Anyone can add these with the shadcn CLI."
+              count={countOf(open.length, "component")}
+              description="No account needed."
             />
           ) : (
             <div className="flex items-center gap-2 mb-4">
@@ -129,9 +129,9 @@ export function ItemResults({
       {closed.length > 0 && (
         <section>
           <SectionHeading
-            title="At their own registry"
-            count={`${countOf(closedCount, "result")} in ${countOf(closed.length, "registry", "registries")}`}
-            description="Each registry gives access on its own site, with its own account or license."
+            title="Available on their site"
+            count={countOf(closedCount, "component")}
+            description="Sign up or buy there to use them."
           />
           <ul className="border border-border-subtle divide-y divide-border">
             {registriesShown.map((entry) => (
@@ -157,7 +157,7 @@ export function ItemResults({
         <section>
           <SectionHeading
             title="Not confirmed"
-            count={countOf(unconfirmed.length, "result")}
+            count={countOf(unconfirmed.length, "component")}
             description="Not checked yet, or no longer served by their registry."
           />
           <ResultGrid>
@@ -340,7 +340,7 @@ function ClosedRegistryResults({
               {affiliate && <AffiliateTag />}
             </h3>
             <p className="truncate text-xs tabular-nums text-muted-foreground">
-              {countOf(items.length, "result")}
+              {countOf(items.length, "component")}
               {ask !== "gated" && ` · ${AVAILABILITY_LABELS[ask]}`}
             </p>
           </div>

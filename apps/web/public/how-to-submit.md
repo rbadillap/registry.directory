@@ -29,7 +29,7 @@ Some or all of your items can ask for an account or a license. Say so on each on
 | `meta.access` | Use it when | What people see |
 |---|---|---|
 | `"public"` | Anyone can install it, no account needed | Listed under "Install now" |
-| `"account"` | A free account is enough | Listed under your registry's name, with "Sign in at" your site |
+| `"account"` | A free account is enough | Listed under your registry's name, with "Sign up at" your site |
 | `"license"` | It takes a paid license | Listed under your registry's name, with "Get a license at" your site |
 
 The directory asks your server for every item without credentials. Whether an item is open is decided by what your server answers; `meta.access` says what a closed one asks for. A closed item that declares nothing is listed under your registry's name with "Get access at" your site. When your closed items don't all ask for the same thing, that is what the button says too.
