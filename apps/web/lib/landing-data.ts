@@ -6,6 +6,7 @@ import { groupItemsByCategory } from "./registry-mappings"
 import { hasOnlyRenderableFiles } from "./file-utils"
 import { fetchGitHubStatsForUrl } from "./github-stats"
 import { getAffiliates } from "./affiliates"
+import { loadDemosFor } from "./demos"
 import { loadRegistryIndex } from "./resolve-registry"
 
 export type SemanticCategory = { name: string; count: number }
@@ -63,6 +64,8 @@ export interface LandingData {
   githubStats: { stars: number; lastCommit: string } | null
   semanticCategories: SemanticCategory[]
   affiliate: AffiliateConfig | null
+  /** Items' own pages on the registry's site, by item name. */
+  demos: Record<string, string>
 }
 
 // Everything the RegistryLanding needs, for any entry — github-backed or
@@ -87,11 +90,12 @@ export async function loadLandingData(
       )
     : 0
 
-  const [githubStats, affiliates] = await Promise.all([
+  const [githubStats, affiliates, demos] = await Promise.all([
     registry.github_url
       ? fetchGitHubStatsForUrl(registry.github_url)
       : Promise.resolve(null),
     getAffiliates(),
+    loadDemosFor(registry),
   ])
 
   return {
@@ -104,5 +108,6 @@ export async function loadLandingData(
     githubStats,
     semanticCategories: extractSemanticCategories(items),
     affiliate: affiliates[registry.url] ?? null,
+    demos,
   }
 }

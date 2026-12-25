@@ -1,16 +1,13 @@
-import { Lock } from "lucide-react"
 import {
   AVAILABILITY_DESCRIPTIONS,
   AVAILABILITY_LABELS,
-  needsAccess,
   type ItemAvailability,
 } from "@/lib/item-availability"
 import { cn } from "@workspace/ui/lib/utils"
 
-// Why not just anyone can install an item, beside its name. Open items carry
-// no badge: they are most of the catalog, and a mark on every card is a mark
-// nobody reads. The lock belongs to what an account or a license opens; an
-// item nobody has checked, or one that is gone, has no door to open.
+// Why nobody can promise that an item installs, beside its name: it hasn't
+// been checked, or its registry no longer serves it. Items a registry gives
+// access to don't need it: they are listed under the registry's own name.
 export function AvailabilityBadge({
   availability,
   className,
@@ -22,12 +19,10 @@ export function AvailabilityBadge({
     <span
       title={AVAILABILITY_DESCRIPTIONS[availability]}
       className={cn(
-        "type-meta inline-flex shrink-0 items-center gap-1 whitespace-nowrap",
-        needsAccess(availability) ? "text-foreground" : "text-muted-foreground",
+        "type-meta inline-flex shrink-0 items-center whitespace-nowrap text-muted-foreground",
         className
       )}
     >
-      {needsAccess(availability) && <Lock className="size-3" aria-hidden="true" />}
       {AVAILABILITY_LABELS[availability]}
     </span>
   )

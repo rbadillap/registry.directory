@@ -140,8 +140,10 @@ author only says how to get into a closed one. The run reports the gated items
 that declare nothing, and the ones declared public that the origin refuses.
 Any other value counts as not declared.
 
-`lib/item-availability.ts` turns the two into what the site shows. An item
-with no label is one the origin served to an anonymous request.
+`lib/item-availability.ts` turns the two into where the site shows an item:
+under "Install now" when the origin served it to an anonymous request, under
+its registry's name when it is closed, and under "Not confirmed" when it was
+never asked about or is gone.
 
 **Reused views are re-probed when the index failed definitively** (404, a
 paywall, a page that is not JSON): an index that moved usually took its items

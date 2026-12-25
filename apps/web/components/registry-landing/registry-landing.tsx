@@ -1,16 +1,24 @@
 import { ViewerHeader } from "@/components/viewer/viewer-header"
+import { accessHref, demoHref } from "@/lib/demo-link"
 import { addUtmParams } from "@/lib/utm-utils"
 import { getInstallCommand } from "@/lib/install-command"
 import { sortByTypeRelevance } from "@/lib/registry-mappings"
 import type { RegistryViewItem } from "@/lib/registry-data"
-import { itemAvailability, type AvailabilitySummary } from "@/lib/item-availability"
+import {
+  availabilityGroup,
+  itemAvailability,
+  type AvailabilityGroup,
+  type AvailabilitySummary,
+} from "@/lib/item-availability"
 import type { AffiliateConfig, DirectoryEntry } from "@/lib/types"
 import type { SemanticCategory } from "@/lib/landing-data"
 import { LandingHero } from "./landing-hero"
-import { AccessCard } from "./access-card"
+import { AccessBanner } from "./access-banner"
+import { AccessTabs, type AccessTab } from "./access-tabs"
 import { InstallCard } from "./install-card"
 import { ProCard } from "./pro-card"
 import { FeaturedGrid } from "./featured-grid"
+import { ItemRows } from "./item-rows"
 import { BrowseByType } from "./browse-by-type"
 import { TagsSection } from "./tags-section"
 
@@ -26,7 +34,12 @@ interface RegistryLandingProps {
   githubStats?: { stars: number; lastCommit: string } | null
   semanticCategories?: SemanticCategory[]
   affiliate?: AffiliateConfig | null
+  /** Items' own pages on the registry's site, by item name. */
+  demos?: Record<string, string>
 }
+
+// How many items of each tab are listed before its types take over.
+const ROWS_PER_TAB = 10
 
 export function RegistryLanding({
   registry,
@@ -38,6 +51,7 @@ export function RegistryLanding({
   githubStats,
   semanticCategories = [],
   affiliate,
+  demos = {},
 }: RegistryLandingProps) {
   const degraded = !categories || categories.size === 0
   const visitHref = affiliate
@@ -57,10 +71,100 @@ export function RegistryLanding({
       ]
   const installItemName =
     candidates.find((item) => !itemAvailability(item))?.name ?? null
-  const closed = !installItemName && availability.closed > 0
+  // Tabs only where there is something to tell apart. A registry anyone can
+  // install from has one kind of item, and its page says so by not asking.
+  const split = !degraded && availability.closed + availability.unverified > 0
   const installArg = installItemName
     ? getInstallCommand({ registry, itemName: installItemName, basePath })
     : null
+
+  function tabs(): AccessTab[] {
+    const groups: Record<AvailabilityGroup, RegistryViewItem[]> = {
+      open: [],
+      closed: [],
+      unconfirmed: [],
+    }
+    // The author's featured picks lead, then the types people look for first.
+    for (const item of new Set(candidates)) {
+      groups[availabilityGroup(itemAvailability(item))].push(item)
+    }
+
+    // What can be seen working on the registry's site before going for access.
+    groups.closed.sort((a, b) => Number(b.name in demos) - Number(a.name in demos))
+
+    const panel = (group: AvailabilityGroup) => {
+      const items = groups[group]
+      const inGroup = new Set(items)
+      return (
+        <>
+          <ItemRows
+            sponsored={Boolean(affiliate)}
+            rows={items.slice(0, ROWS_PER_TAB).map((item) => {
+              const demo = demos[item.name]
+              return {
+                name: item.name,
+                title: item.title,
+                description: item.description,
+                href: `${basePath}/${item.name}`,
+                ...(group === "open" && {
+                  command: `npx shadcn@latest add ${getInstallCommand({ registry, itemName: item.name, basePath })}`,
+                }),
+                ...(group === "closed" &&
+                  demo && { demoHref: demoHref(demo, "registry_access", affiliate) }),
+                ...(group === "unconfirmed" && { availability: itemAvailability(item) }),
+              }
+            })}
+          />
+          <BrowseByType
+            basePath={basePath}
+            categories={
+              new Map(
+                Array.from(categories!, ([slug, typed]) => [
+                  slug,
+                  typed.filter((item) => inGroup.has(item)),
+                ])
+              )
+            }
+          />
+        </>
+      )
+    }
+
+    const all: AccessTab[] = [
+      { id: "install", label: "Install now", count: groups.open.length, content: panel("open") },
+      {
+        id: "access",
+        label: `At ${registry.name}`,
+        count: groups.closed.length,
+        content: (
+          <>
+            <AccessBanner
+              registryName={registry.name}
+              ask={availability.ask}
+              href={accessHref({ url: registry.url, campaign: "registry_access", affiliate })}
+              sponsored={Boolean(affiliate)}
+            />
+            {panel("closed")}
+          </>
+        ),
+      },
+      {
+        id: "unconfirmed",
+        label: "Not confirmed",
+        count: groups.unconfirmed.length,
+        content: (
+          <>
+            <p className="text-sm text-pretty text-muted-foreground">
+              Not checked yet, or no longer served by {registry.name}. Some may ask for an
+              account or a license.
+            </p>
+            {panel("unconfirmed")}
+          </>
+        ),
+      },
+    ]
+    return all.filter((tab) => tab.count > 0)
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -78,17 +182,14 @@ export function RegistryLanding({
               visitHref={visitHref}
               sponsored={Boolean(affiliate)}
             />
-            {(installArg || closed || registry.pro) && (
+            {(installArg || registry.pro) && (
               <div className="flex w-full max-w-[440px] flex-col gap-4">
                 {installArg && (
-                  <InstallCard installArg={installArg} availability={availability} />
-                )}
-                {closed && (
-                  <AccessCard
-                    registryName={registry.name}
-                    availability={availability}
-                    visitHref={visitHref}
-                    sponsored={Boolean(affiliate)}
+                  <InstallCard
+                    installArg={installArg}
+                    // Only where it is true of every item: elsewhere the tabs
+                    // below say how far the command reaches.
+                    totalItems={availability.open === totalItems ? totalItems : undefined}
                   />
                 )}
                 {registry.pro && <ProCard pro={registry.pro} />}
@@ -96,14 +197,16 @@ export function RegistryLanding({
             )}
           </section>
 
-          {featuredItems.length > 0 && (
+          {split && <AccessTabs tabs={tabs()} />}
+
+          {!split && featuredItems.length > 0 && (
             <FeaturedGrid
               items={featuredItems.slice(0, 6)}
               basePath={basePath}
             />
           )}
 
-          {!degraded && (
+          {!split && !degraded && (
             <BrowseByType categories={categories!} basePath={basePath} />
           )}
 

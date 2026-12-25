@@ -17,7 +17,7 @@ import { needsAccess, type ItemAvailability } from "@/lib/item-availability"
 import type { RegistryListing, RegistryItem, SourceStatus, ViewerFile, ViewerItem } from "@/lib/registry-types"
 import { generateGlobalsCss } from "@/lib/css-utils"
 import { useAnalytics } from "@/hooks/use-analytics"
-import { addUtmParams } from "@/lib/utm-utils"
+import { accessHref } from "@/lib/demo-link"
 import { REGISTRY_TYPE_LABELS } from "@/lib/registry-mappings"
 
 interface RegistryViewerProps {
@@ -271,26 +271,38 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
         ? (availability ?? "gone")
         : null
 
+  // An item its registry gives access to: the way there is the item's own
+  // page on that site, when we know it, rather than the front door.
+  const closed = needsAccess(availability)
+
   const sourceUnavailable = unavailable ? (
     <SourceUnavailable
       kind={unavailable}
       registryName={registry.name}
-      visitHref={
-        affiliate
-          ? affiliate.affiliate_url
-          : addUtmParams(registry.url, needsAccess(availability) ? "item_license" : "item_unavailable")
-      }
+      registryAvatarUrl={registry.github_profile}
+      visitHref={accessHref({
+        url: registry.url,
+        demoUrl: closed ? demoUrl : undefined,
+        campaign: closed ? "item_license" : "item_unavailable",
+        affiliate,
+      })}
       sponsored={Boolean(affiliate)}
       itemLabel={initialItem?.title || initialItem?.name || ""}
-      onVisit={() => analytics.trackRegistryVisit({ sponsored: Boolean(affiliate) })}
+      onVisit={() =>
+        closed
+          ? analytics.trackAccessClicked({ surface: "item" })
+          : analytics.trackRegistryVisit({ sponsored: Boolean(affiliate) })
+      }
       categoryHref={`${basePath}/${currentCategory}`}
       categoryLabel={REGISTRY_TYPE_LABELS[currentCategory] || currentCategory}
       onRetry={() => setAttempt((n) => n + 1)}
       errorMessage={sourceState.status === "error" ? sourceState.message : undefined}
       // Without the source, the author's demo is often the one way left to
-      // see the component, so it leads.
+      // see the component, so it leads. On a closed item it is the same page
+      // the way in already opens, and saying it twice would be a choice
+      // between two names for one thing.
       actions={
-        demoUrl && initialItem ? (
+        demoUrl && initialItem && !closed ? (
           <PreviewButton
             demoUrl={demoUrl}
             affiliate={affiliate}
@@ -348,6 +360,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
             onSelectFile={handleSelectFile}
             currentCategory={currentCategory}
             basePath={basePath}
+            registryName={registry.name}
             sourceStatus={sourceState.status}
           />
         </div>
@@ -376,6 +389,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
               onSelectFile={handleSelectFile}
               currentCategory={currentCategory}
               basePath={basePath}
+              registryName={registry.name}
               sourceStatus={sourceState.status}
             />
           </Panel>

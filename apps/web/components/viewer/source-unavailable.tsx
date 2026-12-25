@@ -4,7 +4,8 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Clock, FileX, Lock, RotateCw } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
-import type { ItemAvailability } from "@/lib/item-availability"
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
+import { needsAccess, type ItemAvailability } from "@/lib/item-availability"
 
 // Why an item's source is not on screen, said where the source would be.
 // One card, several voices: what changes between them is what happened and the
@@ -16,6 +17,8 @@ export type SourceUnavailableKind = ItemAvailability | "error"
 interface SourceUnavailableProps {
   kind: SourceUnavailableKind
   registryName: string
+  /** Shown on what the registry gives access to: it is its door, not ours. */
+  registryAvatarUrl?: string
   // The registry's site, through its referral link or tagged with UTM.
   visitHref: string
   // The link earns a commission: it declares so, and sends the referrer.
@@ -48,6 +51,7 @@ const PLACEHOLDER_LINES = [62, 38, 0, 74, 55, 81, 46, 0, 68, 33, 77, 52, 0, 59, 
 export function SourceUnavailable({
   kind,
   registryName,
+  registryAvatarUrl,
   visitHref,
   sponsored,
   onVisit,
@@ -149,7 +153,16 @@ export function SourceUnavailable({
           className="w-full max-w-sm rounded-lg border border-border bg-background/95 p-6 text-center shadow-lg backdrop-blur-sm"
         >
           <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full border border-border bg-muted">
-            <Icon className="size-4 text-foreground" aria-hidden="true" />
+            {registryAvatarUrl && needsAccess(kind === "error" ? undefined : kind) ? (
+              <Avatar className="size-full">
+                <AvatarImage src={registryAvatarUrl} alt="" />
+                <AvatarFallback className="bg-secondary text-sm text-muted-foreground">
+                  {registryName.charAt(0)}
+                </AvatarFallback>
+              </Avatar>
+            ) : (
+              <Icon className="size-4 text-foreground" aria-hidden="true" />
+            )}
           </div>
           <h2
             id="source-unavailable-title"

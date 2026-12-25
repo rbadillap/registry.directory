@@ -24,6 +24,13 @@ export type MobileTab = "files" | "code" | "info";
 export type SearchResultType = "registry" | "item";
 export type HomeTab = "popular" | "stars" | "recently-active";
 
+// Where a demo link was: an item's page, a search card, or the two places that
+// list what a registry gives access to itself.
+export type DemoSurface = "item" | "card" | "search_access" | "registry_access";
+// Where a "Get access" link was: the search results, the registry's page, or
+// an item's page.
+export type AccessSurface = "search" | "registry" | "item";
+
 type Value = string | number | boolean | null;
 
 export const ANALYTICS_EVENTS = {
@@ -53,6 +60,9 @@ export const ANALYTICS_EVENTS = {
 
   // The author's demo page, from an item page or a result card
   DEMO_CLICKED: "demo_clicked",
+
+  // The way in to what a registry keeps for its own accounts or licenses
+  ACCESS_CLICKED: "access_clicked",
 } as const;
 
 type EventName = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
@@ -79,7 +89,10 @@ export interface EventProperties {
   "home.premium.toggled": { enabled: boolean; has_query: boolean };
   "home.registry.visit": { registry: string; sponsored: boolean };
   "home.type.filtered": { type: string; enabled: boolean };
-  "demo_clicked": { surface: "item" | "card"; registry: string | null };
+  "demo_clicked": { surface: DemoSurface; registry: string | null };
+  // Sent instead of a registry visit, never beside it: every visit to a
+  // registry's site is one of the two.
+  "access_clicked": { surface: AccessSurface; registry: string | null };
 }
 
 // ============================================================================

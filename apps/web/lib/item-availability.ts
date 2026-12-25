@@ -28,7 +28,7 @@ export function itemAvailability({ resolution, access }: Findings): ItemAvailabi
   return access ?? resolution
 }
 
-/** The words a card has room for. */
+/** The words there is room for beside a name. */
 export const AVAILABILITY_LABELS: Record<ItemAvailability, string> = {
   license: "License",
   account: "Free account",
@@ -51,6 +51,25 @@ export function needsAccess(availability: ItemAvailability | undefined): boolean
   return availability === "license" || availability === "account" || availability === "gated"
 }
 
+/**
+ * The three places an item can be shown in, everywhere the site separates
+ * them: what anyone can install, what its registry gives access to, and what
+ * nobody can promise either way (not checked yet, or no longer served).
+ */
+export type AvailabilityGroup = "open" | "closed" | "unconfirmed"
+
+export function availabilityGroup(availability: ItemAvailability | undefined): AvailabilityGroup {
+  if (!availability) return "open"
+  return needsAccess(availability) ? "closed" : "unconfirmed"
+}
+
+/** How access to a registry's closed items is asked for on its own site. */
+export const ACCESS_ACTIONS = {
+  license: "Get a license",
+  account: "Sign in",
+  gated: "Get access",
+} as const
+
 export interface AvailabilitySummary {
   total: number
   /** Items the origin served to an anonymous request. */
@@ -63,21 +82,24 @@ export interface AvailabilitySummary {
   ask: "license" | "account" | "gated"
 }
 
-export function summarizeAvailability(items: readonly Findings[]): AvailabilitySummary {
-  let open = 0
-  let closed = 0
-  let unverified = 0
-  const asks = new Set<ItemAvailability>()
-  for (const item of items) {
-    const availability = itemAvailability(item)
-    if (!availability) open += 1
-    else if (availability === "unverified") unverified += 1
-    else if (needsAccess(availability)) {
-      closed += 1
-      asks.add(availability)
-    }
-  }
+/** What a set of closed items asks for: one answer only when they all agree. */
+export function summarizeAccess(
+  availabilities: ReadonlyArray<ItemAvailability | undefined>
+): AvailabilitySummary["ask"] {
+  const asks = new Set(availabilities.filter(needsAccess))
   const [only] = asks
-  const ask = asks.size === 1 && (only === "license" || only === "account") ? only : "gated"
-  return { total: items.length, open, closed, unverified, ask }
+  return asks.size === 1 && (only === "license" || only === "account") ? only : "gated"
+}
+
+export function summarizeAvailability(items: readonly Findings[]): AvailabilitySummary {
+  const availabilities = items.map(itemAvailability)
+  const count = (test: (availability: ItemAvailability | undefined) => boolean) =>
+    availabilities.filter(test).length
+  return {
+    total: items.length,
+    open: count((availability) => !availability),
+    closed: count(needsAccess),
+    unverified: count((availability) => availability === "unverified"),
+    ask: summarizeAccess(availabilities),
+  }
 }
