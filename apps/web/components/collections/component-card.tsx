@@ -36,7 +36,7 @@ export function ComponentCard({
             {card.registry.charAt(0).toUpperCase()}
           </AvatarFallback>
         </Avatar>
-        <span className="truncate type-meta text-muted-foreground">{card.registry}</span>
+        <span className="truncate type-meta text-foreground">{card.registry}</span>
         {card.stars !== undefined && (
           <span className="ml-auto flex shrink-0 items-center gap-1 type-meta text-muted-foreground tabular-nums">
             <Star className="size-3" aria-hidden="true" />

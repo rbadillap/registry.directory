@@ -304,6 +304,13 @@ function displayTitle(item: RegistryViewItem): string {
   return item.title?.trim() || item.name
 }
 
+/** Empty when the author only repeated the title. */
+function descriptionBeyondTitle(item: RegistryViewItem): string {
+  const description = item.description?.trim() ?? ""
+  const plain = (text: string) => text.toLowerCase().replace(/[.\s]+$/, "")
+  return plain(description) === plain(displayTitle(item)) ? "" : description
+}
+
 function cardFor(
   source: CollectionSource,
   definition: ComponentCollectionDefinition
@@ -354,7 +361,7 @@ function cardFor(
       href: `${source.basePath}/${pick.item.name}`,
       name: pick.item.name,
       title: displayTitle(pick.item),
-      description: pick.item.description?.trim() ?? "",
+      description: descriptionBeyondTitle(pick.item),
       builtWith: builtWith(pick.item, definition.builtWith),
       more: matches.length - 1,
       ...(pick.demo ? { demo: pick.demo } : {}),

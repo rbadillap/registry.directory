@@ -85,7 +85,7 @@ const definition: ComponentCollectionDefinition = {
   builtWith: { "@dnd-kit/core": "dnd kit", motion: "Motion" },
 }
 
-type ItemFields = Pick<RegistryViewItem, "description" | "dependencies" | "resolution"> & {
+type ItemFields = Pick<RegistryViewItem, "title" | "description" | "dependencies" | "resolution"> & {
   type?: string
 }
 
@@ -172,6 +172,13 @@ describe("buildComponentCollection", () => {
       })?.builtWith,
       ["dnd kit", "Motion"]
     )
+  })
+
+  it("drops a description that only repeats the title", () => {
+    const describe = (description: string) =>
+      cardOf({ items: [item("kanban", { title: "Kanban board", description })] })?.description
+    assert.equal(describe("Kanban Board."), "")
+    assert.equal(describe("Kanban board with columns"), "Kanban board with columns")
   })
 
   it("orders by stars, then by name, and never by partnership", () => {
