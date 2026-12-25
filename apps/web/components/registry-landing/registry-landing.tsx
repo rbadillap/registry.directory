@@ -172,7 +172,7 @@ export function RegistryLanding({
 
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[1080px] space-y-10 px-4 py-8 md:px-6 md:py-12">
-          <section className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-16">
+          <section className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start lg:gap-x-16 lg:gap-y-10">
             <LandingHero
               registry={registry}
               basePath={basePath}
@@ -182,8 +182,11 @@ export function RegistryLanding({
               visitHref={visitHref}
               sponsored={Boolean(affiliate)}
             />
+            {/* Second in the page and across the foot of the grid: on a phone
+                it comes right after the registry's name, above the cards. */}
+            {split && <AccessTabs tabs={tabs()} className="lg:col-span-2 lg:row-start-2" />}
             {(installArg || registry.pro) && (
-              <div className="flex w-full max-w-[440px] flex-col gap-4">
+              <div className="flex w-full max-w-[440px] flex-col gap-4 lg:col-start-2 lg:row-start-1">
                 {installArg && (
                   <InstallCard
                     installArg={installArg}
@@ -196,8 +199,6 @@ export function RegistryLanding({
               </div>
             )}
           </section>
-
-          {split && <AccessTabs tabs={tabs()} />}
 
           {!split && featuredItems.length > 0 && (
             <FeaturedGrid

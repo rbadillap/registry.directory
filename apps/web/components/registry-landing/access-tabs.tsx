@@ -16,7 +16,7 @@ export interface AccessTab {
 //
 // The first tab opens by default. A link ending in #{id} opens that one: the
 // search uses it to land on the part of the registry it was showing.
-export function AccessTabs({ tabs }: { tabs: AccessTab[] }) {
+export function AccessTabs({ tabs, className }: { tabs: AccessTab[]; className?: string }) {
   const [active, setActive] = useState(tabs[0]?.id)
   const triggers = useRef(new Map<string, HTMLButtonElement>())
   const prefix = useId()
@@ -38,7 +38,7 @@ export function AccessTabs({ tabs }: { tabs: AccessTab[] }) {
   }
 
   return (
-    <section className="space-y-5">
+    <section className={cn("min-w-0 space-y-5", className)}>
       {/* The names of registries can be long: the row scrolls sideways on a
           phone instead of breaking in two. */}
       <div

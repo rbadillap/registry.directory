@@ -17,7 +17,7 @@ export type SourceUnavailableKind = ItemAvailability | "error"
 interface SourceUnavailableProps {
   kind: SourceUnavailableKind
   registryName: string
-  /** Shown on what the registry gives access to: it is its door, not ours. */
+  /** Shown on what the registry gives access to: the door is its own. */
   registryAvatarUrl?: string
   // The registry's site, through its referral link or tagged with UTM.
   visitHref: string
@@ -153,9 +153,9 @@ export function SourceUnavailable({
           className="w-full max-w-sm rounded-lg border border-border bg-background/95 p-6 text-center shadow-lg backdrop-blur-sm"
         >
           <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full border border-border bg-muted">
-            {registryAvatarUrl && needsAccess(kind === "error" ? undefined : kind) ? (
+            {kind !== "error" && needsAccess(kind) ? (
               <Avatar className="size-full">
-                <AvatarImage src={registryAvatarUrl} alt="" />
+                {registryAvatarUrl && <AvatarImage src={registryAvatarUrl} alt="" />}
                 <AvatarFallback className="bg-secondary text-sm text-muted-foreground">
                   {registryName.charAt(0)}
                 </AvatarFallback>
