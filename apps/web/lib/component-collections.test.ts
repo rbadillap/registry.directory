@@ -149,6 +149,16 @@ describe("buildComponentCollection", () => {
     assert.equal(cardOf({ items: [item("kanban", { type: "registry:example" })] }), undefined)
   })
 
+  it("leaves out a compound that names something else", () => {
+    const collection = buildComponentCollection(
+      { ...definition, notNames: ["ad kanban"] },
+      [source("one", { items: [item("brand-ad-kanban"), item("sales-kanban")] }), ...filler]
+    )
+    const card = collection?.cards.find((c) => c.registry === "one")
+    assert.equal(card?.name, "sales-kanban")
+    assert.equal(card?.more, 0)
+  })
+
   it("leaves icon registries out", () => {
     const icons = source("some/icons")
     const collection = buildComponentCollection(definition, [icons, ...filler])

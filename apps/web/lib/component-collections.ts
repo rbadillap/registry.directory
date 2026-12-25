@@ -17,6 +17,8 @@ export interface ComponentCollectionDefinition {
   standfirst: string
   /** What the thing is called, singular, lowercase, words split by spaces. */
   names: readonly string[]
+  /** Compounds that end in the name and are something else. */
+  notNames?: readonly string[]
   /** The noun a count takes: "36 kanban boards". */
   plural: string
   /** Packages worth telling apart here, by the name a reader knows. */
@@ -85,6 +87,8 @@ export const COMPONENT_COLLECTIONS: readonly ComponentCollectionDefinition[] = [
     title: "Sidebars",
     standfirst: "Panels down the side of an app, for navigation, chats and comments.",
     names: ["sidebar"],
+    // An ad made to sit in one.
+    notNames: ["ad sidebar"],
     plural: "sidebars",
     builtWith: {
       "@base-ui/react": "Base UI",
@@ -315,6 +319,7 @@ function cardFor(
     if (RETIRED.test(`${item.title ?? ""} ${item.description ?? ""}`)) return []
     const distance = distanceFromName(item, definition.names)
     if (distance === null) return []
+    if (distanceFromName(item, definition.notNames ?? []) !== null) return []
     seen.add(item.name)
     return [{
       item,
