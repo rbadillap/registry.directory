@@ -435,21 +435,6 @@ describe("applyVerdicts", () => {
   });
 });
 
-describe("countResolutions", () => {
-  it("counts each resolution and ignores served items", () => {
-    assert.deepEqual(
-      countResolutions([
-        { resolution: "gated" },
-        { resolution: "gone" },
-        {},
-        { resolution: "gated" },
-        { resolution: "unverified" },
-      ]),
-      { gated: 2, gone: 1, unverified: 1 },
-    );
-  });
-});
-
 // What an index says its items ask for, against what the origin answered.
 import { declaredAccess, settleAccess } from "./registries.mjs";
 
@@ -492,5 +477,20 @@ describe("settleAccess", () => {
     assert.equal(undeclared, 1);
     assert.equal(contradicted, 1);
     assert.deepEqual(items[1], { name: "b", resolution: "gated" });
+  });
+});
+
+describe("countResolutions", () => {
+  it("counts each resolution and ignores served items", () => {
+    assert.deepEqual(
+      countResolutions([
+        { resolution: "gated" },
+        { resolution: "gone" },
+        {},
+        { resolution: "gated" },
+        { resolution: "unverified" },
+      ]),
+      { gated: 2, gone: 1, unverified: 1 },
+    );
   });
 });
