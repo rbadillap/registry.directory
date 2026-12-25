@@ -30,6 +30,7 @@ import { formatStars, formatRelativeTime } from "@/lib/format-utils";
 import { REGISTRY_TYPE_LABELS, REGISTRY_TYPE_ICONS } from "@/lib/registry-mappings";
 import { SubmitRegistryCard } from "@/components/submit-registry-dialog";
 import { demoHref } from "@/lib/demo-link";
+import { AvailabilityBadge } from "@/components/availability-badge";
 
 interface ResultClickData {
   result_type: "registry" | "item";
@@ -321,7 +322,7 @@ function ItemResults({
                       )}
                     </div>
                   </CardHeader>
-                  <CardContent className={`px-3 pt-0 bg-background flex-1 ${item.demo ? "pb-12" : "pb-3"}`}>
+                  <CardContent className={`px-3 pt-0 bg-background flex-1 ${item.demo || item.availability ? "pb-12" : "pb-3"}`}>
                     {item.description && (
                       <CardDescription className="text-[13px] text-foreground-secondary line-clamp-2 text-pretty">
                         {item.description}
@@ -338,6 +339,14 @@ function ItemResults({
                     )}
                   </CardContent>
                 </Card>
+                {/* At the foot, level with Preview: the two answers someone
+                    comparing results wants, always in the same place. */}
+                {item.availability && (
+                  <AvailabilityBadge
+                    availability={item.availability}
+                    className="absolute bottom-3 left-3 h-7"
+                  />
+                )}
               </Link>
               {/* Beside the card's link, not inside it: a link cannot hold
                   another. It opens the author's demo straight from the

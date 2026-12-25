@@ -13,7 +13,7 @@ import { StatusBar } from "./viewer/status-bar"
 import { MobileTabNavigation, type MobileTab } from "./viewer/mobile-tab-navigation"
 import { cn } from "@workspace/ui/lib/utils"
 import type { DirectoryEntry, AffiliateConfig } from "@/lib/types"
-import type { ItemResolution } from "@/lib/registry-data"
+import { needsAccess, type ItemAvailability } from "@/lib/item-availability"
 import type { RegistryListing, RegistryItem, SourceStatus, ViewerFile, ViewerItem } from "@/lib/registry-types"
 import { generateGlobalsCss } from "@/lib/css-utils"
 import { useAnalytics } from "@/hooks/use-analytics"
@@ -36,8 +36,8 @@ interface RegistryViewerProps {
   basePath: string
   /** For an item page: what follows `npx shadcn@latest add` for it. */
   installArg?: string
-  /** For an item page: what the indexer's probe found at its origin. */
-  itemResolution?: ItemResolution
+  /** For an item page: why not just anyone can install it, if so. */
+  availability?: ItemAvailability
   /** For an item page: the author's demo page, when there is one. */
   demoUrl?: string
 }
@@ -71,7 +71,7 @@ function addGlobalsCssFile(item: RegistryItem): RegistryItem {
   }
 }
 
-export function RegistryViewer({ registry, registryIndex, handle, categorySize, selectedItem: initialItem, currentCategory, affiliate, basePath, installArg, itemResolution, demoUrl }: RegistryViewerProps) {
+export function RegistryViewer({ registry, registryIndex, handle, categorySize, selectedItem: initialItem, currentCategory, affiliate, basePath, installArg, availability, demoUrl }: RegistryViewerProps) {
   const analytics = useAnalytics()
 
   // The synthesised globals.css belongs to the component being read, not to
@@ -99,7 +99,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
   // asked for at all: /r leaves it out of the catalog and answers 404, so
   // the request could only cost a function invocation to learn what the
   // page already knows. It starts, and stays, as not found.
-  const withheld = Boolean(itemResolution)
+  const withheld = Boolean(availability)
   const [sourceState, setSourceState] = useState<SourceState>(() =>
     withheld
       ? { status: "not-found" }
@@ -268,11 +268,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
     sourceState.status === "error"
       ? "error"
       : sourceState.status === "not-found"
-        ? itemResolution === "gated"
-          ? "gated"
-          : itemResolution === "unverified"
-            ? "unverified"
-            : "gone"
+        ? (availability ?? "gone")
         : null
 
   const sourceUnavailable = unavailable ? (
@@ -282,7 +278,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
       visitHref={
         affiliate
           ? affiliate.affiliate_url
-          : addUtmParams(registry.url, unavailable === "gated" ? "item_license" : "item_unavailable")
+          : addUtmParams(registry.url, needsAccess(availability) ? "item_license" : "item_unavailable")
       }
       sponsored={Boolean(affiliate)}
       itemLabel={initialItem?.title || initialItem?.name || ""}

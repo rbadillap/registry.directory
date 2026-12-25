@@ -4,13 +4,14 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Clock, FileX, Lock, RotateCw } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
+import type { ItemAvailability } from "@/lib/item-availability"
 
 // Why an item's source is not on screen, said where the source would be.
-// One card, four voices: what changes between them is what happened and the
+// One card, several voices: what changes between them is what happened and the
 // one thing to do next, not the layout. Each says only what is known: a
 // refusal is not proof that an item is paid, and an unanswered request is
 // not proof that it is gone.
-export type SourceUnavailableKind = "gated" | "gone" | "unverified" | "error"
+export type SourceUnavailableKind = ItemAvailability | "error"
 
 interface SourceUnavailableProps {
   kind: SourceUnavailableKind
@@ -31,6 +32,8 @@ interface SourceUnavailableProps {
 }
 
 const ICONS = {
+  license: Lock,
+  account: Lock,
   gated: Lock,
   gone: FileX,
   unverified: Clock,
@@ -75,10 +78,23 @@ export function SourceUnavailable({
   )
 
   const content = {
-    // Not an error: the item is offered under the registry's license, and
-    // the way to it is one click away.
+    // Not errors: the item is there for whoever has access, and the way to it
+    // is one click away. Only the author can say which kind of access; without
+    // their word, a refusal could be either.
+    license: {
+      title: `${itemLabel} needs a ${registryName} license`,
+      description: `Get a license at ${registryName} to see its source and install it.`,
+      primary: visit(`Get a license at ${registryName}`, "default"),
+      secondary: null,
+    },
+    account: {
+      title: `${itemLabel} needs a free ${registryName} account`,
+      description: `Sign in at ${registryName} to see its source and install it.`,
+      primary: visit(`Sign in at ${registryName}`, "default"),
+      secondary: null,
+    },
     gated: {
-      title: `${itemLabel} is part of ${registryName}'s licensed catalog`,
+      title: `${itemLabel} needs access from ${registryName}`,
       description: `Sign in or get a license at ${registryName} to see its source and install it.`,
       primary: visit(`Get access at ${registryName}`, "default"),
       secondary: null,
@@ -97,7 +113,7 @@ export function SourceUnavailable({
     },
     unverified: {
       title: "Not checked yet",
-      description: `${registryName} limits how often it can be asked, and ${itemLabel} hasn't had its turn. Its source will show here once it has.`,
+      description: `We haven't been able to ask ${registryName} for ${itemLabel} yet, so it may need a login or a license. Its source will show here if it doesn't.`,
       primary: visit(`Visit ${registryName}`, "default"),
       secondary: null,
     },

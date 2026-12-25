@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import type { DirectoryEntry } from "./types"
 import type { Registry } from "./registry-types"
-import { loadRegistryView } from "./registry-data"
+import { loadRegistryView, type RegistryViewItem } from "./registry-data"
 
 import { entryHandle, parseGithubRef } from "./registry-path"
 
@@ -65,7 +65,7 @@ export async function resolveByHandle(
  */
 export async function loadRegistryIndex(
   entry: DirectoryEntry
-): Promise<Registry | null> {
+): Promise<(Omit<Registry, "items"> & { items: RegistryViewItem[] }) | null> {
   const view = await loadRegistryView(entry)
   if (!view) return null
 

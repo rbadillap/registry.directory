@@ -54,6 +54,15 @@
                   "type": "object",
                   "required": ["items"],
                   "properties": {
+                    "availability": {
+                      "type": "object",
+                      "description": "Why not just anyone can install some items: for each reason, the [first, last] positions in `items` it covers. `license` and `account` (a free account) are what the author declares; `gated` items are refused by their registry without saying which; `unverified` ones have not been checked; `gone` ones are listed but no longer served. An item in no range can be installed by anyone.",
+                      "propertyNames": { "enum": ["license", "account", "gated", "unverified", "gone"] },
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+                      }
+                    },
                     "items": {
                       "type": "array",
                       "items": { "$ref": "#/components/schemas/IndexedItem" }

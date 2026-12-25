@@ -14,6 +14,7 @@ import {
 import { getAffiliates } from "@/lib/affiliates"
 import { loadRegistryIndex, parseGithubRef } from "@/lib/resolve-registry"
 import { loadRegistryView } from "@/lib/registry-data"
+import { itemAvailability } from "@/lib/item-availability"
 import { getInstallCommand } from "@/lib/install-command"
 import { loadDemosFor } from "@/lib/demos"
 import { JsonLd } from "@/components/json-ld"
@@ -281,7 +282,7 @@ export async function RegistrySlugView({
         affiliate={affiliate}
         basePath={basePath}
         installArg={getInstallCommand({ registry, itemName: itemData.name, basePath })}
-        itemResolution={itemData.resolution}
+        availability={itemAvailability(itemData)}
         demoUrl={demos[itemData.name]}
       />
     </AnalyticsScopeProvider>

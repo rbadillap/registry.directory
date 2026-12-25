@@ -37,7 +37,8 @@ apps/web/data/
   registries/{key}.json   one slim view per registry: items with name, type,
                           description, categories, dependencies, cssVars,
                           font (registry:font only), file PATHS and — unless
-                          the origin served the item — `resolution`.
+                          the origin served the item — `resolution`, with
+                          `access` where the author declared it.
                           Never file content.
   github.json             stars and last-push date per github_url
   collections.json        the home's groupings, each carrying its own criterion
@@ -61,7 +62,7 @@ Snapshots are append-only: a run never overwrites a day already archived.
    convention — next to the index — is tried first, then the other layouts
    in `itemBaseCandidates` (`scripts/lib/data-io.mjs`). Everything that
    fetches an item afterwards reads `itemBase` from the view. Then every
-   item of a resolvable registry is asked for once, and the ones the origin
+   item is asked for once, and the ones the origin
    refuses or the probe could not reach are marked (`resolution` on the
    item — see below).
 2. **github** — refresh stars and last-push dates. Skipped on a partial run.
@@ -114,9 +115,33 @@ finding, it just cannot be installed through an aggregator. The manifest
 carries the counts (`gated`, `gone`, `unverified`, per registry and in
 `counts`) and the guard checks them against the files.
 
-A registry whose sample says the origin serves nothing (`resolvable: false`)
-is not probed item by item — it is already out of `/r`, and a thousand more
-requests would only confirm the sample.
+A registry whose samples were all refused is probed item by item like any
+other: the site lists its catalog and says of each item why it can't be
+installed. When nothing is served it stays out of `/r` whole
+(`resolvable: false`). An item left without a mark in such a view was never
+asked about, and the site reads it as `unverified` (`markUnprobed` in
+`lib/registry-data.ts`).
+
+### What a closed item asks for
+
+A 401 looks the same for a free login and a paid license, so the probe can
+only say that an item is closed. What it asks for comes from the author, in
+the item's `meta.access`:
+
+| `meta.access` | what it means |
+| --- | --- |
+| `"public"` | anyone can install it, no account needed |
+| `"account"` | a free account is enough |
+| `"license"` | it takes a paid license |
+
+The view keeps it as `access`, only `"account"` or `"license"` and only on
+`gated` and `unverified` items: the probe decides whether an item is open, the
+author only says how to get into a closed one. The run reports the gated items
+that declare nothing, and the ones declared public that the origin refuses.
+Any other value counts as not declared.
+
+`lib/item-availability.ts` turns the two into what the site shows. An item
+with no label is one the origin served to an anonymous request.
 
 **Reused views are re-probed when the index failed definitively** (404, a
 paywall, a page that is not JSON): an index that moved usually took its items
