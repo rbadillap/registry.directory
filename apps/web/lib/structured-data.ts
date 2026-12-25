@@ -12,6 +12,7 @@
 // Deliberately absent: FAQPage. Google restricted it to recognised-authority
 // sites in 2023, so emitting it buys nothing and adds markup to maintain.
 
+import type { ComponentCollection } from "@/lib/component-collections"
 import type { DirectoryEntry } from "@/lib/types"
 import {
   SITE_DESCRIPTION,
@@ -237,4 +238,34 @@ export function buildRegistryItemSchema({
     }),
     softwareRequirement: dependencies?.slice(0, 25),
   })
+}
+
+/** A component collection: the list itself, one component per registry. */
+export function buildComponentCollectionSchema({
+  collection,
+  path,
+}: {
+  collection: ComponentCollection
+  path: string
+}): JsonLdNode {
+  return {
+    "@context": SCHEMA,
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl(path)}#collection`,
+    name: collection.title,
+    description: collection.standfirst,
+    url: absoluteUrl(path),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      name: `shadcn/ui ${collection.plural}`,
+      numberOfItems: collection.cards.length,
+      itemListElement: collection.cards.map((card, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `${card.title} by ${card.registry}`,
+        url: absoluteUrl(card.href),
+      })),
+    },
+  }
 }

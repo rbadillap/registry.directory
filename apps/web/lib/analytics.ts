@@ -51,7 +51,7 @@ export const ANALYTICS_EVENTS = {
   HOME_REGISTRY_VISIT: "home.registry.visit",
   HOME_TYPE_FILTERED: "home.type.filtered",
 
-  // The author's demo page, from an item page or a result card
+  // The author's demo page, from an item page, a result card or a collection
   DEMO_CLICKED: "demo_clicked",
 } as const;
 
@@ -79,7 +79,7 @@ export interface EventProperties {
   "home.premium.toggled": { enabled: boolean; has_query: boolean };
   "home.registry.visit": { registry: string; sponsored: boolean };
   "home.type.filtered": { type: string; enabled: boolean };
-  "demo_clicked": { surface: "item" | "card"; registry: string | null };
+  "demo_clicked": { surface: "item" | "card" | "collection"; registry: string | null };
 }
 
 // ============================================================================

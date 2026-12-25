@@ -92,7 +92,7 @@ export function useAnalytics() {
 
       // The author's demo page. On a card, the registry is the card's own;
       // on an item page, the page's.
-      trackDemoClicked: (p: { surface: "item" | "card"; registry?: string }) =>
+      trackDemoClicked: (p: { surface: "item" | "card" | "collection"; registry?: string }) =>
         trackEvent(ANALYTICS_EVENTS.DEMO_CLICKED, {
           surface: p.surface,
           registry: p.registry ?? registry,
