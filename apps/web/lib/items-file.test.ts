@@ -14,7 +14,7 @@ const globex = { name: "Globex", basePath: "/globex", avatarUrl: null }
 
 const items: IndexedItem[] = [
   { name: "button", type: "registry:ui", description: "A button", categories: [], registry: acme },
-  { name: "chart", type: "registry:block", title: "Chart", description: "", categories: ["data"], demo: "https://globex.dev/chart", registry: globex },
+  { name: "chart", type: "registry:block", title: "Chart", description: "", categories: ["data"], demo: "https://globex.dev/chart", availability: "gated", registry: globex },
   { name: "dialog", type: "registry:ui", description: "A dialog", categories: [], registry: acme },
 ]
 
@@ -23,6 +23,23 @@ describe("items file", () => {
     const file = encodeItemsFile(items)
     assert.deepEqual(file.registries, [acme, globex])
     assert.deepEqual(file.items.map((item) => item.registry), [0, 1, 0])
+  })
+
+  it("writes availability as ranges of positions, and nothing for open items", () => {
+    const item = items[0]!
+    const file = encodeItemsFile([
+      item,
+      { ...item, name: "a", availability: "gated" },
+      { ...item, name: "b", availability: "gated" },
+      { ...item, name: "c", availability: "unverified" },
+      { ...item, name: "d", availability: "gated" },
+    ])
+    assert.deepEqual(file.availability, { gated: [[1, 2], [4, 4]], unverified: [[3, 3]] })
+    assert.ok(file.items.every((encoded) => !("availability" in encoded)))
+    assert.deepEqual(
+      decodeItemsFile(file).map((decoded) => decoded.availability),
+      [undefined, "gated", "gated", "unverified", "gated"]
+    )
   })
 
   it("reads back exactly the items it was given", () => {
@@ -34,6 +51,11 @@ describe("items file", () => {
     const file = encodeItemsFile(items)
     file.items[1] = { ...file.items[1]!, registry: 7 }
     assert.deepEqual(decodeItemsFile(file).map((item) => item.name), ["button", "dialog"])
+  })
+
+  it("reads a file written before availability existed", () => {
+    const { registries, items: listed } = encodeItemsFile(items)
+    assert.equal(decodeItemsFile({ registries, items: listed }).length, items.length)
   })
 
   it("returns nothing for a malformed file", () => {

@@ -1,13 +1,24 @@
 import { CopyButton } from "./copy-button"
+import type { AvailabilitySummary } from "@/lib/item-availability"
 
 interface InstallCardProps {
   // The install argument (namespaced ref, item name, or item URL); the
   // invariant prefix lives here so the card controls the two-line layout.
   installArg: string
-  totalItems: number
+  availability: AvailabilitySummary
 }
 
-export function InstallCard({ installArg, totalItems }: InstallCardProps) {
+// How far the command above reaches. Items nobody has checked are the reason
+// for "at least": some of them may be open too.
+function reach({ total, open, closed, unverified }: AvailabilitySummary): string {
+  if (open === total) {
+    return `works for any of the ${total} ${total === 1 ? "item" : "items"} in this registry`
+  }
+  const count = `${unverified > 0 ? "at least " : ""}${open} of ${total} items`
+  return closed > 0 ? `works without an account for ${count}` : `works for ${count}`
+}
+
+export function InstallCard({ installArg, availability }: InstallCardProps) {
   // Copy uses the single-line form — safest to paste anywhere.
   const command = `npx shadcn@latest add ${installArg}`
 
@@ -46,8 +57,7 @@ export function InstallCard({ installArg, totalItems }: InstallCardProps) {
           </span>
         </p>
         <p className="text-xs text-muted-foreground">
-          # works for any of the {totalItems}{" "}
-          {totalItems === 1 ? "item" : "items"} in this registry
+          # {reach(availability)}
         </p>
       </div>
     </div>
