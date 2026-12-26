@@ -1,5 +1,5 @@
 {
-  "key": "elias-bidouille",
+  "key": "joinery",
   "entry": "Joinery UI",
   "name": "joinery",
   "homepage": "https://joineryui.com",
@@ -725,6 +725,30 @@
       ]
     },
     {
+      "name": "agent-plan",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Agent plan",
+      "description": "The plan an agent proposes before it acts: change it, start it, then follow each step.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "@joinery/badge",
+        "@joinery/button",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/agent-plan/agent-plan.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/agent-plan/agent-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-trail",
       "type": "registry:component",
       "resolution": "gated",
@@ -1023,6 +1047,28 @@
       ]
     },
     {
+      "name": "banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "One message for the whole workspace on top of the app: news, maintenance or a failed payment.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "https://joineryui.com/r/button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/banner/banner.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/banner/banner.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:component",
       "title": "Bar chart",
@@ -1190,7 +1236,7 @@
       "name": "chart-legend",
       "type": "registry:component",
       "title": "Chart legend",
-      "description": "The shared legend of the charts: series you can hide, with their colour and total.",
+      "description": "The shared legend of the charts: series you can hide, with their color and total.",
       "dependencies": [
         "motion"
       ],
@@ -1281,7 +1327,7 @@
       "type": "registry:component",
       "resolution": "gated",
       "title": "Code block",
-      "description": "Code to read and copy: file name, copy button, line numbers and syntax colours from the tokens.",
+      "description": "Code to read and copy: file name, copy button, line numbers and syntax colors from the tokens.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1305,6 +1351,28 @@
       ]
     },
     {
+      "name": "cohort-table",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Cohort table",
+      "description": "Retention by start month as a heat table, in share or count, with a weighted average.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "@joinery/segmented-control",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/cohort-table/cohort-table.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/cohort-table/cohort-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:component",
       "title": "Collapsible",
@@ -1323,6 +1391,30 @@
           "path": "registry/joinery/ui/collapsible/collapsible.tsx",
           "type": "registry:component",
           "target": "components/joinery/collapsible/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color picker",
+      "description": "A color field with a shade area, a hue slider, hex and presets, and the contrast of text on it.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "https://joineryui.com/r/button.json",
+        "https://joineryui.com/r/input.json",
+        "https://joineryui.com/r/popover.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/color-picker/color-picker.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/color-picker/color-picker.tsx"
         }
       ]
     },
@@ -1417,6 +1509,51 @@
           "path": "registry/joinery/ui/compact-breakdown/compact-breakdown.tsx",
           "type": "registry:component",
           "target": "components/joinery/compact-breakdown/compact-breakdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "condition-builder",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Condition builder",
+      "description": "Rules in plain words for segments, alerts and automations: And, Or, groups and a live match count.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "@joinery/button",
+        "@joinery/input",
+        "@joinery/select",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/condition-builder/condition-builder.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/condition-builder/condition-builder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti-burst",
+      "type": "registry:component",
+      "title": "Confetti burst",
+      "description": "A short confetti fan from a point, in theme tokens, skipped under reduced motion. Shared by the items that celebrate.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/confetti-burst/confetti-burst.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/confetti-burst/confetti-burst.tsx"
         }
       ]
     },
@@ -1859,6 +1996,28 @@
       ]
     },
     {
+      "name": "funnel-chart",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Funnel chart",
+      "description": "Steps of a journey as columns, what flows to the next one, and where and when people leave.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/funnel-chart/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/funnel-chart/funnel-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "gantt-bar-row",
       "type": "registry:component",
       "resolution": "gated",
@@ -1950,6 +2109,30 @@
           "path": "registry/joinery/ui/inline-diff/inline-diff.tsx",
           "type": "registry:component",
           "target": "components/joinery/inline-diff/inline-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:component",
+      "title": "Inline edit",
+      "description": "Text that becomes a field where it stands, with validation, a saving state and errors.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "https://joineryui.com/r/button.json",
+        "https://joineryui.com/r/input.json",
+        "https://joineryui.com/r/spinner.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/inline-edit/inline-edit.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/inline-edit/inline-edit.tsx"
         }
       ]
     },
@@ -2480,6 +2663,7 @@
         "https://joineryui.com/r/theme.json",
         "@joinery/badge",
         "@joinery/button",
+        "@joinery/confetti-burst",
         "@joinery/textarea",
         "utils"
       ],
@@ -2735,6 +2919,7 @@
       "registryDependencies": [
         "https://joineryui.com/r/theme.json",
         "https://joineryui.com/r/button.json",
+        "https://joineryui.com/r/confetti-burst.json",
         "utils"
       ],
       "files": [
@@ -3338,6 +3523,31 @@
       ]
     },
     {
+      "name": "voice-input",
+      "type": "registry:component",
+      "resolution": "gated",
+      "title": "Voice input",
+      "description": "Speak instead of typing: a live waveform, the words as they are heard, then a text to check and send.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://joineryui.com/r/theme.json",
+        "@joinery/button",
+        "@joinery/kbd",
+        "@joinery/spinner",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/joinery/ui/voice-input/voice-input.tsx",
+          "type": "registry:component",
+          "target": "components/joinery/voice-input/voice-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "workflow-node",
       "type": "registry:component",
       "resolution": "gated",
@@ -3385,8 +3595,10 @@
         "@joinery/button",
         "@joinery/comment-thread",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/kbd",
         "@joinery/segmented-control",
+        "@joinery/skeleton",
         "@joinery/toggle-group",
         "utils"
       ],
@@ -3632,10 +3844,12 @@
         "@joinery/away-summary",
         "@joinery/button",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/input",
         "@joinery/resource-access-picker",
         "@joinery/segmented-control",
         "@joinery/select",
+        "@joinery/skeleton",
         "@joinery/textarea",
         "utils"
       ],
@@ -3671,9 +3885,11 @@
         "@joinery/button",
         "@joinery/date-range-picker",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/field",
         "@joinery/input",
         "@joinery/segmented-control",
+        "@joinery/skeleton",
         "@joinery/switch",
         "utils"
       ],
@@ -3709,7 +3925,9 @@
         "@joinery/checkbox",
         "@joinery/date-range-picker",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/select",
+        "@joinery/skeleton",
         "@joinery/switch",
         "utils"
       ],
@@ -3865,8 +4083,7 @@
       "title": "Approvals inbox",
       "description": "Everything your agents are waiting on, in one queue, with the trail that led to each.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "https://joineryui.com/r/theme.json",
@@ -3878,6 +4095,7 @@
         "@joinery/breadcrumb",
         "@joinery/button",
         "@joinery/chat-composer",
+        "@joinery/confetti-burst",
         "@joinery/dropdown-menu",
         "@joinery/empty-state",
         "@joinery/segmented-control",
@@ -3916,6 +4134,7 @@
         "@joinery/empty-state",
         "@joinery/input",
         "@joinery/segmented-control",
+        "@joinery/skeleton",
         "@joinery/table",
         "utils"
       ],
@@ -3990,7 +4209,9 @@
         "@joinery/button",
         "@joinery/checkbox",
         "@joinery/date-picker",
+        "@joinery/empty-state",
         "@joinery/input",
+        "@joinery/skeleton",
         "@joinery/toggle-group",
         "utils"
       ],
@@ -4189,6 +4410,7 @@
         "@joinery/avatar",
         "@joinery/badge",
         "@joinery/button",
+        "@joinery/confetti-burst",
         "@joinery/dropzone",
         "@joinery/segmented-control",
         "@joinery/select",
@@ -4337,10 +4559,12 @@
         "https://joineryui.com/r/button.json",
         "https://joineryui.com/r/checkbox.json",
         "https://joineryui.com/r/dropdown-menu.json",
+        "https://joineryui.com/r/empty-state.json",
         "https://joineryui.com/r/filter-menu.json",
         "https://joineryui.com/r/input.json",
         "https://joineryui.com/r/pagination.json",
         "https://joineryui.com/r/segmented-control.json",
+        "https://joineryui.com/r/skeleton.json",
         "https://joineryui.com/r/table.json",
         "utils"
       ],
@@ -4792,6 +5016,7 @@
         "@joinery/button",
         "@joinery/checkbox",
         "@joinery/code-block",
+        "@joinery/confetti-burst",
         "@joinery/date-picker",
         "@joinery/dropdown-menu",
         "@joinery/dropzone",
@@ -5068,7 +5293,6 @@
       "description": "A pipeline board with stage totals, deal cards, agent-delegated cards and a deal sheet.",
       "dependencies": [
         "lucide-react",
-        "motion",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -5079,8 +5303,11 @@
         "@joinery/avatar",
         "@joinery/badge",
         "@joinery/button",
+        "@joinery/confetti-burst",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/input",
+        "@joinery/skeleton",
         "@joinery/table",
         "@joinery/toggle-group",
         "utils"
@@ -5204,10 +5431,12 @@
         "@joinery/button",
         "@joinery/checkbox",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/input",
         "@joinery/pagination",
         "@joinery/segmented-control",
         "@joinery/select",
+        "@joinery/skeleton",
         "@joinery/spinner",
         "@joinery/switch",
         "@joinery/table",
@@ -5317,6 +5546,7 @@
         "https://joineryui.com/r/app-logo.json",
         "https://joineryui.com/r/avatar.json",
         "https://joineryui.com/r/button.json",
+        "https://joineryui.com/r/confetti-burst.json",
         "https://joineryui.com/r/date-range-picker.json",
         "https://joineryui.com/r/dropzone.json",
         "https://joineryui.com/r/kpi-chart.json",
@@ -5515,6 +5745,7 @@
         "@joinery/input",
         "@joinery/kbd",
         "@joinery/segmented-control",
+        "@joinery/skeleton",
         "@joinery/spinner",
         "@joinery/switch",
         "@joinery/toast",
@@ -6079,9 +6310,11 @@
         "@joinery/button",
         "@joinery/dialog",
         "@joinery/dropdown-menu",
+        "@joinery/empty-state",
         "@joinery/kbd",
         "@joinery/segmented-control",
         "@joinery/select",
+        "@joinery/skeleton",
         "@joinery/textarea",
         "@joinery/toast",
         "@joinery/tooltip",
@@ -6120,7 +6353,9 @@
         "@joinery/avatar",
         "@joinery/badge",
         "@joinery/button",
+        "@joinery/empty-state",
         "@joinery/gantt-bar-row",
+        "@joinery/skeleton",
         "@joinery/table",
         "@joinery/toast",
         "@joinery/toggle-group",
