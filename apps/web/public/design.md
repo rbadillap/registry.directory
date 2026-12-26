@@ -329,7 +329,7 @@ theme.
 - **`foreground-faint` is decoration:** the `$` before a command, the dot
   between two facts. It doesn't have the contrast to carry a word.
 - **`primary`** fills the submit button of a form. The large buttons are filled
-  with `foreground`, one step darker, as their component says.
+  with `foreground`: a step darker on light, the same on dark.
 - **Lines:** `border-subtle` draws cards, tags and the rules between sections.
   `border` draws fields, buttons and panels.
 - **`panel`** is the inside of a command panel, one hair away from the page.
@@ -345,8 +345,8 @@ them.
 
 ## Typography
 
-Two families, both free on Google Fonts, and each has a job. Without them, use
-the system's sans and mono.
+Two families, both free on Google Fonts, and each has a job. Without them, a
+page uses the system's sans and mono. An image never does.
 
 - **Schibsted Grotesk** says things: headings, descriptions, names, facts
   about an entry.
@@ -441,7 +441,8 @@ With `prefers-reduced-motion`, the tiles and the search examples stay still.
   and the command on two lines, broken where a person would break it.
 - **Tag:** square, bordered, uppercase. It informs and can't be pressed.
 - **Avatar:** the registry's own, from GitHub. Without one, a circle in
-  `secondary` with the first letter of its name in `muted-foreground`.
+  `secondary` with the first letter of its name, regular, in
+  `muted-foreground`.
 - **Icons:** Lucide, usually 12 to 16px, in the colour of the text beside them.
 - **Buttons:** `button-primary`, filled with ink, for the one main action.
   `button-outline`, with a 1px `border` line, for the next one. Inside a card,
@@ -456,7 +457,8 @@ and ".directory" in `muted-foreground`. Use the files, not live text:
 
 - `@wordmark.svg` on light, `@wordmark-dark.svg` on dark.
 - `@mark.svg`, the favicon: `r.d` in white on a black square. Only on a light
-  ground, where the wordmark would be narrower than 100px.
+  ground, where the wordmark would be placed narrower than 100px. An image
+  that is later shown small keeps its wordmark.
 
 Leave at least the height of its letters free on every side. Don't recolour it,
 tilt it, put it in a box, or join it to another logo.
@@ -482,16 +484,19 @@ picture is shown small.
 - **Cards:** the site's card, square, with a 2px `border-subtle` line drawn
   inside it and 40px of padding: avatar, then name in `image.name`. Two fill a
   row and four go two by two. With three, the first takes the whole row. One or
-  two may add a line in `image.body`. For more than four, put the number in the
-  headline and show four.
+  two may add a line in `image.body`. Three or four show only names: counts and
+  Free or Premium go in the text beside the image. For more than four, put the
+  number in the headline and show four.
 - **Captures:** a real one, cropped to the part that changed, with a 2px
-  `border-subtle` line. For two, "Before" and "After" go above them in `image.label`, uppercase.
+  `border-subtle` line. For two, "Before" and "After" go above them in
+  `image.label`, uppercase.
 - **Smallest text:** 34px, except `image.label` and the letter of an avatar
   without a picture, which are 24px.
 - **Edge:** no border or shadow around the image, even where its paper meets a
   white page.
 - **Light and dark:** make both where the place can choose, as GitHub does.
   Where only one fits, use dark, like our share cards.
+- **Export:** a PNG, or an SVG with its text turned into outlines.
 - **Alternative text:** the headline, then the names or the sentence.
 
 ### Buttons outside the site
