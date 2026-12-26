@@ -23,6 +23,7 @@ import { normalizeForSearch, searchTerms } from "@/lib/search-utils"
 import type { SourceStatus, ViewerFile, ViewerItem } from "@/lib/registry-types"
 import { getFileName, getTargetPath } from "@/lib/path-utils"
 import { REGISTRY_TYPE_LABELS } from "@/lib/registry-mappings"
+import { AVAILABILITY_LABELS, GROUP_LABELS } from "@/lib/item-availability"
 import { useAnalytics } from "@/hooks/use-analytics"
 
 type RegistryFile = ViewerFile
@@ -506,6 +507,23 @@ export function FileTree({ items, selectedItem, selectedFile, onSelectFile, curr
           return terms.every((term) => haystack.includes(term))
         })
 
+    // The same three places the registry's own page separates.
+    const sorted = [...filteredItems].sort((a, b) => a.name.localeCompare(b.name))
+    const groups = [
+      { id: "open", label: GROUP_LABELS.open, items: sorted.filter((item) => !item.group) },
+      {
+        id: "closed",
+        label: GROUP_LABELS.closed,
+        items: sorted.filter((item) => item.group === "closed"),
+      },
+      {
+        id: "unconfirmed",
+        label: GROUP_LABELS.unconfirmed,
+        items: sorted.filter((item) => item.group === "unconfirmed"),
+      },
+    ].filter((group) => group.items.length > 0)
+    const separated = items.some((item) => item.group)
+
     return (
       <div className="h-full md:border-r border-border bg-background">
         <div className="p-2 md:p-3 border-b border-border">
@@ -550,44 +568,61 @@ export function FileTree({ items, selectedItem, selectedFile, onSelectFile, curr
         <ScrollArea className="h-[calc(100%-44px)] md:h-[calc(100%-49px)]">
           <div className="p-2 space-y-0.5">
             {filteredItems.length > 0 ? (
-              filteredItems
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .map((item) => {
-                  // Nothing is selected in a category listing — selecting an
-                  // item is what navigates away from it.
-                  const Icon = getItemIcon(item.type)
+              groups.map(({ id, label, items: grouped }) => (
+                <section key={id} aria-label={label} className="space-y-0.5">
+                  {/* Named only when there is more to tell apart than what
+                      anyone can install. */}
+                  {separated && (
+                    <h2 className="flex items-baseline gap-2 px-2 pb-1 pt-3 text-xs font-semibold text-foreground">
+                      {label}
+                      <span className="font-mono font-normal tabular-nums text-muted-foreground">
+                        {grouped.length}
+                      </span>
+                    </h2>
+                  )}
+                  {grouped.map((item) => {
+                    // Nothing is selected in a category listing — selecting an
+                    // item is what navigates away from it.
+                    const Icon = getItemIcon(item.type)
 
-                  return (
-                    <Link
-                      key={`${item.type}-${item.name}`}
-                      href={`${basePath}/${item.name}`}
-                      className={cn(
-                        "flex items-start gap-2 w-full px-2 py-1.5 rounded",
-                        "hover:bg-accent transition-colors",
-                        // A megacatalogue category is thousands of rows. Only
-                        // the visible ones are worth laying out and painting.
-                        "list-row-deferred",
-                      )}
-                    >
-                      <Icon className="h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5" />
-                      <div className="flex-1 min-w-0">
-                        <span className="block truncate text-sm text-foreground">
-                          {item.title || item.name}
-                        </span>
-                        {item.title && item.title.toLowerCase() !== item.name.toLowerCase() && (
-                          <span className="block truncate text-xs font-mono text-muted-foreground">
-                            {item.name}
-                          </span>
+                    return (
+                      <Link
+                        key={`${item.type}-${item.name}`}
+                        href={`${basePath}/${item.name}`}
+                        className={cn(
+                          "flex items-start gap-2 w-full px-2 py-1.5 rounded",
+                          "hover:bg-accent transition-colors",
+                          // A megacatalogue category is thousands of rows. Only
+                          // the visible ones are worth laying out and painting.
+                          "list-row-deferred",
                         )}
-                        {item.description && (
-                          <span className="block truncate text-xs text-muted-foreground mt-0.5">
-                            {item.description}
+                      >
+                        <Icon className="h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5" />
+                        <div className="flex-1 min-w-0">
+                          <span className="block truncate text-sm text-foreground">
+                            {item.title || item.name}
                           </span>
-                        )}
-                      </div>
-                    </Link>
-                  )
-                })
+                          {item.title && item.title.toLowerCase() !== item.name.toLowerCase() && (
+                            <span className="block truncate text-xs font-mono text-muted-foreground">
+                              {item.name}
+                            </span>
+                          )}
+                          {item.freeAccount && (
+                            <span className="block text-xs font-medium text-foreground">
+                              {AVAILABILITY_LABELS.account}
+                            </span>
+                          )}
+                          {item.description && (
+                            <span className="block truncate text-xs text-muted-foreground mt-0.5">
+                              {item.description}
+                            </span>
+                          )}
+                        </div>
+                      </Link>
+                    )
+                  })}
+                </section>
+              ))
             ) : (
               <div className="text-center text-muted-foreground text-sm py-4">
                 No items found

@@ -11,7 +11,7 @@ registry.directory lists shadcn/ui component registries. Anyone can submit one (
 
 The directory audits **honest resolution, not business models**. A registry is admissible when the URLs it publishes resolve to what they promise:
 
-- **Admissible**: items return real, installable source code in `files[].content` — OR items are gated (license/paywall) and the gating is declared in the index rather than hidden.
+- **Admissible**: items return real, installable source code in `files[].content` — OR items are gated (account or license) and the gating is declared in the index rather than hidden. The declaration is `meta.access` on each item (`"account"` or `"license"`, see `apps/web/public/how-to-submit.md`). A registry where every item is gated is admissible on the same terms.
 - **Not admissible**: index or items that 404, return HTML instead of JSON, contain empty/placeholder file content, or silently gate content while presenting as open.
 - **Popularity is irrelevant.** Zero stars, brand-new projects, and third-party submissions (submitter ≠ registry owner) are all acceptable. Only resolution matters.
 
@@ -37,7 +37,7 @@ If both are empty, report "no pending submissions" and stop.
 Never skip steps, and never conclude from the index alone — an index can be healthy while every item is broken.
 
 1. **Index**: fetch `registry_url`. It must return valid JSON with a non-empty `items` array. Record the item count and the mix of types.
-2. **Items**: pick 3–5 items spread across different types (ui, block, lib, etc. — not 5 of the same kind). Fetch each item's individual JSON from the same base URL pattern. For each, verify `files[].content` holds real source code: non-trivial length and plausible content for its declared path (a `.tsx` file should read as TypeScript/React). Record per-item file counts and content sizes — they are your evidence.
+2. **Items**: pick 3–5 items spread across different types (ui, block, lib, etc. — not 5 of the same kind). Fetch each item's individual JSON from the same base URL pattern. For each, verify `files[].content` holds real source code: non-trivial length and plausible content for its declared path (a `.tsx` file should read as TypeScript/React). Record per-item file counts and content sizes — they are your evidence. An item that answers 401, 402 or 403 passes when its `meta.access` says `"account"` or `"license"`. Gated with no `meta.access`, or with the gating declared some other way (a field of its own, the description), is NEEDS_HUMAN: say how it is declared, if at all. A 200 whose files are missing or empty is not gating, it is a FAIL.
 3. **Declared fields vs reality**: the submitted `name`/`description` must reasonably match what the registry actually serves, and `url` must be a live homepage. Mismatches are a signal of carelessness or misrepresentation — note them.
 4. **Source repo**: if `github_url` was provided, confirm the repo exists and is public (`gh repo view owner/repo`). Note whether the submitter appears to be the owner (informative, not required).
 5. **Optional v2 claims** — audit each one that was submitted; skip silently the ones that weren't:
@@ -105,7 +105,7 @@ belong in the same commit, because together they are one fact.
 
 If the origin is unreachable during indexing, do not force it: the run reports
 the status and, for a `429`/`5xx`, prints the retry command. A `401/402/403/404`
-at this point contradicts the audit that approved it — report that to the
+on the index at this point contradicts the audit that approved it — report that to the
 maintainer instead of committing a `missing` entry.
 
 See `apps/web/scripts/README.md` for the indexer's full behavior.

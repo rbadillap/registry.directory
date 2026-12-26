@@ -1,9 +1,12 @@
 import type { DirectoryEntry, AffiliateConfig } from "./types"
 import type { RegistryItem } from "./registry-types"
+import type { RegistryViewItem } from "./registry-data"
+import { summarizeAvailability, type AvailabilitySummary } from "./item-availability"
 import { groupItemsByCategory } from "./registry-mappings"
 import { hasOnlyRenderableFiles } from "./file-utils"
 import { fetchGitHubStatsForUrl } from "./github-stats"
 import { getAffiliates } from "./affiliates"
+import { loadDemosFor } from "./demos"
 import { loadRegistryIndex } from "./resolve-registry"
 
 export type SemanticCategory = { name: string; count: number }
@@ -29,14 +32,14 @@ export function extractSemanticCategories(
 // warning — the next index run re-verifies, so drift surfaces there.
 export function resolveFeaturedItems(
   registry: DirectoryEntry,
-  items: RegistryItem[]
-): RegistryItem[] {
+  items: RegistryViewItem[]
+): RegistryViewItem[] {
   if (!registry.featured?.length) return []
 
   const byName = new Map(items.map((item) => [item.name, item]))
   const resolved = registry.featured
     .map((name) => byName.get(name))
-    .filter((item): item is RegistryItem => Boolean(item))
+    .filter((item): item is RegistryViewItem => Boolean(item))
     .filter((item) => hasOnlyRenderableFiles(item.files))
     .slice(0, 6)
 
@@ -54,12 +57,15 @@ export function resolveFeaturedItems(
 }
 
 export interface LandingData {
-  categories: Map<string, RegistryItem[]> | null
-  featuredItems: RegistryItem[]
+  categories: Map<string, RegistryViewItem[]> | null
+  featuredItems: RegistryViewItem[]
   totalItems: number
+  availability: AvailabilitySummary
   githubStats: { stars: number; lastCommit: string } | null
   semanticCategories: SemanticCategory[]
   affiliate: AffiliateConfig | null
+  /** Items' own pages on the registry's site, by item name. */
+  demos: Record<string, string>
 }
 
 // Everything the RegistryLanding needs, for any entry — github-backed or
@@ -84,19 +90,24 @@ export async function loadLandingData(
       )
     : 0
 
-  const [githubStats, affiliates] = await Promise.all([
+  const [githubStats, affiliates, demos] = await Promise.all([
     registry.github_url
       ? fetchGitHubStatsForUrl(registry.github_url)
       : Promise.resolve(null),
     getAffiliates(),
+    loadDemosFor(registry),
   ])
 
   return {
     categories: degraded ? null : categoriesMap,
     featuredItems: resolveFeaturedItems(registry, items),
     totalItems,
+    availability: summarizeAvailability(
+      categoriesMap ? Array.from(categoriesMap.values()).flat() : []
+    ),
     githubStats,
     semanticCategories: extractSemanticCategories(items),
     affiliate: affiliates[registry.url] ?? null,
+    demos,
   }
 }

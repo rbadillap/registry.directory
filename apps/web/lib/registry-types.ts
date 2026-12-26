@@ -4,6 +4,7 @@
  */
 
 import type { RegistryItem as SchemaRegistryItem } from "shadcn/schema"
+import type { AvailabilityGroup } from "./item-availability"
 
 type SchemaFile = NonNullable<SchemaRegistryItem["files"]>[number]
 
@@ -50,6 +51,10 @@ export interface RegistryListingItem {
   type: SchemaRegistryItem["type"]
   title?: string
   description?: string
+  /** Where the list shows it. Absent for an item anyone can install. */
+  group?: Exclude<AvailabilityGroup, "open">
+  /** Its registry asks for a free account and nothing else. */
+  freeAccount?: true
   /** Zero files, or exactly the first one. */
   files?: [] | [RegistryListingFile]
 }
@@ -79,4 +84,6 @@ export type ViewerItem = Pick<
   "name" | "type" | "title" | "description"
 > & {
   files?: readonly ViewerFile[]
+  group?: RegistryListingItem["group"]
+  freeAccount?: RegistryListingItem["freeAccount"]
 }

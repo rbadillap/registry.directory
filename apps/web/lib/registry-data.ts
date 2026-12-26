@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import type { DirectoryEntry } from "./types"
+import type { ItemAccess } from "./item-availability"
 import type { RegistryItem } from "./registry-types"
 
 // The one source of truth. Everything the site renders about a
@@ -68,8 +69,14 @@ export interface Manifest {
  */
 export type ItemResolution = "gated" | "gone" | "unverified"
 
-/** An item as the view lists it: the schema's fields, plus the probe's finding. */
-export type RegistryViewItem = RegistryItem & { resolution?: ItemResolution }
+/**
+ * An item as the view lists it: the schema's fields, the probe's finding, and
+ * what the author's index declares a closed item asks for.
+ */
+export type RegistryViewItem = RegistryItem & {
+  resolution?: ItemResolution
+  access?: ItemAccess
+}
 
 export interface RegistryView {
   key: string
@@ -85,6 +92,22 @@ export interface RegistryView {
   /** The origin inlines file content in its index; the view strips it. */
   embedsContent?: boolean
   items: RegistryViewItem[]
+}
+
+/**
+ * In a registry that served nothing to the probe, an item with no finding is
+ * one nobody asked about, not one that is open. Views indexed before every
+ * such registry was walked item by item hold items like that, and so does one
+ * whose origin failed halfway through the walk.
+ */
+export function markUnprobed(view: RegistryView): RegistryView {
+  if (view.resolvable) return view
+  return {
+    ...view,
+    items: view.items.map((item) =>
+      item.resolution ? item : { ...item, resolution: "unverified" }
+    ),
+  }
 }
 
 // The manifest is ~75 short records and every render path needs it, so it is
@@ -130,7 +153,7 @@ export async function loadRegistryView(
       join(DATA_DIR, "registries", `${record.key}.json`),
       "utf8"
     )
-    return JSON.parse(raw) as RegistryView
+    return markUnprobed(JSON.parse(raw) as RegistryView)
   } catch {
     console.error(`[data] data/registries/${record.key}.json is unreadable`)
     return null
