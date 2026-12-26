@@ -238,8 +238,12 @@ gh workflow run index.yml --ref my-branch -f registries=arbokui,joinery
 - **It never runs on `main`.** The data arrives through the pull request.
 - **It only starts by hand,** by someone with write access. No push, schedule,
   pull request, issue or comment starts it, and it doesn't run in a fork.
-- **Two jobs, on purpose.** The one that installs packages and talks to the
-  registries can only read the repository. The one that commits does neither.
+- **Run it only on branches whose code you have already reviewed.** It executes
+  that branch's scripts.
+- **Three jobs, on purpose.** The first installs packages and talks to the
+  registries; the second checks the result. Both can only read. The third
+  commits, and runs nothing from the repository. Between jobs, only the files of
+  the registries you named get through; anything else stops the run.
 - **It commits nothing** when the run changed another registry's data, or when
   a registry you named couldn't be read and has no earlier copy.
 - **If the branch moved while it ran,** the push is refused. Run it again.

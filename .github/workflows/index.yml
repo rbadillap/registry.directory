@@ -6,13 +6,16 @@
 # that way: this repository is public, so no push, schedule, pull request, issue
 # or comment may start a job that can write. It holds no secret, and actions are
 # pinned by commit. How it works is in apps/web/scripts/README.md.
+#
+# Run it only on branches whose code you have already reviewed: it executes that
+# branch's scripts.
 name: Index registries
 
 on:
   workflow_dispatch:
     inputs:
       registries:
-        description: "Registry keys, separated by commas: arbokui,joinery"
+        description: "Registry keys, separated by commas: arbokui,joinery. Run it only on a branch whose code you have already reviewed."
         required: true
         type: string
       retry:
@@ -21,6 +24,10 @@ on:
         default: false
 
 permissions: {}
+
+defaults:
+  run:
+    shell: bash # with pipefail
 
 # Two runs on one branch would race to commit the same manifest.
 concurrency:
@@ -81,16 +88,79 @@ jobs:
           if [[ "$RETRY" == "true" ]]; then args+=(--retry); fi
           node scripts/index.mjs "${args[@]}"
 
+      # Only the files this run is about leave this job.
+      - name: Collect the data
+        run: |
+          mkdir -p "$RUNNER_TEMP/data/registries"
+          cp apps/web/data/{collections,manifest}.json "$RUNNER_TEMP/data/"
+          IFS=, read -ra keys <<< "$REGISTRIES"
+          for key in "${keys[@]}"; do
+            if [[ ! -f "apps/web/data/registries/$key.json" ]]; then
+              echo "::error::$key could not be read, and it has no earlier copy."
+              exit 1
+            fi
+            cp "apps/web/data/registries/$key.json" "$RUNNER_TEMP/data/registries/"
+          done
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: data
-          path: apps/web/data
+          path: ${{ runner.temp }}/data
           retention-days: 1
           if-no-files-found: error
 
-  # Can write to the branch, so it installs nothing and talks to no registry.
-  commit:
+  # Runs our own check on the result, still without permission to write.
+  check:
     needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # As a zip, unopened: the step below decides what comes out of it.
+      - &download
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data
+          path: ${{ runner.temp }}/artifact
+          skip-decompress: true
+
+      # The names are compared before anything is written, and each file is
+      # written to a path we chose, never to one that came in the zip.
+      - &unpack
+        name: Take the expected files and refuse anything else
+        run: |
+          zip=("$RUNNER_TEMP"/artifact/*)
+          expected=(collections.json manifest.json)
+          IFS=, read -ra keys <<< "$REGISTRIES"
+          for key in "${keys[@]}"; do expected+=("registries/$key.json"); done
+
+          if ! diff <(printf '%s\n' "${expected[@]}" | LC_ALL=C sort -u) \
+                    <(unzip -Z1 "${zip[0]}" | LC_ALL=C sort); then
+            echo "::error::The artifact doesn't hold exactly the expected files."
+            exit 1
+          fi
+          if unzip -Z "${zip[0]}" | grep '^l'; then
+            echo "::error::The artifact holds a symbolic link."
+            exit 1
+          fi
+          for name in "${expected[@]}"; do
+            rm -f "apps/web/data/$name"
+            unzip -p "${zip[0]}" "$name" > "apps/web/data/$name"
+          done
+
+      - name: Check that only these registries changed
+        working-directory: apps/web
+        run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
+
+  # The only job that can write to the branch. It runs nothing from the
+  # repository, installs nothing and talks to no registry.
+  commit:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -102,17 +172,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
 
-      - run: rm -rf apps/web/data
+      - *download
 
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: data
-          path: apps/web/data
-
-      - name: Check that only these registries changed
-        working-directory: apps/web
-        run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
+      - *unpack
 
       - name: Commit
         id: commit
@@ -125,12 +189,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Index $REGISTRIES"
-          git push origin "HEAD:refs/heads/$BRANCH"
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "made=true" >> "$GITHUB_OUTPUT"
 
-      # GitHub starts no checks for a commit made with this token, so ask.
+      # The token only exists in these two steps. GitHub starts no checks for a
+      # commit made with it, so the second one asks for them.
+      - name: Push
+        if: steps.commit.outputs.made == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
+
       - name: Run CI on the new commit
-        if: steps.commit.outputs.pushed == 'true'
+        if: steps.commit.outputs.made == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run ci.yml --ref "$BRANCH"
