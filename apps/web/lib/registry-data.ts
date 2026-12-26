@@ -266,7 +266,7 @@ export function loadCollections(): Promise<CollectionsFile | null> {
   return collectionsPromise
 }
 
-/** data/shipped.json: the rolling-window diff behind the what's-new surface. */
+/** data/shipped.json: what each registry added lately. No page shows it now. */
 export function loadShipped(): Promise<ShippedFile | null> {
   shippedPromise ??= loadDerived<ShippedFile>("shipped.json")
   return shippedPromise
