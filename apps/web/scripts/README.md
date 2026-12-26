@@ -248,12 +248,9 @@ gh workflow run index.yml --ref main -f registries=arbokui,joinery
   never writes to an existing branch, and never to `main`.
 - **A branch that already holds its data** gets its pull request too, straight
   from itself, unless one is already open.
-<<<<<<< HEAD
-=======
 - **The pull request is assigned** to the name in `ASSIGNEE`, at the top of the
   workflow, also when it was already open. If GitHub refuses, the pull request
   stays open and the run says so.
->>>>>>> assign-pr
 - **Running it again with new data** opens a newer pull request, which points at
   the earlier one so you can close it.
 - **If nothing changed and there is nothing to bring to `main`,** it opens

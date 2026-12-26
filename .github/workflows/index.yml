@@ -36,12 +36,8 @@ defaults:
 env:
   # Always read from the environment, never pasted into a script.
   SOURCE: ${{ github.ref_name }}
-<<<<<<< HEAD
   TARGET: try-batch-main
-=======
-  TARGET: main
-  ASSIGNEE: name-that-cannot-be-assigned # who every pull request is assigned to
->>>>>>> assign-pr
+  ASSIGNEE: rbadillap # who every pull request is assigned to
 
 jobs:
   # Decides in seconds what to index, or why it can't be done. No packages, no
@@ -311,8 +307,6 @@ jobs:
           TITLE: ${{ needs.check.outputs.title }}
           BODY: ${{ needs.check.outputs.body }}
         run: |
-<<<<<<< HEAD
-=======
           # GitHub answers yes and leaves out a name it can't assign, so look at
           # who came back. Failing here must not cost the pull request.
           assign() {
@@ -325,7 +319,6 @@ jobs:
             fi
           }
 
->>>>>>> assign-pr
           open="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$TARGET&per_page=100" \
             | jq -c --arg repo "$GITHUB_REPOSITORY" '[.[] | select(.head.repo.full_name == $repo)]')"
 
@@ -338,10 +331,7 @@ jobs:
             url="$(jq -r --arg head "$BRANCH" '[.[] | select(.head.ref == $head) | .html_url] | first // ""' <<< "$open")"
             if [[ -n "$url" ]]; then
               echo "$url" >> "$GITHUB_STEP_SUMMARY"
-<<<<<<< HEAD
-=======
               assign "$url"
->>>>>>> assign-pr
               echo "::notice::Nothing new, and this branch's pull request is already open: $url"
               exit 0
             fi
