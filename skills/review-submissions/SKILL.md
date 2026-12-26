@@ -1,11 +1,21 @@
 ---
 name: review-submissions
-description: Audit pending registry submissions for registry.directory and produce an admission verdict for the maintainer. Use this whenever asked to review submissions, check the submission inbox, audit a new registry, review a PR that touches directory.json, or when the maintainer asks what arrived ("what's new?", "anything pending?"). Always follow this procedure instead of improvising a review.
+description: Audit pending registry submissions for registry.directory, produce an admission verdict for the maintainer, and take the approved batch to production, from the pull request and the indexer to the final check and its evidence issue. Use this whenever asked to review submissions, check the submission inbox, audit a new registry, review a PR that touches directory.json, ship or verify a batch, or when the maintainer asks what arrived ("what's new?", "anything pending?"). Always follow this procedure instead of improvising a review.
 ---
 
 # Review Registry Submissions
 
 registry.directory lists shadcn/ui component registries. Anyone can submit one (see `apps/web/public/how-to-submit.md`). Your job is to **audit** each pending submission and report a verdict. You do not admit, reject, merge, or reply to submitters — the maintainer (@rbadillap) makes every final decision and personally writes any public response. This split is deliberate: the audit is mechanical and yours; judgment on edge cases and hospitality toward authors are his.
+
+The whole round, and who moves it:
+
+| Step | Who |
+|---|---|
+| 1. Gather the inbox · 2. Probe · 3. Report the verdict | You |
+| Decide what goes in | The maintainer |
+| 4. Prepare the batch: entries, index, pull request | You |
+| Merge, then promote to production | The maintainer |
+| 5. Verify production and leave the evidence in an issue | You |
 
 ## The admission criterion
 
@@ -19,7 +29,7 @@ When a case does not clearly fit (partially gated without declaration, index res
 
 ## Step 1 — Gather the inbox
 
-Check both sources; either may have items the other doesn't:
+Check every source; each may have items the others don't:
 
 ```bash
 # API submissions (Vercel Blob), run from apps/web:
@@ -28,9 +38,18 @@ pnpm exec varlock run -- node scripts/list-pending-submissions.mjs
 # Manual submissions (GitHub PRs that touch directory.json):
 gh pr list --state open --json number,title,author,createdAt,files \
   --jq '.[] | select(.files[].path == "apps/web/public/directory.json")'
+
+# Issues: mostly updates to listed registries, which the API answers with 409:
+gh issue list --state open --json number,title,author,createdAt
 ```
 
-If both are empty, report "no pending submissions" and stop.
+If all are empty, report "no pending submissions" and stop. If you can't read
+one, say which one at the top of the report: a partial inbox must never read
+as a complete one.
+
+**An update to a listed registry** gets the same probe, on the fields that
+change. A new `namespace` also changes the registry's key; see
+[When the key changes](#when-the-key-changes).
 
 ## Step 2 — Run the probe on each submission
 
@@ -72,36 +91,82 @@ End the report with a one-line recommendation per submission. Do not act on it �
 
 These exist because public actions represent the maintainer personally:
 
-- Never merge a PR, never commit to `directory.json`, never delete a submission blob — those follow the maintainer's decision, not the audit.
-- Never post PR comments, issues, or any public reply. If a welcome or rejection message is wanted, draft it, show it, and publish only after explicit approval of the exact text.
+- Never merge a PR, never promote a deployment, never commit to `directory.json`, never delete a submission blob — those follow the maintainer's decision, not the audit.
+- Never post PR comments, issues, or any public reply. If a welcome or rejection message is wanted, draft it, show it, and publish only after explicit approval of the exact text. The one exception is the evidence issue of step 5, which answers no one.
 
-## After the maintainer decides
+## Step 4 — Prepare the approved batch
 
-- **Approved**: add the entry to `apps/web/public/directory.json` (match the existing format and the schema in `apps/web/public/schemas/directory.json`), **then index it** (see below), commit both the entry and its view on a branch, open a PR for the maintainer unless instructed otherwise. Then delete the pending blob (`submissions/pending/<id>.json`) so the inbox stays truthful.
-- **Rejected**: delete the pending blob. Any communication to the author is the maintainer's, per the boundaries above.
+Start only from the maintainer's decision, not from the verdict. A rejected
+submission has nothing to prepare: delete its pending blob. Any communication
+to the author is the maintainer's, per the boundaries above.
 
-## Indexing an approved entry
+1. Branch from an up-to-date `main`. One batch is one branch and one pull
+   request, with the new registries and the updates together.
+2. Add or edit the entries in `apps/web/public/directory.json`. Match the
+   existing format and the schema in
+   `apps/web/public/schemas/directory.json`. When a count in a description
+   disagrees with the registry's site, use the site's.
+3. Push the entries, then index every key the batch touches (next section).
+   The data joins the same branch, so both reach `main` together.
+4. Check the size of `/items.json`. The build stops at the limit in
+   `apps/web/lib/items-file.ts`; say in the pull request how much room is left.
+5. Open the pull request. Say what changes for a visitor first, then what
+   needs a person's judgment, then the steps around the merge.
+
+Until the data is in, keep the pull request as a draft and say in it which keys
+are left to index. `views:check` keeps it red until then, which is the guard
+doing its job.
+
+### Indexing an approved entry
 
 `directory.json` only declares that a registry exists. Its catalog lives in
-`apps/web/data/registries/{key}.json`, which only the local indexer writes —
-nothing fetches a registry at build or request time any more.
+`apps/web/data/registries/{key}.json`, which only the indexer writes: nothing
+fetches a registry at build or request time.
 
 An entry with no view fails the prebuild guard, which is the correct behavior:
 it catches `directory.json` and `data/` drifting apart. So an approved entry is
-not finished until it has been indexed:
+not finished until it has been indexed, **before the merge**.
+
+**The keys.** A key is the filename stem the indexer derives from the entry: the
+namespace without its `@`, else the GitHub owner lowercased, else a slug of the
+name. `apps/web/data/manifest.json` shows it afterwards.
+
+**From GitHub, with no laptop and no secret.** The "Index registries" workflow
+only starts by hand, by someone with write access, and it runs the scripts of
+the branch it is given. Review the batch's branch first, then start it there:
 
 ```bash
-# from apps/web, after adding the entry
-pnpm index --only=<key>
+gh workflow run index.yml --ref <batch-branch> -f registries=<key>,<key>
 ```
 
-The key is the filename stem the indexer derives from the entry: the GitHub
-owner lowercased, or the namespace without its `@`. Confirm it by reading the
-`key` field the run reports, or `apps/web/data/manifest.json` afterwards.
+The same form is in **Actions › Index registries › Run workflow**, where "Use
+workflow from" is the batch's branch. Add `-f retry=true`, or tick the box, when
+a registry asked to slow down.
 
-Commit `apps/web/data/registries/{key}.json` and the updated
-`apps/web/data/manifest.json` alongside the `directory.json` change — the three
-belong in the same commit, because together they are one fact.
+1. The run writes to a new branch of its own, `index/…`, and opens a pull
+   request with the data **into the batch's branch**, not into `main`.
+2. That pull request goes in first, and then the batch's. The checks run on the
+   batch's own pull request once the data is there. Merging is still the
+   maintainer's, for both.
+3. If the run ends with an error that links to a branch, the data is safe in it:
+   open the pull request from that link. It happens when the repository doesn't
+   allow GitHub Actions to create pull requests.
+4. If it opens nothing and says so, the registries serve what we already had.
+
+To refresh registries that are already listed, start it on `main`. Its pull
+request then goes to `main`, and its checks wait until the maintainer presses
+**Approve workflows to run** in it.
+
+**On a computer with the repository**, on the batch's branch:
+
+```bash
+# from apps/web
+node scripts/index.mjs --only=<key>,<key>
+pnpm views:check
+```
+
+Commit everything that run changed under `apps/web/data/` alongside the
+`directory.json` change: together they are one fact.
 
 If the origin is unreachable during indexing, do not force it: the run reports
 the status and, for a `429`/`5xx`, prints the retry command. A `401/402/403/404`
@@ -109,6 +174,69 @@ on the index at this point contradicts the audit that approved it — report tha
 maintainer instead of committing a `missing` entry.
 
 See `apps/web/scripts/README.md` for the indexer's full behavior.
+
+### When the key changes
+
+Adding a `namespace` to a listed registry changes its key, and a partial run
+doesn't clean up after the old one. Before indexing, move what is on disk to
+the new key, leaving the data as it is:
+
+- rename `data/registries/{old}.json` to `{new}.json` and set its `key`;
+- change that record's `key` in `data/manifest.json`;
+- rename its entry in `data/demos.json`, if it has one.
+
+Keep both files sorted by key. A registry with a `github_url` keeps its page's
+address; one without moves to its new handle, so tell the maintainer.
+
+## Between the pull request and production
+
+The merge and the promote are the maintainer's. What each one does:
+
+1. **Merge.** Checks must be green, so the indexer has already run. The merge
+   updates the `dev` environment and builds a production deployment that stays
+   waiting.
+2. **Promote.** Production changes only when that deployment is promoted.
+3. **Clean up the inbox.** Once the batch is merged, delete the pending blob of
+   each submission in it, so the inbox stays truthful:
+
+   ```bash
+   # from apps/web
+   pnpm exec varlock run -- node scripts/delete-pending-submission.mjs <registry_url | id>
+   ```
+
+## Step 5 — Verify production
+
+A green build says the code compiles, not that visitors see the change. After
+the promote, look at the site itself:
+
+1. **The right commit.** The deployment serving `registry.directory` was built
+   from the head of `main`. If it wasn't, stop and say so.
+2. **Each registry in the batch.** Its page opens, shows its item count and
+   description, and its featured items are the ones in the entry.
+3. **Search.** Look for one item from each new registry and open it. An open
+   item shows its code; a closed one sends people to its registry's site.
+4. **Updates.** The old text is gone, and a new namespace appears in the
+   install command.
+5. **Errors.** The new deployment has no new runtime errors.
+
+Take a screenshot of each thing you checked, on the live site, never on a
+preview or a local copy.
+
+### The evidence issue
+
+Open one issue per round, titled `Production check: <what shipped>`, with:
+
+- the commit and the date;
+- a table: what was checked, the result, and its screenshot;
+- what failed, or couldn't be checked, stated plainly.
+
+Screenshots go to the `pr-captures` branch, never to `main`. Link them by
+commit SHA so they can't change later, and look at each image before you
+publish it.
+
+The issue is public. Leave out email addresses, anything from the private
+inbox that isn't in `directory.json`, credentials and the names of private
+settings, and anything a visitor wrote.
 
 ## References for the probe
 
