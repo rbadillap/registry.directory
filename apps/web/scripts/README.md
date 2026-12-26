@@ -43,6 +43,8 @@ apps/web/data/
                           `access` where the author declared it.
                           Never file content.
   github.json             stars and last-push date per github_url
+  namespaces.json         the short names ("@acme") the shadcn CLI finds by
+                          itself, from its public index. Full runs only
   collections.json        the home's groupings, each carrying its own criterion
   shipped.json            day-to-day diff of item names (the novedades ticker)
   manifest.json           what this run saw: counts, and one record per entry
