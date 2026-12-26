@@ -1,9 +1,10 @@
-# Indexes the registries you name and opens a pull request with their data.
-# It does what `pnpm index --only=<key>` does on a laptop, from anywhere.
+# Indexes registries and opens one pull request to main, with their data and
+# everything else the branch it ran on holds. It does what `pnpm index
+# --only=<key>` does on a laptop, from anywhere.
 #
 # Someone with write access starts it by hand, from the Actions tab: "Use
-# workflow from" is the branch the pull request goes to, and the form asks for
-# the registry keys. Keep it that way: this repository is public, so no push,
+# workflow from" is the branch with the new entries, or main to refresh what is
+# already listed. Keep it that way: this repository is public, so no push,
 # schedule, pull request, issue or comment may start a job that can write. It
 # holds no secret, and actions are pinned by commit. How it works is in
 # apps/web/scripts/README.md.
@@ -16,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       registries:
-        description: "Registry keys, separated by commas: arbokui,joinery. Run it only on a branch whose code you have already reviewed."
-        required: true
+        description: "Blank for every registry the branch adds, or keys separated by commas: arbokui,joinery. Run it only on a branch whose code you have already reviewed."
+        required: false
         type: string
       retry:
         description: Wait for the registries that ask to slow down (minutes longer)
@@ -32,34 +33,86 @@ defaults:
 
 env:
   # Always read from the environment, never pasted into a script.
-  REGISTRIES: ${{ inputs.registries }}
-  RETRY: ${{ inputs.retry }}
-  BASE: ${{ github.ref_name }}
+  SOURCE: ${{ github.ref_name }}
+  TARGET: main
 
 jobs:
-  # Talks to the registries, so it can only read this repository.
-  index:
+  # Decides in seconds what to index, or why it can't be done. No packages, no
+  # registry: the later jobs trust these keys, so nothing foreign runs here.
+  plan:
     if: github.repository == 'rbadillap/registry.directory' # not in a fork
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      registries: ${{ steps.plan.outputs.registries }}
     steps:
       - name: Check the request
+        env:
+          ASKED: ${{ inputs.registries }}
         run: |
           if [[ "$GITHUB_REF" != refs/heads/* ]]; then
             echo "::error::Pick a branch, not a tag."
             exit 1
           fi
-          if [[ ! "$BASE" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
+          if [[ ! "$SOURCE" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
             echo "::error::The branch name can only have letters, numbers and . _ / -"
             exit 1
           fi
-          if [[ ! "$REGISTRIES" =~ ^[a-z0-9._-]+(,[a-z0-9._-]+)*$ ]]; then
+          if [[ -n "$ASKED" && ! "$ASKED" =~ ^[a-z0-9._-]+(,[a-z0-9._-]+)*$ ]]; then
             echo "::error::Write the keys separated by commas, without spaces."
             exit 1
           fi
 
+      # The full history, to compare the branch with main.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The data files are rewritten whole, so two versions of them never merge.
+      - name: Check that the branch can go to main
+        run: |
+          base="$(git merge-base "origin/$TARGET" HEAD)"
+          if ! git diff --quiet "$base" "origin/$TARGET" -- apps/web/data; then
+            echo "::error::$TARGET has newer data than this branch. Merge $TARGET into the branch, then run this again."
+            exit 1
+          fi
+          if ! git merge-tree --write-tree --name-only "origin/$TARGET" HEAD; then
+            echo "::error::This branch conflicts with $TARGET. Merge $TARGET into the branch, then run this again."
+            exit 1
+          fi
+
+      - name: Choose the registries
+        id: plan
+        working-directory: apps/web
+        env:
+          ASKED: ${{ inputs.registries }}
+        run: |
+          base="$(git merge-base "origin/$TARGET" HEAD)"
+          if ! registries="$(node scripts/plan-partial-index.mjs "--base=$base" "--only=$ASKED" 2> "$RUNNER_TEMP/problems")"; then
+            while IFS= read -r problem; do echo "::error::$problem"; done < "$RUNNER_TEMP/problems"
+            exit 1
+          fi
+          if [[ ! "$registries" =~ ^[a-z0-9._-]+(,[a-z0-9._-]+)*$ ]]; then
+            echo "::error::The keys came out in a shape this workflow doesn't accept."
+            exit 1
+          fi
+          echo "registries=$registries" >> "$GITHUB_OUTPUT"
+          echo "Indexing $registries"
+
+  # Talks to the registries, so it can only read this repository.
+  index:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      REGISTRIES: ${{ needs.plan.outputs.registries }}
+      RETRY: ${{ inputs.retry }}
+    steps:
       # The full history: the indexer reads from it when each registry joined.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -107,18 +160,21 @@ jobs:
 
   # Runs our own check on the result, still without permission to write.
   check:
-    needs: index
+    needs: [plan, index]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+    env:
+      REGISTRIES: ${{ needs.plan.outputs.registries }}
     outputs:
-      changed: ${{ steps.describe.outputs.changed }}
+      carries: ${{ steps.describe.outputs.carries }}
       title: ${{ steps.describe.outputs.title }}
       body: ${{ steps.describe.outputs.body }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       # As a zip, unopened: the step below decides what comes out of it.
@@ -157,35 +213,40 @@ jobs:
         working-directory: apps/web
         run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
 
-      # The text holds our keys and numbers we counted, nothing a registry wrote.
+      # The text holds names from our directory, our keys and numbers we counted,
+      # nothing a registry wrote.
       - name: Describe what changed
         id: describe
         working-directory: apps/web
         run: |
-          node scripts/describe-partial-index.mjs "--only=$REGISTRIES" "--base=$BASE" \
+          node scripts/describe-partial-index.mjs "--only=$REGISTRIES" \
+            "--base=$(git merge-base "origin/$TARGET" HEAD)" \
             "--run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/text.json"
           end="end-$(openssl rand -hex 16)"
           {
-            jq -r '"changed=\(.changed)", "title=\(.title)"' "$RUNNER_TEMP/text.json"
+            jq -r '"carries=\(.carries)", "title=\(.title)"' "$RUNNER_TEMP/text.json"
             echo "body<<$end"
             jq -r .body "$RUNNER_TEMP/text.json"
             echo "$end"
           } >> "$GITHUB_OUTPUT"
           jq -r .body "$RUNNER_TEMP/text.json" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$(jq -r .changed "$RUNNER_TEMP/text.json")" != "true" ]]; then
+          if [[ "$(jq -r .carries "$RUNNER_TEMP/text.json")" == "nothing" ]]; then
             echo "::notice::These registries serve what we already had, so there is no pull request to open."
           fi
 
   # The only job that can write, and only to a branch it creates. It runs nothing
   # from the repository, installs nothing and talks to no registry.
   pull-request:
-    needs: check
-    if: needs.check.outputs.changed == 'true'
+    needs: [plan, check]
+    if: needs.check.outputs.carries == 'data' || needs.check.outputs.carries == 'batch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
+    env:
+      REGISTRIES: ${{ needs.plan.outputs.registries }}
+      CARRIES: ${{ needs.check.outputs.carries }}
     steps:
       # The commit that was indexed, even if the branch moved meanwhile.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -197,46 +258,78 @@ jobs:
 
       - *unpack
 
-      # A new branch every time, pushed without force: a second run opens its own
-      # pull request and can't overwrite the first one, or anybody's work.
-      - name: Commit to a new branch
-        id: commit
+      # Runs about the same thing share the start of their branch's name: the same
+      # batch, or the same registries of main.
+      - name: Name the branch
+        id: name
         run: |
-          same="$(tr , '\n' <<< "$REGISTRIES" | LC_ALL=C sort -u | sha256sum | cut -c1-8)"
-          branch="index/$same-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          about="$SOURCE"
+          if [[ "$SOURCE" == "$TARGET" ]]; then about="$(tr , '\n' <<< "$REGISTRIES" | LC_ALL=C sort -u)"; fi
+          same="index/$(sha256sum <<< "$about" | cut -c1-8)-"
+          echo "same=$same" >> "$GITHUB_OUTPUT"
+          if [[ "$CARRIES" == "data" ]]; then
+            echo "head=$same$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          else
+            echo "head=$SOURCE" >> "$GITHUB_OUTPUT" # it already holds everything
+          fi
+
+      # New data goes on top of the branch, in a new one, pushed without force: a
+      # run can't overwrite an earlier one, or anybody's work. Its author is
+      # whoever pressed the button.
+      - name: Commit the data
+        if: env.CARRIES == 'data'
+        env:
+          BRANCH: ${{ steps.name.outputs.head }}
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
+          git switch -c "$BRANCH"
           git add apps/web/data
-          git commit -m "Index $REGISTRIES"
-          echo "same=index/$same-" >> "$GITHUB_OUTPUT"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          git commit -m "Index $REGISTRIES" \
+            --author="$GITHUB_ACTOR <$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com>"
 
       # The token only exists in these two steps.
       - name: Push the new branch
+        if: env.CARRIES == 'data'
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ steps.commit.outputs.branch }}
+          BRANCH: ${{ steps.name.outputs.head }}
         run: git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
 
       - name: Open the pull request
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ steps.commit.outputs.branch }}
-          SAME: ${{ steps.commit.outputs.same }}
+          BRANCH: ${{ steps.name.outputs.head }}
+          SAME: ${{ steps.name.outputs.same }}
           TITLE: ${{ needs.check.outputs.title }}
           BODY: ${{ needs.check.outputs.body }}
         run: |
-          earlier="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$BASE&per_page=100" \
-            | jq -r --arg same "$SAME" --arg repo "$GITHUB_REPOSITORY" \
-              '[.[] | select(.head.repo.full_name == $repo and (.head.ref | startswith($same))) | "#\(.number)"] | join(", ")')"
+          open="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$TARGET&per_page=100" \
+            | jq -c --arg repo "$GITHUB_REPOSITORY" '[.[] | select(.head.repo.full_name == $repo)]')"
+
+          if [[ "$BRANCH" == "$SOURCE" ]]; then
+            now="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$SOURCE" --jq .object.sha)"
+            if [[ "$now" != "$GITHUB_SHA" ]]; then
+              echo "::error::The branch moved while this ran, so what was checked is no longer what it holds. Run it again."
+              exit 1
+            fi
+            url="$(jq -r --arg head "$BRANCH" '[.[] | select(.head.ref == $head) | .html_url] | first // ""' <<< "$open")"
+            if [[ -n "$url" ]]; then
+              echo "$url" >> "$GITHUB_STEP_SUMMARY"
+              echo "::notice::Nothing new, and this branch's pull request is already open: $url"
+              exit 0
+            fi
+          fi
+
+          earlier="$(jq -r --arg same "$SAME" --arg source "$SOURCE" \
+            '[.[] | select(.head.ref == $source or (.head.ref | startswith($same))) | "#\(.number)"] | join(", ")' <<< "$open")"
           if [[ -n "$earlier" ]]; then
-            BODY="**An earlier run is still open for the same registries:** $earlier. This one is newer, so close the other."$'\n\n'"$BODY"
+            BODY="**An earlier pull request is still open for the same work:** $earlier. This one is newer, so close the other."$'\n\n'"$BODY"
           fi
           if ! url="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$TITLE" -f body="$BODY" \
-                        -f head="$BRANCH" -f base="$BASE" --jq .html_url)"; then
-            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"
-            echo "::error::GitHub refused to open the pull request, but the data is safe in a branch. Open it yourself: $link"
+                        -f head="$BRANCH" -f base="$TARGET" --jq .html_url)"; then
+            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$TARGET...$BRANCH?expand=1"
+            echo "::error::GitHub refused to open the pull request, but everything is safe in a branch. Open it yourself: $link"
             echo "To let the workflow do it: Settings › Actions › General › Workflow permissions › Allow GitHub Actions to create and approve pull requests." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
