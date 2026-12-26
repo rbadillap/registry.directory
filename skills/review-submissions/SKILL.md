@@ -106,39 +106,66 @@ to the author is the maintainer's, per the boundaries above.
    existing format and the schema in
    `apps/web/public/schemas/directory.json`. When a count in a description
    disagrees with the registry's site, use the site's.
-3. Index every key the batch touches (next section) and commit the entries and
-   their data together.
+3. Push the entries, then index every key the batch touches (next section).
+   The data joins the same branch, so both reach `main` together.
 4. Check the size of `/items.json`. The build stops at the limit in
    `apps/web/lib/items-file.ts`; say in the pull request how much room is left.
 5. Open the pull request. Say what changes for a visitor first, then what
    needs a person's judgment, then the steps around the merge.
 
-If the indexer can't run where you are, open the pull request as a draft and
-put the exact command in it. `views:check` keeps it red until someone runs the
-indexer on that branch, which is the guard doing its job.
+Until the data is in, keep the pull request as a draft and say in it which keys
+are left to index. `views:check` keeps it red until then, which is the guard
+doing its job.
 
 ### Indexing an approved entry
 
 `directory.json` only declares that a registry exists. Its catalog lives in
-`apps/web/data/registries/{key}.json`, which only the local indexer writes —
-nothing fetches a registry at build or request time any more.
+`apps/web/data/registries/{key}.json`, which only the indexer writes: nothing
+fetches a registry at build or request time.
 
 An entry with no view fails the prebuild guard, which is the correct behavior:
 it catches `directory.json` and `data/` drifting apart. So an approved entry is
-not finished until it has been indexed, **before the merge**:
+not finished until it has been indexed, **before the merge**.
+
+**The keys.** A key is the filename stem the indexer derives from the entry: the
+namespace without its `@`, else the GitHub owner lowercased, else a slug of the
+name. `apps/web/data/manifest.json` shows it afterwards.
+
+**From GitHub, with no laptop and no secret.** The "Index registries" workflow
+only starts by hand, by someone with write access, and it runs the scripts of
+the branch it is given. Review the batch's branch first, then start it there:
 
 ```bash
-# from apps/web, on the batch's branch
-pnpm index --only=<key>,<key>
+gh workflow run index.yml --ref <batch-branch> -f registries=<key>,<key>
+```
+
+The same form is in **Actions › Index registries › Run workflow**, where "Use
+workflow from" is the batch's branch. Add `-f retry=true`, or tick the box, when
+a registry asked to slow down.
+
+1. The run writes to a new branch of its own, `index/…`, and opens a pull
+   request with the data **into the batch's branch**, not into `main`.
+2. That pull request goes in first, and then the batch's. The checks run on the
+   batch's own pull request once the data is there. Merging is still the
+   maintainer's, for both.
+3. If the run ends with an error that links to a branch, the data is safe in it:
+   open the pull request from that link. It happens when the repository doesn't
+   allow GitHub Actions to create pull requests.
+4. If it opens nothing and says so, the registries serve what we already had.
+
+To refresh registries that are already listed, start it on `main`. Its pull
+request then goes to `main`, and its checks wait until the maintainer presses
+**Approve workflows to run** in it.
+
+**On a computer with the repository**, on the batch's branch:
+
+```bash
+# from apps/web
+node scripts/index.mjs --only=<key>,<key>
 pnpm views:check
 ```
 
-The key is the filename stem the indexer derives from the entry: the namespace
-without its `@`, else the GitHub owner lowercased, else a slug of the name.
-Confirm it by reading the `key` field the run reports, or
-`apps/web/data/manifest.json` afterwards.
-
-Commit everything the run changed under `apps/web/data/` alongside the
+Commit everything that run changed under `apps/web/data/` alongside the
 `directory.json` change: together they are one fact.
 
 If the origin is unreachable during indexing, do not force it: the run reports
