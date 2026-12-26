@@ -1,9 +1,9 @@
 # scripts/
 
-Everything here runs **locally**, never in a Vercel build and never in a
-Function. That split is the whole point: this is where talking
-to 75 third-party registries is allowed, because this is where waiting out a
-rate limit is free.
+Everything here runs on a laptop or in GitHub Actions, never in a Vercel build
+and never in a Function. That split is the whole point: this is where talking
+to third-party registries is allowed, because this is where waiting out a rate
+limit is free.
 
 The site itself only ever reads files under `apps/web/data/`.
 
@@ -11,6 +11,7 @@ The site itself only ever reads files under `apps/web/data/`.
 | --- | --- | --- |
 | `index.mjs` | `pnpm index` | The indexer. Produces everything the site reads. |
 | `views-check.mjs` | `pnpm views:check` | The prebuild guard. Refuses to build against dishonest data. |
+| `check-partial-index.mjs` | `node scripts/check-partial-index.mjs --only=<key>` | Checks that a partial index changed only the registries it named. |
 | `list-pending-submissions.mjs` | `pnpm exec varlock run -- node scripts/list-pending-submissions.mjs` | Lists pending registry submissions from Blob. Unrelated to the data layer. |
 
 Tests run with `pnpm test` (node:test, no dependencies). They cover pagination,
@@ -218,9 +219,44 @@ the GitHub step, the orphan prune and the snapshot archive — a run that only
 looked at one registry must not prune views it never inspected, nor archive a
 snapshot claiming to be the whole ecosystem.
 
+### Without a laptop: the "Index registries" workflow
+
+[`index.yml`](../../../.github/workflows/index.yml) runs a partial index in
+GitHub Actions and commits the data to a branch. Use it to index the entries a
+pull request adds or changes. It needs no secret.
+
+1. Push the branch, with its entries in `public/directory.json`.
+2. In **Actions › Index registries › Run workflow**, pick the branch and write
+   the keys: `arbokui,joinery`. Tick the box to wait for registries that ask to
+   slow down, like `--retry`.
+3. The run commits `data/` to the branch and starts CI on that commit.
+
+```bash
+gh workflow run index.yml --ref my-branch -f registries=arbokui,joinery
+```
+
+- **It never runs on `main`.** The data arrives through the pull request.
+- **It only starts by hand,** by someone with write access. No push, schedule,
+  pull request, issue or comment starts it, and it doesn't run in a fork.
+- **Two jobs, on purpose.** The one that installs packages and talks to the
+  registries can only read the repository. The one that commits does neither.
+- **It commits nothing** when the run changed another registry's data, or when
+  a registry you named couldn't be read and has no earlier copy.
+- **If the branch moved while it ran,** the push is refused. Run it again.
+
+Stars, demo links, the daily snapshot and `shipped.json` come from a full run,
+which still needs the secrets below.
+
 ### Requirements
 
-`apps/web/.env.schema` declares `GITHUB_TOKEN` (stars, last push) as a
+A partial run needs no secret. `pnpm index` still asks for them; without
+1Password, call the script itself:
+
+```bash
+node scripts/index.mjs --only=<key>    # from apps/web
+```
+
+For a full run, `apps/web/.env.schema` declares `GITHUB_TOKEN` (stars, last push) as a
 reference to 1Password, and the Blob store's id with a development OIDC token
 (snapshot archive, shipped history) that the Vercel CLI issues on each run.
 `pnpm index` runs through `varlock run`, which resolves them after Touch ID;

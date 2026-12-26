@@ -1,9 +1,11 @@
 # Indexes the registries you name and commits their data to the branch you pick.
 # It does what `pnpm index --only=<key>` does on a laptop, from anywhere.
 #
-# Run it from the Actions tab: "Use workflow from" is the branch, and the form
-# asks for the registry keys. Only people with write access can. How it works is
-# in apps/web/scripts/README.md.
+# Someone with write access starts it by hand, from the Actions tab: "Use
+# workflow from" is the branch, and the form asks for the registry keys. Keep it
+# that way: this repository is public, so no push, schedule, pull request, issue
+# or comment may start a job that can write. It holds no secret, and actions are
+# pinned by commit. How it works is in apps/web/scripts/README.md.
 name: Index registries
 
 on:
@@ -34,6 +36,7 @@ env:
 jobs:
   # Talks to the registries, so it can only read this repository.
   index:
+    if: github.repository == 'rbadillap/registry.directory' # not in a fork
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -45,20 +48,24 @@ jobs:
             echo "::error::Pick a branch other than main."
             exit 1
           fi
+          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
+            echo "::error::The branch name can only have letters, numbers and . _ / -"
+            exit 1
+          fi
           if [[ ! "$REGISTRIES" =~ ^[a-z0-9._-]+(,[a-z0-9._-]+)*$ ]]; then
             echo "::error::Write the keys separated by commas, without spaces."
             exit 1
           fi
 
       # The full history: the indexer reads from it when each registry joined.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
@@ -74,7 +81,7 @@ jobs:
           if [[ "$RETRY" == "true" ]]; then args+=(--retry); fi
           node scripts/index.mjs "${args[@]}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: data
           path: apps/web/data
@@ -92,13 +99,13 @@ jobs:
     steps:
       # The commit that was indexed. If the branch moved meanwhile, the push
       # below is refused instead of mixing two versions of the data.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.sha }}
 
       - run: rm -rf apps/web/data
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: data
           path: apps/web/data
