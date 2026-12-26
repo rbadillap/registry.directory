@@ -1,0 +1,2622 @@
+{
+  "key": "heroui-editor",
+  "entry": "HeroUI Editor",
+  "name": "heroui-editor",
+  "homepage": "https://heroui-editor.tszones.com",
+  "indexUrl": "https://heroui-editor.tszones.com/r/registry.json",
+  "itemBase": "https://heroui-editor.tszones.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "basic-editor",
+      "type": "registry:block",
+      "title": "Basic editor",
+      "description": "A writing surface with a toolbar you can edit in your project.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/basic-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/basic-editor.tsx"
+        },
+        {
+          "path": "editor/format-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/format-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "format-toolbar",
+      "type": "registry:component",
+      "title": "Format toolbar",
+      "description": "Inline formatting and history buttons for an existing editor.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/format-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/format-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-standard",
+      "type": "registry:component",
+      "title": "Standard",
+      "description": "One row that names the block type and folds extras into a menu on narrow screens.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-standard.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-standard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-icon-menus",
+      "type": "registry:component",
+      "title": "Icon menus",
+      "description": "Icon groups with a small panel each for block type, alignment and color.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-icon-menus.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-icon-menus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-two-row",
+      "type": "registry:component",
+      "title": "Two rows",
+      "description": "Block types on one row and formatting on the next, without menus.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-two-row.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-two-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-inverse",
+      "type": "registry:component",
+      "title": "Inverse",
+      "description": "A short strip in the opposite color with an arrow to the selection.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-inverse.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-inverse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-review",
+      "type": "registry:component",
+      "title": "Review",
+      "description": "Comment, propose new words, and mark text while reading a draft.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-review.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-review.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-side-rail",
+      "type": "registry:component",
+      "title": "Side rail",
+      "description": "A vertical rail beside the document that covers no text.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-side-rail.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-side-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-bottom-bar",
+      "type": "registry:component",
+      "title": "Bottom bar",
+      "description": "A bar at the bottom edge with 44 px targets for phones.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-bottom-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-bottom-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar-minimal",
+      "type": "registry:component",
+      "title": "Minimal",
+      "description": "One small button that expands into bold, italic and link.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/selection-toolbar-minimal.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/selection-toolbar-minimal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-menu-list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "One line per block type with icon and shortcut.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-menu-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-menu-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-menu-preview",
+      "type": "registry:component",
+      "title": "Text styles",
+      "description": "Text styles set in their own size and weight.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-menu-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-menu-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-menu-grid",
+      "type": "registry:component",
+      "title": "Icon grid",
+      "description": "Icon tiles with arrow keys in both directions.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-menu-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-menu-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-menu-search",
+      "type": "registry:component",
+      "title": "Search",
+      "description": "A field that filters block types as you type.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-menu-search.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-menu-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-menu-grouped",
+      "type": "registry:component",
+      "title": "Groups",
+      "description": "Named groups with headings 4 to 6 in a “More headings” submenu.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-menu-grouped.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-menu-grouped.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-list",
+      "type": "registry:component",
+      "title": "Plain list",
+      "description": "A narrow list of icons and names.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-grouped",
+      "type": "registry:component",
+      "title": "Groups and recent",
+      "description": "Named groups led by the blocks you used last on the page.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-grouped.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-grouped.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-preview",
+      "type": "registry:component",
+      "title": "With preview",
+      "description": "Names on the left and the highlighted block drawn on the right.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-grid",
+      "type": "registry:component",
+      "title": "Icon tiles",
+      "description": "Icon tiles in rows of four for all arrow keys.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-categories",
+      "type": "registry:component",
+      "title": "Categories",
+      "description": "Kinds on the left. The left and right arrows change between them.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-categories.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-categories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slash-menu-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "A wide palette in the middle of the screen that shows the search.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/slash-menu-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/slash-menu-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-full",
+      "type": "registry:component",
+      "title": "Full",
+      "description": "Every action on one row, with a menu for what does not fit.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-full.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-full.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-document",
+      "type": "registry:component",
+      "title": "Two-row document",
+      "description": "Two rows with font, size and alignment, as in a word processor.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-document.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-document.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-labeled",
+      "type": "registry:component",
+      "title": "Labeled groups",
+      "description": "Named groups with a word under every icon.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-labeled.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-labeled.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-compact",
+      "type": "registry:component",
+      "title": "Compact",
+      "description": "Four small buttons in the corner and one menu for the rest.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-compact.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-compact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-island",
+      "type": "registry:component",
+      "title": "Bottom island",
+      "description": "A floating pill below the text with block types that open upwards.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-island.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-island.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-swipe",
+      "type": "registry:component",
+      "title": "Phone swipe",
+      "description": "Three pages of 44 px controls for phones that swipe sideways.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/toolbar-swipe.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/toolbar-swipe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-card",
+      "type": "registry:component",
+      "title": "Hover card",
+      "description": "Shows where a link goes, with open, copy, edit and remove.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/link-card.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/link-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-picker",
+      "type": "registry:component",
+      "title": "Page search",
+      "description": "Finds pages of your app or takes a pasted address.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/link-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/link-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-inline",
+      "type": "registry:component",
+      "title": "In place",
+      "description": "The line turns into fields for the words and the address.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/link-inline.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/link-inline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "find-bar",
+      "type": "registry:component",
+      "title": "Corner box",
+      "description": "A small box over the top corner. Replace unfolds below it.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/find-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/find-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "find-dock",
+      "type": "registry:component",
+      "title": "Phone dock",
+      "description": "A bar along the bottom with 44 px targets for a thumb.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/find-dock.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/find-dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "find-sidebar",
+      "type": "registry:component",
+      "title": "All results",
+      "description": "Every match with its sentence, grouped by heading.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/find-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/find-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "outline-tree",
+      "type": "registry:component",
+      "title": "Tree",
+      "description": "A column of headings that fold, with the open section marked.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/outline-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/outline-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "outline-lines",
+      "type": "registry:component",
+      "title": "Thin lines",
+      "description": "One line per heading at the edge that opens into the titles.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/outline-lines.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/outline-lines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "outline-bar",
+      "type": "registry:component",
+      "title": "Current section",
+      "description": "The section being read on top, with previous, next and a list.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/outline-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/outline-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-margin",
+      "type": "registry:component",
+      "title": "In the margin",
+      "description": "Cards level with their words that make room for the open one.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-margin.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-margin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-sidebar",
+      "type": "registry:component",
+      "title": "Filtered list",
+      "description": "Open, resolved and lost threads in one filtered column.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-bubble",
+      "type": "registry:component",
+      "title": "Below the words",
+      "description": "The conversation in a bubble right under the words.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-list",
+      "type": "registry:component",
+      "title": "People",
+      "description": "A list at the caret with pictures and teams.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/mention-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/mention-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-tabs",
+      "type": "registry:component",
+      "title": "Kinds in tabs",
+      "description": "People, pages and dates in one menu, left and right to change.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/mention-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/mention-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-strip",
+      "type": "registry:component",
+      "title": "Faces in a row",
+      "description": "Large faces along the bottom edge, for a thumb.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/mention-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/mention-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-grid",
+      "type": "registry:component",
+      "title": "Grid",
+      "description": "Every emoji by kind. Arrow keys move in two directions.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/emoji-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/emoji-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-list",
+      "type": "registry:component",
+      "title": "Short names",
+      "description": "The best matches with the name to type.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/emoji-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/emoji-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-strip",
+      "type": "registry:component",
+      "title": "One line",
+      "description": "A single row to flick through.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/emoji-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/emoji-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-palette",
+      "type": "registry:component",
+      "title": "Two rows",
+      "description": "Letters on top, markers below, one press each.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/color-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/color-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-names",
+      "type": "registry:component",
+      "title": "Names and samples",
+      "description": "Every color with its name and how it looks on words.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/color-names.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/color-names.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-markers",
+      "type": "registry:component",
+      "title": "Marker pens",
+      "description": "Pens in the toolbar that lift when they are in use.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/color-markers.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/color-markers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-bar",
+      "type": "registry:component",
+      "title": "Above the image",
+      "description": "Position and three sizes in one row.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/image-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-corner",
+      "type": "registry:component",
+      "title": "On the image",
+      "description": "Two round buttons in the corner of the picture.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/image-corner.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-corner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-details",
+      "type": "registry:component",
+      "title": "Card with details",
+      "description": "A description, any width and another file.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/image-details.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-details.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-list",
+      "type": "registry:component",
+      "title": "File list",
+      "description": "Each file with its own progress, retry and cancel.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/upload-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/upload-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-line",
+      "type": "registry:component",
+      "title": "One line for all",
+      "description": "A thin line across the top for all files together.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/upload-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/upload-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-thumbnails",
+      "type": "registry:component",
+      "title": "Thumbnails",
+      "description": "The pictures themselves with a ring that closes.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/upload-thumbnails.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/upload-thumbnails.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-line",
+      "type": "registry:component",
+      "title": "Line below",
+      "description": "Saving on one side, the counts on the other.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/status-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/status-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Corner pill",
+      "description": "One number at a time. Press it for the next.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/status-pill.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-goal",
+      "type": "registry:component",
+      "title": "Word goal",
+      "description": "A bar that fills up to a number of words.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/status-goal.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/status-goal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-blocks",
+      "type": "registry:component",
+      "title": "First blocks",
+      "description": "Heading, checklist, list or quote to begin with.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/empty-blocks.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/empty-blocks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-templates",
+      "type": "registry:component",
+      "title": "Templates",
+      "description": "Small pages that fill the document.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/empty-templates.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/empty-templates.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-file",
+      "type": "registry:component",
+      "title": "Open a file",
+      "description": "Drop a Markdown or text file, or press to choose one.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/empty-file.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/empty-file.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-grid",
+      "type": "registry:component",
+      "title": "Grid",
+      "description": "Full borders for tables people edit and compare.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-lines",
+      "type": "registry:component",
+      "title": "Lines",
+      "description": "Row lines only, for tables that are read as text.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-lines.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-lines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-zebra",
+      "type": "registry:component",
+      "title": "Zebra",
+      "description": "Shaded rows with a header and first column that stay in view.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-zebra.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-zebra.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-focus",
+      "type": "registry:component",
+      "title": "Focus",
+      "description": "One column stands out. Pick another from the style panel.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-focus.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-focus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-card-rows",
+      "type": "registry:component",
+      "title": "Card rows",
+      "description": "Every row is a card, stacked with labels on a phone.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-card-rows.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-card-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-three-line",
+      "type": "registry:component",
+      "title": "Three lines",
+      "description": "The three rules of a printed paper, with a numbered title above.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-three-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-three-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-card-wall",
+      "type": "registry:component",
+      "title": "Card wall",
+      "description": "Rows become tiles led by their first cell.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/table-card-wall.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/table-card-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-plain",
+      "type": "registry:component",
+      "title": "Plain",
+      "description": "Code on a soft fill with language and copy on hover.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/code-plain.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-plain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-filename",
+      "type": "registry:component",
+      "title": "File name",
+      "description": "A bar with the file name, language and copy button.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/code-filename.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-filename.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Several versions of one snippet behind tabs you can rename.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/code-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "Commands with a prompt that is left out when copied.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/code-terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:component",
+      "title": "Changes",
+      "description": "Added and removed lines, copied as the new version.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/code-diff.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-result",
+      "type": "registry:component",
+      "title": "With result",
+      "description": "Code above and what it prints below, copied without it.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/code-result.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-result.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-bare",
+      "type": "registry:component",
+      "title": "No fill",
+      "description": "No background, for code inside an article.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/code-bare.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/code-bare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout-soft",
+      "type": "registry:component",
+      "title": "Soft",
+      "description": "An icon and text on a soft fill.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/callout-soft.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/callout-soft.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout-titled",
+      "type": "registry:component",
+      "title": "Title bar",
+      "description": "A colored bar for the title and plain text below it.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/callout-titled.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/callout-titled.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout-label",
+      "type": "registry:component",
+      "title": "Label",
+      "description": "The kind of note as a small label, without an icon.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/callout-label.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/callout-label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout-banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "A strong strip across the text for urgent notices.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/callout-banner.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/callout-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout-aside",
+      "type": "registry:component",
+      "title": "Side note",
+      "description": "No box. Title and icon sit in a column beside the text.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/callout-aside.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/callout-aside.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-line",
+      "type": "registry:component",
+      "title": "Line",
+      "description": "A line beside the words.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/quote-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/quote-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-center",
+      "type": "registry:component",
+      "title": "Centered",
+      "description": "Large centered words with the source below.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/quote-center.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/quote-center.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "A card with the source and a button that copies the quote.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/quote-card.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/quote-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "check-plain",
+      "type": "registry:component",
+      "title": "Plain",
+      "description": "Checkboxes and text.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/check-plain.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/check-plain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "check-progress",
+      "type": "registry:component",
+      "title": "Progress",
+      "description": "A progress bar on top and a button that hides done items.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/check-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/check-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "check-board",
+      "type": "registry:component",
+      "title": "Two columns",
+      "description": "Open items on one side and done items on the other.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/check-board.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/check-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-plain",
+      "type": "registry:component",
+      "title": "Plain",
+      "description": "Numbers and text.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/number-plain.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/number-plain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "description": "Connected steps with a button to the next one.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/number-steps.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/number-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-cards",
+      "type": "registry:component",
+      "title": "Cards",
+      "description": "One card per item with a large number.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/number-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/number-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "divider-line",
+      "type": "registry:component",
+      "title": "Line",
+      "description": "A thin line.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/divider-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/divider-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "divider-title",
+      "type": "registry:component",
+      "title": "Title",
+      "description": "A line with a title you can type in.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/divider-title.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/divider-title.tsx"
+        }
+      ]
+    },
+    {
+      "name": "divider-page",
+      "type": "registry:component",
+      "title": "New page",
+      "description": "A gap between two pages that also breaks when printing.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/divider-page.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/divider-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-box",
+      "type": "registry:component",
+      "title": "Box",
+      "description": "A bordered section that opens on its own.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/collapsible-box.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/collapsible-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-question",
+      "type": "registry:component",
+      "title": "Question",
+      "description": "Questions where opening one closes its neighbors.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/collapsible-question.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/collapsible-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-preview",
+      "type": "registry:component",
+      "title": "First lines",
+      "description": "Shows the first lines and fades out until opened.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/collapsible-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/collapsible-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-plain",
+      "type": "registry:component",
+      "title": "Plain",
+      "description": "The image without a frame.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/image-plain.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-plain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-figure",
+      "type": "registry:component",
+      "title": "Caption",
+      "description": "A caption below and a click to see it large.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/image-figure.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-figure.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-side",
+      "type": "registry:component",
+      "title": "Beside text",
+      "description": "A smaller image with the text flowing around it.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/image-side.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/image-side.tsx"
+        }
+      ]
+    },
+    {
+      "name": "embed-card",
+      "type": "registry:component",
+      "title": "Preview",
+      "description": "The player inside the document.",
+      "dependencies": [
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/embed-card.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/embed-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "embed-row",
+      "type": "registry:component",
+      "title": "One line",
+      "description": "One line with the site, the address and a copy button.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/embed-row.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/embed-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "embed-button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "A button with a label you can type in.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/embed-button.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/embed-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-input",
+      "type": "registry:block",
+      "title": "Chat input: Assistant",
+      "description": "Chat box for an assistant: grows with the text, lists commands for /, and stops an answer.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/chat-input.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/chat-input.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-input-line",
+      "type": "registry:block",
+      "title": "Chat input: One line",
+      "description": "One line between two buttons that grows up to six, for support chats and phones.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/chat-input-line.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/chat-input-line.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-input-channel",
+      "type": "registry:block",
+      "title": "Chat input: Channel",
+      "description": "Chat box for a team channel with formatting on top and files below the text.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/chat-input-channel.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/chat-input-channel.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        },
+        {
+          "path": "editor/composer-menus.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-menus.tsx"
+        },
+        {
+          "path": "editor/emoji-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/emoji-grid.tsx"
+        },
+        {
+          "path": "editor/mention-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/mention-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-box",
+      "type": "registry:block",
+      "title": "Comments: Discussion",
+      "description": "One line that opens into a comment box with formatting, plus the comments above it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-box.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-box.tsx"
+        },
+        {
+          "path": "editor/comment-entry.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-entry.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        },
+        {
+          "path": "editor/composer-menus.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-menus.tsx"
+        },
+        {
+          "path": "editor/emoji-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/emoji-grid.tsx"
+        },
+        {
+          "path": "editor/mention-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/mention-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:block",
+      "title": "Comments: Thread",
+      "description": "A comment and its replies on one card, with a line to answer at the end.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-thread.tsx"
+        },
+        {
+          "path": "editor/comment-entry.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-entry.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-plain",
+      "type": "registry:block",
+      "title": "Comments: Article",
+      "description": "Comments for the end of an article: large text on a line, no buttons for formatting.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/comment-plain.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-plain.tsx"
+        },
+        {
+          "path": "editor/comment-entry.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/comment-entry.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "issue-page",
+      "type": "registry:block",
+      "title": "Issue description: Page",
+      "description": "An issue as a page that saves by itself: title, text, screenshots, and how many tasks are done.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor"
+      ],
+      "files": [
+        {
+          "path": "editor/issue-page.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-page.tsx"
+        },
+        {
+          "path": "editor/issue-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "issue-form",
+      "type": "registry:block",
+      "title": "Issue description: Form",
+      "description": "A form for a new issue with a labelled title, formatting, screenshots in the text and templates to start from.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/issue-form.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-form.tsx"
+        },
+        {
+          "path": "editor/issue-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-parts.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "issue-quick",
+      "type": "registry:block",
+      "title": "Issue description: Quick add",
+      "description": "A small card to write something down: title, details, screenshots below, and a list under it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/issue-quick.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-quick.tsx"
+        },
+        {
+          "path": "editor/issue-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/issue-parts.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-timeline",
+      "type": "registry:block",
+      "title": "Changelog: Timeline",
+      "description": "Changelog with the day on the left and the notes on the right, plus a page to write it and an RSS feed.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/changelog-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-timeline.tsx"
+        },
+        {
+          "path": "editor/changelog-release.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-release.tsx"
+        },
+        {
+          "path": "editor/changelog-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-editor.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-versions",
+      "type": "registry:block",
+      "title": "Changelog: Versions",
+      "description": "Changelog with one sheet per version, led by its number, plus a page to write it and an RSS feed.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/changelog-versions.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-versions.tsx"
+        },
+        {
+          "path": "editor/changelog-release.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-release.tsx"
+        },
+        {
+          "path": "editor/changelog-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-editor.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-list",
+      "type": "registry:block",
+      "title": "Changelog: List",
+      "description": "Changelog with one row per version that opens its notes, plus a page to write it and an RSS feed.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/changelog-list.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-list.tsx"
+        },
+        {
+          "path": "editor/changelog-release.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-release.tsx"
+        },
+        {
+          "path": "editor/changelog-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/changelog-editor.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "email-reply",
+      "type": "registry:block",
+      "title": "Email reply: Reply",
+      "description": "Reply box for a mail app: signature, files, and the original folded away behind three dots.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/email-reply.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-reply.tsx"
+        },
+        {
+          "path": "editor/email-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-parts.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "email-letter",
+      "type": "registry:block",
+      "title": "Email reply: Letter",
+      "description": "A letter on a page of its own, with a subject line, for answers that take a while to write.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/email-letter.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-letter.tsx"
+        },
+        {
+          "path": "editor/email-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-parts.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "email-split",
+      "type": "registry:block",
+      "title": "Email reply: Side by side",
+      "description": "The mail on one side and your answer on the other, for support and long questions.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/email-split.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-split.tsx"
+        },
+        {
+          "path": "editor/email-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/email-parts.tsx"
+        },
+        {
+          "path": "editor/composer-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/composer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-product",
+      "type": "registry:block",
+      "title": "Product card",
+      "description": "Search a shop and keep the product in the document.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-product.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-product.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-poll",
+      "type": "registry:block",
+      "title": "Quick poll",
+      "description": "A question with answers that readers can vote on.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-poll.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-poll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-ticket",
+      "type": "registry:block",
+      "title": "Ticket",
+      "description": "Type a ticket number and it becomes a card.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-ticket.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-ticket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-today",
+      "type": "registry:block",
+      "title": "Today",
+      "description": "A menu item, a toolbar button and a shortcut for the date.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/command-today.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/command-today.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trigger-variables",
+      "type": "registry:block",
+      "title": "Variables",
+      "description": "Type {{ to choose a variable from a menu.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/trigger-variables.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/trigger-variables.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-buttons",
+      "type": "registry:block",
+      "title": "Buttons",
+      "description": "One or more buttons that open a link.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-buttons.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-buttons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-contents",
+      "type": "registry:block",
+      "title": "Table of contents",
+      "description": "The headings of the document as links. It writes itself.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-contents.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-contents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "Numbered steps with a title and any content below it.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-steps.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-timeline",
+      "type": "registry:block",
+      "title": "Timeline",
+      "description": "Dates with a title and any content: history or changelog.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-faq",
+      "type": "registry:block",
+      "title": "Questions and answers",
+      "description": "Questions whose answers readers can open one by one.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-faq.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-gallery",
+      "type": "registry:block",
+      "title": "Pictures",
+      "description": "Pictures in a grid, one by one, or before and after.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-chart",
+      "type": "registry:block",
+      "title": "Chart",
+      "description": "Bars, lines or shares, with the numbers in a small table.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-chart.tsx"
+        },
+        {
+          "path": "editor/chart-drawing.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/chart-drawing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-stats",
+      "type": "registry:block",
+      "title": "Numbers",
+      "description": "Large numbers, each with a line that says what it counts.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-stats.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-stats.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-pros-cons",
+      "type": "registry:block",
+      "title": "Pros and cons",
+      "description": "What speaks for something and against it, point by point.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-pros-cons.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-pros-cons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-people",
+      "type": "registry:block",
+      "title": "People",
+      "description": "Names with a picture and a few words: a team or authors.",
+      "dependencies": [
+        "heroui-editor",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-people.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-people.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-audio",
+      "type": "registry:block",
+      "title": "Audio",
+      "description": "Plays a file from an address, with speed and skipping.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/block-audio.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/block-audio.tsx"
+        },
+        {
+          "path": "editor/audio-player.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/audio-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-status",
+      "type": "registry:block",
+      "title": "Status",
+      "description": "A status in a sentence, with names and colors of your own.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/inline-status.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-status.tsx"
+        },
+        {
+          "path": "editor/inline-statuses.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-statuses.tsx"
+        },
+        {
+          "path": "editor/inline-colors.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-colors.tsx"
+        },
+        {
+          "path": "editor/inline-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-date",
+      "type": "registry:block",
+      "title": "Date",
+      "description": "A date in a sentence: today, Friday, or how many days are left.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react",
+        "@internationalized/date"
+      ],
+      "files": [
+        {
+          "path": "editor/inline-date.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-date.tsx"
+        },
+        {
+          "path": "editor/inline-date-words.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-date-words.tsx"
+        },
+        {
+          "path": "editor/inline-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-progress",
+      "type": "registry:block",
+      "title": "Progress",
+      "description": "How far something is, to drag or press in the sentence.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/inline-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-progress.tsx"
+        },
+        {
+          "path": "editor/inline-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-rating",
+      "type": "registry:block",
+      "title": "Rating",
+      "description": "One to five stars in a sentence, or a number or a face.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "editor/inline-rating.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-rating.tsx"
+        },
+        {
+          "path": "editor/inline-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/inline-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "click-to-edit",
+      "type": "registry:block",
+      "title": "Click to edit",
+      "description": "Edit a note in place. Save your changes or cancel to restore the original.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/click-to-edit.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/click-to-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet-editor",
+      "type": "registry:block",
+      "title": "Sheet editor",
+      "description": "Edit a project brief in a side panel without leaving the page.",
+      "dependencies": [
+        "heroui-editor",
+        "@heroui/react"
+      ],
+      "files": [
+        {
+          "path": "editor/sheet-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/editor/sheet-editor.tsx"
+        }
+      ]
+    }
+  ]
+}

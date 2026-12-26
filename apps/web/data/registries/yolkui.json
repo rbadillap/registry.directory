@@ -1,0 +1,1353 @@
+{
+  "key": "yolkui",
+  "entry": "YolkUI",
+  "name": "yolkui",
+  "homepage": "https://yolkui.com",
+  "indexUrl": "https://yolkui.com/r/registry.json",
+  "itemBase": "https://yolkui.com/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "YolkUI design tokens: colours, radius and type roles for light and dark, read from app/globals.css."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn(), which merges class names and knows YolkUI's type roles.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.0"
+      ],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button or a link styled as one, with sizes, variants, icons and a loading state that keeps its width.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons and fields into one control, with separators that match each button.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A status or category label in solid, subtle, outline or dot emphasis.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The path from the top of a site to the current page, each step a link back.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Links to the pages of a long list: Previous, the page numbers, Next.",
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "The row of links at the top of a site; some items open a panel of more links.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message in the page, where it applies: a notice, a success, a warning or an error, with buttons and a close.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How much of a task is done, as a bar with a label and a value; a sliding piece when nobody knows how long.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A value picked by dragging along a line: one thumb for a number, two for a range, the number beside the label.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message at the edge of the screen that leaves by itself: saved, sent, failed, undo.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A photo with initials as the fallback, a status badge and overlapping groups.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of days to pick a date, several dates or a range, on react-day-picker.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A container with header, content and footer that share one edge.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "The field surface: an input with text, icons or buttons at either end.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text, password, search and file fields in four sizes.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line field that grows with its content.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "An on/off choice, mixed for a parent over a group; the field's soft surface off, primary on.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A setting that takes effect at once; a gray track with the soft thumb off, primary on.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed, in Button's sizes, with a ghost and an outline variant.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggles that work as one: one tab stop, arrow keys between items, one or several on.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/toggle.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Buttons, toggles and toggle groups in one row: one tab stop, arrow keys across them all; ghost, outline or soft.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/toggle-group.json",
+        "https://yolkui.com/r/toggle.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "The browser's own select, styled: soft, outline or secondary, in four sizes; the open list is the system's.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of actions opened from a button: icons, shortcuts, check and radio items, submenus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A field you type into to filter a list: Input's surface, Select's popup, chips for several values.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "Date Input",
+      "description": "A date typed one part at a time, in the order the locale writes it, with an optional time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date, or a range of dates, to type or to pick: a Date Input with a button that opens a Calendar in a Popover.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/calendar.json",
+        "https://yolkui.com/r/date-input.json",
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/popover.json",
+        "https://yolkui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page that holds focus until it closes: a backdrop, an × in the corner, actions at the end.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Asks before something that cannot be undone: Dialog's surface, no ×, focus on Cancel, never closed by a click outside.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu of actions on whatever was right-clicked or long-pressed: Dropdown Menu's rows, opened at the pointer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one value from a list that opens over the trigger with the chosen item in place; soft, outline or secondary, in four sizes.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One choice from a short list, named by a legend; the field's soft surface off, primary with a dot on.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Label, description and error message wired to a field, and a fieldset with its legend.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A plain label for a control outside a Field.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Headings that each open the section under them: questions and answers, settings, filters.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel opened from a button: a short form, settings or a date picker, with the page usable around it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short description of a control, on hover and on keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches the panel below it; a segmented list whose selection slides between equal-width tabs.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Picks one value from a few and is never empty; a radio group whose selection slides between equal-width items.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between two pieces of content, horizontal or vertical.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A grey block in the shape of content that is still loading.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A turning arc for a wait with no known length.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key or a keyboard shortcut, drawn as small key caps.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "A box that keeps its width-to-height ratio at any width.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What a list, a table or a page shows when it has nothing: what is missing and what to do next.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A row of content: media, a title, a description and actions, alone or in a list.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/separator.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One button that shows and hides one piece of content.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen and leaves with a swipe.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A dialog placed at an edge of the screen: a form, filters or details beside the page.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/dialog.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A box that scrolls its content natively and draws its own thin scrollbar.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A field for a number with buttons to step it down and up.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button-group.json",
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A level inside a known range: storage used, battery, a score.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A verification code, one character a box.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of where a link goes, shown while the pointer rests on the link.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The row of menus at the top of an application: File, Edit, View.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/dropdown-menu.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests ways to finish what someone is typing.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows and columns of data on the native table elements.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A list of commands that narrows as you type: the palette behind Ctrl+K.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/dialog.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code, terminal output or a diff in a frame, with a copy button, line numbers and marked lines.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels that share a box, with a line between them to drag or move from the keyboard, on react-resizable-panels.",
+      "dependencies": [
+        "react-resizable-panels@^4.27.5"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A hierarchy of items whose branches open and close, with selection, links and full keyboard support.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A score picked from a row of stars, whole or half, or shown as an average.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order along a line: an activity feed, a changelog or the steps of an order.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "A list of options that stays in view, to choose one or several from.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "description": "A text field that holds tokens: tags, email addresses or people, added with Enter and removed with Backspace.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input-group.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/token-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Chooses a color: an area for saturation and brightness, sliders for hue and alpha, a hex field and presets.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/input.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Chooses the part of a picture to keep: a selection to move and resize, a fixed ratio, and a function that cuts the file.",
+      "registryDependencies": [
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that move one step at a time, by buttons, a swipe or the arrow keys, on Embla Carousel.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "embla-carousel-react@^8.6.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The panel of navigation beside an app's pages: it collapses to icons or off the screen, and opens as a sheet on a phone.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0"
+      ],
+      "registryDependencies": [
+        "https://yolkui.com/r/button.json",
+        "https://yolkui.com/r/input.json",
+        "https://yolkui.com/r/separator.json",
+        "https://yolkui.com/r/sheet.json",
+        "https://yolkui.com/r/skeleton.json",
+        "https://yolkui.com/r/theme.json",
+        "https://yolkui.com/r/tooltip.json",
+        "https://yolkui.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
