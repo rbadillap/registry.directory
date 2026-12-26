@@ -7,6 +7,9 @@
 name: Index registries
 
 on:
+  # Trial only: proves the workflow before it reaches main. Not in the pull request.
+  push:
+    branches: [try-index-december]
   workflow_dispatch:
     inputs:
       registries:
@@ -27,7 +30,7 @@ concurrency:
 
 env:
   # Always read from the environment, never pasted into a script.
-  REGISTRIES: ${{ inputs.registries }}
+  REGISTRIES: ${{ inputs.registries || 'alphenex,arbokui,efferd,gelatin-ui,joinery,sportyblocks' }}
   RETRY: ${{ inputs.retry }}
   BRANCH: ${{ github.ref_name }}
 
