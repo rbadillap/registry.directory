@@ -179,6 +179,23 @@ export function loadGitHubData(): Promise<Record<string, GitHubStatsEntry>> {
   return githubPromise
 }
 
+let namespacesPromise: Promise<ReadonlySet<string>> | null = null
+
+/**
+ * data/namespaces.json: the short names the shadcn CLI can find by itself.
+ * Unreadable means none are known, so a page shows a setup step it may not
+ * need instead of a command that may not work.
+ */
+export function loadKnownNamespaces(): Promise<ReadonlySet<string>> {
+  namespacesPromise ??= readFile(join(DATA_DIR, "namespaces.json"), "utf8")
+    .then((raw) => new Set(JSON.parse(raw) as string[]))
+    .catch(() => {
+      console.error("[data] data/namespaces.json is unreadable")
+      return new Set<string>()
+    })
+  return namespacesPromise
+}
+
 // --- derived surfaces --------------------------------------------------------
 //
 // collections.json and shipped.json are written by the same indexer run that

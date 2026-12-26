@@ -13,9 +13,14 @@ import {
 } from "@/lib/registry-mappings"
 import { getAffiliates } from "@/lib/affiliates"
 import { loadRegistryIndex, parseGithubRef } from "@/lib/resolve-registry"
-import { loadRegistryView, type RegistryViewItem } from "@/lib/registry-data"
+import {
+  loadKnownNamespaces,
+  loadRegistryView,
+  type RegistryViewItem,
+} from "@/lib/registry-data"
 import { availabilityGroup, itemAvailability } from "@/lib/item-availability"
 import { getInstallCommand } from "@/lib/install-command"
+import { createInstallSetup } from "@/lib/install-setup"
 import { loadDemosFor } from "@/lib/demos"
 import { JsonLd } from "@/components/json-ld"
 import { AnalyticsScopeProvider } from "@/hooks/use-analytics"
@@ -255,7 +260,16 @@ export async function RegistrySlugView({
   }
 
   const categoryLabel = REGISTRY_TYPE_LABELS[currentCategory] || currentCategory
-  const demos = await loadDemosFor(registry)
+  const [demos, known] = await Promise.all([
+    loadDemosFor(registry),
+    loadKnownNamespaces(),
+  ])
+  // A closed item takes its registry's own instructions, which come with the
+  // access; ours would only be half of them.
+  const installSetup =
+    availabilityGroup(itemAvailability(itemData)) === "closed"
+      ? []
+      : createInstallSetup(view, registry, known)(itemData)
 
   return (
     <AnalyticsScopeProvider registry={registry.name} item={itemData.name}>
@@ -286,6 +300,7 @@ export async function RegistrySlugView({
         affiliate={affiliate}
         basePath={basePath}
         installArg={getInstallCommand({ registry, itemName: itemData.name, basePath })}
+        installSetup={installSetup}
         availability={itemAvailability(itemData)}
         demoUrl={demos[itemData.name]}
       />
