@@ -4,6 +4,7 @@ import { addUtmParams } from "@/lib/utm-utils"
 import { getInstallCommand } from "@/lib/install-command"
 import { sortByTypeRelevance } from "@/lib/registry-mappings"
 import type { RegistryViewItem } from "@/lib/registry-data"
+import type { InstallSetup } from "@/lib/install-setup"
 import {
   GROUP_LABELS,
   availabilityGroup,
@@ -37,6 +38,8 @@ interface RegistryLandingProps {
   affiliate?: AffiliateConfig | null
   /** Items' own pages on the registry's site, by item name. */
   demos?: Record<string, string>
+  /** What a project runs once before installing, by the items that need it. */
+  installSetups?: Record<string, InstallSetup>
 }
 
 // How many items of each tab are listed before its types take over.
@@ -53,6 +56,7 @@ export function RegistryLanding({
   semanticCategories = [],
   affiliate,
   demos = {},
+  installSetups = {},
 }: RegistryLandingProps) {
   const degraded = !categories || categories.size === 0
   const visitHref = affiliate
@@ -78,6 +82,7 @@ export function RegistryLanding({
   const installArg = installItemName
     ? getInstallCommand({ registry, itemName: installItemName, basePath })
     : null
+  const itemsWithSetup = Object.keys(installSetups).length
 
   function tabs(): AccessTab[] {
     const groups: Record<AvailabilityGroup, RegistryViewItem[]> = {
@@ -107,7 +112,9 @@ export function RegistryLanding({
                 title: item.title,
                 description: item.description,
                 href: `${basePath}/${item.name}`,
-                ...(group === "open" && {
+                // An item that needs a step first gets no command here: its
+                // page has the room to show both, in order.
+                ...(group === "open" && !(item.name in installSetups) && {
                   command: `npx shadcn@latest add ${getInstallCommand({ registry, itemName: item.name, basePath })}`,
                 }),
                 ...(group === "closed" &&
@@ -193,10 +200,17 @@ export function RegistryLanding({
               <div className="flex w-full max-w-[440px] flex-col gap-4 lg:col-start-2 lg:row-start-1">
                 {installArg && (
                   <InstallCard
+                    registryName={registry.name}
                     installArg={installArg}
+                    setup={installSetups[installItemName!]}
+                    itemsWithSetup={itemsWithSetup}
                     // Only where it is true of every item: elsewhere the tabs
                     // below say how far the command reaches.
-                    totalItems={availability.open === totalItems ? totalItems : undefined}
+                    totalItems={
+                      availability.open === totalItems && itemsWithSetup === 0
+                        ? totalItems
+                        : undefined
+                    }
                   />
                 )}
                 {registry.pro && <ProCard pro={registry.pro} />}

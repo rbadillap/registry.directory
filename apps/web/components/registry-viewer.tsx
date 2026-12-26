@@ -14,6 +14,7 @@ import { MobileTabNavigation, type MobileTab } from "./viewer/mobile-tab-navigat
 import { cn } from "@workspace/ui/lib/utils"
 import type { DirectoryEntry, AffiliateConfig } from "@/lib/types"
 import { needsAccess, type ItemAvailability } from "@/lib/item-availability"
+import type { InstallSetup } from "@/lib/install-setup"
 import type { RegistryListing, RegistryItem, SourceStatus, ViewerFile, ViewerItem } from "@/lib/registry-types"
 import { generateGlobalsCss } from "@/lib/css-utils"
 import { useAnalytics } from "@/hooks/use-analytics"
@@ -36,6 +37,8 @@ interface RegistryViewerProps {
   basePath: string
   /** For an item page: what follows `npx shadcn@latest add` for it. */
   installArg?: string
+  /** For an item page: what its project needs once before that command. */
+  installSetup?: InstallSetup
   /** For an item page: why not just anyone can install it, if so. */
   availability?: ItemAvailability
   /** For an item page: the author's demo page, when there is one. */
@@ -71,7 +74,7 @@ function addGlobalsCssFile(item: RegistryItem): RegistryItem {
   }
 }
 
-export function RegistryViewer({ registry, registryIndex, handle, categorySize, selectedItem: initialItem, currentCategory, affiliate, basePath, installArg, availability, demoUrl }: RegistryViewerProps) {
+export function RegistryViewer({ registry, registryIndex, handle, categorySize, selectedItem: initialItem, currentCategory, affiliate, basePath, installArg, installSetup, availability, demoUrl }: RegistryViewerProps) {
   const analytics = useAnalytics()
 
   // The synthesised globals.css belongs to the component being read, not to
@@ -329,6 +332,7 @@ export function RegistryViewer({ registry, registryIndex, handle, categorySize, 
           // An item its origin no longer serves cannot be installed;
           // offering the command would only hand over an error.
           installArg={unavailable === "gone" ? undefined : installArg}
+          installSetup={installSetup}
           demoUrl={demoUrl}
           affiliate={affiliate}
         />

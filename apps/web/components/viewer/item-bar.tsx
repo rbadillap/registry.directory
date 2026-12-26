@@ -13,6 +13,7 @@ import { CopyButton } from "@/components/registry-landing/copy-button"
 import { ShadcnIcon } from "@/components/icons/shadcn"
 import { useAnalytics } from "@/hooks/use-analytics"
 import { PreviewButton } from "./preview-button"
+import { setupArgs, type InstallSetup } from "@/lib/install-setup"
 import type { AffiliateConfig } from "@/lib/types"
 
 interface ItemBarProps {
@@ -23,6 +24,9 @@ interface ItemBarProps {
   // What follows `npx shadcn@latest add` for this item; absent when the
   // item cannot be installed.
   installArg?: string
+  // What a project has to run once before that command works. Empty or absent
+  // for an item that installs on its own.
+  installSetup?: InstallSetup
   // The page on the author's own site where the item can be seen working.
   demoUrl?: string
   // The registry's referral partnership, carried to the demo when it can be.
@@ -37,12 +41,29 @@ export function ItemBar({
   title,
   description,
   installArg,
+  installSetup = [],
   demoUrl,
   affiliate,
 }: ItemBarProps) {
   const analytics = useAnalytics()
   const pathname = usePathname()
   const command = `npx shadcn@latest add ${installArg}`
+  const setup = installSetup.length > 0 ? setupArgs(installSetup) : null
+
+  const install = installArg && (
+    <div className="flex min-h-8 min-w-0 basis-full items-start gap-2.5 rounded-md border border-border bg-surface/50 px-3 py-1.5 font-mono text-xs md:basis-auto md:flex-1 md:items-center">
+      <ShadcnIcon className="mt-0.5 size-4 shrink-0 text-foreground md:mt-0" aria-hidden="true" />
+      <code className="min-w-0 flex-1 break-all leading-5 text-foreground md:truncate md:break-normal" title={command}>
+        <span className="sr-only">npx shadcn@latest add </span>
+        {installArg}
+      </code>
+      <CopyButton
+        text={command}
+        label="Copy install command"
+        onCopy={() => analytics.trackCodeCopied({ via: "install" })}
+      />
+    </div>
+  )
 
   return (
     <section
@@ -66,19 +87,33 @@ export function ItemBar({
           Copying still copies the whole command. On a phone it wraps rather
           than cut the item's ref. */}
       <div className="flex min-w-0 flex-wrap items-center gap-2 md:max-w-[min(560px,55%)] md:flex-nowrap">
-        {installArg && (
-          <div className="flex min-h-8 min-w-0 basis-full items-start gap-2.5 rounded-md border border-border bg-surface/50 px-3 py-1.5 font-mono text-xs md:basis-auto md:flex-1 md:items-center">
-            <ShadcnIcon className="mt-0.5 size-4 shrink-0 text-foreground md:mt-0" aria-hidden="true" />
-            <code className="min-w-0 flex-1 break-all leading-5 text-foreground md:truncate md:break-normal" title={command}>
-              <span className="sr-only">npx shadcn@latest add </span>
-              {installArg}
-            </code>
-            <CopyButton
-              text={command}
-              label="Copy install command"
-              onCopy={() => analytics.trackCodeCopied({ via: "install" })}
-            />
-          </div>
+        {install && setup ? (
+          <ol className="flex min-w-0 basis-full flex-col gap-2 md:basis-auto md:flex-1">
+            <li className="flex min-w-0 flex-col gap-1">
+              <span className="text-xs text-muted-foreground">
+                1. Run this once in your project, so shadcn can find {registryName}
+              </span>
+              {/* Written out in full: it is not the command the mark stands
+                  for, and cutting it would hide the part that matters. */}
+              <div className="flex min-w-0 items-start gap-2.5 rounded-md border border-border bg-surface/50 px-3 py-1.5 font-mono text-xs">
+                <code className="min-w-0 flex-1 break-all leading-5 text-foreground">
+                  npx shadcn@latest {setup}
+                </code>
+                <span className="flex h-5 items-center">
+                  <CopyButton
+                    text={`npx shadcn@latest ${setup}`}
+                    label="Copy the command to run once"
+                  />
+                </span>
+              </div>
+            </li>
+            <li className="flex min-w-0 flex-col gap-1">
+              <span className="text-xs text-muted-foreground">2. Then install</span>
+              {install}
+            </li>
+          </ol>
+        ) : (
+          install
         )}
         {/* The one filled button on the page: seeing the component work
             is what people asked for first. Absent, not disabled, when the
