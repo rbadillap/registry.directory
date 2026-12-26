@@ -91,6 +91,12 @@ export function useAnalytics() {
         trackEvent(ANALYTICS_EVENTS.HOME_REGISTRY_VISIT, p),
       trackTypeFiltered: (p: { type: string; enabled: boolean }) =>
         trackEvent(ANALYTICS_EVENTS.HOME_TYPE_FILTERED, p),
+      trackHomeCollectionsSeen: (p: { collections: number; moving: boolean }) =>
+        trackEvent(ANALYTICS_EVENTS.HOME_COLLECTIONS_SEEN, p),
+      trackHomeCollectionOpened: (p: { collection: string; position: number }) =>
+        trackEvent(ANALYTICS_EVENTS.HOME_COLLECTIONS_OPENED, p),
+      trackCollectionItemOpened: (p: { registry: string; position: number }) =>
+        trackEvent(ANALYTICS_EVENTS.COLLECTION_ITEM_OPENED, p),
 
       // The author's demo page. On a card, the registry is the card's own;
       // on an item page, the page's.

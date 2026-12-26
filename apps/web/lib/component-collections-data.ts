@@ -22,11 +22,11 @@ export interface ComponentCollectionSummary {
   title: string
   standfirst: string
   registries: number
-  /** The registries on top of the page, for the faces on its tile. */
-  avatars: string[]
+  /** What is on top of the page, for its tile to show. */
+  inside: { registry: string; avatar: string | null; title: string }[]
 }
 
-const FACES = 5
+const SHOWN_INSIDE = 6
 
 async function loadSources(): Promise<CollectionSource[]> {
   const directory = await loadDirectory()
@@ -78,6 +78,8 @@ export async function loadComponentCollectionSummaries(): Promise<ComponentColle
     title,
     standfirst,
     registries: cards.length,
-    avatars: cards.flatMap((card) => card.avatar ?? []).slice(0, FACES),
+    inside: cards
+      .slice(0, SHOWN_INSIDE)
+      .map(({ registry, avatar, title }) => ({ registry, avatar, title })),
   }))
 }

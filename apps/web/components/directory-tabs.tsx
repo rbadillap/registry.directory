@@ -8,9 +8,10 @@ import { useAnalytics, type SearchResultType } from '@/hooks/use-analytics';
 import { useUrlState, homeSearch } from '@/hooks/use-url-state';
 import { rememberSearch, readSearchReturn, forgetSearchReturn, type SearchReturn } from '@/lib/search-return';
 import { useItemIndex } from '@/hooks/use-item-index';
-import { ComponentCollections, JustShipped, StackSections } from '@/components/home/collections';
+import { StackSections } from '@/components/home/collections';
+import { ComponentCollections } from '@/components/home/component-collections';
 import type { ComponentCollectionSummary } from '@/lib/component-collections-data';
-import type { CollectionsFile, ShippedFile } from '@/lib/registry-data';
+import type { CollectionsFile } from '@/lib/registry-data';
 import type { DirectoryEntry, GitHubStats, RegistryStats, AffiliateConfig } from '@/lib/types';
 import { prepareSearchIndex, searchPrepared } from '@/lib/search-utils';
 import { TypeFilterMenu } from './type-filter-menu';
@@ -100,10 +101,9 @@ interface DirectoryTabsProps {
   affiliates: Record<string, AffiliateConfig>;
   collections: CollectionsFile | null;
   componentCollections: ComponentCollectionSummary[];
-  shipped: ShippedFile | null;
 }
 
-export function DirectoryTabs({ components, stats, githubStats, affiliates, collections, componentCollections, shipped }: DirectoryTabsProps) {
+export function DirectoryTabs({ components, stats, githubStats, affiliates, collections, componentCollections }: DirectoryTabsProps) {
   const analytics = useAnalytics();
   const { ready: urlReady, activeTab, setActiveTab, searchTerm, setSearchTerm, typeFilters, setTypeFilters, premiumOnly, setPremiumOnly } = useUrlState();
   const deferredSearchTerm = useDeferredValue(searchTerm);
@@ -374,7 +374,6 @@ export function DirectoryTabs({ components, stats, githubStats, affiliates, coll
 
         {browsing ? (
           <>
-            <JustShipped shipped={shipped} />
             <ComponentCollections collections={componentCollections} />
             <StackSections collections={collections?.collections ?? []} />
           </>

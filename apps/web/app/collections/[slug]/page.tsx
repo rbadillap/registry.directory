@@ -89,8 +89,13 @@ export default async function CollectionPage({ params }: PageProps) {
         </header>
 
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {collection.cards.map((card) => (
-            <ComponentCard key={card.href} card={card} query={collection.query} />
+          {collection.cards.map((card, index) => (
+            <ComponentCard
+              key={card.href}
+              card={card}
+              position={index + 1}
+              query={collection.query}
+            />
           ))}
         </ul>
 

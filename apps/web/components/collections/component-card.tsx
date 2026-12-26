@@ -24,13 +24,16 @@ import type { ComponentCollectionCard } from "@/lib/component-collections"
 // and what someone weighs is whose, how it looks and what it is built with.
 export function ComponentCard({
   card,
+  position,
   query,
 }: {
   card: ComponentCollectionCard
+  /** Its place on the page, from 1. */
+  position: number
   /** What to search the registry for to see the rest: "kanban". */
   query: string
 }) {
-  const { trackDemoClicked } = useAnalytics()
+  const { trackCollectionItemOpened, trackDemoClicked } = useAnalytics()
   const hasFooter = card.more > 0 || Boolean(card.demo) || Boolean(card.affiliate)
 
   return (
@@ -59,6 +62,7 @@ export function ComponentCard({
           <Link
             href={card.href}
             prefetch={false}
+            onClick={() => trackCollectionItemOpened({ registry: card.registry, position })}
             className="after:absolute after:inset-0 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
           >
             {card.title}
