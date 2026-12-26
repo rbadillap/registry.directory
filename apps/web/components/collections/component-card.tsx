@@ -8,9 +8,15 @@ import {
   AvatarImage,
 } from "@workspace/ui/components/avatar"
 import { Button } from "@workspace/ui/components/button"
+import { AffiliateTag } from "@/components/affiliate-tag"
 import { useAnalytics } from "@/hooks/use-analytics"
 import { demoHref } from "@/lib/demo-link"
 import { formatStars } from "@/lib/format-utils"
+import {
+  AVAILABILITY_LABELS,
+  GROUP_LABELS,
+  availabilityGroup,
+} from "@/lib/item-availability"
 import type { ComponentCollectionCard } from "@/lib/component-collections"
 
 // One registry's answer to the need a collection is about. The registry comes
@@ -63,11 +69,16 @@ export function ComponentCard({
             {card.description}
           </p>
         )}
-        {card.builtWith.length > 0 && (
-          <p className="type-meta text-muted-foreground">
-            Built with {card.builtWith.join(", ")}
-          </p>
-        )}
+        {/* At the bottom of the card, so it is in the same place along a row.
+            Every card says it, free ones too: here the two sit side by side,
+            with no section to tell them apart. */}
+        <p className="mt-auto pt-1 type-meta text-muted-foreground">
+          <span className="font-medium text-foreground">
+            {GROUP_LABELS[availabilityGroup(card.availability)]}
+          </span>
+          {card.availability === "account" && ` · ${AVAILABILITY_LABELS.account}`}
+          {card.builtWith.length > 0 && ` · Built with ${card.builtWith.join(", ")}`}
+        </p>
       </div>
 
       {hasFooter && (
@@ -83,11 +94,7 @@ export function ComponentCard({
             </Link>
           ) : null}
           <div className="ml-auto flex items-center gap-2">
-            {card.affiliate && (
-              <span className="type-label text-muted-foreground border border-border-subtle px-1.5 py-0.5">
-                Affiliate
-              </span>
-            )}
+            {card.affiliate && <AffiliateTag />}
             {card.demo && (
               <Button
                 asChild

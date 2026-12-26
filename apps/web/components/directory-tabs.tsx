@@ -15,6 +15,7 @@ import type { DirectoryEntry, GitHubStats, RegistryStats, AffiliateConfig } from
 import { prepareSearchIndex, searchPrepared } from '@/lib/search-utils';
 import { TypeFilterMenu } from './type-filter-menu';
 import { typeToSlug, REGISTRY_TYPE_LABELS } from '@/lib/registry-mappings';
+import { availabilityGroup } from '@/lib/item-availability';
 
 // Slugs sharing a human label (ui/components → "Components") are one
 // facet: the humanization decided in the labels drives the filter too.
@@ -200,13 +201,13 @@ export function DirectoryTabs({ components, stats, githubStats, affiliates, coll
     [filteredComponents, activeTab, githubStats]
   );
 
-  // Item results name their registry, not its URL, and partnerships are
-  // keyed by URL; the Preview links on item cards look them up by name.
-  const affiliatesByName = useMemo(
+  // Item results name their registry, not its URL; the links that leave from
+  // a result look the registry's site up by that name.
+  const sites = useMemo(
     () =>
       new Map(
-        components.flatMap((entry) =>
-          affiliates[entry.url] ? [[entry.name, affiliates[entry.url]!] as const] : []
+        components.map(
+          (entry) => [entry.name, { url: entry.url, affiliate: affiliates[entry.url] }] as const
         )
       ),
     [components, affiliates]
@@ -217,12 +218,17 @@ export function DirectoryTabs({ components, stats, githubStats, affiliates, coll
 
   const filteredItems = useMemo(() => {
     if (!deferredSearchTerm) return [];
-    const results = searchPrepared(preparedIndex, deferredSearchTerm);
+    const found = searchPrepared(preparedIndex, deferredSearchTerm);
+    // The switch and the results use the word for the same thing: with it on,
+    // only the Premium section is left.
+    const results = premiumOnly
+      ? found.filter((item) => availabilityGroup(item.availability) === "closed")
+      : found;
     if (typeFilters.length === 0) return results;
     return results.filter((item) =>
       typeFilters.some((f) => matchesTypeFacet(typeToSlug(item.type), f))
     );
-  }, [preparedIndex, deferredSearchTerm, typeFilters]);
+  }, [preparedIndex, deferredSearchTerm, typeFilters, premiumOnly]);
 
   // What the event reports about a search, kept current without making the
   // event depend on it: a type filter alters the count, and a filter is not
@@ -242,10 +248,10 @@ export function DirectoryTabs({ components, stats, githubStats, affiliates, coll
     });
   }, [deferredSearchTerm, indexStatus, analytics]);
 
-  // Whether the item list is open past its first page, as last reported by
-  // the list itself. Read at the moment a result is opened.
-  const itemsExpanded = useRef(false);
-  const handleItemsExpandedChange = useCallback((expanded: boolean) => {
+  // Which parts of the item results are open past their first page, as last
+  // reported by the list itself. Read at the moment a result is opened.
+  const itemsExpanded = useRef<string[]>([]);
+  const handleItemsExpandedChange = useCallback((expanded: string[]) => {
     itemsExpanded.current = expanded;
   }, []);
 
@@ -382,11 +388,12 @@ export function DirectoryTabs({ components, stats, githubStats, affiliates, coll
             stats={stats}
             githubStats={githubStats}
             affiliates={affiliates}
-            affiliatesByName={affiliatesByName}
+            sites={sites}
             itemResults={filteredItems}
+            premiumOnly={premiumOnly}
             itemsStatus={indexStatus}
             onResultClick={handleResultClick}
-            itemsInitiallyExpanded={restore?.expanded ?? false}
+            itemsInitiallyExpanded={restore?.expanded}
             onItemsExpandedChange={handleItemsExpandedChange}
           />
         </TabsContent>

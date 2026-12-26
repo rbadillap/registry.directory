@@ -47,7 +47,6 @@ async function loadSources(): Promise<CollectionSource[]> {
         entry,
         basePath,
         avatarUrl: gh ? `https://github.com/${gh.owner}.png` : (entry.github_profile ?? null),
-        resolvable: view.resolvable,
         // An item made only of binaries has no page to open.
         items: view.items.filter((item) => hasOnlyRenderableFiles(item.files)),
         demos,

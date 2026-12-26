@@ -12,6 +12,8 @@ import {
   type MobileTab,
   type HomeTab,
   type SearchResultType,
+  type DemoSurface,
+  type AccessSurface,
 } from "@/lib/analytics";
 
 // The registry and item a page is about, for the events that report them.
@@ -92,8 +94,14 @@ export function useAnalytics() {
 
       // The author's demo page. On a card, the registry is the card's own;
       // on an item page, the page's.
-      trackDemoClicked: (p: { surface: "item" | "card" | "collection"; registry?: string }) =>
+      trackDemoClicked: (p: { surface: DemoSurface; registry?: string }) =>
         trackEvent(ANALYTICS_EVENTS.DEMO_CLICKED, {
+          surface: p.surface,
+          registry: p.registry ?? registry,
+        }),
+
+      trackAccessClicked: (p: { surface: AccessSurface; registry?: string }) =>
+        trackEvent(ANALYTICS_EVENTS.ACCESS_CLICKED, {
           surface: p.surface,
           registry: p.registry ?? registry,
         }),
@@ -113,4 +121,6 @@ export type {
   MobileTab,
   HomeTab,
   SearchResultType,
+  DemoSurface,
+  AccessSurface,
 };

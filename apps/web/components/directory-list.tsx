@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink as ExternalLinkIcon, Package, Star } from "lucide-react";
+import { ExternalLink as ExternalLinkIcon, Package, Star } from "lucide-react";
 import { GitHubIcon } from "@/components/icons/github";
 import {
   Card,
@@ -27,9 +26,8 @@ import { addUtmParams } from "@/lib/utm-utils";
 import { registryBasePath } from "@/lib/registry-path";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { formatStars, formatRelativeTime } from "@/lib/format-utils";
-import { REGISTRY_TYPE_LABELS, REGISTRY_TYPE_ICONS } from "@/lib/registry-mappings";
 import { SubmitRegistryCard } from "@/components/submit-registry-dialog";
-import { demoHref } from "@/lib/demo-link";
+import { ItemResults, type RegistrySite } from "@/components/item-results";
 
 interface ResultClickData {
   result_type: "registry" | "item";
@@ -51,17 +49,19 @@ interface DirectoryListProps {
   githubStats?: Record<string, Omit<GitHubStats, "fetchedAt">>;
   affiliates?: Record<string, AffiliateConfig>;
   itemResults?: IndexedItem[];
+  /** Only premium results are being shown, so an empty list says so. */
+  premiumOnly?: boolean;
   /** Whether the item index behind itemResults has arrived yet. */
   itemsStatus?: ItemIndexStatus;
   onResultClick?: (data: ResultClickData, target: ResultTarget) => void;
-  /** Open the item list past its first page from the start (a return to it). */
-  itemsInitiallyExpanded?: boolean;
-  onItemsExpandedChange?: (expanded: boolean) => void;
-  /** Referral partnerships by registry name, for Preview links on item cards. */
-  affiliatesByName?: Map<string, AffiliateConfig>;
+  /** The parts of the item results to open from the start (a return to them). */
+  itemsInitiallyExpanded?: string[];
+  onItemsExpandedChange?: (expanded: string[]) => void;
+  /** Registry sites by registry name, for the links that leave from a result. */
+  sites?: Map<string, RegistrySite>;
 }
 
-export function DirectoryList({ entries, searchTerm = '', addCardLabel, showViewButton = false, stats, githubStats, affiliates, itemResults = [], itemsStatus = 'ready', onResultClick, itemsInitiallyExpanded = false, onItemsExpandedChange, affiliatesByName }: DirectoryListProps) {
+export function DirectoryList({ entries, searchTerm = '', addCardLabel, showViewButton = false, stats, githubStats, affiliates, itemResults = [], premiumOnly = false, itemsStatus = 'ready', onResultClick, itemsInitiallyExpanded, onItemsExpandedChange, sites }: DirectoryListProps) {
   const { trackHomeRegistryVisit } = useAnalytics();
   const showAddCard = !searchTerm && addCardLabel;
   const hasItems = itemResults.length > 0;
@@ -75,7 +75,9 @@ export function DirectoryList({ entries, searchTerm = '', addCardLabel, showView
         ? 'Searching components…'
         : itemsStatus === 'error'
           ? 'Components could not be searched right now. Registries above still match.'
-          : `No entries found matching "${searchTerm}"`
+          : premiumOnly
+            ? `Nothing premium matches "${searchTerm}". Turn off Premium only to see the rest.`
+            : `No entries found matching "${searchTerm}"`
       : 'No entries available';
 
     return (
@@ -212,181 +214,20 @@ export function DirectoryList({ entries, searchTerm = '', addCardLabel, showView
     </div>
     )}
 
-    {/* Item results — flat list, each card shows registry as metadata */}
+    {/* Item results, separated by what someone can do with them */}
     {hasItems && (
       <ItemResults
         key={searchTerm}
         items={itemResults}
-        onResultClick={onResultClick}
+        sites={sites}
+        onItemClick={({ item, position }, href) =>
+          onResultClick?.({ result_type: "item", result_name: item.name, result_position: position }, { href })
+        }
         initiallyExpanded={itemsInitiallyExpanded}
         onExpandedChange={onItemsExpandedChange}
-        affiliatesByName={affiliatesByName}
       />
     )}
 
     </>
-  );
-}
-
-const INITIAL_ITEMS_LIMIT = 12;
-
-function ItemResults({
-  items,
-  onResultClick,
-  initiallyExpanded,
-  onExpandedChange,
-  affiliatesByName,
-}: {
-  items: IndexedItem[];
-  onResultClick?: (data: ResultClickData, target: ResultTarget) => void;
-  initiallyExpanded: boolean;
-  onExpandedChange?: (expanded: boolean) => void;
-  affiliatesByName?: Map<string, AffiliateConfig>;
-}) {
-  const [expanded, setExpanded] = useState(initiallyExpanded);
-  const { trackDemoClicked } = useAnalytics();
-
-  // Reported on mount too: a new search remounts this list collapsed.
-  useEffect(() => {
-    onExpandedChange?.(expanded);
-  }, [expanded, onExpandedChange]);
-  const hasMore = items.length > INITIAL_ITEMS_LIMIT;
-  const visibleItems = expanded ? items : items.slice(0, INITIAL_ITEMS_LIMIT);
-
-  return (
-    <div className="w-full max-w-7xl mx-auto mt-8 px-2">
-      <div className="flex items-center gap-2 mb-4">
-        {/* h2, not h3: in the searching state this is the first heading after
-            the page h1, so an h3 would skip a level. */}
-        <h2 className="text-sm font-normal font-mono text-muted-foreground">
-          Components found
-        </h2>
-        <span className="text-xs font-mono text-foreground-subtle">
-          {items.length} {items.length === 1 ? 'result' : 'results'}
-        </span>
-      </div>
-
-      <div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
-          {visibleItems.map((item, index) => {
-            const registryKey = item.registry.basePath;
-            const itemTypeSlug = item.type.replace('registry:', '');
-            const typeLabel = REGISTRY_TYPE_LABELS[itemTypeSlug] || itemTypeSlug;
-            const TypeIcon = REGISTRY_TYPE_ICONS[itemTypeSlug] || Package;
-
-            const href = `${item.registry.basePath}/${item.name}`;
-
-            return (
-              // Expanding a broad search can put thousands of these on the
-              // page. The browser skips layout and paint for the ones below
-              // the fold; the intrinsic size keeps the scrollbar honest, and
-              // auto lets it remember the real height once measured.
-              <div key={`${registryKey}/${item.name}`} className="result-card-deferred relative">
-              <Link
-                href={href}
-                onClick={() => onResultClick?.({ result_type: "item", result_name: item.name, result_position: index }, { href })}
-                className="block h-full"
-              >
-                <Card className="bg-background border border-border-subtle rounded-none overflow-hidden shadow-none hover:shadow-lg hover:border-border transition-all h-full flex flex-col">
-                  <CardHeader className="bg-background pt-3 pb-2 space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <Avatar className="w-4 h-4 flex-shrink-0">
-                          {item.registry.avatarUrl && (
-                            <AvatarImage src={item.registry.avatarUrl} alt="" />
-                          )}
-                          <AvatarFallback className="bg-secondary text-muted-foreground text-[10px]">
-                            {item.registry.name.charAt(0)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span className="type-meta text-muted-foreground truncate">
-                          {item.registry.name}
-                        </span>
-                      </div>
-                      <span className="flex-shrink-0" role="img" aria-label={typeLabel} title={typeLabel}>
-                        <TypeIcon className="w-3.5 h-3.5 text-foreground-subtle" aria-hidden="true" />
-                      </span>
-                    </div>
-                    {/* The title reads as the item's name, the slug as what
-                        installs it — the same pairing the category list uses.
-                        A title that only repeats the slug is not shown twice. */}
-                    <div className="min-w-0">
-                      <CardTitle className="type-card text-foreground truncate">
-                        {item.title || item.name}
-                      </CardTitle>
-                      {item.title && item.title.toLowerCase() !== item.name.toLowerCase() && (
-                        <p className="font-mono text-xs text-muted-foreground truncate">
-                          {item.name}
-                        </p>
-                      )}
-                    </div>
-                  </CardHeader>
-                  <CardContent className={`px-3 pt-0 bg-background flex-1 ${item.demo ? "pb-12" : "pb-3"}`}>
-                    {item.description && (
-                      <CardDescription className="text-[13px] text-foreground-secondary line-clamp-2 text-pretty">
-                        {item.description}
-                      </CardDescription>
-                    )}
-                    {item.categories.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-2">
-                        {item.categories.map(cat => (
-                          <span key={cat} className="type-meta text-muted-foreground bg-secondary px-1.5 py-0.5">
-                            {cat}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </Link>
-              {/* Beside the card's link, not inside it: a link cannot hold
-                  another. It opens the author's demo straight from the
-                  results, so several can be compared without opening each
-                  item. The order of the results does not change for it. */}
-              {/* The registry card's Explore button, in its filled variant:
-                  the same control family, raised one step because it is the
-                  card's one action that shows the component working. */}
-              {item.demo && (
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="sm"
-                  className="absolute bottom-3 right-3 h-7 gap-1 px-2.5 text-xs"
-                >
-                  {/* noopener without noreferrer, on purpose: authors should
-                      see that their visitors came from the directory. */}
-                  <a
-                    href={demoHref(item.demo, "card_preview", affiliatesByName?.get(item.registry.name))}
-                    target="_blank"
-                    rel={affiliatesByName?.has(item.registry.name) ? "sponsored noopener" : "nofollow ugc noopener"}
-                    onClick={() => trackDemoClicked({ surface: "card", registry: item.registry.name })}
-                  >
-                    Preview
-                    <ArrowUpRight className="size-3" aria-hidden="true" />
-                    <span className="sr-only">
-                      {` ${item.title || item.name} on ${item.registry.name}'s site (opens in a new tab)`}
-                    </span>
-                  </a>
-                </Button>
-              )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* The control follows the results and never covers them: nothing
-            that announces more should dim what is already being read. */}
-        {hasMore && !expanded && (
-          <div className="flex justify-center pt-6">
-            <button
-              onClick={() => setExpanded(true)}
-              className="text-xs font-mono text-muted-foreground border border-border px-4 py-2 hover:border-ring hover:text-foreground transition-colors"
-            >
-              Show {items.length - INITIAL_ITEMS_LIMIT} more
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
   );
 }

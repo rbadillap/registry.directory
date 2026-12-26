@@ -4,17 +4,21 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Clock, FileX, Lock, RotateCw } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar"
+import { needsAccess, type ItemAvailability } from "@/lib/item-availability"
 
 // Why an item's source is not on screen, said where the source would be.
-// One card, four voices: what changes between them is what happened and the
+// One card, several voices: what changes between them is what happened and the
 // one thing to do next, not the layout. Each says only what is known: a
 // refusal is not proof that an item is paid, and an unanswered request is
 // not proof that it is gone.
-export type SourceUnavailableKind = "gated" | "gone" | "unverified" | "error"
+export type SourceUnavailableKind = ItemAvailability | "error"
 
 interface SourceUnavailableProps {
   kind: SourceUnavailableKind
   registryName: string
+  /** Shown on what the registry gives access to: the door is its own. */
+  registryAvatarUrl?: string
   // The registry's site, through its referral link or tagged with UTM.
   visitHref: string
   // The link earns a commission: it declares so, and sends the referrer.
@@ -31,6 +35,8 @@ interface SourceUnavailableProps {
 }
 
 const ICONS = {
+  license: Lock,
+  account: Lock,
   gated: Lock,
   gone: FileX,
   unverified: Clock,
@@ -45,6 +51,7 @@ const PLACEHOLDER_LINES = [62, 38, 0, 74, 55, 81, 46, 0, 68, 33, 77, 52, 0, 59, 
 export function SourceUnavailable({
   kind,
   registryName,
+  registryAvatarUrl,
   visitHref,
   sponsored,
   onVisit,
@@ -75,11 +82,24 @@ export function SourceUnavailable({
   )
 
   const content = {
-    // Not an error: the item is offered under the registry's license, and
-    // the way to it is one click away.
+    // Not errors: the item is there for whoever has access, and the way to it
+    // is one click away. Only the author can say which kind of access; without
+    // their word, a refusal could be either.
+    license: {
+      title: `${itemLabel} needs a ${registryName} license`,
+      description: `Get it from ${registryName} to see its source and install it.`,
+      primary: visit(`Get a license at ${registryName}`, "default"),
+      secondary: null,
+    },
+    account: {
+      title: `${itemLabel} needs a free ${registryName} account`,
+      description: `Sign up at ${registryName} to see its source and install it.`,
+      primary: visit(`Sign up at ${registryName}`, "default"),
+      secondary: null,
+    },
     gated: {
-      title: `${itemLabel} is part of ${registryName}'s licensed catalog`,
-      description: `Sign in or get a license at ${registryName} to see its source and install it.`,
+      title: `${itemLabel} needs access from ${registryName}`,
+      description: `Get it from ${registryName} to see its source and install it.`,
       primary: visit(`Get access at ${registryName}`, "default"),
       secondary: null,
     },
@@ -96,8 +116,8 @@ export function SourceUnavailable({
       secondary: visit(`Visit ${registryName}`, "outline"),
     },
     unverified: {
-      title: "Not checked yet",
-      description: `${registryName} limits how often it can be asked, and ${itemLabel} hasn't had its turn. Its source will show here once it has.`,
+      title: "Access not checked yet",
+      description: `We haven't been able to ask ${registryName} for ${itemLabel} yet, so it may need a login or a license. Its source will show here if it doesn't.`,
       primary: visit(`Visit ${registryName}`, "default"),
       secondary: null,
     },
@@ -133,7 +153,16 @@ export function SourceUnavailable({
           className="w-full max-w-sm rounded-lg border border-border bg-background/95 p-6 text-center shadow-lg backdrop-blur-sm"
         >
           <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full border border-border bg-muted">
-            <Icon className="size-4 text-foreground" aria-hidden="true" />
+            {kind !== "error" && needsAccess(kind) ? (
+              <Avatar className="size-full">
+                {registryAvatarUrl && <AvatarImage src={registryAvatarUrl} alt="" />}
+                <AvatarFallback className="bg-secondary text-sm text-muted-foreground">
+                  {registryName.charAt(0)}
+                </AvatarFallback>
+              </Avatar>
+            ) : (
+              <Icon className="size-4 text-foreground" aria-hidden="true" />
+            )}
           </div>
           <h2
             id="source-unavailable-title"

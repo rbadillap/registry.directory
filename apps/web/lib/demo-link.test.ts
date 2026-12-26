@@ -6,7 +6,7 @@
 
 import { strict as assert } from "node:assert"
 import { describe, it } from "node:test"
-import { demoHref } from "./demo-link.ts"
+import { accessHref, demoHref } from "./demo-link.ts"
 
 const affiliate = (affiliate_url: string) => ({
   url: "https://example.test/",
@@ -43,3 +43,26 @@ describe("demoHref", () => {
   })
 })
 
+describe("accessHref", () => {
+  const partner = affiliate("https://craft.test/?atp=registrydirectory")
+
+  it("goes to the item's own page when it is known, with the partnership's parameters", () => {
+    assert.equal(
+      accessHref({ url: "https://craft.test", demoUrl: "https://craft.test/blocks/a", campaign: "item_license", affiliate: partner }),
+      "https://craft.test/blocks/a?atp=registrydirectory"
+    )
+  })
+
+  it("goes to the partner's referral link when the item's page isn't known", () => {
+    assert.equal(
+      accessHref({ url: "https://craft.test", campaign: "item_license", affiliate: partner }),
+      partner.affiliate_url
+    )
+  })
+
+  it("tags the registry's site with UTM when there is no partnership", () => {
+    const href = new URL(accessHref({ url: "https://beui.dev", campaign: "search_access" }))
+    assert.equal(href.hostname, "beui.dev")
+    assert.equal(href.searchParams.get("utm_campaign"), "search_access")
+  })
+})

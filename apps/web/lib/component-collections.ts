@@ -1,3 +1,4 @@
+import { availabilityGroup, itemAvailability, type ItemAvailability } from "./item-availability.ts"
 import type { RegistryViewItem } from "./registry-data"
 import type { AffiliateConfig, DirectoryEntry } from "./types"
 
@@ -239,8 +240,6 @@ export interface CollectionSource {
   entry: DirectoryEntry
   basePath: string
   avatarUrl: string | null
-  /** False when the origin refused every item the indexer sampled. */
-  resolvable: boolean
   items: readonly RegistryViewItem[]
   /** Item name → its page on the author's site. */
   demos: Readonly<Record<string, string>>
@@ -258,6 +257,8 @@ export interface ComponentCollectionCard {
   description: string
   /** What it is built with, among the packages the collection tells apart. */
   builtWith: string[]
+  /** Why not everyone can install it; absent when everyone can. */
+  availability?: ItemAvailability
   /** Other items of the same registry that also belong here. */
   more: number
   demo?: string
@@ -332,7 +333,7 @@ function cardFor(
       item,
       position,
       distance,
-      served: source.resolvable && !item.resolution,
+      free: availabilityGroup(itemAvailability(item)) === "open",
       // Its slug says so, not only its title: sidebar-01 speaks for a
       // registry's sidebars better than collapsible-02 does.
       named: extraWords(item.name, targetsOf(definition.names)) !== null,
@@ -340,18 +341,19 @@ function cardFor(
     }]
   })
 
-  // One item stands for the registry: one its origin serves over one it
-  // refuses, then one named for the thing, then one that can be seen working,
+  // One item stands for the registry: a free one over a premium
+  // one, then one named for the thing, then one that can be seen working,
   // then the plainest name, then the author's own order.
   const [pick] = matches.sort(
     (a, b) =>
-      Number(b.served) - Number(a.served) ||
+      Number(b.free) - Number(a.free) ||
       Number(b.named) - Number(a.named) ||
       Number(Boolean(b.demo)) - Number(Boolean(a.demo)) ||
       a.distance - b.distance ||
       a.position - b.position
   )
   if (!pick) return null
+  const availability = itemAvailability(pick.item)
 
   return {
     matches: matches.length,
@@ -363,6 +365,7 @@ function cardFor(
       title: displayTitle(pick.item),
       description: descriptionBeyondTitle(pick.item),
       builtWith: builtWith(pick.item, definition.builtWith),
+      ...(availability ? { availability } : {}),
       more: matches.length - 1,
       ...(pick.demo ? { demo: pick.demo } : {}),
       ...(source.stars === undefined ? {} : { stars: source.stars }),

@@ -85,7 +85,7 @@ const definition: ComponentCollectionDefinition = {
   builtWith: { "@dnd-kit/core": "dnd kit", motion: "Motion" },
 }
 
-type ItemFields = Pick<RegistryViewItem, "title" | "description" | "dependencies" | "resolution"> & {
+type ItemFields = Pick<RegistryViewItem, "title" | "description" | "dependencies" | "resolution" | "access"> & {
   type?: string
 }
 
@@ -97,7 +97,6 @@ function source(name: string, extra: Partial<CollectionSource> = {}): Collection
     entry: { name, description: "", url: `https://${name}.test` },
     basePath: `/${name}`,
     avatarUrl: null,
-    resolvable: true,
     items: [item("kanban")],
     demos: {},
     ...extra,
@@ -139,7 +138,17 @@ describe("buildComponentCollection", () => {
   })
 
   it("still shows a registry whose boards all ask for a licence", () => {
-    assert.equal(cardOf({ items: [item("kanban", { resolution: "gated" })] })?.name, "kanban")
+    const card = cardOf({ items: [item("kanban", { resolution: "gated" })] })
+    assert.equal(card?.name, "kanban")
+    assert.equal(card?.availability, "gated")
+  })
+
+  it("says what a card asks for, and nothing when anyone can install it", () => {
+    const availabilityOf = (fields: ItemFields) =>
+      cardOf({ items: [item("kanban", fields)] })?.availability
+    assert.equal(availabilityOf({}), undefined)
+    assert.equal(availabilityOf({ resolution: "gated", access: "account" }), "account")
+    assert.equal(availabilityOf({ resolution: "unverified" }), "unverified")
   })
 
   it("leaves out what is gone, retired, or not something to put on a screen", () => {

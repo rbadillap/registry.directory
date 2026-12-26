@@ -108,9 +108,9 @@ export default async function CollectionPage({ params }: PageProps) {
               serves stay out: {collection.total} components qualify.
             </p>
             <p>
-              Each registry shows the one that installs without a licence, if it
-              has any, then the one with a live preview, then the one with the
-              plainest name. The rest are a search away on its card.
+              Each registry shows a free one, if it has any, then the one with a
+              live preview, then the one with the plainest name. The rest are a
+              search away on its card.
             </p>
             <p>
               Registries without a public repository come last, by name. An{" "}
