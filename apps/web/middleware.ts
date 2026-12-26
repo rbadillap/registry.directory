@@ -19,14 +19,19 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   return NextResponse.next()
 }
 
+// Crawlers walk every item and install nothing, so they don't reach this code
+// or its cost. They call themselves Mozilla, and so do the agents that fetch
+// for a person ("Claude-User/1.0"), which do count.
 export const config = {
   runtime: "nodejs",
   matcher: [
     {
       source: "/r/:path*",
-      // Crawlers, which all call themselves Mozilla, walk every item. They
-      // install nothing, so they don't reach this code or its cost.
       missing: [{ type: "header", key: "user-agent", value: "Mozilla/.*" }],
+    },
+    {
+      source: "/r/:path*",
+      has: [{ type: "header", key: "user-agent", value: "Mozilla/.*-User/.*" }],
     },
   ],
 }
