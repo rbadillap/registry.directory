@@ -32,7 +32,10 @@ export default function PrivacyPage() {
             <span className="text-foreground">Analytics.</span> The site uses
             Vercel Web Analytics, which reports aggregate page views and
             visitor counts without cookies or cross-site tracking. We see which
-            pages and searches are popular; we do not see who you are.
+            pages and searches are popular; we do not see who you are. Requests
+            from the shadcn CLI and from agents are counted the same way: what
+            was searched for, which component was requested, and the name of
+            the program that asked.
           </p>
           <p>
             <span className="text-foreground">Submissions.</span> When you

@@ -1,10 +1,12 @@
-import type { NextRequest } from "next/server"
+import { after, type NextRequest } from "next/server"
 import { prepareSearchIndex, searchPrepared, type PreparedIndex } from "@/lib/search-utils"
 import type { IndexedItem } from "@/lib/items-index"
 import { loadCatalog, type Catalog, type CatalogItem } from "@/lib/catalog"
 import { registryFetch } from "@/lib/fetch-utils"
-import { BRIEFLY, UNTIL_NEXT_DEPLOY } from "@/lib/cdn-cache"
+import { BRIEFLY, NEVER, UNTIL_NEXT_DEPLOY } from "@/lib/cdn-cache"
 import { originFailure } from "@/lib/origin-failure"
+import { trackR } from "@/lib/r-analytics"
+import { isFirstPage, pagingShape, programName } from "@/lib/r-requests"
 
 // Aggregated shadcn registry endpoint (dynamic search protocol):
 //
@@ -31,7 +33,7 @@ const JSON_HEADERS = {
   "Access-Control-Allow-Origin": "*",
 } as const
 
-// Cached per full URL, query included, at the CDN. What the catalog decides
+// Cached per full URL at the CDN, except a search. What the catalog decides
 // holds until the next deployment; a 5xx, or anything an origin answered
 // besides the item, may not repeat, so the caller can keep it only briefly.
 function jsonResponse(
@@ -120,7 +122,17 @@ function catalogResponse(catalog: Catalog, request: NextRequest): Response {
   const offset = Math.max(Number(params.get("offset")) || 0, 0)
   const page = results.slice(offset, offset + limit)
 
-  return jsonResponse({
+  if (q && isFirstPage(params)) {
+    const search = {
+      search_query: q,
+      results_count: results.length,
+      program: programName(request.headers.get("user-agent")),
+      paging: pagingShape(params),
+    }
+    after(() => trackR(request, "r.search.performed", search))
+  }
+
+  const body = {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     // The official index compares this, lowercased and without the "@", to
     // the namespace it lists us under; "registry.directory" did not match.
@@ -133,7 +145,10 @@ function catalogResponse(catalog: Catalog, request: NextRequest): Response {
       limit,
       hasMore: offset + limit < results.length,
     },
-  })
+  }
+
+  // Every search is counted, so none is answered from the CDN.
+  return q ? jsonResponse(body, 200, NEVER) : jsonResponse(body)
 }
 
 async function itemResponse(catalog: Catalog, namespaced: string): Promise<Response> {

@@ -11,3 +11,6 @@ export const BRIEFLY = "public, s-maxage=60"
 // a licence: long enough to stop re-asking it, short enough to notice a
 // change before the next indexing withholds the item.
 export const FOR_AN_HOUR = "public, s-maxage=3600"
+
+// Answers that have to reach the function every time.
+export const NEVER = "no-store"

@@ -1,14 +1,14 @@
 import { track } from "@vercel/analytics";
 
 // ============================================================================
-// Two properties per event
+// Few properties per event
 // ============================================================================
 //
-// Vercel Analytics on the Pro plan keeps two custom properties per event
-// (vercel.com/docs/analytics/limits-and-pricing). Every event used to send
-// ten — five of device and session, five of registry context, then its own —
-// and Vercel does not say which two survive. Each event below names the two
-// that answer the question it exists for, and sends nothing else.
+// Every event used to send ten: five of device and session, five of registry
+// context, then its own. Each event below names the ones that answer the
+// question it exists for, and sends nothing else. Vercel Analytics on the Pro
+// plan keeps up to 32 (vercel.com/docs/analytics/limits-and-pricing), so an
+// event that needs a third can have it.
 //
 // Dropped everywhere, and why:
 // - device_type, viewport_width, viewport_height: Vercel reports the device.
@@ -74,7 +74,7 @@ export const ANALYTICS_EVENTS = {
 
 type EventName = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
 
-// What each event sends: exactly two properties, never more.
+// What each event sends, and nothing more.
 export interface EventProperties {
   "ide.file.selected": { registry: string | null; file_type: string };
   // Every way code leaves the page: the viewer's copy button, a selection
@@ -144,8 +144,8 @@ export function trackEvent<E extends EventName>(
 
   if (isDevelopment) {
     // The interface above is the rule; this catches a cast that slipped by it.
-    if (Object.keys(properties).length > 2) {
-      console.warn("[Analytics]", event, "sends more than two properties; Vercel keeps two.");
+    if (Object.keys(properties).length > 32) {
+      console.warn("[Analytics]", event, "sends more than 32 properties; Vercel keeps 32.");
     }
     console.log("[Analytics]", event, properties);
     return;
