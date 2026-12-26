@@ -26,6 +26,7 @@ import {
 } from "./lib/data-io.mjs";
 import { indexRegistries } from "./steps/registries.mjs";
 import { indexGithub } from "./steps/github.mjs";
+import { indexNamespaces } from "./steps/namespaces.mjs";
 import { indexDerived } from "./steps/derived.mjs";
 import { indexDemos } from "./steps/demos.mjs";
 
@@ -89,6 +90,8 @@ async function main() {
     ? { total: Object.keys((await readJsonFile(join(DATA_DIR, "github.json"))) ?? {}).length }
     : await indexGithub();
   if (only) console.log("github: skipped on a partial run");
+  // Also about the directory as a whole, so also left to a full run.
+  if (!only) await indexNamespaces();
 
   console.log("\n→ step 3/5  derived surfaces");
   const directory = await loadDirectory();
