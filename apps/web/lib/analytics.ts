@@ -24,9 +24,10 @@ export type MobileTab = "files" | "code" | "info";
 export type SearchResultType = "registry" | "item";
 export type HomeTab = "popular" | "stars" | "recently-active";
 
-// Where a demo link was: an item's page, a search card, or the two places that
-// list what a registry gives access to itself.
-export type DemoSurface = "item" | "card" | "search_access" | "registry_access";
+// Where a demo link was: an item's page, a search card, a component
+// collection, or the two places that list what a registry gives access to
+// itself.
+export type DemoSurface = "item" | "card" | "collection" | "search_access" | "registry_access";
 // Where a "Get access" link was: the search results, the registry's page, or
 // an item's page.
 export type AccessSurface = "search" | "registry" | "item";
@@ -57,8 +58,14 @@ export const ANALYTICS_EVENTS = {
   HOME_PREMIUM_TOGGLED: "home.premium.toggled",
   HOME_REGISTRY_VISIT: "home.registry.visit",
   HOME_TYPE_FILTERED: "home.type.filtered",
+  HOME_COLLECTIONS_SEEN: "home.collections.seen",
+  HOME_COLLECTIONS_OPENED: "home.collections.opened",
 
-  // The author's demo page, from an item page or a result card
+  // A component's page, from a collection. Vercel files each event under the
+  // page it was sent from, which says which collection it was.
+  COLLECTION_ITEM_OPENED: "collection.item.opened",
+
+  // The author's demo page, from an item page, a result card or a collection
   DEMO_CLICKED: "demo_clicked",
 
   // The way in to what a registry keeps for its own accounts or licenses
@@ -89,6 +96,10 @@ export interface EventProperties {
   "home.premium.toggled": { enabled: boolean; has_query: boolean };
   "home.registry.visit": { registry: string; sponsored: boolean };
   "home.type.filtered": { type: string; enabled: boolean };
+  // Once per page load. moving is false for a visitor who asks for less motion.
+  "home.collections.seen": { collections: number; moving: boolean };
+  "home.collections.opened": { collection: string; position: number };
+  "collection.item.opened": { registry: string; position: number };
   "demo_clicked": { surface: DemoSurface; registry: string | null };
   // Sent instead of a registry visit, never beside it: every visit to a
   // registry's site is one of the two.

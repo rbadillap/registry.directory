@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Star } from "lucide-react"
 import {
@@ -13,27 +12,13 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar"
-import type { Collection, CollectionCard, ShippedEntry, ShippedFile } from "@/lib/registry-data"
+import type { Collection, CollectionCard } from "@/lib/registry-data"
 
-// v0.4 — layout settled (stack), life settled (the shipped ticker, full-width
-// with discrete steps). Data settled too: everything on this page comes from
-// collections.json and shipped.json in Vercel Blob, fed by the local pipeline.
+// The collections of registries, from data/collections.json. The ones of
+// components, which come first and move, are in component-collections.tsx.
 
 function formatCount(n: number): string {
   return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n)
-}
-
-function timeAgo(dateStr: string): string {
-  // Calendar-day semantics: an entry dated yesterday reads "yesterday" the
-  // moment midnight passes, regardless of elapsed hours.
-  const now = new Date()
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const parts = dateStr.split("-").map(Number)
-  const entry = new Date(parts[0] ?? 0, (parts[1] ?? 1) - 1, parts[2] ?? 1)
-  const days = Math.round((today.getTime() - entry.getTime()) / 86400000)
-  if (days <= 0) return "today"
-  if (days === 1) return "yesterday"
-  return `${days}d ago`
 }
 
 // ---------------------------------------------------------------------------
@@ -41,7 +26,11 @@ function timeAgo(dateStr: string): string {
 // produced the group, rendered as a specimen label.
 // ---------------------------------------------------------------------------
 
-function CollectionHeader({ collection }: { collection: Collection }) {
+export function CollectionHeader({
+  collection,
+}: {
+  collection: Pick<Collection, "title" | "standfirst">
+}) {
   return (
     <header className="flex flex-col gap-1.5">
       <h2 className="type-section text-balance">{collection.title}</h2>
@@ -200,167 +189,3 @@ export function StackSections({ collections }: { collections: Collection[] }) {
     </div>
   )
 }
-
-// ---------------------------------------------------------------------------
-// Just shipped — full-width ticker over shipped.json. Discrete steps: the
-// list rests, then advances one row. Pauses on hover and while the tab is
-// hidden; static under prefers-reduced-motion.
-// ---------------------------------------------------------------------------
-
-const TICKER_ROW_PX = 56
-const TICKER_VISIBLE = 5
-const TICKER_STEP_MS = 2800
-const TICKER_MASK =
-  "linear-gradient(to bottom, transparent 0, black 28px, black calc(100% - 28px), transparent)"
-
-function TickerRow({ entry }: { entry: ShippedEntry }) {
-  const body = (
-    <>
-      <Avatar className="size-6 shrink-0">
-        <AvatarImage src={entry.avatar ?? undefined} alt="" />
-        <AvatarFallback className="bg-secondary text-muted-foreground text-[10px]">
-          {entry.registry.charAt(0).toUpperCase()}
-        </AvatarFallback>
-      </Avatar>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="truncate type-card">
-            {entry.registry}
-          </span>
-          <span className="shrink-0 type-meta text-muted-foreground">
-            +{entry.added.length} · {timeAgo(entry.date)}
-          </span>
-        </div>
-        <p className="truncate type-meta text-muted-foreground">
-          {/* A handful of names says what kind of thing shipped. The whole
-              list said nothing and filled the row. */}
-          {entry.added.slice(0, 4).join(" · ")}
-          {entry.added.length > 4 ? ` · +${entry.added.length - 4} more` : ""}
-        </p>
-      </div>
-    </>
-  )
-
-  // The whole row is the link, so the reader can go from "this shipped" to
-  // the registry that shipped it without hunting for a target. A registry
-  // with no page of its own stays a plain row rather than a dead one.
-  return (
-    <li className="border-b border-border-subtle" style={{ height: TICKER_ROW_PX }}>
-      {entry.href ? (
-        <Link
-          href={entry.href}
-          className="flex h-full items-center gap-3 px-1 -mx-1 transition-colors hover:bg-secondary/40 focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          {body}
-        </Link>
-      ) : (
-        <div className="flex h-full items-center gap-3">{body}</div>
-      )}
-    </li>
-  )
-}
-
-function StepTicker({ entries }: { entries: ShippedEntry[] }) {
-  const [offset, setOffset] = useState(0)
-  const [animate, setAnimate] = useState(true)
-  const [paused, setPaused] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    setReducedMotion(mq.matches)
-    const onChange = () => setReducedMotion(mq.matches)
-    mq.addEventListener("change", onChange)
-    return () => mq.removeEventListener("change", onChange)
-  }, [])
-
-  const scrollable = entries.length > TICKER_VISIBLE
-
-  useEffect(() => {
-    if (paused || reducedMotion || !scrollable) return
-    const id = setInterval(() => {
-      if (document.hidden) return
-      setOffset((o) => o + 1)
-    }, TICKER_STEP_MS)
-    return () => clearInterval(id)
-  }, [paused, reducedMotion, scrollable])
-
-  // Seamless wrap: once past the last real row, snap back between two frames.
-  useEffect(() => {
-    if (offset < entries.length) return
-    const t = setTimeout(() => {
-      setAnimate(false)
-      setOffset(0)
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => setAnimate(true))
-      )
-    }, 750)
-    return () => clearTimeout(t)
-  }, [offset, entries.length])
-
-  const rows = scrollable
-    ? [...entries, ...entries.slice(0, TICKER_VISIBLE)]
-    : entries
-
-  return (
-    <div
-      className="relative overflow-hidden"
-      style={{
-        height: TICKER_ROW_PX * Math.min(TICKER_VISIBLE, entries.length),
-        maskImage: scrollable ? TICKER_MASK : undefined,
-        WebkitMaskImage: scrollable ? TICKER_MASK : undefined,
-      }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <ol
-        className={animate ? "transition-transform duration-700" : ""}
-        style={{
-          transform: `translateY(-${offset * TICKER_ROW_PX}px)`,
-          transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)",
-        }}
-      >
-        {rows.map((entry, index) => (
-          <TickerRow
-            key={`${index}-${entry.registry}-${entry.date}`}
-            entry={entry}
-          />
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-export function JustShipped({ shipped }: { shipped: ShippedFile | null }) {
-  const entries = shipped?.entries ?? []
-
-  return (
-    <section
-      aria-label="Just shipped"
-      className="border-t border-border-subtle py-12"
-    >
-      <div className="flex flex-col gap-5">
-        <header className="flex flex-wrap items-baseline justify-between gap-3">
-          <div className="flex items-baseline gap-4">
-            <h2 className="type-section">
-              Just shipped
-            </h2>
-          </div>
-        </header>
-        {entries.length > 0 ? (
-          <StepTicker entries={entries} />
-        ) : (
-          <p className="font-mono text-xs text-muted-foreground border-b border-border-subtle pb-4">
-            {shipped?.note ??
-              "Nothing new detected yet — the diff fills in with the next ingestion run."}
-          </p>
-        )}
-      </div>
-    </section>
-  )
-}
-
-// ---------------------------------------------------------------------------
-// Shell
-// ---------------------------------------------------------------------------
-

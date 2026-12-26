@@ -46,7 +46,7 @@ apps/web/data/
   namespaces.json         the short names ("@acme") the shadcn CLI finds by
                           itself, from its public index. Full runs only
   collections.json        the home's groupings, each carrying its own criterion
-  shipped.json            day-to-day diff of item names (the novedades ticker)
+  shipped.json            day-to-day diff of item names (collected; no page shows it now)
   manifest.json           what this run saw: counts, and one record per entry
                           in public/directory.json with its status
 ```
