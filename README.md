@@ -23,6 +23,7 @@ at a stable URL — no key, no account, no rate limit.
 | [`/items.json`](https://registry.directory/items.json) | Every indexed item — name, type, description, registry |
 | [`/directory.json`](https://registry.directory/directory.json) | Every listed registry and its index URL |
 | [`/openapi.json`](https://registry.directory/openapi.json) | The submission API, described |
+| [`/design.md`](https://registry.directory/design.md) | How the site looks and speaks, in the [DESIGN.md](https://github.com/google-labs-code/design.md) format |
 | [`/r/…`](https://registry.directory/r/registry.json) | One aggregated registry across the whole catalog, for the shadcn CLI |
 
 Any item page also answers in Markdown — append `.md` to its URL to get the
