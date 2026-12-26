@@ -213,7 +213,7 @@ describe("resolveItemBase", () => {
     assert.equal(r.itemBase, "https://x.test/r");
   });
 
-  it("asks for a full walk when every sample hits a paywall", async () => {
+  it("keeps the convention when every sample hits a paywall", async () => {
     const r = await resolveItemBase(
       ["https://x.test/r", "https://x.test"],
       NAMES,
@@ -223,7 +223,7 @@ describe("resolveItemBase", () => {
         "https://x.test/r/c.json": 403,
       }),
     );
-    assert.deepEqual(r, { itemBase: "https://x.test/r", resolvable: false, paywalled: true });
+    assert.deepEqual(r, { itemBase: "https://x.test/r", resolvable: false });
   });
 
   it("gives a throttled convention the benefit of the doubt", async () => {
@@ -432,6 +432,51 @@ describe("applyVerdicts", () => {
       null,
     );
     assert.deepEqual(Object.keys(items[0]), ["name", "type", "resolution", "title"]);
+  });
+});
+
+// What an index says its items ask for, against what the origin answered.
+import { declaredAccess, settleAccess } from "./registries.mjs";
+
+describe("declaredAccess", () => {
+  it("reads meta.access and nothing it doesn't know", () => {
+    assert.equal(declaredAccess({ meta: { access: "license" } }), "license");
+    assert.equal(declaredAccess({ meta: { access: "account" } }), "account");
+    assert.equal(declaredAccess({ meta: { access: "public" } }), "public");
+    assert.equal(declaredAccess({ meta: { access: "pro" } }), undefined);
+    assert.equal(declaredAccess({ meta: { access: true } }), undefined);
+    assert.equal(declaredAccess({}), undefined);
+  });
+});
+
+describe("settleAccess", () => {
+  it("keeps a declaration only on items the origin refused or no run reached", () => {
+    const { items } = settleAccess([
+      { name: "refused", resolution: "gated", access: "license" },
+      { name: "unreached", resolution: "unverified", access: "account" },
+      { name: "served", access: "license" },
+      { name: "gone", resolution: "gone", access: "license" },
+      { name: "plain" },
+    ]);
+    assert.deepEqual(items, [
+      { name: "refused", resolution: "gated", access: "license" },
+      { name: "unreached", resolution: "unverified", access: "account" },
+      { name: "served" },
+      { name: "gone", resolution: "gone" },
+      { name: "plain" },
+    ]);
+  });
+
+  it("counts refused items that say nothing, and the ones that say otherwise", () => {
+    const { items, undeclared, contradicted } = settleAccess([
+      { name: "a", resolution: "gated" },
+      { name: "b", resolution: "gated", access: "public" },
+      { name: "c", resolution: "gated", access: "license" },
+      { name: "d", access: "public" },
+    ]);
+    assert.equal(undeclared, 1);
+    assert.equal(contradicted, 1);
+    assert.deepEqual(items[1], { name: "b", resolution: "gated" });
   });
 });
 

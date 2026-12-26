@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import type { Metadata, ResolvingMetadata } from "next"
 import { RegistryViewer } from "@/components/registry-viewer"
 import type { DirectoryEntry } from "@/lib/types"
-import type { RegistryItem, RegistryListing, RegistryListingItem } from "@/lib/registry-types"
+import type { RegistryListing, RegistryListingItem } from "@/lib/registry-types"
 import {
   slugToType,
   typeToSlug,
@@ -13,7 +13,8 @@ import {
 } from "@/lib/registry-mappings"
 import { getAffiliates } from "@/lib/affiliates"
 import { loadRegistryIndex, parseGithubRef } from "@/lib/resolve-registry"
-import { loadRegistryView } from "@/lib/registry-data"
+import { loadRegistryView, type RegistryViewItem } from "@/lib/registry-data"
+import { availabilityGroup, itemAvailability } from "@/lib/item-availability"
 import { getInstallCommand } from "@/lib/install-command"
 import { loadDemosFor } from "@/lib/demos"
 import { JsonLd } from "@/components/json-ld"
@@ -52,16 +53,20 @@ function socialImages(registry: DirectoryEntry, slug: string, alt: string) {
 // the words its filter searches. The rest of the record — dependencies, style
 // variables, every file past the first — is never read there, and a category
 // can hold thousands of items.
-function forListing(item: RegistryItem): RegistryListingItem {
+function forListing(item: RegistryViewItem): RegistryListingItem {
   // Named one by one, on purpose. Removing the fields a listing does not read
   // would leak every field added to RegistryItem later; naming the ones it
   // does read means a new field has to be asked for before it can travel.
   const first = item.files?.[0]
+  const availability = itemAvailability(item)
+  const group = availabilityGroup(availability)
   return {
     name: item.name,
     type: item.type,
     ...(item.title ? { title: item.title } : {}),
     ...(item.description ? { description: item.description } : {}),
+    ...(group === "open" ? {} : { group }),
+    ...(availability === "account" ? { freeAccount: true as const } : {}),
     // Only the first file, and only where it installs: that is what a row
     // shows and what the grouping logic reads. Its contents are the whole
     // reason a category is heavy, and a row never displays them.
@@ -281,7 +286,7 @@ export async function RegistrySlugView({
         affiliate={affiliate}
         basePath={basePath}
         installArg={getInstallCommand({ registry, itemName: itemData.name, basePath })}
-        itemResolution={itemData.resolution}
+        availability={itemAvailability(itemData)}
         demoUrl={demos[itemData.name]}
       />
     </AnalyticsScopeProvider>

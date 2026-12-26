@@ -71,8 +71,8 @@ export function slugToType(slug: string): string | null {
 /**
  * Groups registry items by category (slug)
  */
-export function groupItemsByCategory(items: RegistryItem[]) {
-  const grouped = new Map<string, RegistryItem[]>()
+export function groupItemsByCategory<T extends RegistryItem>(items: readonly T[]) {
+  const grouped = new Map<string, T[]>()
 
   for (const item of items) {
     const slug = typeToSlug(item.type)

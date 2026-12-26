@@ -18,8 +18,8 @@ export interface SearchReturn {
   results: string
   // The path of the result that was opened.
   target: string
-  // Whether the item list had been expanded past its first page.
-  expanded: boolean
+  // The parts of the results that had been opened past their first page.
+  expanded: string[]
   scrollY: number
 }
 
@@ -42,7 +42,9 @@ export function readSearchReturn(): SearchReturn | null {
     return {
       results: entry.results,
       target: entry.target,
-      expanded: entry.expanded === true,
+      expanded: Array.isArray(entry.expanded)
+        ? entry.expanded.filter((part) => typeof part === "string")
+        : [],
       scrollY: typeof entry.scrollY === "number" ? entry.scrollY : 0,
     }
   } catch {

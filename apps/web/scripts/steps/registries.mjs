@@ -123,6 +123,23 @@ function optionalArray(value) {
   return Array.isArray(value) && value.length > 0 ? value : undefined;
 }
 
+// What an index says each item asks for, in the item's `meta.access`:
+//
+//   public  — anyone can install it
+//   account — a free account is enough
+//   license — it takes a paid license
+//
+// `meta` is where the registry-item schema lets authors add their own keys, so
+// declaring access keeps an index valid. Any other value is treated as not
+// declared: guessing what "pro" or "member" means at each registry is how a
+// free login ends up labelled as paid. Exported for the tests.
+const ACCESS_VALUES = new Set(["public", "account", "license"]);
+
+export function declaredAccess(item) {
+  const access = item.meta?.access;
+  return ACCESS_VALUES.has(access) ? access : undefined;
+}
+
 // The fields the site actually renders from an index, and nothing else.
 //
 // Kept because something reads them: name/type/title/description feed the
@@ -134,9 +151,9 @@ function optionalArray(value) {
 // at all — the schema requires it, and the CLI refuses to parse a catalog
 // page that lists a font without it (the /r endpoint serves these views).
 //
-// Dropped because nothing reads them from an index: author, meta, docs,
-// tailwind, css, devDependencies — and files[].content, which is the whole
-// point.
+// Dropped because nothing reads them from an index: author, docs, tailwind,
+// css, devDependencies, everything in meta but `access` (declaredAccess) —
+// and files[].content, which is the whole point.
 function slimItem(item) {
   return {
     name: item.name,
@@ -145,6 +162,7 @@ function slimItem(item) {
     // when it refused, "unverified" when it could not be asked. Written by
     // applyVerdicts after the probe; the slot keeps it next to the type.
     resolution: undefined,
+    access: declaredAccess(item),
     title: item.title || undefined,
     description: item.description || undefined,
     categories: optionalArray(item.categories),
@@ -214,9 +232,8 @@ function sampleNames(names) {
 // convention whose samples happened to be paid. When none serves, the primary
 // base is kept and the verdict is read from its statuses alone: all definitive
 // failures means gated or broken, anything transient keeps the benefit of the
-// doubt. Three samples that all hit a paywall prove only that those three are
-// paid: a registry that mixes free and paid items can land every sample on
-// the paid side, so `paywalled` asks the caller to settle it item by item.
+// doubt. Three refused samples prove only that those three are refused, so the
+// caller settles the rest item by item.
 //
 // Exported for the tests; `answer` is the network, replaceable by a stub.
 export async function resolveItemBase(candidates, names, answer = fetchAnswer) {
@@ -236,12 +253,11 @@ export async function resolveItemBase(candidates, names, answer = fetchAnswer) {
   }
 
   const allGated = primaryStatuses.every((s) => GATED_STATUSES.has(s));
-  const paywalled = primaryStatuses.every((s) => s === 401 || s === 402 || s === 403);
-  return { itemBase: primary, resolvable: !allGated, ...(paywalled ? { paywalled } : {}) };
+  return { itemBase: primary, resolvable: !allGated };
 }
 
-// Every item of a resolvable registry is asked for once, and the ones the
-// origin refuses are marked in the view. The registry-level sample above
+// Every item is asked for once, and the ones the origin refuses are marked in
+// the view. The registry-level sample above
 // settles where items live and whether the origin serves anything at all;
 // this settles, item by item, what /r may list. Listing an item the origin
 // will not serve turns the install into our 502, and the official index
@@ -367,6 +383,33 @@ export function applyVerdicts(items, { verdicts, unprobed }, previous) {
     const { resolution: _served, ...rest } = item;
     return rest;
   });
+}
+
+// Settles what the author declared against what the origin answered. The view
+// keeps a declaration only where it adds something: on an item the origin
+// refused, or one no run has reached yet. An item the origin serves is open
+// whatever its index says, and "public" is what an unmarked item already means.
+//
+// The two counts are what a reviewer needs to know about a closed registry:
+// `undeclared` items are refused without the index saying what they ask for,
+// and `contradicted` ones are refused though the index calls them public.
+// Exported for the tests.
+export function settleAccess(items) {
+  let undeclared = 0;
+  let contradicted = 0;
+  const settled = items.map((item) => {
+    if (item.resolution === "gated") {
+      if (!item.access) undeclared += 1;
+      if (item.access === "public") contradicted += 1;
+    }
+    const adds =
+      (item.resolution === "gated" || item.resolution === "unverified") &&
+      item.access !== "public";
+    if (adds && item.access) return item;
+    const { access: _settled, ...rest } = item;
+    return rest;
+  });
+  return { items: settled, undeclared, contradicted };
 }
 
 // How many of a view's items carry each resolution — the numbers the
@@ -647,28 +690,29 @@ async function indexOne(entry, probe, label, attempts) {
   // Provenance: some registries inline source in their index. Recording it
   // keeps the reason a view holds no file content visible in the manifest.
   const embedsContent = rawItems.some((item) => item.files?.[0]?.content);
-  const { itemBase: base, resolvable: sampled, paywalled } = probe
+  const { itemBase: base, resolvable: sampled } = probe
     ? await resolveItemBase(candidates, names)
     : { itemBase: candidates[0], resolvable: true };
   if (base !== candidates[0]) {
     console.log(`  ${entry.name}: items resolve at ${base}, not next to the index`);
   }
 
-  // Item by item, where the sample said the origin serves something or only
-  // met a paywall. A registry whose samples were all paid stays out of /r
-  // unless the walk finds an item it serves, so a fully paid one, or one that
-  // throttles the walk before anything comes back, is held exactly as before.
-  const probed =
-    probe && (sampled || paywalled)
-      ? await probeItems(base, names)
-      : { verdicts: new Map(), unprobed: [], served: 0 };
+  // Item by item, also where every sample was refused: the site lists the
+  // catalog of a closed registry and says of each item why it can't be
+  // installed, so each needs its own answer. A registry whose samples were all
+  // refused stays out of /r unless the walk finds an item it serves.
+  const probed = probe
+    ? await probeItems(base, names)
+    : { verdicts: new Map(), unprobed: [], served: 0 };
   const resolvable = sampled || probed.served > 0;
   // Earlier verdicts are carried only for items this run could not ask, and
   // only from a view of the same registry: a renamed or repointed entry must
   // not inherit another origin's paywall.
   const previous = await readJsonFile(viewPath(key));
   const sameRegistry = previous && previous.entry === entry.name && previous.indexUrl === url;
-  const items = applyVerdicts(rawItems.map(slimItem), probed, sameRegistry ? previous : null);
+  const { items, undeclared, contradicted } = settleAccess(
+    applyVerdicts(rawItems.map(slimItem), probed, sameRegistry ? previous : null),
+  );
   const resolutions = countResolutions(items);
 
   const view = {
@@ -685,8 +729,14 @@ async function indexOne(entry, probe, label, attempts) {
 
   const changed = await writeJsonFile(viewPath(key), view);
   console.log(
-    `${label(entry)}: ${items.length} items${resolvable ? describeResolutions(resolutions) : " (origin does not resolve)"}${changed ? "" : " (unchanged)"}`,
+    `${label(entry)}: ${items.length} items${describeResolutions(resolutions)}${resolvable ? "" : " — serves nothing without an account, stays out of /r"}${changed ? "" : " (unchanged)"}`,
   );
+  if (undeclared > 0) {
+    console.log(`  ${entry.name}: ${undeclared} gated item(s) declare no meta.access`);
+  }
+  if (contradicted > 0) {
+    console.log(`  ${entry.name}: ${contradicted} item(s) declared public are gated at the origin`);
+  }
 
   return {
     key,

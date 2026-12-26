@@ -10,9 +10,31 @@ Your registry must:
 
 1. Be publicly reachable over **https**.
 2. Serve a `registry.json` index conforming to the [registry.json schema](https://ui.shadcn.com/docs/registry/registry-json), with a non-empty `items` array.
-3. Resolve honestly: individual item JSONs (see the [registry-item schema](https://ui.shadcn.com/docs/registry/registry-item-json)) must return real, installable content — actual source code in `files[].content` — or, if items are gated behind a license/paywall, the gating must be declared in the index rather than silently returning empty files. Submissions that don't resolve are rejected.
+3. Resolve honestly: individual item JSONs (see the [registry-item schema](https://ui.shadcn.com/docs/registry/registry-item-json)) must return real, installable content — actual source code in `files[].content` — or, if items are gated behind an account or a license, the gating must be [declared in the index](#declaring-gated-items) and the item URL must answer `401`, `402` or `403` to a request without credentials, rather than silently returning empty files. Submissions that don't resolve are rejected.
 
 Before submitting, verify yourself: fetch your `registry.json` and 2–3 individual item URLs and confirm they return what `npx shadcn@latest add <item-url>` ([CLI docs](https://ui.shadcn.com/docs/cli)) would need. If you haven't built the registry yet, start from the [shadcn registry guide](https://ui.shadcn.com/docs/registry/getting-started) or the [registry template](https://github.com/shadcn-ui/registry-template).
+
+## Declaring gated items
+
+Some or all of your items can ask for an account or a license. Say so on each one, in its [`meta`](https://ui.shadcn.com/docs/registry/registry-item-json#meta) in your `registry.json`:
+
+```json
+{
+  "name": "pricing-table",
+  "type": "registry:block",
+  "meta": { "access": "license" }
+}
+```
+
+| `meta.access` | Use it when | What people see |
+|---|---|---|
+| `"public"` | Anyone can install it, no account needed | Listed under "Free" |
+| `"account"` | A free account is enough | Listed under "Premium" and your registry's name, marked "Free account" |
+| `"license"` | It takes a paid license | Listed under "Premium" and your registry's name |
+
+The directory asks your server for every item without credentials. Whether an item is open is decided by what your server answers; `meta.access` says what a closed one asks for. A closed item that declares nothing is listed under "Premium" too, so declare `"account"` where a free account is enough.
+
+Every item can be closed. The directory then lists your catalog and sends people to your site where the install command would go: to the item's own page when your `sitemap.xml` names one, and to your homepage otherwise. Items that ask for an account or a license are never offered through `@registrydirectory`, because the shadcn CLI could not install them from there.
 
 ## Fields
 
@@ -90,7 +112,7 @@ The pending submission is replaced by the new payload. The token exists so only 
 
 ## What happens after you submit
 
-1. A maintainer's agent audits the submission: it fetches your `registry.json` and several individual items, and verifies they resolve with real content (the criterion in [Prerequisites](#prerequisites)). If you sent the optional fields, those are audited too: `namespace` is checked against the official shadcn registry index, every `featured` name is checked against your index, and each `pro` boolean is checked against what your site actually offers.
+1. A maintainer's agent audits the submission: it fetches your `registry.json` and several individual items, and verifies they resolve with real content, or that they are closed and [say so](#declaring-gated-items) (the criterion in [Prerequisites](#prerequisites)). If you sent the optional fields, those are audited too: `namespace` is checked against the official shadcn registry index, every `featured` name is checked against your index, and each `pro` boolean is checked against what your site actually offers.
 2. A human maintainer makes the final decision.
 3. On approval, your registry is committed to the directory and appears on the site after the next build. Review typically takes a few days.
 

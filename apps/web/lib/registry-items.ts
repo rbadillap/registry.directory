@@ -1,6 +1,7 @@
 import { hasOnlyRenderableFiles } from "./file-utils";
 import type { DirectoryEntry } from "./types";
 import type { IndexedItem } from "./items-index";
+import { itemAvailability } from "./item-availability";
 import { loadDemosFor } from "./demos";
 import {
   registryBasePath,
@@ -28,19 +29,23 @@ async function fetchItemsForRegistry(
 
   return data.items
     .filter((item) => hasOnlyRenderableFiles(item.files))
-    .map((item) => ({
-      name: item.name,
-      type: item.type,
-      ...(item.title ? { title: item.title } : {}),
-      description: item.description || "",
-      categories: item.categories || [],
-      ...(demos[item.name] ? { demo: demos[item.name] } : {}),
-      registry: {
-        name: registry.name,
-        basePath,
-        avatarUrl,
-      },
-    }));
+    .map((item) => {
+      const availability = itemAvailability(item);
+      return {
+        name: item.name,
+        type: item.type,
+        ...(item.title ? { title: item.title } : {}),
+        description: item.description || "",
+        categories: item.categories || [],
+        ...(demos[item.name] ? { demo: demos[item.name] } : {}),
+        ...(availability ? { availability } : {}),
+        registry: {
+          name: registry.name,
+          basePath,
+          avatarUrl,
+        },
+      };
+    });
 }
 
 // The home's cross-registry search index, flattened from the committed views

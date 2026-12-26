@@ -4,7 +4,8 @@ interface InstallCardProps {
   // The install argument (namespaced ref, item name, or item URL); the
   // invariant prefix lives here so the card controls the two-line layout.
   installArg: string
-  totalItems: number
+  /** How many items the command works for, where that is all of them. */
+  totalItems?: number
 }
 
 export function InstallCard({ installArg, totalItems }: InstallCardProps) {
@@ -45,10 +46,11 @@ export function InstallCard({ installArg, totalItems }: InstallCardProps) {
             {installArg}
           </span>
         </p>
-        <p className="text-xs text-muted-foreground">
-          # works for any of the {totalItems}{" "}
-          {totalItems === 1 ? "item" : "items"} in this registry
-        </p>
+        {totalItems !== undefined && (
+          <p className="text-xs text-muted-foreground">
+            # works for any of the {totalItems} {totalItems === 1 ? "item" : "items"} in this registry
+          </p>
+        )}
       </div>
     </div>
   )

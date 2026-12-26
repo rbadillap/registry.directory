@@ -36,3 +36,25 @@ export function demoHref(
   }
   return addUtmParams(demoUrl, campaign)
 }
+
+/**
+ * The address a "Get access" link opens: the item's own page on its
+ * registry's site when that page is known, so nobody has to look for it
+ * again, and the registry's front door otherwise.
+ */
+export function accessHref({
+  url,
+  demoUrl,
+  campaign,
+  affiliate,
+}: {
+  /** The registry's site. */
+  url: string
+  /** The item's page there, when its sitemap names one. */
+  demoUrl?: string
+  campaign: string
+  affiliate?: AffiliateConfig | null
+}): string {
+  if (demoUrl) return demoHref(demoUrl, campaign, affiliate)
+  return affiliate ? affiliate.affiliate_url : addUtmParams(url, campaign)
+}

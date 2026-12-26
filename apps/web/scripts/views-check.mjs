@@ -143,6 +143,21 @@ async function main() {
       }
     }
 
+    // What a closed item asks for is a claim by its author. The indexer keeps
+    // it only on an item the origin refused or no run has reached, so anywhere
+    // else it would contradict what the origin answered.
+    const misplacedAccess = (view.items ?? []).filter(
+      (item) =>
+        item?.access !== undefined &&
+        (!["account", "license"].includes(item.access) ||
+          !["gated", "unverified"].includes(item.resolution))
+    );
+    if (misplacedAccess.length > 0) {
+      fail(
+        `data/registries/${record.key}.json has ${misplacedAccess.length} item(s) with an access other than "account" or "license", or on an item that is neither gated nor unverified`
+      );
+    }
+
     if (Boolean(view.embedsContent) !== Boolean(record.originEmbedsContent)) {
       fail(
         `data/registries/${record.key}.json says embedsContent=${Boolean(view.embedsContent)}, manifest says ${Boolean(record.originEmbedsContent)}`
