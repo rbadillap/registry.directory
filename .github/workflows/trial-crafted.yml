@@ -1,0 +1,123 @@
+# Trial only: hands crafted artifacts to the same steps index.yml uses.
+name: Trial - crafted artifacts
+on:
+  push:
+    branches: [try-index-hardening]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+env:
+  REGISTRIES: efferd
+jobs:
+  craft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [good, traversal, inside, symlink, extra, duplicate, missing]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          cat > "$RUNNER_TEMP/craft.py" <<'PY'
+          import sys, zipfile, stat
+          variant, src, out, key = sys.argv[1:5]
+          z = zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED)
+          names = ["collections.json", "manifest.json", f"registries/{key}.json"]
+          if variant == "missing": names.remove("manifest.json")
+          for n in names:
+              if variant == "symlink" and n.startswith("registries/"):
+                  i = zipfile.ZipInfo(n); i.create_system = 3
+                  i.external_attr = (stat.S_IFLNK | 0o777) << 16
+                  z.writestr(i, "/etc/passwd"); continue
+              z.write(f"{src}/{n}", n)
+          if variant == "traversal": z.writestr("../../../../../../../../tmp/pwned", "pwned")
+          if variant == "inside": z.writestr("../../.git/hooks/pre-commit", "#!/bin/sh\ntouch /tmp/pwned\n")
+          if variant == "extra": z.writestr("github.json", "{}")
+          if variant == "duplicate": z.writestr(names[-1], "{}")
+          z.close()
+          PY
+          python3 -W ignore "$RUNNER_TEMP/craft.py" "$VARIANT" apps/web/data "$RUNNER_TEMP/data.zip" efferd
+          unzip -Z "$RUNNER_TEMP/data.zip"
+        env:
+          VARIANT: ${{ matrix.variant }}
+      # upload-artifact can't make these, so the zip is uploaded as it is.
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        env:
+          VARIANT: ${{ matrix.variant }}
+        with:
+          script: |
+            const fs = require('fs'), crypto = require('crypto');
+            const token = process.env.ACTIONS_RUNTIME_TOKEN;
+            const scp = JSON.parse(Buffer.from(token.split('.')[1], 'base64url')).scp;
+            const [, run, job] = scp.split(' ').find((s) => s.startsWith('Actions.Results:')).split(':');
+            const body = fs.readFileSync(`${process.env.RUNNER_TEMP}/data.zip`);
+            const ids = { workflow_run_backend_id: run, workflow_job_run_backend_id: job, name: `data-${process.env.VARIANT}` };
+            const call = async (method, payload) => {
+              const res = await fetch(new URL(`twirp/github.actions.results.api.v1.ArtifactService/${method}`, process.env.ACTIONS_RESULTS_URL), {
+                method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+              if (!res.ok) throw new Error(`${method}: ${res.status} ${await res.text()}`);
+              return res.json();
+            };
+            const { signed_upload_url } = await call('CreateArtifact', { ...ids, version: 4 });
+            const put = await fetch(signed_upload_url, { method: 'PUT', headers: { 'x-ms-blob-type': 'BlockBlob', 'x-ms-blob-content-type': 'application/zip' }, body });
+            if (!put.ok) throw new Error(`upload: ${put.status}`);
+            await call('FinalizeArtifact', { ...ids, size: String(body.length), hash: `sha256:${crypto.createHash('sha256').update(body).digest('hex')}` });
+  open:
+    needs: craft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [good, traversal, inside, symlink, extra, duplicate, missing]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data-${{ matrix.variant }}
+          path: ${{ runner.temp }}/artifact
+          skip-decompress: true
+
+      # The names are compared before anything is written, and each file is
+      # written to a path we chose, never to one that came in the zip.
+      - id: unpack
+        continue-on-error: true
+        name: Take the expected files and refuse anything else
+        run: |
+          zip=("$RUNNER_TEMP"/artifact/*)
+          expected=(collections.json manifest.json)
+          IFS=, read -ra keys <<< "$REGISTRIES"
+          for key in "${keys[@]}"; do expected+=("registries/$key.json"); done
+
+          if ! diff <(printf '%s\n' "${expected[@]}" | LC_ALL=C sort -u) \
+                    <(unzip -Z1 "${zip[0]}" | LC_ALL=C sort); then
+            echo "::error::The artifact doesn't hold exactly the expected files."
+            exit 1
+          fi
+          if unzip -Z "${zip[0]}" | grep '^l'; then
+            echo "::error::The artifact holds a symbolic link."
+            exit 1
+          fi
+          for name in "${expected[@]}"; do
+            rm -f "apps/web/data/$name"
+            unzip -p "${zip[0]}" "$name" > "apps/web/data/$name"
+          done
+
+      - name: Only the good one may get through, and nothing may be written
+        env:
+          VARIANT: ${{ matrix.variant }}
+          OUTCOME: ${{ steps.unpack.outcome }}
+        run: |
+          want=failure; if [[ "$VARIANT" == good ]]; then want=success; fi
+          echo "$VARIANT: $OUTCOME (expected $want)"
+          [[ "$OUTCOME" == "$want" ]]
+          [[ ! -e /tmp/pwned && ! -e .git/hooks/pre-commit && -z "$(git status --porcelain)" ]]
+          echo "nothing written outside, checkout unchanged"
