@@ -12,9 +12,6 @@
 name: Index registries
 
 on:
-  # Trial only. Not in the pull request.
-  push:
-    branches: [try-index-hardening]
   workflow_dispatch:
     inputs:
       registries:
@@ -39,7 +36,7 @@ concurrency:
 
 env:
   # Always read from the environment, never pasted into a script.
-  REGISTRIES: ${{ inputs.registries || 'efferd' }}
+  REGISTRIES: ${{ inputs.registries }}
   RETRY: ${{ inputs.retry }}
   BRANCH: ${{ github.ref_name }}
 
