@@ -12,6 +12,7 @@ The site itself only ever reads files under `apps/web/data/`.
 | `index.mjs` | `pnpm index` | The indexer. Produces everything the site reads. |
 | `views-check.mjs` | `pnpm views:check` | The prebuild guard. Refuses to build against dishonest data. |
 | `check-partial-index.mjs` | `node scripts/check-partial-index.mjs --only=<key>` | Checks that a partial index changed only the registries it named. |
+| `describe-partial-index.mjs` | run by the workflow | Writes the pull request's title and text for a partial index. |
 | `list-pending-submissions.mjs` | `pnpm exec varlock run -- node scripts/list-pending-submissions.mjs` | Lists pending registry submissions from Blob. Unrelated to the data layer. |
 
 Tests run with `pnpm test` (node:test, no dependencies). They cover pagination,
@@ -222,31 +223,41 @@ snapshot claiming to be the whole ecosystem.
 ### Without a laptop: the "Index registries" workflow
 
 [`index.yml`](../../../.github/workflows/index.yml) runs a partial index in
-GitHub Actions and commits the data to a branch. Use it to index the entries a
-pull request adds or changes. It needs no secret.
+GitHub Actions and opens a pull request with the data. It needs no secret.
 
-1. Push the branch, with its entries in `public/directory.json`.
-2. In **Actions › Index registries › Run workflow**, pick the branch and write
-   the keys: `arbokui,joinery`. Tick the box to wait for registries that ask to
-   slow down, like `--retry`.
-3. The run commits `data/` to the branch and starts CI on that commit.
+In **Actions › Index registries › Run workflow**, pick the branch the data goes
+to, write the keys (`arbokui,joinery`), and tick the box to wait for registries
+that ask to slow down, like `--retry`.
 
 ```bash
-gh workflow run index.yml --ref my-branch -f registries=arbokui,joinery
+gh workflow run index.yml --ref main -f registries=arbokui,joinery
 ```
 
-- **It never runs on `main`.** The data arrives through the pull request.
+| To | Pick | Then |
+| --- | --- | --- |
+| Refresh registries already listed | `main` | Press **Approve workflows to run** in the pull request, so its checks start, and merge it |
+| Index the entries a branch adds | that branch | Merge the data into it. The checks run on that branch's own pull request |
+
+- **It never writes to an existing branch.** Each run creates its own, so a
+  second run opens another pull request, which points at the earlier one.
+- **If nothing changed, it opens nothing.**
 - **It only starts by hand,** by someone with write access. No push, schedule,
   pull request, issue or comment starts it, and it doesn't run in a fork.
 - **Run it only on branches whose code you have already reviewed.** It executes
   that branch's scripts.
 - **Three jobs, on purpose.** The first installs packages and talks to the
-  registries; the second checks the result. Both can only read. The third
-  commits, and runs nothing from the repository. Between jobs, only the files of
-  the registries you named get through; anything else stops the run.
-- **It commits nothing** when the run changed another registry's data, or when
-  a registry you named couldn't be read and has no earlier copy.
-- **If the branch moved while it ran,** the push is refused. Run it again.
+  registries; the second checks the result and writes the pull request's text,
+  with our keys and counts and nothing a registry wrote. Both can only read. The
+  third opens the pull request, and runs nothing from the repository. Between
+  jobs, only the files of the registries you named get through; anything else
+  stops the run.
+- **It stops** when the run changed another registry's data, or when a registry
+  you named couldn't be read and has no earlier copy.
+
+It needs one repository setting: **Settings › Actions › General › Workflow
+permissions › Allow GitHub Actions to create and approve pull requests**.
+Without it, the run fails at the end and links to its branch, where you can open
+the pull request yourself.
 
 Stars, demo links, the daily snapshot and `shipped.json` come from a full run,
 which still needs the secrets below.

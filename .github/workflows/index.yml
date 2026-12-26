@@ -1,11 +1,12 @@
-# Indexes the registries you name and commits their data to the branch you pick.
+# Indexes the registries you name and opens a pull request with their data.
 # It does what `pnpm index --only=<key>` does on a laptop, from anywhere.
 #
 # Someone with write access starts it by hand, from the Actions tab: "Use
-# workflow from" is the branch, and the form asks for the registry keys. Keep it
-# that way: this repository is public, so no push, schedule, pull request, issue
-# or comment may start a job that can write. It holds no secret, and actions are
-# pinned by commit. How it works is in apps/web/scripts/README.md.
+# workflow from" is the branch the pull request goes to, and the form asks for
+# the registry keys. Keep it that way: this repository is public, so no push,
+# schedule, pull request, issue or comment may start a job that can write. It
+# holds no secret, and actions are pinned by commit. How it works is in
+# apps/web/scripts/README.md.
 #
 # Run it only on branches whose code you have already reviewed: it executes that
 # branch's scripts.
@@ -29,16 +30,11 @@ defaults:
   run:
     shell: bash # with pipefail
 
-# Two runs on one branch would race to commit the same manifest.
-concurrency:
-  group: index-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   # Always read from the environment, never pasted into a script.
   REGISTRIES: ${{ inputs.registries }}
   RETRY: ${{ inputs.retry }}
-  BRANCH: ${{ github.ref_name }}
+  BASE: ${{ github.ref_name }}
 
 jobs:
   # Talks to the registries, so it can only read this repository.
@@ -51,11 +47,11 @@ jobs:
     steps:
       - name: Check the request
         run: |
-          if [[ "$GITHUB_REF" != refs/heads/* || "$BRANCH" == "main" ]]; then
-            echo "::error::Pick a branch other than main."
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "::error::Pick a branch, not a tag."
             exit 1
           fi
-          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
+          if [[ ! "$BASE" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
             echo "::error::The branch name can only have letters, numbers and . _ / -"
             exit 1
           fi
@@ -116,6 +112,10 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    outputs:
+      changed: ${{ steps.describe.outputs.changed }}
+      title: ${{ steps.describe.outputs.title }}
+      body: ${{ steps.describe.outputs.body }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -157,18 +157,37 @@ jobs:
         working-directory: apps/web
         run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
 
-  # The only job that can write to the branch. It runs nothing from the
-  # repository, installs nothing and talks to no registry.
-  commit:
+      # The text holds our keys and numbers we counted, nothing a registry wrote.
+      - name: Describe what changed
+        id: describe
+        working-directory: apps/web
+        run: |
+          node scripts/describe-partial-index.mjs "--only=$REGISTRIES" "--base=$BASE" \
+            "--run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/text.json"
+          end="end-$(openssl rand -hex 16)"
+          {
+            jq -r '"changed=\(.changed)", "title=\(.title)"' "$RUNNER_TEMP/text.json"
+            echo "body<<$end"
+            jq -r .body "$RUNNER_TEMP/text.json"
+            echo "$end"
+          } >> "$GITHUB_OUTPUT"
+          jq -r .body "$RUNNER_TEMP/text.json" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$(jq -r .changed "$RUNNER_TEMP/text.json")" != "true" ]]; then
+            echo "::notice::These registries serve what we already had, so there is no pull request to open."
+          fi
+
+  # The only job that can write, and only to a branch it creates. It runs nothing
+  # from the repository, installs nothing and talks to no registry.
+  pull-request:
     needs: check
+    if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
-      actions: write
+      pull-requests: write
     steps:
-      # The commit that was indexed. If the branch moved meanwhile, the push
-      # below is refused instead of mixing two versions of the data.
+      # The commit that was indexed, even if the branch moved meanwhile.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.sha }}
@@ -178,29 +197,48 @@ jobs:
 
       - *unpack
 
-      - name: Commit
+      # A new branch every time, pushed without force: a second run opens its own
+      # pull request and can't overwrite the first one, or anybody's work.
+      - name: Commit to a new branch
         id: commit
         run: |
-          git add apps/web/data
-          if git diff --cached --quiet; then
-            echo "::notice::Nothing changed, so there is nothing to commit."
-            exit 0
-          fi
+          same="$(tr , '\n' <<< "$REGISTRIES" | LC_ALL=C sort -u | sha256sum | cut -c1-8)"
+          branch="index/$same-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add apps/web/data
           git commit -m "Index $REGISTRIES"
-          echo "made=true" >> "$GITHUB_OUTPUT"
+          echo "same=index/$same-" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
-      # The token only exists in these two steps. GitHub starts no checks for a
-      # commit made with it, so the second one asks for them.
-      - name: Push
-        if: steps.commit.outputs.made == 'true'
+      # The token only exists in these two steps.
+      - name: Push the new branch
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
         run: git -c credential.helper='!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
 
-      - name: Run CI on the new commit
-        if: steps.commit.outputs.made == 'true'
+      - name: Open the pull request
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run ci.yml --ref "$BRANCH"
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          SAME: ${{ steps.commit.outputs.same }}
+          TITLE: ${{ needs.check.outputs.title }}
+          BODY: ${{ needs.check.outputs.body }}
+        run: |
+          earlier="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$BASE&per_page=100" \
+            | jq -r --arg same "$SAME" --arg repo "$GITHUB_REPOSITORY" \
+              '[.[] | select(.head.repo.full_name == $repo and (.head.ref | startswith($same))) | "#\(.number)"] | join(", ")')"
+          if [[ -n "$earlier" ]]; then
+            BODY="**An earlier run is still open for the same registries:** $earlier. This one is newer, so close the other."$'\n\n'"$BODY"
+          fi
+          if ! url="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$TITLE" -f body="$BODY" \
+                        -f head="$BRANCH" -f base="$BASE" --jq .html_url)"; then
+            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"
+            echo "::error::GitHub refused to open the pull request, but the data is safe in a branch. Open it yourself: $link"
+            echo "To let the workflow do it: Settings › Actions › General › Workflow permissions › Allow GitHub Actions to create and approve pull requests." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Opened $url"
