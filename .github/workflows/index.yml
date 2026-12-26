@@ -1,0 +1,129 @@
+# Indexes the registries you name and commits their data to the branch you pick.
+# It does what `pnpm index --only=<key>` does on a laptop, from anywhere.
+#
+# Run it from the Actions tab: "Use workflow from" is the branch, and the form
+# asks for the registry keys. Only people with write access can. How it works is
+# in apps/web/scripts/README.md.
+name: Index registries
+
+on:
+  workflow_dispatch:
+    inputs:
+      registries:
+        description: "Registry keys, separated by commas: arbokui,joinery"
+        required: true
+        type: string
+      retry:
+        description: Wait for the registries that ask to slow down (minutes longer)
+        type: boolean
+        default: false
+
+permissions: {}
+
+# Two runs on one branch would race to commit the same manifest.
+concurrency:
+  group: index-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Always read from the environment, never pasted into a script.
+  REGISTRIES: ${{ inputs.registries }}
+  RETRY: ${{ inputs.retry }}
+  BRANCH: ${{ github.ref_name }}
+
+jobs:
+  # Talks to the registries, so it can only read this repository.
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check the request
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/* || "$BRANCH" == "main" ]]; then
+            echo "::error::Pick a branch other than main."
+            exit 1
+          fi
+          if [[ ! "$REGISTRIES" =~ ^[a-z0-9._-]+(,[a-z0-9._-]+)*$ ]]; then
+            echo "::error::Write the keys separated by commas, without spaces."
+            exit 1
+          fi
+
+      # The full history: the indexer reads from it when each registry joined.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Straight to node: `pnpm index` goes through 1Password for secrets that
+      # a partial run doesn't use.
+      - name: Index
+        working-directory: apps/web
+        run: |
+          args=("--only=$REGISTRIES")
+          if [[ "$RETRY" == "true" ]]; then args+=(--retry); fi
+          node scripts/index.mjs "${args[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data
+          path: apps/web/data
+          retention-days: 1
+          if-no-files-found: error
+
+  # Can write to the branch, so it installs nothing and talks to no registry.
+  commit:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      # The commit that was indexed. If the branch moved meanwhile, the push
+      # below is refused instead of mixing two versions of the data.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - run: rm -rf apps/web/data
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: data
+          path: apps/web/data
+
+      - name: Check that only these registries changed
+        working-directory: apps/web
+        run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
+
+      - name: Commit
+        id: commit
+        run: |
+          git add apps/web/data
+          if git diff --cached --quiet; then
+            echo "::notice::Nothing changed, so there is nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Index $REGISTRIES"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub starts no checks for a commit made with this token, so ask.
+      - name: Run CI on the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref "$BRANCH"
