@@ -37,6 +37,7 @@ env:
   # Always read from the environment, never pasted into a script.
   SOURCE: ${{ github.ref_name }}
   TARGET: try-batch-main
+  ASSIGNEE: rbadillap # who every pull request is assigned to
 
 jobs:
   # Decides in seconds what to index, or why it can't be done. No packages, no
@@ -306,6 +307,18 @@ jobs:
           TITLE: ${{ needs.check.outputs.title }}
           BODY: ${{ needs.check.outputs.body }}
         run: |
+          # GitHub answers yes and leaves out a name it can't assign, so look at
+          # who came back. Failing here must not cost the pull request.
+          assign() {
+            local who
+            who="$(gh api "repos/$GITHUB_REPOSITORY/issues/${1##*/}/assignees" -f "assignees[]=$ASSIGNEE" \
+              --jq '.assignees[].login')" || true
+            if ! grep -qixF -- "$ASSIGNEE" <<< "$who"; then
+              echo "::warning::The pull request is open, but it couldn't be assigned to $ASSIGNEE: $1"
+              echo "It couldn't be assigned to $ASSIGNEE. Assign it by hand." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+
           open="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$TARGET&per_page=100" \
             | jq -c --arg repo "$GITHUB_REPOSITORY" '[.[] | select(.head.repo.full_name == $repo)]')"
 
@@ -318,6 +331,7 @@ jobs:
             url="$(jq -r --arg head "$BRANCH" '[.[] | select(.head.ref == $head) | .html_url] | first // ""' <<< "$open")"
             if [[ -n "$url" ]]; then
               echo "$url" >> "$GITHUB_STEP_SUMMARY"
+              assign "$url"
               echo "::notice::Nothing new, and this branch's pull request is already open: $url"
               exit 0
             fi
@@ -337,3 +351,4 @@ jobs:
           fi
           echo "$url" >> "$GITHUB_STEP_SUMMARY"
           echo "Opened $url"
+          assign "$url"
