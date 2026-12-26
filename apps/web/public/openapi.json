@@ -230,12 +230,12 @@
       "IndexedItem": {
         "type": "object",
         "description": "One component in the cross-registry index.",
-        "required": ["name", "type", "description", "categories", "registry"],
+        "required": ["name", "type", "description", "registry"],
         "properties": {
           "name": { "type": "string", "description": "Item name as registered in its registry index." },
           "type": { "type": "string", "description": "shadcn registry item type, e.g. registry:ui, registry:block." },
           "description": { "type": "string", "description": "Item description; empty string when the registry declares none." },
-          "categories": { "type": "array", "items": { "type": "string" } },
+          "categories": { "type": "array", "items": { "type": "string" }, "description": "Absent when the registry declares none." },
           "registry": {
             "type": "object",
             "required": ["name", "basePath", "avatarUrl"],

@@ -1,0 +1,31 @@
+{
+  "key": "surveyjs",
+  "entry": "SurveyJS",
+  "name": "surveyjs",
+  "homepage": "https://shadcn.demos.surveyjs.io",
+  "indexUrl": "https://shadcn.demos.surveyjs.io/r/registry.json",
+  "itemBase": "https://shadcn.demos.surveyjs.io/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "survey-form",
+      "type": "registry:block",
+      "title": "SurveyJS form",
+      "description": "A multi-step form rendered from JSON at runtime, with conditional logic, dynamic rows and calculated totals, themed by your shadcn tokens.",
+      "dependencies": [
+        "survey-core",
+        "survey-react-ui"
+      ],
+      "files": [
+        {
+          "path": "components/survey-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/checkout-survey.json",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
