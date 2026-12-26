@@ -26,7 +26,7 @@ describe("programName", () => {
       programName("Mozilla/5.0 (Windows NT 10.0) Chrome/159.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs))"),
       "meta-webindexer"
     )
-    assert.equal(programName("Mozilla/5.0 (compatible; Claude-User/1.0; +Claude-User@anthropic.com)"), "Claude-User")
+    assert.equal(programName("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)"), "Claude-User")
   })
 
   it("does not tell browsers apart", () => {
