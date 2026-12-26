@@ -1,0 +1,1055 @@
+{
+  "key": "axpatterns",
+  "entry": "AX Patterns",
+  "name": "axpatterns",
+  "homepage": "https://axpatterns.design",
+  "indexUrl": "https://axpatterns.design/r/registry.json",
+  "itemBase": "https://axpatterns.design/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "approval-gate",
+      "type": "registry:component",
+      "title": "Approval gate",
+      "description": "The agent stops before an action it cannot undo: a tick and a preview on every item, a button that counts what is ticked, and a past-tense record of the answer.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/approval-gate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:component",
+      "title": "Citations and sources",
+      "description": "An answer with 1 numbered marker per claim, a source preview with the exact passage, a Sources list, and a flag on any sentence with no source.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/citations.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thinking-steps",
+      "type": "registry:component",
+      "title": "Thinking steps",
+      "description": "Named steps with a timer while the AI works: done steps tick, the current 1 pulses, and the list folds to 1 line when the answer starts.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/thinking-steps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "streaming-response",
+      "type": "registry:component",
+      "title": "Streaming response",
+      "description": "The answer as it is written, with a Stop button that keeps what is there, a still-working line for slow answers, and the right screen reader announcements.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/streaming-response.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "suggested-prompts",
+      "type": "registry:component",
+      "title": "Suggested prompts",
+      "description": "3 or 4 specific example asks above the message box. A pencil fills the box to edit; an arrow sends at once.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/suggested-prompts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-error",
+      "type": "registry:component",
+      "title": "Error, refusal and limits",
+      "description": "A clear no: what happened, why, what still works, and 1 real way on. For dropped answers, refusals and used-up limits.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/ai-error.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy dial",
+      "description": "A setting for how much the agent may do alone, named by what happens, with the real line in words - and a tag on each job: done alone, approved by you, or waiting for you.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/autonomy-dial.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plan-preview",
+      "type": "registry:component",
+      "title": "Plan preview",
+      "description": "The agent's plan before it starts: the goal said back, numbered steps people can fix in place, what it will use, and a Start button that names the size of the job. Then the same list shows progress.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/plan-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feedback-buttons",
+      "type": "registry:component",
+      "title": "Feedback buttons",
+      "description": "Thumbs up and down that open a small form below the answer: reasons as 1-tap chips, an optional note, and sharing the chat off until ticked.",
+      "categories": [
+        "ai",
+        "ax-patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/ax/feedback-buttons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "entry-point-spec",
+      "type": "registry:file",
+      "title": "Entry point and AI button - build spec",
+      "description": "The build brief for the Entry point and AI button pattern: every state, the parts, the wording and the accessibility rules. Give the AI 1 clear door in the product, so people know where it lives.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/entry-point.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/entry-point.md"
+        }
+      ]
+    },
+    {
+      "name": "capability-disclosure-spec",
+      "type": "registry:file",
+      "title": "Capability disclosure - build spec",
+      "description": "The build brief for the Capability disclosure pattern: every state, the parts, the wording and the accessibility rules. Say what the AI can and cannot do before the first ask.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/capability-disclosure.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/capability-disclosure.md"
+        }
+      ]
+    },
+    {
+      "name": "suggested-prompts-spec",
+      "type": "registry:file",
+      "title": "Suggested prompts - build spec",
+      "description": "The build brief for the Suggested prompts pattern: every state, the parts, the wording and the accessibility rules. Offer 3 or 4 example asks, so people know what to type and what the AI can do.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/suggested-prompts.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/suggested-prompts.md"
+        }
+      ]
+    },
+    {
+      "name": "templates-gallery-spec",
+      "type": "registry:file",
+      "title": "Templates and example gallery - build spec",
+      "description": "The build brief for the Templates and example gallery pattern: every state, the parts, the wording and the accessibility rules. Show finished examples people can start from, instead of a blank box.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/templates-gallery.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/templates-gallery.md"
+        }
+      ]
+    },
+    {
+      "name": "proactive-nudges-spec",
+      "type": "registry:file",
+      "title": "Proactive nudges - build spec",
+      "description": "The build brief for the Proactive nudges pattern: every state, the parts, the wording and the accessibility rules. Let the AI offer help at the right moment, and make it easy to say no.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/proactive-nudges.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/proactive-nudges.md"
+        }
+      ]
+    },
+    {
+      "name": "smart-onboarding-spec",
+      "type": "registry:file",
+      "title": "Smart onboarding - build spec",
+      "description": "The build brief for the Smart onboarding pattern: every state, the parts, the wording and the accessibility rules. Learn what a person needs in 1 or 2 questions, then set the AI up for them.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/smart-onboarding.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/smart-onboarding.md"
+        }
+      ]
+    },
+    {
+      "name": "prompt-composer-spec",
+      "type": "registry:file",
+      "title": "Prompt composer - build spec",
+      "description": "The build brief for the Prompt composer pattern: every state, the parts, the wording and the accessibility rules. A box that grows with the ask and keeps its tools within reach.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/prompt-composer.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/prompt-composer.md"
+        }
+      ]
+    },
+    {
+      "name": "attachments-spec",
+      "type": "registry:file",
+      "title": "Attachments and context chips - build spec",
+      "description": "The build brief for the Attachments and context chips pattern: every state, the parts, the wording and the accessibility rules. Let people add files, images and context to the ask, and see what is attached.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/attachments.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/attachments.md"
+        }
+      ]
+    },
+    {
+      "name": "voice-input-spec",
+      "type": "registry:file",
+      "title": "Voice input - build spec",
+      "description": "The build brief for the Voice input pattern: every state, the parts, the wording and the accessibility rules. Let people speak the ask, and show them what was heard before it is sent.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/voice-input.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/voice-input.md"
+        }
+      ]
+    },
+    {
+      "name": "multimodal-input-spec",
+      "type": "registry:file",
+      "title": "Multimodal input - build spec",
+      "description": "The build brief for the Multimodal input pattern: every state, the parts, the wording and the accessibility rules. Let 1 ask mix text, images, camera and screen, and show how each part is read.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/multimodal-input.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/multimodal-input.md"
+        }
+      ]
+    },
+    {
+      "name": "structured-prompt-spec",
+      "type": "registry:file",
+      "title": "Structured prompt - build spec",
+      "description": "The build brief for the Structured prompt pattern: every state, the parts, the wording and the accessibility rules. Turn a vague ask into fields, so people give the AI what it needs.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/structured-prompt.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/structured-prompt.md"
+        }
+      ]
+    },
+    {
+      "name": "prompt-enhancer-spec",
+      "type": "registry:file",
+      "title": "Prompt enhancer - build spec",
+      "description": "The build brief for the Prompt enhancer pattern: every state, the parts, the wording and the accessibility rules. Offer to improve the ask before it is sent, and show the change.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/prompt-enhancer.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/prompt-enhancer.md"
+        }
+      ]
+    },
+    {
+      "name": "inline-action-spec",
+      "type": "registry:file",
+      "title": "Inline action on selection - build spec",
+      "description": "The build brief for the Inline action on selection pattern: every state, the parts, the wording and the accessibility rules. Act on the text or object a person has selected, right where it is.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/inline-action.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/inline-action.md"
+        }
+      ]
+    },
+    {
+      "name": "quick-actions-spec",
+      "type": "registry:file",
+      "title": "Quick actions - build spec",
+      "description": "The build brief for the Quick actions pattern: every state, the parts, the wording and the accessibility rules. 1-tap asks for the common jobs: summarise, rewrite, translate, explain.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/quick-actions.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/quick-actions.md"
+        }
+      ]
+    },
+    {
+      "name": "mode-and-model-spec",
+      "type": "registry:file",
+      "title": "Mode and model selection - build spec",
+      "description": "The build brief for the Mode and model selection pattern: every state, the parts, the wording and the accessibility rules. Let people pick how the AI should work, in plain words, not model names.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/mode-and-model.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/mode-and-model.md"
+        }
+      ]
+    },
+    {
+      "name": "thinking-steps-spec",
+      "type": "registry:file",
+      "title": "Thinking and processing steps - build spec",
+      "description": "The build brief for the Thinking and processing steps pattern: every state, the parts, the wording and the accessibility rules. Make 1 to 60 seconds of silence feel like progress, with steps people can open.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/thinking-steps.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/thinking-steps.md"
+        }
+      ]
+    },
+    {
+      "name": "streaming-spec",
+      "type": "registry:file",
+      "title": "Streaming response - build spec",
+      "description": "The build brief for the Streaming response pattern: every state, the parts, the wording and the accessibility rules. Show the answer as it is written, so waiting feels like reading.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/streaming.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/streaming.md"
+        }
+      ]
+    },
+    {
+      "name": "loading-messages-spec",
+      "type": "registry:file",
+      "title": "Specific loading messages - build spec",
+      "description": "The build brief for the Specific loading messages pattern: every state, the parts, the wording and the accessibility rules. Say what the AI is doing right now, not just that it is busy.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/loading-messages.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/loading-messages.md"
+        }
+      ]
+    },
+    {
+      "name": "long-running-tasks-spec",
+      "type": "registry:file",
+      "title": "Long-running tasks and notifications - build spec",
+      "description": "The build brief for the Long-running tasks and notifications pattern: every state, the parts, the wording and the accessibility rules. Let people leave a long task and be told when it is done.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/long-running-tasks.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/long-running-tasks.md"
+        }
+      ]
+    },
+    {
+      "name": "update-mid-run-spec",
+      "type": "registry:file",
+      "title": "Update mid-run - build spec",
+      "description": "The build brief for the Update mid-run pattern: every state, the parts, the wording and the accessibility rules. Let people add to or correct the ask while the AI is still working.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/update-mid-run.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/update-mid-run.md"
+        }
+      ]
+    },
+    {
+      "name": "side-pane-spec",
+      "type": "registry:file",
+      "title": "Side pane and artifacts - build spec",
+      "description": "The build brief for the Side pane and artifacts pattern: every state, the parts, the wording and the accessibility rules. Put long output beside the chat on desktop, and in a full sheet on a phone.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/side-pane.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/side-pane.md"
+        }
+      ]
+    },
+    {
+      "name": "generative-ui-spec",
+      "type": "registry:file",
+      "title": "Generative UI and structured output - build spec",
+      "description": "The build brief for the Generative UI and structured output pattern: every state, the parts, the wording and the accessibility rules. Answer with the right widget - a table, a chart, a card - not only prose.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/generative-ui.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/generative-ui.md"
+        }
+      ]
+    },
+    {
+      "name": "variations-spec",
+      "type": "registry:file",
+      "title": "Variations - build spec",
+      "description": "The build brief for the Variations pattern: every state, the parts, the wording and the accessibility rules. Offer 2 to 4 versions to pick from, side by side.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/variations.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/variations.md"
+        }
+      ]
+    },
+    {
+      "name": "summary-spec",
+      "type": "registry:file",
+      "title": "Summary - build spec",
+      "description": "The build brief for the Summary pattern: every state, the parts, the wording and the accessibility rules. Give the short version first, with a way into the long one.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/summary.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/summary.md"
+        }
+      ]
+    },
+    {
+      "name": "confidence-display-spec",
+      "type": "registry:file",
+      "title": "Confidence display - build spec",
+      "description": "The build brief for the Confidence display pattern: every state, the parts, the wording and the accessibility rules. Show how sure the AI is, so people know when to check.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/confidence-display.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/confidence-display.md"
+        }
+      ]
+    },
+    {
+      "name": "follow-up-suggestions-spec",
+      "type": "registry:file",
+      "title": "Follow-up suggestions - build spec",
+      "description": "The build brief for the Follow-up suggestions pattern: every state, the parts, the wording and the accessibility rules. Offer the next 2 or 3 asks, so the conversation keeps moving.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/follow-up-suggestions.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/follow-up-suggestions.md"
+        }
+      ]
+    },
+    {
+      "name": "voice-output-spec",
+      "type": "registry:file",
+      "title": "Voice output and live transcript - build spec",
+      "description": "The build brief for the Voice output and live transcript pattern: every state, the parts, the wording and the accessibility rules. Read the answer aloud and show the words as they are spoken.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/voice-output.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/voice-output.md"
+        }
+      ]
+    },
+    {
+      "name": "stop-generation-spec",
+      "type": "registry:file",
+      "title": "Stop generation - build spec",
+      "description": "The build brief for the Stop generation pattern: every state, the parts, the wording and the accessibility rules. Let people stop the AI and keep what is already there.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/stop-generation.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/stop-generation.md"
+        }
+      ]
+    },
+    {
+      "name": "regenerate-and-branches-spec",
+      "type": "registry:file",
+      "title": "Regenerate, edit and branches - build spec",
+      "description": "The build brief for the Regenerate, edit and branches pattern: every state, the parts, the wording and the accessibility rules. Try again, or change the ask, without losing the last try.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/regenerate-and-branches.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/regenerate-and-branches.md"
+        }
+      ]
+    },
+    {
+      "name": "adjust-length-tone-spec",
+      "type": "registry:file",
+      "title": "Adjust length and tone - build spec",
+      "description": "The build brief for the Adjust length and tone pattern: every state, the parts, the wording and the accessibility rules. Change how long or how formal an answer is with 1 control, not a new ask.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/adjust-length-tone.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/adjust-length-tone.md"
+        }
+      ]
+    },
+    {
+      "name": "edit-output-spec",
+      "type": "registry:file",
+      "title": "Edit output and revert to AI - build spec",
+      "description": "The build brief for the Edit output and revert to AI pattern: every state, the parts, the wording and the accessibility rules. Let people edit what the AI made directly, and get the AI's version back.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/edit-output.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/edit-output.md"
+        }
+      ]
+    },
+    {
+      "name": "draft-mode-spec",
+      "type": "registry:file",
+      "title": "Draft mode and review - build spec",
+      "description": "The build brief for the Draft mode and review pattern: every state, the parts, the wording and the accessibility rules. Hold AI changes as a draft until a person reviews and accepts them.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/draft-mode.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/draft-mode.md"
+        }
+      ]
+    },
+    {
+      "name": "granular-feedback-spec",
+      "type": "registry:file",
+      "title": "Granular feedback - build spec",
+      "description": "The build brief for the Granular feedback pattern: every state, the parts, the wording and the accessibility rules. Let people say what was wrong, not only thumbs up or down.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/granular-feedback.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/granular-feedback.md"
+        }
+      ]
+    },
+    {
+      "name": "version-history-spec",
+      "type": "registry:file",
+      "title": "Version history and checkpoints - build spec",
+      "description": "The build brief for the Version history and checkpoints pattern: every state, the parts, the wording and the accessibility rules. Keep every version the AI made, and let people go back to any of them.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/version-history.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/version-history.md"
+        }
+      ]
+    },
+    {
+      "name": "citations-spec",
+      "type": "registry:file",
+      "title": "Citations and sources - build spec",
+      "description": "The build brief for the Citations and sources pattern: every state, the parts, the wording and the accessibility rules. Link every claim in an AI answer to the source it came from.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/citations.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/citations.md"
+        }
+      ]
+    },
+    {
+      "name": "ai-label-spec",
+      "type": "registry:file",
+      "title": "AI label and disclosure - build spec",
+      "description": "The build brief for the AI label and disclosure pattern: every state, the parts, the wording and the accessibility rules. Mark what the AI made, so people always know what they are reading.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/ai-label.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/ai-label.md"
+        }
+      ]
+    },
+    {
+      "name": "disclaimer-spec",
+      "type": "registry:file",
+      "title": "Disclaimer - build spec",
+      "description": "The build brief for the Disclaimer pattern: every state, the parts, the wording and the accessibility rules. Say what the AI may get wrong, once, in the right place, in plain words.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/disclaimer.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/disclaimer.md"
+        }
+      ]
+    },
+    {
+      "name": "errors-and-refusals-spec",
+      "type": "registry:file",
+      "title": "Error, refusal and limits - build spec",
+      "description": "The build brief for the Error, refusal and limits pattern: every state, the parts, the wording and the accessibility rules. Say no clearly, say why, and offer a way on.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/errors-and-refusals.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/errors-and-refusals.md"
+        }
+      ]
+    },
+    {
+      "name": "memory-controls-spec",
+      "type": "registry:file",
+      "title": "Memory controls - build spec",
+      "description": "The build brief for the Memory controls pattern: every state, the parts, the wording and the accessibility rules. Show what the AI remembers about a person, and let them change or forget it.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/memory-controls.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/memory-controls.md"
+        }
+      ]
+    },
+    {
+      "name": "consent-and-data-spec",
+      "type": "registry:file",
+      "title": "Consent and data controls - build spec",
+      "description": "The build brief for the Consent and data controls pattern: every state, the parts, the wording and the accessibility rules. Ask before data is used for training or shared, and make the choice easy to find again.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/consent-and-data.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/consent-and-data.md"
+        }
+      ]
+    },
+    {
+      "name": "temporary-chat-spec",
+      "type": "registry:file",
+      "title": "Temporary chat - build spec",
+      "description": "The build brief for the Temporary chat pattern: every state, the parts, the wording and the accessibility rules. Let people talk without it being saved, and show that it is not.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/temporary-chat.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/temporary-chat.md"
+        }
+      ]
+    },
+    {
+      "name": "explanation-spec",
+      "type": "registry:file",
+      "title": "Explanation - build spec",
+      "description": "The build brief for the Explanation pattern: every state, the parts, the wording and the accessibility rules. Say why the AI did this, in words a person can act on.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/explanation.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/explanation.md"
+        }
+      ]
+    },
+    {
+      "name": "intent-preview-spec",
+      "type": "registry:file",
+      "title": "Intent preview and plan - build spec",
+      "description": "The build brief for the Intent preview and plan pattern: every state, the parts, the wording and the accessibility rules. Show the plan before the agent starts, so people can fix it early.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/intent-preview.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/intent-preview.md"
+        }
+      ]
+    },
+    {
+      "name": "approval-gate-spec",
+      "type": "registry:file",
+      "title": "Approval gate - build spec",
+      "description": "The build brief for the Approval gate pattern: every state, the parts, the wording and the accessibility rules. Before an agent does something it cannot undo, show it and ask for a yes.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/approval-gate.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/approval-gate.md"
+        }
+      ]
+    },
+    {
+      "name": "autonomy-dial-spec",
+      "type": "registry:file",
+      "title": "Autonomy dial - build spec",
+      "description": "The build brief for the Autonomy dial pattern: every state, the parts, the wording and the accessibility rules. Let people set how much the agent may do alone, from ask-every-time to just-do-it.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/autonomy-dial.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/autonomy-dial.md"
+        }
+      ]
+    },
+    {
+      "name": "watch-and-takeover-spec",
+      "type": "registry:file",
+      "title": "Watch mode and takeover - build spec",
+      "description": "The build brief for the Watch mode and takeover pattern: every state, the parts, the wording and the accessibility rules. Let people watch an agent work and step in at any moment.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/watch-and-takeover.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/watch-and-takeover.md"
+        }
+      ]
+    },
+    {
+      "name": "activity-log-spec",
+      "type": "registry:file",
+      "title": "Activity log and undo - build spec",
+      "description": "The build brief for the Activity log and undo pattern: every state, the parts, the wording and the accessibility rules. Record every action an agent took, and let people undo the ones they can.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/activity-log.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/activity-log.md"
+        }
+      ]
+    },
+    {
+      "name": "escalation-spec",
+      "type": "registry:file",
+      "title": "Escalation and human handoff - build spec",
+      "description": "The build brief for the Escalation and human handoff pattern: every state, the parts, the wording and the accessibility rules. Hand over to a person cleanly when the AI should not go on.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/escalation.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/escalation.md"
+        }
+      ]
+    },
+    {
+      "name": "agent-workspace-spec",
+      "type": "registry:file",
+      "title": "Agent workspace and management - build spec",
+      "description": "The build brief for the Agent workspace and management pattern: every state, the parts, the wording and the accessibility rules. Give people 1 place to see, start and manage the agents working for them.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/agent-workspace.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/agent-workspace.md"
+        }
+      ]
+    },
+    {
+      "name": "scheduled-agents-spec",
+      "type": "registry:file",
+      "title": "Scheduled and background agents - build spec",
+      "description": "The build brief for the Scheduled and background agents pattern: every state, the parts, the wording and the accessibility rules. Let an agent run on a schedule or in the background, and report back briefly.",
+      "categories": [
+        "ai",
+        "ax-patterns",
+        "spec"
+      ],
+      "files": [
+        {
+          "path": "prompts/build/scheduled-agents.md",
+          "type": "registry:file",
+          "target": "~/docs/ax-patterns/scheduled-agents.md"
+        }
+      ]
+    }
+  ]
+}
