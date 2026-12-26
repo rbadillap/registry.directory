@@ -1,0 +1,647 @@
+{
+  "key": "design-for-ai",
+  "entry": "Design for AI",
+  "name": "design-for-ai",
+  "homepage": "https://design.yaps.ai",
+  "indexUrl": "https://design.yaps.ai/r/registry.json",
+  "itemBase": "https://design.yaps.ai/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Design for AI theme",
+      "description": "Font roles used by every Design for AI component: display, serif, sans and mono. Swap the families for your brand's."
+    },
+    {
+      "name": "agent-commit-card",
+      "type": "registry:block",
+      "title": "Commit Card",
+      "description": "An agent’s commit as a card. The subject, the files it touched, checks that roll from queued to passed, then Open PR."
+    },
+    {
+      "name": "agent-status-pill",
+      "type": "registry:block",
+      "title": "Agent Status Pill",
+      "description": "A compact agent status for headers and lists: idle, running with a live clock, needs you, failed, done. The width springs between states; a click opens recent activity."
+    },
+    {
+      "name": "agent-tool-call",
+      "type": "registry:block",
+      "title": "Agent Tool Call",
+      "description": "One agent tool call as a flight-recorder line: mono tool name, argument summary, live duration and a status glyph that morphs through queued, running, done and failed."
+    },
+    {
+      "name": "ai-composer-minimal",
+      "type": "registry:block",
+      "title": "Minimal Composer",
+      "description": "A one-line prompt field that grows only when needed: @ files and / commands open at the caret, Enter sends, and Send becomes Stop while a reply runs."
+    },
+    {
+      "name": "ai-message-actions",
+      "type": "registry:block",
+      "title": "Message Actions",
+      "description": "The action row under an AI reply: Copy morphs to a check, Regenerate inks in a new take, thumbs ask why, and 2 / 3 rolls between versions."
+    },
+    {
+      "name": "ai-reasoning-trace",
+      "type": "registry:block",
+      "title": "Reasoning Trace",
+      "description": "“Thought for 14s”, done properly: a ticking timer while thinking, a one-line summary that rewrites per step, and a dimmed trace that folds away when the reply starts."
+    },
+    {
+      "name": "ai-thinking-states",
+      "type": "registry:block",
+      "title": "Thinking States",
+      "description": "Honest working indicators for AI replies: a shimmer along the label, a 3×3 dot comet, or three ticks lit in turn, with a phase label that cross-fades in place."
+    },
+    {
+      "name": "auth-magic-link",
+      "type": "registry:block",
+      "title": "Magic Link Sign-in",
+      "description": "A dark passwordless sign-in card that staggers in from blur, then morphs into “Check your inbox” with a folding envelope, Open Gmail/Outlook and a resend timer."
+    },
+    {
+      "name": "auth-otp",
+      "type": "registry:block",
+      "title": "One-time Code",
+      "description": "A dark one-time-code card: cells stagger in from blur, each digit settles, paste ripples, wrong codes shake away and success fuses the row into one Verified pill."
+    },
+    {
+      "name": "auth-passkey",
+      "type": "registry:block",
+      "title": "Passkey Sign-in",
+      "description": "A passkey card that staggers in from blur while a hand-drawn fingerprint strokes itself in; a scan line reads it, and success lights it from the core."
+    },
+    {
+      "name": "auth-sign-in",
+      "type": "registry:block",
+      "title": "Sign-in Card",
+      "description": "A dark sign-in card that rises from blur and staggers in; a light runs once around each focused field. SSO, lockout countdown, caps lock, one accent."
+    },
+    {
+      "name": "billing-invoice-list",
+      "type": "registry:block",
+      "title": "Invoice List",
+      "description": "A filterable invoice list with paid, open and failed marks, tabular amounts, and a download that turns into a check. Narrow widths collapse it into cards."
+    },
+    {
+      "name": "billing-payment-methods",
+      "type": "registry:block",
+      "title": "Payment Methods",
+      "description": "Saved cards drawn without network logos. The default outline travels when you change it, and removing a card leaves an undo in the list."
+    },
+    {
+      "name": "button-hold-confirm",
+      "type": "registry:block",
+      "title": "Hold to Confirm Button",
+      "description": "A hold-to-confirm button for destructive actions: a fill sweeps across with the label inverting at its edge, springs back if released early and shakes on confirm."
+    },
+    {
+      "name": "button-magnetic",
+      "type": "registry:block",
+      "title": "Magnetic CTA",
+      "description": "A primary button that leans toward the pointer as it nears, with its label and arrow on separate depths and a soft light that tracks the cursor."
+    },
+    {
+      "name": "button-press-depth",
+      "type": "registry:block",
+      "title": "Press Depth Button",
+      "description": "A button with physical depth: a 2px base edge the face sinks into on press, four variants, three sizes. Loading and success swap the label in place, so width stays fixed."
+    },
+    {
+      "name": "button-theme-toggle",
+      "type": "registry:block",
+      "title": "Theme Toggle",
+      "description": "A sun–moon theme button whose glyphs cross-rotate, plus a Light / System / Dark switch; the new theme wipes across the page in a circle from the control."
+    },
+    {
+      "name": "card-profile-stats",
+      "type": "registry:block",
+      "title": "Profile Card",
+      "description": "A profile card whose accent ring draws around an initials avatar, stats count up from zero and Follow folds its plus into a check. Lifts under a pointer spotlight."
+    },
+    {
+      "name": "chart-bullet-targets",
+      "type": "registry:block",
+      "title": "Bullet Target Comparison",
+      "description": "A clear target-versus-actual chart with animated bars, explicit scale labels and period selection for team goals, service levels and operational metrics."
+    },
+    {
+      "name": "chart-channel-breakdown",
+      "type": "registry:block",
+      "title": "Channel Breakdown",
+      "description": "A dark ranked breakdown: a share strip grows segment by segment, rows land with counting figures, bars fill, and switching period re-sorts rows on a spring."
+    },
+    {
+      "name": "chart-portfolio",
+      "type": "registry:block",
+      "title": "Portfolio Chart",
+      "description": "A brokerage-grade price chart: the line rises in a wave, figures count up out of a blur, ranges morph, and a crosshair dims the future. Dark or light."
+    },
+    {
+      "name": "chart-slope-comparison",
+      "type": "registry:block",
+      "title": "Period Slope Comparison",
+      "description": "A paired-period slope chart with selectable series, prominent endpoint values and accessible comparisons for adoption, retention or operational change."
+    },
+    {
+      "name": "chart-waffle",
+      "type": "registry:block",
+      "title": "Waffle Chart",
+      "description": "A ten-by-ten unit chart of who closed each support ticket: switch quarters and the cells fly to their new group on springs while the counts roll."
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:block",
+      "title": "Chat Thread",
+      "description": "A monochrome, document-style AI chat: the thread staggers in, replies stream in chunks that settle like ink, grey-highlighted code, sources, a real composer."
+    },
+    {
+      "name": "collab-activity-feed",
+      "type": "registry:block",
+      "title": "Activity Feed",
+      "description": "A workspace activity timeline grouped by day, filtered by type and person, with word-level diffs, before-and-after values and status moves shown inline."
+    },
+    {
+      "name": "collab-invite-people",
+      "type": "registry:block",
+      "title": "Invite People",
+      "description": "Pasted emails become rows with their own roles. Invalid ones stay flagged, and sending flies each avatar into a pending list while a seat meter fills."
+    },
+    {
+      "name": "collab-mention-input",
+      "type": "registry:block",
+      "title": "Mention Input",
+      "description": "@people and #channels become single tokens inside a note. The suggestion list follows the caret, and backspace takes a token whole."
+    },
+    {
+      "name": "collab-presence-bar",
+      "type": "registry:block",
+      "title": "Presence Bar",
+      "description": "Who is in the document, and what they are doing. Idle people fade, and following someone pins their sentence on the bar."
+    },
+    {
+      "name": "collab-share-access",
+      "type": "registry:block",
+      "title": "Share Access Panel",
+      "description": "A share panel where typed emails become validated chips, roles sit in a compact menu, removals offer Undo, and link access steps from restricted to public."
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command Palette",
+      "description": "A ⌘K command palette that opens in a staggered cascade: fuzzy search with highlighter-pen matches, a gliding selection, shortcut hints and combobox ARIA."
+    },
+    {
+      "name": "content-accordion-index",
+      "type": "registry:block",
+      "title": "Editorial Question Index",
+      "description": "An editorial accordion with serif headline, numbered questions and quietly revealed answers for studio FAQs, product details and help sections."
+    },
+    {
+      "name": "content-release-notes",
+      "type": "registry:block",
+      "title": "Editorial Release Notes",
+      "description": "An editorial release timeline with version markers, feature and fix filters, and progressive disclosure for older entries, built for product changelogs."
+    },
+    {
+      "name": "cta-horizon",
+      "type": "registry:block",
+      "title": "Horizon CTA",
+      "description": "A closing call to action where a sun rises over a horizon in ordered Bayer dither, by night or as a printed dawn on white. One accent prop recolours the whole sky."
+    },
+    {
+      "name": "data-file-explorer",
+      "type": "registry:block",
+      "title": "Project File Explorer",
+      "description": "A compact project explorer with nested folder disclosures, a selected-file inspector and keyboard-accessible file actions, ready for developer workspaces."
+    },
+    {
+      "name": "data-table-sortable",
+      "type": "registry:block",
+      "title": "Sortable Data Table",
+      "description": "A dark invoice table whose rows travel to their new places when sorted, with resizable columns, sweep-select checkboxes, a sticky header and keyboard grid navigation."
+    },
+    {
+      "name": "date-booking-slots",
+      "type": "registry:block",
+      "title": "Booking Slot Selector",
+      "description": "A compact booking selector with date cards, available time slots and explicit timezone context, using native radios for reliable keyboard selection."
+    },
+    {
+      "name": "date-week-agenda",
+      "type": "registry:block",
+      "title": "Weekly Agenda",
+      "description": "A compact weekly agenda with a travelling day selector, time-anchored event cards and expandable meeting notes, including a considered empty day."
+    },
+    {
+      "name": "devtools-code-block",
+      "type": "registry:block",
+      "title": "Code Block",
+      "description": "Filename tabs, a restrained line highlight, a diff of the same file, line numbers and a copy button that becomes a check."
+    },
+    {
+      "name": "devtools-env-vars",
+      "type": "registry:block",
+      "title": "Environment Variables",
+      "description": "Masked secrets with a reveal, per-environment scope toggles, a .env paste that flags duplicates and invalid keys, and a redeploy banner after edits."
+    },
+    {
+      "name": "devtools-feature-flags",
+      "type": "registry:block",
+      "title": "Feature Flags",
+      "description": "Feature flags with per-environment switches, a rollout you drag, targeting rules written as one sentence, and a kill switch that asks once."
+    },
+    {
+      "name": "devtools-json-inspector",
+      "type": "registry:block",
+      "title": "Structured JSON Inspector",
+      "description": "A nested JSON inspector with keyboard-accessible disclosures, readable values and bounded rendering for large, deep or circular developer payloads."
+    },
+    {
+      "name": "devtools-status-page",
+      "type": "registry:block",
+      "title": "Status Page",
+      "description": "A public status page with 90-day uptime bars, a day you can point at, the current incident as a timeline, and subscribe that becomes a check."
+    },
+    {
+      "name": "dialog-confirm-typed",
+      "type": "registry:block",
+      "title": "Typed Confirm Dialog",
+      "description": "A destructive confirm that grows out of its trigger, traps focus and enables Delete only once the exact name is typed. It lists what is lost and offers Archive instead."
+    },
+    {
+      "name": "dropdown-menu-nested",
+      "type": "registry:block",
+      "title": "Nested Dropdown Menu",
+      "description": "An action menu whose submenus survive a diagonal hover path, with ticks, a gliding radio dot, mono shortcuts and a delete set apart. Full menu keyboard model."
+    },
+    {
+      "name": "editor-signature-pad",
+      "type": "registry:block",
+      "title": "Signature Pad",
+      "description": "A Harbor agreement with ink that thins as the pen speeds up, plus undo, a stroke replay and an SVG export."
+    },
+    {
+      "name": "feature-sticky-scroll",
+      "type": "registry:block",
+      "title": "Sticky Scroll Story",
+      "description": "A scroll-driven feature story in black and white: a sticky product panel steps through four states, each choreographed in, as the steps scroll past."
+    },
+    {
+      "name": "feedback-empty-search",
+      "type": "registry:block",
+      "title": "Editorial Empty Search",
+      "description": "A considered no-results state with a drawn document stack, readable query context and actionable suggestions, designed for search and knowledge libraries."
+    },
+    {
+      "name": "feedback-inline-alert",
+      "type": "registry:block",
+      "title": "Actionable Inline Notice",
+      "description": "A restrained inline notice with semantic icon, optional dismissal and an async action that preserves its layout and reports failures honestly."
+    },
+    {
+      "name": "feedback-morph-loader",
+      "type": "registry:block",
+      "title": "Morph Loader",
+      "description": "A tiny loader whose two strokes morph circle to square to triangle while it works, then fold into a check or a cross in place when the job lands."
+    },
+    {
+      "name": "footer-ascii-wordmark",
+      "type": "registry:block",
+      "title": "ASCII Wordmark Footer",
+      "description": "A footer, black or paper white, whose giant wordmark is a canvas field of mono characters that sweeps on. The cursor is a lens: glyphs scramble and thicken beneath it."
+    },
+    {
+      "name": "footer-columns-status",
+      "type": "registry:block",
+      "title": "Columns Footer with Status",
+      "description": "A dark product footer: a hairline link grid that draws in and lights from inside, a status pill whose dot and uptime land last, a theme switch and locale menu."
+    },
+    {
+      "name": "footer-newsletter",
+      "type": "registry:block",
+      "title": "Newsletter Footer",
+      "description": "A near-black footer built around one email capture that morphs field → spinner → check, with kind validation, typo hints, retry and a light theme."
+    },
+    {
+      "name": "footer-wordmark",
+      "type": "registry:block",
+      "title": "Wordmark Footer",
+      "description": "A studio footer in dark or light that reveals on scroll: closing line, drawn rules, link columns, a live local clock, a newsletter and a wordmark rising out of the floor."
+    },
+    {
+      "name": "forms-preference-center",
+      "type": "registry:block",
+      "title": "Communication Preferences",
+      "description": "A calm preference form with explicit required updates, generous checkbox rows and an awaited save action that keeps failures visible for retry."
+    },
+    {
+      "name": "glass-action-menu",
+      "type": "registry:block",
+      "title": "Liquid Action Menu",
+      "description": "A round glass button that pulls apart into droplets, one per action, with real refraction and liquid necks that stretch, thin and snap in every browser."
+    },
+    {
+      "name": "glass-control-panel",
+      "type": "registry:block",
+      "title": "Glass Control Panel",
+      "description": "Room controls in real glass, lit by the light they control. Sliders stretch when pulled too far and the power switch has a lens for a thumb."
+    },
+    {
+      "name": "glass-now-playing",
+      "type": "registry:block",
+      "title": "Glass Now Playing",
+      "description": "A music player in a pane of real glass. The scrubber's thumb is a lens that forms under your finger, and each track changes the light behind it."
+    },
+    {
+      "name": "glass-tab-bar",
+      "type": "registry:block",
+      "title": "Glass Tab Bar",
+      "description": "A tab bar of real glass. The selection is a lens you can drag from tab to tab, and the search droplet pours open into a field."
+    },
+    {
+      "name": "header-announcement",
+      "type": "registry:block",
+      "title": "Announcement Strip",
+      "description": "A slim announcement strip that unfolds above your header: messages roll vertically, the badge shimmers once, and dismissing glides the page up instead of jumping."
+    },
+    {
+      "name": "header-hairline",
+      "type": "registry:block",
+      "title": "Hairline Header",
+      "description": "A Geist-calibre site header: items land in reading order, a hairline and blur fade in on scroll, and one hover highlight stretches as it glides between links."
+    },
+    {
+      "name": "hero-app-tilt",
+      "type": "registry:block",
+      "title": "App Tilt Hero",
+      "description": "A dark product hero: a markup-drawn mail app tilted back 22° flattens as you scroll, while its sidebar, rows and draft stagger in and the counts tick up."
+    },
+    {
+      "name": "hero-blur-statement",
+      "type": "registry:block",
+      "title": "Blur Statement Hero",
+      "description": "A studio statement hero with a rolling word, spring-measured width, readable themes, wrapping phone actions and live reduced-motion support."
+    },
+    {
+      "name": "hero-marquee-screens",
+      "type": "registry:block",
+      "title": "Marquee Screens Hero",
+      "description": "A tight headline over rows of markup-built product screens drifting in opposite directions, masked at the edges, slowing under the pointer, with a tabletop tilt."
+    },
+    {
+      "name": "hero-product-stack",
+      "type": "registry:block",
+      "title": "Product Stack Hero",
+      "description": "A dark SaaS hero: headline lines blur in, then three CSS-drawn app windows assemble in a pointer-tilted 3D stack, the burndown draws and one block moves."
+    },
+    {
+      "name": "hero-swiss-grid",
+      "type": "registry:block",
+      "title": "Swiss Grid Hero",
+      "description": "A Swiss-style conference hero on a black poster: drawn 12-column guides, a huge lowercase headline, one red quarter circle and a numbered index."
+    },
+    {
+      "name": "hero-terminal-agent",
+      "type": "registry:block",
+      "title": "Terminal Agent Hero",
+      "description": "A devtool hero in dark or light: headline lines blur in, then a monochrome terminal assembles and an agent plans, writes files, passes tests and opens a PR."
+    },
+    {
+      "name": "input-color-swatches",
+      "type": "registry:block",
+      "title": "Brand Colour Swatches",
+      "description": "A typographic colour specimen with named swatches and a native custom picker, automatically choosing readable ink for the selected brand colour."
+    },
+    {
+      "name": "input-file-dropzone",
+      "type": "registry:block",
+      "title": "Source File Dropzone",
+      "description": "A document dropzone with local file selection, type and size validation, duplicate handling and a removable file list for knowledge and upload flows."
+    },
+    {
+      "name": "input-floating-label",
+      "type": "registry:block",
+      "title": "Floating Label Field",
+      "description": "A text field whose label rises into a notch cut in its hairline border. Error and success copy cross-fade in, a tick draws on success, and a count appears near the limit."
+    },
+    {
+      "name": "input-number-stepper",
+      "type": "registry:block",
+      "title": "Ruler Number Stepper",
+      "description": "A precise quantity field with a sliding ruler, large editable numerals and bounded step controls for seats, workers or concurrent tasks."
+    },
+    {
+      "name": "input-password-checklist",
+      "type": "registry:block",
+      "title": "Password Requirements",
+      "description": "A password field with a reveal control and live policy checks for Unicode text, with clear requirement states and keyboard access for account settings."
+    },
+    {
+      "name": "input-search-scoped",
+      "type": "registry:block",
+      "title": "Scoped Search",
+      "description": "A search bar that turns scope tokens like in:docs and from:@mara into removable chips as you type, shows recents on focus and morphs its ⌘K hint into a clear button."
+    },
+    {
+      "name": "input-shortcut-recorder",
+      "type": "registry:block",
+      "title": "Keyboard Shortcut Recorder",
+      "description": "A focused shortcut recorder with engraved keycaps, modifier validation, cancellation and reset, designed for desktop-style app preferences."
+    },
+    {
+      "name": "input-tag-editor",
+      "type": "registry:block",
+      "title": "Topic Tag Editor",
+      "description": "An expanding topic field with removable tags, comma and paste parsing, duplicate handling and a visible limit for content and knowledge tools."
+    },
+    {
+      "name": "layout-workspace-shell",
+      "type": "registry:block",
+      "title": "Workspace Shell",
+      "description": "A container-responsive app frame: a navigation rail with a travelling selection, compact page header, actions and retained views that keep their drafts."
+    },
+    {
+      "name": "media-before-after",
+      "type": "registry:block",
+      "title": "Before and After Comparator",
+      "description": "A full-surface comparison slider with a crisp divider and keyboard control, shown with an original typographic wireframe and finished editorial cover."
+    },
+    {
+      "name": "media-story-deck",
+      "type": "registry:block",
+      "title": "Editorial Story Deck",
+      "description": "A manual story carousel pairing original geometric studies with editorial copy and large figures, with clear controls and no autoplay."
+    },
+    {
+      "name": "mobile-health-summary",
+      "type": "registry:block",
+      "title": "Health Summary Rings",
+      "description": "A monochrome React Native health summary: activity rings that draw in and lap past 100%, figures that count up from a blur, drawn charts and a gliding week picker."
+    },
+    {
+      "name": "mobile-onboarding",
+      "type": "registry:block",
+      "title": "Onboarding Carousel",
+      "description": "A dark React Native onboarding where each swipe moves a moonlit greyscale day forward, a grove grows in one accent, and every step's copy and figures stagger in."
+    },
+    {
+      "name": "mobile-settings",
+      "type": "registry:block",
+      "title": "Glass Settings Screen",
+      "description": "A dark, monochrome iOS settings screen for a journaling app: a title that folds into glass, springy switches, a snapping slider and sections that blur and count in."
+    },
+    {
+      "name": "mobile-tab-bar",
+      "type": "registry:block",
+      "title": "Glass Tab Bar",
+      "description": "A floating glass tab bar for a monochrome running app: morphing icons, a stretching lens, rolling badges, an arc menu and four tabs that blur, count and draw in."
+    },
+    {
+      "name": "navbar-floating",
+      "type": "registry:block",
+      "title": "Floating Glass Navbar",
+      "description": "A floating glass pill navbar that unfolds on load, tucks in as you scroll, slides a hover pill between links and opens a full-screen mobile sheet."
+    },
+    {
+      "name": "navigation-breadcrumb-fold",
+      "type": "registry:block",
+      "title": "Folding Breadcrumb",
+      "description": "A wrapping breadcrumb trail that folds intermediate locations into an explicit disclosure, preserving real links and a clearly marked current page."
+    },
+    {
+      "name": "navigation-pagination-window",
+      "type": "registry:block",
+      "title": "Windowed Pagination",
+      "description": "A compact pagination rail with first and last anchors, moving selection and a live page count that stays usable in narrow result panels."
+    },
+    {
+      "name": "onboarding-setup-checklist",
+      "type": "registry:block",
+      "title": "Workspace Setup Checklist",
+      "description": "An actionable setup checklist with a drawn completion ring, expandable instructions and native checkboxes, designed for thoughtful first-run experiences."
+    },
+    {
+      "name": "pixel-agent-status",
+      "type": "registry:block",
+      "title": "Pixel Agent Status",
+      "description": "Eight animated 9×9 pixel glyphs for what an AI agent is doing, drawn in your text colour; only done (green) and error (red) carry colour. Zero re-renders."
+    },
+    {
+      "name": "pixel-matrix-display",
+      "type": "registry:block",
+      "title": "Pixel Matrix Display",
+      "description": "A dot-matrix display, glowing on black or inked on white, that powers on in a sweep, then dissolves between a marquee, live clock, mic equaliser, heartbeat and orbit."
+    },
+    {
+      "name": "pricing-comparison-matrix",
+      "type": "registry:block",
+      "title": "Comparison Matrix",
+      "description": "A plan comparison table with counting prices, grouped feature controls and a raised recommended column. Phone summaries retain the complete billing unit."
+    },
+    {
+      "name": "pricing-plan-toggle",
+      "type": "registry:block",
+      "title": "Plan Card with Billing Toggle",
+      "description": "One plan card under a gliding billing switch: blocks rise from blur, slot-reel digits spin up from zero, the total counts and checks draw in. Monochrome."
+    },
+    {
+      "name": "pricing-three-tier",
+      "type": "registry:block",
+      "title": "Three-Tier Pricing",
+      "description": "Dark, monochrome three-plan pricing: cards rise from blur, prices count up on a mechanical odometer, checks draw row by row, and one accent marks the pick."
+    },
+    {
+      "name": "primitives-shortcut-reference",
+      "type": "registry:block",
+      "title": "Shortcut Reference",
+      "description": "A searchable shortcut reference with engraved keycaps and grouped commands, built for help panels and desktop-style web applications."
+    },
+    {
+      "name": "progress-milestones",
+      "type": "registry:block",
+      "title": "Milestone Progress Rail",
+      "description": "A vertical milestone rail with numbered checkpoints, an animated completion rule and focused stage notes for reviews, onboarding and handovers."
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:block",
+      "title": "Segmented Control",
+      "description": "One pill that travels between options on a spring, with optional icons and counts, equal or content widths, and a sideways scroll behind soft edges when space runs out."
+    },
+    {
+      "name": "select-listbox",
+      "type": "registry:block",
+      "title": "Listbox Select",
+      "description": "A custom select with native keyboard manners: typeahead, Home and End, grouped options, a spring highlight and a check that draws on the chosen row."
+    },
+    {
+      "name": "selects-radio-cards",
+      "type": "registry:block",
+      "title": "Response Style Radio Cards",
+      "description": "A native radio-card group with generous typographic options, concise tradeoffs and keyboard selection for assistant settings, formats or service modes."
+    },
+    {
+      "name": "settings-panel",
+      "type": "registry:block",
+      "title": "Settings Panel",
+      "description": "A dark settings card: rows stagger in, switches fill once they land, sections cross-fade as the card eases to height, and a save bar counts unsaved changes."
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:block",
+      "title": "Streaming Answer",
+      "description": "A monochrome answer card: reads its sources, streams words that settle like ink, links numbered citations to sources, with Stop, Regenerate and Copy."
+    },
+    {
+      "name": "switch-spring",
+      "type": "registry:block",
+      "title": "Spring Switch",
+      "description": "Switches with weight: the thumb stretches as it travels and lands on a spring, async switches hold a spinner, and a refused change shakes back."
+    },
+    {
+      "name": "tabs-underline-glide",
+      "type": "registry:block",
+      "title": "Underline Tabs",
+      "description": "Tabs whose underline stretches and glides between labels on two springs, with quiet counts, overflow arrows over soft edge fades and panels that cross-fade 6px."
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:block",
+      "title": "Testimonial Wall",
+      "description": "Drifting columns of testimonial cards that cascade in from a blur, set off gently and glide to a stop under the pointer. Greyscale, dark or light, one accent."
+    },
+    {
+      "name": "text-decode",
+      "type": "registry:block",
+      "title": "Text Decode",
+      "description": "A case-aware scramble that decodes text left to right on view and hover, with reserved widths so lines never reflow and a brief flash as each letter lands."
+    },
+    {
+      "name": "three-wave-field",
+      "type": "registry:block",
+      "title": "Wave Field",
+      "description": "A Three.js field of grey points rolling toward the viewer in noise swells. It rises from flat on first view; the pointer lifts the sea and a click drops an accent ripple."
+    },
+    {
+      "name": "toast-promise",
+      "type": "registry:block",
+      "title": "Promise Toast",
+      "description": "One toast that follows one async job: a hairline while it loads, a morph in place to success or error, and an Undo whose ring counts down. Pauses on hover."
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:block",
+      "title": "Toast Stack",
+      "description": "A stacked toaster with a useToasts hook: toasts deal in like cards, fan out on hover, swipe away, pause while read and resolve promises in place. Greyscale."
+    },
+    {
+      "name": "tooltip-group",
+      "type": "registry:block",
+      "title": "Tooltip Group",
+      "description": "Toolbar tooltips with real timing: a 400 ms rest to open, instant close, and one surface that glides between neighbours. Keycaps, a tracking arrow and collision flips."
+    }
+  ]
+}
