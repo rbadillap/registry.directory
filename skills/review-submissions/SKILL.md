@@ -107,15 +107,12 @@ to the author is the maintainer's, per the boundaries above.
    `apps/web/public/schemas/directory.json`. When a count in a description
    disagrees with the registry's site, use the site's.
 3. Push the entries, then index every key the batch touches (next section).
-   The data joins the same branch, so both reach `main` together.
+   Don't open a pull request yet: the workflow opens it, with the entries and
+   their data together. Open it yourself only when you index on a computer, and
+   then say what changes for a visitor first, what needs a person's judgment
+   next, and the steps around the merge last.
 4. Check the size of `/items.json`. The build stops at the limit in
-   `apps/web/lib/items-file.ts`; say in the pull request how much room is left.
-5. Open the pull request. Say what changes for a visitor first, then what
-   needs a person's judgment, then the steps around the merge.
-
-Until the data is in, keep the pull request as a draft and say in it which keys
-are left to index. `views:check` keeps it red until then, which is the guard
-doing its job.
+   `apps/web/lib/items-file.ts`; tell the maintainer how much room is left.
 
 ### Indexing an approved entry
 
@@ -133,29 +130,36 @@ name. `apps/web/data/manifest.json` shows it afterwards.
 
 **From GitHub, with no laptop and no secret.** The "Index registries" workflow
 only starts by hand, by someone with write access, and it runs the scripts of
-the branch it is given. Review the batch's branch first, then start it there:
+the branch it is given. Review the batch's branch first, then start it there
+with the keys left blank: it takes every registry the branch adds.
 
 ```bash
-gh workflow run index.yml --ref <batch-branch> -f registries=<key>,<key>
+gh workflow run index.yml --ref <batch-branch>
 ```
 
 The same form is in **Actions › Index registries › Run workflow**, where "Use
-workflow from" is the batch's branch. Add `-f retry=true`, or tick the box, when
-a registry asked to slow down.
+workflow from" is the batch's branch. Write keys only for a registry the branch
+updates instead of adding, and then write those of the new ones too. Add
+`-f retry=true`, or tick the box, when a registry asked to slow down.
 
-1. The run writes to a new branch of its own, `index/…`, and opens a pull
-   request with the data **into the batch's branch**, not into `main`.
-2. That pull request goes in first, and then the batch's. The checks run on the
-   batch's own pull request once the data is there. Merging is still the
-   maintainer's, for both.
-3. If the run ends with an error that links to a branch, the data is safe in it:
-   open the pull request from that link. It happens when the repository doesn't
-   allow GitHub Actions to create pull requests.
-4. If it opens nothing and says so, the registries serve what we already had.
+1. The run opens **one pull request to `main`**, with the entries and their
+   data. That is the batch's pull request: don't open another.
+2. New data goes in a branch of its own, `index/…`, on top of the batch's. When
+   the batch's branch already holds the same data, the pull request comes
+   straight from it.
+3. Its checks wait until the maintainer presses **Approve workflows to run** in
+   it. Merging is still the maintainer's.
+4. If the run stops because `main` has newer data or conflicts, merge `main`
+   into the batch's branch and run it again.
+5. If the run ends with an error that links to a branch, everything is safe in
+   it: open the pull request from that link. It happens when the repository
+   doesn't allow GitHub Actions to create pull requests.
 
-To refresh registries that are already listed, start it on `main`. Its pull
-request then goes to `main`, and its checks wait until the maintainer presses
-**Approve workflows to run** in it.
+A second run with new data opens a newer pull request that points at the
+earlier one. Close the earlier one.
+
+To refresh registries that are already listed, start it on `main` with their
+keys: `-f registries=<key>,<key>`.
 
 **On a computer with the repository**, on the batch's branch:
 
