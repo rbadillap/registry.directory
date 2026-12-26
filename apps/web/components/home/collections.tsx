@@ -13,6 +13,8 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar"
+import { CollectionTiles } from "@/components/collections/collection-tiles"
+import type { ComponentCollectionSummary } from "@/lib/component-collections-data"
 import type { Collection, CollectionCard, ShippedEntry, ShippedFile } from "@/lib/registry-data"
 
 // v0.4 — layout settled (stack), life settled (the shipped ticker, full-width
@@ -41,7 +43,11 @@ function timeAgo(dateStr: string): string {
 // produced the group, rendered as a specimen label.
 // ---------------------------------------------------------------------------
 
-function CollectionHeader({ collection }: { collection: Collection }) {
+function CollectionHeader({
+  collection,
+}: {
+  collection: Pick<Collection, "title" | "standfirst">
+}) {
   return (
     <header className="flex flex-col gap-1.5">
       <h2 className="type-section text-balance">{collection.title}</h2>
@@ -167,6 +173,31 @@ function RegistryCard({
 // The settled layout — stack: editorial full-width sections, sticky header
 // beside a lead-first card grid.
 // ---------------------------------------------------------------------------
+
+// The collections below gather registries. This section gathers components, for
+// someone who arrives knowing what they need and not whose; it comes first
+// and wears the same layout.
+export function ComponentCollections({
+  collections,
+}: {
+  collections: ComponentCollectionSummary[]
+}) {
+  if (collections.length === 0) return null
+  const header = {
+    title: "Start from what you need",
+    standfirst: "One component from each registry that has it, side by side.",
+  }
+  return (
+    <section aria-label={header.title} className="border-t border-border-subtle py-12">
+      <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-8">
+        <div className="md:sticky md:top-[calc(var(--sticky-search-h)_+_1.5rem)] self-start">
+          <CollectionHeader collection={header} />
+        </div>
+        <CollectionTiles collections={collections} />
+      </div>
+    </section>
+  )
+}
 
 export function StackSections({ collections }: { collections: Collection[] }) {
   return (

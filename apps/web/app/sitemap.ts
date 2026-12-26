@@ -4,6 +4,7 @@ import { loadDirectory, registryBasePath } from "@/lib/resolve-registry"
 import { loadRegistryView } from "@/lib/registry-data"
 import { withheldFromCatalog } from "@/lib/catalog"
 import { fetchAllGitHubStats } from "@/lib/github-stats"
+import { loadComponentCollections } from "@/lib/component-collections-data"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://registry.directory'
@@ -25,6 +26,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   })
 
   try {
+    // Like the home, these are rebuilt from the whole catalogue each time.
+    const collections = await loadComponentCollections()
+    for (const path of ["", ...collections.map(({ slug }) => `/${slug}`)]) {
+      entries.push({
+        url: `${baseUrl}/collections${path}`,
+        lastModified: builtAt,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+      })
+    }
+
     const registries = await loadDirectory()
 
     // Real lastmod for registry landings: the upstream repo's last push, read

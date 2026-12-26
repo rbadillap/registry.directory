@@ -7,6 +7,7 @@ import { DirectoryTabsSkeleton } from "@/components/directory-tabs-skeleton";
 import { fetchAllRegistryStats } from "@/lib/registry-stats";
 import { fetchAllGitHubStats } from "@/lib/github-stats";
 import { loadCollections, loadShipped } from "@/lib/registry-data";
+import { loadComponentCollectionSummaries } from "@/lib/component-collections-data";
 import { getAffiliates } from "@/lib/affiliates";
 import { SiteFooter } from "@/components/site-footer";
 import type { DirectoryEntry } from "@/lib/types";
@@ -111,12 +112,13 @@ export default async function Home() {
   const components = await getRegistries();
   // Every one of these reads apps/web/data: no registry is contacted while
   // this page renders, and rendering has no side effects.
-  const [stats, githubStats, affiliates, collections, shipped] = await Promise.all([
+  const [stats, githubStats, affiliates, collections, shipped, componentCollections] = await Promise.all([
     fetchAllRegistryStats(components),
     fetchAllGitHubStats(components),
     getAffiliates(),
     loadCollections(),
     loadShipped(),
+    loadComponentCollectionSummaries(),
   ]);
   const directorySchema = buildDirectoryListSchema(
     components.flatMap((registry) => {
@@ -173,7 +175,7 @@ export default async function Home() {
       </h2>
 
       <Suspense fallback={<DirectoryTabsSkeleton />}>
-        <DirectoryTabs components={components} stats={stats} githubStats={githubStats} affiliates={affiliates} collections={collections} shipped={shipped} />
+        <DirectoryTabs components={components} stats={stats} githubStats={githubStats} affiliates={affiliates} collections={collections} componentCollections={componentCollections} shipped={shipped} />
       </Suspense>
 
       <SiteFooter />

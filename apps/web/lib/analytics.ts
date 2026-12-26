@@ -24,9 +24,10 @@ export type MobileTab = "files" | "code" | "info";
 export type SearchResultType = "registry" | "item";
 export type HomeTab = "popular" | "stars" | "recently-active";
 
-// Where a demo link was: an item's page, a search card, or the two places that
-// list what a registry gives access to itself.
-export type DemoSurface = "item" | "card" | "search_access" | "registry_access";
+// Where a demo link was: an item's page, a search card, a component
+// collection, or the two places that list what a registry gives access to
+// itself.
+export type DemoSurface = "item" | "card" | "collection" | "search_access" | "registry_access";
 // Where a "Get access" link was: the search results, the registry's page, or
 // an item's page.
 export type AccessSurface = "search" | "registry" | "item";
@@ -58,7 +59,7 @@ export const ANALYTICS_EVENTS = {
   HOME_REGISTRY_VISIT: "home.registry.visit",
   HOME_TYPE_FILTERED: "home.type.filtered",
 
-  // The author's demo page, from an item page or a result card
+  // The author's demo page, from an item page, a result card or a collection
   DEMO_CLICKED: "demo_clicked",
 
   // The way in to what a registry keeps for its own accounts or licenses
