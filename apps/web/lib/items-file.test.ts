@@ -42,6 +42,18 @@ describe("items file", () => {
     )
   })
 
+  it("writes categories only on the items that have them", () => {
+    const file = encodeItemsFile(items)
+    assert.deepEqual(file.items.map((item) => item.categories), [undefined, ["data"], undefined])
+    assert.ok(!("categories" in file.items[0]!))
+  })
+
+  it("reads a file written when every item carried its categories", () => {
+    const file = encodeItemsFile(items)
+    file.items = file.items.map((item) => ({ ...item, categories: item.categories ?? [] }))
+    assert.deepEqual(decodeItemsFile(file), items)
+  })
+
   it("reads back exactly the items it was given", () => {
     const file = JSON.parse(JSON.stringify(encodeItemsFile(items)))
     assert.deepEqual(decodeItemsFile(file), items)

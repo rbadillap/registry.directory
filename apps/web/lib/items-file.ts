@@ -12,13 +12,21 @@ import type { IndexedItem } from "./items-index"
 // ranges of positions it covers. Items of one registry sit together and tend
 // to share it, so a few kilobytes say it for all of them. A position in no
 // range is an item anyone can install.
+//
+// Most items have no categories, and an item without any leaves the field out
+// instead of carrying an empty list.
 export type ItemRegistry = IndexedItem["registry"]
 
 export type ItemsFile = {
   registries: ItemRegistry[]
   /** For each availability, the [first, last] positions in `items` it covers. */
   availability: Partial<Record<ItemAvailability, Array<[number, number]>>>
-  items: Array<Omit<IndexedItem, "registry" | "availability"> & { registry: number }>
+  items: Array<
+    Omit<IndexedItem, "registry" | "availability" | "categories"> & {
+      registry: number
+      categories?: string[]
+    }
+  >
 }
 
 // Vercel refuses a prerendered file over 20 MB. The build stops a little
@@ -34,7 +42,7 @@ export function encodeItemsFile(items: IndexedItem[]): ItemsFile {
   return {
     registries,
     availability: ranges,
-    items: items.map(({ registry, availability, ...item }, index) => {
+    items: items.map(({ registry, availability, categories, ...item }, index) => {
       if (availability) {
         const covered = (ranges[availability] ??= [])
         const last = covered.at(-1)
@@ -47,7 +55,7 @@ export function encodeItemsFile(items: IndexedItem[]): ItemsFile {
         registries.push(registry)
         positions.set(registry.basePath, position)
       }
-      return { ...item, registry: position }
+      return { ...item, ...(categories.length > 0 ? { categories } : {}), registry: position }
     }),
   }
 }
@@ -72,7 +80,14 @@ export function decodeItemsFile(data: unknown): IndexedItem[] {
   items.forEach((item, index) => {
     const registry = registries[item.registry]
     const availability = availabilities[index]
-    if (registry) decoded.push({ ...item, ...(availability ? { availability } : {}), registry })
+    if (registry) {
+      decoded.push({
+        ...item,
+        categories: item.categories ?? [],
+        ...(availability ? { availability } : {}),
+        registry,
+      })
+    }
   })
   return decoded
 }
