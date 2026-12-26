@@ -14,6 +14,8 @@
 name: Index registries
 
 on:
+  push:
+    branches: [try-batch, try-batch-done]
   workflow_dispatch:
     inputs:
       registries:
@@ -34,7 +36,7 @@ defaults:
 env:
   # Always read from the environment, never pasted into a script.
   SOURCE: ${{ github.ref_name }}
-  TARGET: main
+  TARGET: try-batch-main
 
 jobs:
   # Decides in seconds what to index, or why it can't be done. No packages, no
