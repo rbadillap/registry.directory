@@ -235,9 +235,13 @@ In **Actions › Index registries › Run workflow**, pick the branch and run it
 | Add new ones | the branch with their entries in `directory.json` | Leave it blank: it takes every one the branch adds |
 | Refresh ones already listed | `main` | Their keys: `arbokui,joinery` |
 
-The box waits for registries that ask to slow down, like `--retry`. Then, in the
-pull request, press **Approve workflows to run** so its checks start, and merge
-it.
+The box waits for registries that ask to slow down, like `--retry`.
+
+The pull request asks a question, with a row and an **Open** button for each
+registry. Its **Merge** button goes to GitHub's merge panel, where two things
+come first: **Approve workflows to run**, so the checks start, and **Merge
+without waiting for requirements to be met**. The site changes with the next
+Promote, not with the merge.
 
 ```bash
 gh workflow run index.yml --ref admit-batch
@@ -248,6 +252,10 @@ gh workflow run index.yml --ref main -f registries=arbokui,joinery
   never writes to an existing branch, and never to `main`.
 - **A branch that already holds its data** gets its pull request too, straight
   from itself, unless one is already open.
+- **The pull request is assigned** to the name in `ASSIGNEE`, at the top of the
+  workflow, also when it was already open. If GitHub refuses, the pull request
+  stays open and the run says so.
+- **The text's buttons** are images in `.github/assets`, read from `main`.
 - **Running it again with new data** opens a newer pull request, which points at
   the earlier one so you can close it.
 - **If nothing changed and there is nothing to bring to `main`,** it opens
@@ -259,8 +267,8 @@ gh workflow run index.yml --ref main -f registries=arbokui,joinery
   that is more than entries and data, the pull request says so.
 - **Four jobs, on purpose.** The first decides what to index. The second
   installs packages and talks to the registries. The third checks the result and
-  writes the pull request's text, with names from our directory, our keys and
-  counts, and nothing a registry wrote. All three can only read. The fourth opens
+  writes the pull request's text, with names and links from our directory, our
+  keys and counts, and nothing a registry wrote. All three can only read. The fourth opens
   the pull request, and runs nothing from the repository. Between jobs, only the
   files of the chosen registries get through; anything else stops the run.
 - **It stops before indexing** when the branch conflicts with `main` or `main`

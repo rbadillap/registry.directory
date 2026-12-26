@@ -35,6 +35,7 @@ env:
   # Always read from the environment, never pasted into a script.
   SOURCE: ${{ github.ref_name }}
   TARGET: main
+  ASSIGNEE: rbadillap # who every pull request is assigned to
 
 jobs:
   # Decides in seconds what to index, or why it can't be done. No packages, no
@@ -171,6 +172,7 @@ jobs:
       carries: ${{ steps.describe.outputs.carries }}
       title: ${{ steps.describe.outputs.title }}
       body: ${{ steps.describe.outputs.body }}
+      button: ${{ steps.describe.outputs.button }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -213,8 +215,8 @@ jobs:
         working-directory: apps/web
         run: node scripts/check-partial-index.mjs "--only=$REGISTRIES"
 
-      # The text holds names from our directory, our keys and numbers we counted,
-      # nothing a registry wrote.
+      # The text holds names and links from our directory, our keys and numbers we
+      # counted, nothing a registry wrote.
       - name: Describe what changed
         id: describe
         working-directory: apps/web
@@ -224,7 +226,7 @@ jobs:
             "--run=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/text.json"
           end="end-$(openssl rand -hex 16)"
           {
-            jq -r '"carries=\(.carries)", "title=\(.title)"' "$RUNNER_TEMP/text.json"
+            jq -r '"carries=\(.carries)", "title=\(.title)", "button=\(.button)"' "$RUNNER_TEMP/text.json"
             echo "body<<$end"
             jq -r .body "$RUNNER_TEMP/text.json"
             echo "$end"
@@ -303,7 +305,20 @@ jobs:
           SAME: ${{ steps.name.outputs.same }}
           TITLE: ${{ needs.check.outputs.title }}
           BODY: ${{ needs.check.outputs.body }}
+          BUTTON: ${{ needs.check.outputs.button }}
         run: |
+          # GitHub answers yes and leaves out a name it can't assign, so look at
+          # who came back. Failing here must not cost the pull request.
+          assign() {
+            local who
+            who="$(gh api "repos/$GITHUB_REPOSITORY/issues/${1##*/}/assignees" -f "assignees[]=$ASSIGNEE" \
+              --jq '.assignees[].login')" || true
+            if ! grep -qixF -- "$ASSIGNEE" <<< "$who"; then
+              echo "::warning::The pull request is open, but it couldn't be assigned to $ASSIGNEE: $1"
+              echo "It couldn't be assigned to $ASSIGNEE. Assign it by hand." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+
           open="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=$TARGET&per_page=100" \
             | jq -c --arg repo "$GITHUB_REPOSITORY" '[.[] | select(.head.repo.full_name == $repo)]')"
 
@@ -316,6 +331,7 @@ jobs:
             url="$(jq -r --arg head "$BRANCH" '[.[] | select(.head.ref == $head) | .html_url] | first // ""' <<< "$open")"
             if [[ -n "$url" ]]; then
               echo "$url" >> "$GITHUB_STEP_SUMMARY"
+              assign "$url"
               echo "::notice::Nothing new, and this branch's pull request is already open: $url"
               exit 0
             fi
@@ -324,7 +340,7 @@ jobs:
           earlier="$(jq -r --arg same "$SAME" --arg source "$SOURCE" \
             '[.[] | select(.head.ref == $source or (.head.ref | startswith($same))) | "#\(.number)"] | join(", ")' <<< "$open")"
           if [[ -n "$earlier" ]]; then
-            BODY="**An earlier pull request is still open for the same work:** $earlier. This one is newer, so close the other."$'\n\n'"$BODY"
+            BODY="> [!NOTE]"$'\n'"> An earlier pull request is still open for the same work: $earlier. This one is newer, so close the other."$'\n\n'"$BODY"
           fi
           if ! url="$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$TITLE" -f body="$BODY" \
                         -f head="$BRANCH" -f base="$TARGET" --jq .html_url)"; then
@@ -335,3 +351,12 @@ jobs:
           fi
           echo "$url" >> "$GITHUB_STEP_SUMMARY"
           echo "Opened $url"
+          assign "$url"
+
+          # The merge button links to this pull request, so it goes in now that
+          # there is an address. Without it, the text still says what to do.
+          BUTTON="${BUTTON/PULL_REQUEST/"$url"}"
+          if ! gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/${url##*/}" \
+                 -f body="${BODY/'<!-- merge -->'/"$BUTTON"}" --silent; then
+            echo "::warning::The pull request is open, but its text has no merge button: $url"
+          fi
