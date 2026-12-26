@@ -225,36 +225,49 @@ snapshot claiming to be the whole ecosystem.
 ### Without a laptop: the "Index registries" workflow
 
 [`index.yml`](../../../.github/workflows/index.yml) runs a partial index in
-GitHub Actions and opens a pull request with the data. It needs no secret.
+GitHub Actions and opens one pull request to `main`, with the data and
+everything else the branch holds. It needs no secret.
 
-In **Actions › Index registries › Run workflow**, pick the branch the data goes
-to, write the keys (`arbokui,joinery`), and tick the box to wait for registries
-that ask to slow down, like `--retry`.
+In **Actions › Index registries › Run workflow**, pick the branch and run it:
+
+| To | Pick | Registries |
+| --- | --- | --- |
+| Add new ones | the branch with their entries in `directory.json` | Leave it blank: it takes every one the branch adds |
+| Refresh ones already listed | `main` | Their keys: `arbokui,joinery` |
+
+The box waits for registries that ask to slow down, like `--retry`. Then, in the
+pull request, press **Approve workflows to run** so its checks start, and merge
+it.
 
 ```bash
+gh workflow run index.yml --ref admit-batch
 gh workflow run index.yml --ref main -f registries=arbokui,joinery
 ```
 
-| To | Pick | Then |
-| --- | --- | --- |
-| Refresh registries already listed | `main` | Press **Approve workflows to run** in the pull request, so its checks start, and merge it |
-| Index the entries a branch adds | that branch | Merge the data into it. The checks run on that branch's own pull request |
-
-- **It never writes to an existing branch.** Each run creates its own, so a
-  second run opens another pull request, which points at the earlier one.
-- **If nothing changed, it opens nothing.**
+- **New data goes in a new branch,** on top of the one you picked. The workflow
+  never writes to an existing branch, and never to `main`.
+- **A branch that already holds its data** gets its pull request too, straight
+  from itself, unless one is already open.
+- **Running it again with new data** opens a newer pull request, which points at
+  the earlier one so you can close it.
+- **If nothing changed and there is nothing to bring to `main`,** it opens
+  nothing.
 - **It only starts by hand,** by someone with write access. No push, schedule,
   pull request, issue or comment starts it, and it doesn't run in a fork.
 - **Run it only on branches whose code you have already reviewed.** It executes
-  that branch's scripts.
-- **Three jobs, on purpose.** The first installs packages and talks to the
-  registries; the second checks the result and writes the pull request's text,
-  with our keys and counts and nothing a registry wrote. Both can only read. The
-  third opens the pull request, and runs nothing from the repository. Between
-  jobs, only the files of the registries you named get through; anything else
-  stops the run.
-- **It stops** when the run changed another registry's data, or when a registry
-  you named couldn't be read and has no earlier copy.
+  that branch's scripts, and its pull request carries the whole branch. When
+  that is more than entries and data, the pull request says so.
+- **Four jobs, on purpose.** The first decides what to index. The second
+  installs packages and talks to the registries. The third checks the result and
+  writes the pull request's text, with names from our directory, our keys and
+  counts, and nothing a registry wrote. All three can only read. The fourth opens
+  the pull request, and runs nothing from the repository. Between jobs, only the
+  files of the chosen registries get through; anything else stops the run.
+- **It stops before indexing** when the branch conflicts with `main` or `main`
+  has newer data (merge `main` into it first), and when a key you wrote would
+  leave another new registry without data.
+- **It stops after indexing** when the run changed another registry's data, or
+  when a chosen registry couldn't be read and has no earlier copy.
 
 It needs one repository setting: **Settings › Actions › General › Workflow
 permissions › Allow GitHub Actions to create and approve pull requests**.
