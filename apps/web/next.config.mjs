@@ -46,6 +46,10 @@ const nextConfig = {
         },
       ],
       afterFiles: [
+        // The format's own file name is uppercase, so people and agents try
+        // it. A rewrite and not a redirect: Next matches sources without
+        // regard to case, so a redirect would send /design.md to itself.
+        { source: "/DESIGN.md", destination: "/design.md" },
         // `:slug*` because an item name may contain slashes, and each one
         // arrives as its own path segment.
         {

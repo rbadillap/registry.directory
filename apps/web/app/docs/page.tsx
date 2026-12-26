@@ -211,6 +211,33 @@ export default function DocsPage() {
             everything else.
           </p>
         </div>
+
+        <h2 className="text-base font-semibold mt-10 mb-4">Design and logo</h2>
+        <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+          <p>
+            <a
+              href="/design.md"
+              className="text-foreground underline underline-offset-2 hover:text-muted-foreground transition-colors"
+            >
+              design.md
+            </a>{" "}
+            says how registry.directory looks and speaks. The logo comes{" "}
+            <a
+              href="/wordmark.svg"
+              className="text-foreground underline underline-offset-2 hover:text-muted-foreground transition-colors"
+            >
+              for light
+            </a>{" "}
+            and{" "}
+            <a
+              href="/wordmark-dark.svg"
+              className="text-foreground underline underline-offset-2 hover:text-muted-foreground transition-colors"
+            >
+              for dark
+            </a>{" "}
+            backgrounds.
+          </p>
+        </div>
       </main>
     </div>
   )

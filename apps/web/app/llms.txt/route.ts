@@ -90,6 +90,9 @@ export async function GET() {
   lines.push(
     `- **API contract:** \`${BASE_URL}/openapi.json\` — OpenAPI 3.1 description of every endpoint above plus the submission API. Human-readable overview at \`${BASE_URL}/docs\`.`
   )
+  lines.push(
+    `- **Design guide:** \`${BASE_URL}/design.md\` — how registry.directory looks and speaks, with its logo files, in the DESIGN.md format.`
+  )
   lines.push("")
 
   lines.push("## Submitting a registry")
