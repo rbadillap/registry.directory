@@ -13,9 +13,6 @@
 name: Index registries
 
 on:
-  # Trial only. Not in the pull request.
-  push:
-    branches: [try-index-pr]
   workflow_dispatch:
     inputs:
       registries:
@@ -35,7 +32,7 @@ defaults:
 
 env:
   # Always read from the environment, never pasted into a script.
-  REGISTRIES: ${{ inputs.registries || 'efferd,danfisher85' }}
+  REGISTRIES: ${{ inputs.registries }}
   RETRY: ${{ inputs.retry }}
   BASE: ${{ github.ref_name }}
 
