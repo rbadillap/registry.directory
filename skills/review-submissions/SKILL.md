@@ -64,7 +64,9 @@ Before probing, sort what arrived:
   corrects the address appears twice. Keep the one whose items carry `type` and
   `files`, usually the later one, and remember to clean both.
 - **Left from an earlier round.** An entry older than the last round was either
-  passed over or never seen. Say so instead of presenting it as new.
+  passed over or never seen. Say so instead of presenting it as new. The last
+  round is the last change to the list on `main`:
+  `git log -1 --format=%cs origin/main -- apps/web/public/directory.json`.
 
 **An update to a listed registry** gets the same probe, on the fields that
 change. A new `namespace` also changes the registry's key; see
@@ -76,11 +78,11 @@ Never skip steps, and never conclude from the index alone — an index can be he
 
 Probe again before preparing the batch if hours have passed: indexes move.
 
-1. **Index**: fetch `registry_url`. It must return valid JSON with a non-empty `items` array. Record the item count and the mix of types. A page reader can cut a long index: take the full count from the copy in the author's repository or from the author's site, and say which. If the site's `robots.txt` closes the index to programs, or it can't be reached, don't go around it: report it as not audited, and never as a pass.
-2. **Items**: pick 3–5 items spread across different types (ui, block, lib, etc. — not 5 of the same kind). Fetch each item's individual JSON from the same base URL pattern. A registry that only installs from GitHub (`owner/repo/item`) may publish no item files at all; without them its page here can't show or install anything, so it's missing something. For each, verify `files[].content` holds real source code: non-trivial length and plausible content for its declared path (a `.tsx` file should read as TypeScript/React). Record per-item file counts and content sizes — they are your evidence. An item that answers 401, 402 or 403 passes when its `meta.access` says `"account"` or `"license"`. Gated with no `meta.access`, or with the gating declared some other way (a field of its own, the description), is NEEDS_HUMAN: say how it is declared, if at all. A 200 whose files are missing or empty is not gating, it is a FAIL. A file that only re-exports a compiled package is not source: NEEDS_HUMAN, and say it.
+1. **Index**: fetch `registry_url`. It must return valid JSON with a non-empty `items` array. Record the item count and the mix of types. A page reader can cut a long index: take the full count from the copy in the author's repository or from the author's site, and say which. If the site's `robots.txt` closes the index to programs, or it can't be reached, don't go around it, not even through a copy: report it as NOT AUDITED. If it leaves another address of the index open you can read that one, saying which, but the submission stays NOT AUDITED.
+2. **Items**: pick 3–5 items spread across different types (ui, block, lib, etc. — not 5 of the same kind). If the author also sells something, read the prices first and probe items from both sides, free and paid. Fetch each item's individual JSON from the same base URL pattern. A registry that only installs from GitHub (`owner/repo/item`) may publish no item files at all; without them its page here can't show or install anything, so it's missing something. For each, verify `files[].content` holds real source code: non-trivial length and plausible content for its declared path (a `.tsx` file should read as TypeScript/React). Record per-item file counts and content sizes — they are your evidence. An item that answers 401, 402 or 403 passes when its `meta.access` says `"account"` or `"license"`. Gated with no `meta.access`, or with the gating declared some other way (a field of its own, the description), is NEEDS_HUMAN: say how it is declared, if at all. A 200 whose files are missing or empty is not gating, it is a FAIL, except for a theme or style: its content can be `cssVars` or `css`, so it passes when those aren't empty. A file that only re-exports a compiled package is not source: NEEDS_HUMAN, and if every item you probed does it, recommend rejecting. A `429` says nothing about the item: wait and ask again.
 3. **Declared fields vs reality**: the submitted `name`/`description` must reasonably match what the registry actually serves, and `url` must be a live homepage. Mismatches are a signal of carelessness or misrepresentation — note them. Look also at what the registry is for: one whose items only open the door to a paid service, or that handles other people's personal data, is NEEDS_HUMAN even when it installs.
-4. **Source repo**: if `github_url` was provided, confirm the repo exists and is public (`gh repo view owner/repo`). Note whether the submitter appears to be the owner (informative, not required).
-5. **Optional v2 claims** — audit each one that was submitted; skip silently the ones that weren't:
+4. **Source repo**: if `github_url` was provided, confirm the repo exists and is public (`gh repo view owner/repo`, or its page on the web). Note whether the submitter appears to be the owner (informative, not required). Find the licence, there or on the site: when it isn't an open source one, read what it says about redistributing the code and put it in the registry's line.
+5. **Optional v2 claims** — audit each one that was submitted; skip silently the ones that weren't. If you were never shown whether they were sent, write "not seen", which isn't the same as "not submitted", and say that the PASS still depends on them:
    - `namespace`: fetch `https://ui.shadcn.com/r/registries.json` (the official shadcn registry index; the same list is `apps/v4/registry/directory.json` in `shadcn-ui/ui`, easier to read whole) and confirm the handle exists there AND its homepage domain matches the submitted `url`. A namespace that isn't in the official index, or that belongs to a different site, is a false claim. When the author sent none but the index lists one for the same site, use it. Items that depend on a handle the index doesn't list still pass: the page here shows the extra step.
    - `featured`: every name must exist as an exact item `name` in the fetched `registry.json` (case-sensitive). Record which resolve and which don't. One or two unresolved names is sloppiness (note it); mostly-unresolved is misrepresentation.
    - `pro`: each boolean is a claim about what the vendor sells — check the live site (pricing page, homepage). `true` claims need visible evidence (a pro tier, templates for sale, a Figma kit, MCP/agent tooling, a team license tier). A `false` that's visibly true on the site is fine (under-claiming is allowed); a `true` without evidence is not.
@@ -96,29 +98,33 @@ Probe again before preparing the batch if hours have passed: indexes move.
 Keep this for each submission, as your evidence:
 
 ```
-### <name> — PASS | FAIL | NEEDS_HUMAN
+### <name> — PASS | FAIL | NEEDS_HUMAN | NOT AUDITED
 - Source: api submission <id> | PR #<n>
 - Index: <item count> items at <registry_url> (<types summary>)
 - Items probed: <name> (<n> files, <total chars>), <name> (…), …
 - Fields vs reality: <ok | discrepancies>
-- Repo: <exists/public/owner-match | not provided>
-- V2 claims: <not submitted | namespace ok/false, featured n/m resolved, pro ok/unsupported claims>
+- Repo: <exists/public/owner-match | not provided> · Licence: <name, and any limit on redistributing>
+- V2 claims: <not submitted | not seen | namespace ok/false, featured n/m resolved, pro ok/unsupported claims>
 - Notes: <anything the maintainer should weigh — edge cases, oddities, standout quality>
 ```
 
-What the maintainer gets is shorter, and he should be able to decide from it on one screen. Three groups, a line for each registry:
+What the maintainer gets is shorter, and he should be able to decide from it on one screen. One list for the whole round, however the work was split, with a line of 20 words at most for each registry:
 
-- **Can go in:** what it brings, and whether it's Free or Premium.
-- **Missing something:** what, and whose move it is.
-- **I'd reject:** the reason.
+- **Can go in** (PASS): what it brings, and whether it's Free or Premium.
+- **Missing something** (NEEDS_HUMAN the author can fix): what, and whose move it is.
+- **I'd reject** (FAIL, or NEEDS_HUMAN that is so on purpose): the reason, and whether it can be sent again once fixed.
+- **Couldn't audit** (NOT AUDITED): what stopped you, and who can open it.
 
-Then whether the ones that can go in fit (next), what you couldn't audit, and one question: which ones go in.
+Then whether the ones that can go in fit (next), and one question: which ones go in.
 
 **Whether they fit.** The search file has a limit, `ITEMS_FILE_LIMIT_BYTES` in `apps/web/lib/items-file.ts`, and the build stops there. Compare it with what is published, and count about 250 bytes for each new item:
 
 ```bash
 curl -s https://registry.directory/items.json | wc -c
 ```
+
+Where that address is out of reach, build the site from `main` and take the size
+of `apps/web/.next/server/app/items.json.body`.
 
 If the batch doesn't fit, making room is a pull request of its own, merged before the batch's.
 
