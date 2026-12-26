@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@workspace/ui/components/button";
 import {
   Card,
@@ -10,6 +10,12 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card";
 import { Check, Copy, Plus, X } from "lucide-react";
+import {
+  describeRefusal,
+  submissionPayload,
+  type FieldProblems,
+  type SubmissionFields,
+} from "@/lib/submission-form";
 
 // The short prompt is the whole protocol: agents discover the contract on
 // their own via llms.txt, /docs, and openapi.json.
@@ -61,17 +67,9 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
   );
 }
 
-type Fields = {
-  name: string
-  description: string
-  url: string
-  registry_url: string
-  github_url: string
-}
+const EMPTY: SubmissionFields = { name: "", description: "", url: "", registry_url: "", github_url: "" }
 
-const EMPTY: Fields = { name: "", description: "", url: "", registry_url: "", github_url: "" }
-
-const FIELDS: { key: keyof Fields; label: string; placeholder: string; required: boolean }[] = [
+const FIELDS: { key: keyof SubmissionFields; label: string; placeholder: string; required: boolean }[] = [
   { key: "name", label: "Name", placeholder: "Your Registry", required: true },
   { key: "description", label: "What it provides", placeholder: "Animated components built with motion.", required: true },
   { key: "url", label: "Site", placeholder: "https://example.com", required: true },
@@ -82,12 +80,16 @@ const FIELDS: { key: keyof Fields; label: string; placeholder: string; required:
 function Field({
   field,
   value,
+  problem,
   onChange,
 }: {
   field: (typeof FIELDS)[number]
   value: string
+  problem?: string
   onChange: (v: string) => void
 }) {
+  const problemId = useId()
+
   return (
     <label className="flex flex-col gap-1">
       <span className="type-meta text-muted-foreground">
@@ -102,16 +104,25 @@ function Field({
         required={field.required}
         autoComplete="off"
         spellCheck={false}
-        className="w-full border border-input bg-background px-2.5 py-2 font-mono text-xs text-foreground outline-none transition-colors placeholder:text-foreground-faint focus-visible:border-ring"
+        aria-invalid={problem ? true : undefined}
+        aria-describedby={problem ? problemId : undefined}
+        className="w-full border border-input bg-background px-2.5 py-2 font-mono text-xs text-foreground outline-none transition-colors placeholder:text-foreground-faint focus-visible:border-ring aria-invalid:border-destructive-foreground"
       />
+      {problem && (
+        <span id={problemId} className="text-xs text-destructive-foreground text-pretty">
+          {problem}
+        </span>
+      )}
     </label>
   )
 }
 
 export function SubmitRegistryModal({ onClose }: { onClose: () => void }) {
-  const [fields, setFields] = useState<Fields>(EMPTY)
+  const [fields, setFields] = useState<SubmissionFields>(EMPTY)
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const [error, setError] = useState<string | null>(null)
+  const [problems, setProblems] = useState<FieldProblems>({})
+  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -121,21 +132,31 @@ export function SubmitRegistryModal({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
+  // On a phone the form is taller than the screen, so a refusal brings the
+  // first marked box into view. It runs once per attempt, not while typing.
+  useEffect(() => {
+    if (status !== "error") return
+    formRef.current
+      ?.querySelector<HTMLInputElement>('[aria-invalid="true"]')
+      ?.focus()
+  }, [status])
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setStatus("sending")
     setError(null)
+    setProblems({})
     try {
       const response = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields),
+        body: JSON.stringify(submissionPayload(fields)),
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) {
-        // The API explains what it refused and why; that is better than
-        // anything this form could invent.
-        setError(body?.error ?? `The submission was refused (${response.status}).`)
+        const refusal = describeRefusal(response.status, body)
+        setError(refusal.message)
+        setProblems(refusal.fields)
         setStatus("error")
         return
       }
@@ -182,18 +203,24 @@ export function SubmitRegistryModal({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+            <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-3">
               {FIELDS.map((field) => (
                 <Field
                   key={field.key}
                   field={field}
                   value={fields[field.key]}
-                  onChange={(v) => setFields((f) => ({ ...f, [field.key]: v }))}
+                  problem={problems[field.key]}
+                  onChange={(v) => {
+                    setFields((f) => ({ ...f, [field.key]: v }))
+                    setProblems((p) => ({ ...p, [field.key]: undefined }))
+                  }}
                 />
               ))}
 
               {error && (
-                <p className="text-xs text-destructive text-pretty">{error}</p>
+                <p role="alert" className="text-xs text-destructive-foreground text-pretty">
+                  {error}
+                </p>
               )}
 
               <Button
