@@ -57,6 +57,13 @@ async function main() {
     return report();
   }
 
+  // The names the shadcn CLI finds by itself. Without them every page would
+  // tell its reader to take a step most registries don't need.
+  const namespaces = await parseJson(join(DATA_DIR, "namespaces.json"), "data/namespaces.json");
+  if (namespaces && !(Array.isArray(namespaces) && namespaces.length > 0)) {
+    fail("data/namespaces.json is not a list of names");
+  }
+
   // 1. Every registry the manifest claims a view for has a readable view
   //    whose item count matches what the manifest advertises. Records marked
   //    "missing" are the opposite claim — they must have no file at all.

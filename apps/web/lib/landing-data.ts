@@ -1,7 +1,12 @@
 import type { DirectoryEntry, AffiliateConfig } from "./types"
 import type { RegistryItem } from "./registry-types"
-import type { RegistryViewItem } from "./registry-data"
-import { summarizeAvailability, type AvailabilitySummary } from "./item-availability"
+import {
+  loadKnownNamespaces,
+  loadRegistryView,
+  type RegistryViewItem,
+} from "./registry-data"
+import { createInstallSetup, type InstallSetup } from "./install-setup"
+import { itemAvailability, summarizeAvailability, type AvailabilitySummary } from "./item-availability"
 import { groupItemsByCategory } from "./registry-mappings"
 import { hasOnlyRenderableFiles } from "./file-utils"
 import { fetchGitHubStatsForUrl } from "./github-stats"
@@ -66,6 +71,27 @@ export interface LandingData {
   affiliate: AffiliateConfig | null
   /** Items' own pages on the registry's site, by item name. */
   demos: Record<string, string>
+  /** What a project runs once before installing, for the open items that need it. */
+  installSetups: Record<string, InstallSetup>
+}
+
+// Only open items: a closed one takes its registry's own instructions, which
+// come with the access.
+async function loadInstallSetups(
+  registry: DirectoryEntry
+): Promise<Record<string, InstallSetup>> {
+  const [view, known] = await Promise.all([
+    loadRegistryView(registry),
+    loadKnownNamespaces(),
+  ])
+  if (!view) return {}
+  const setupFor = createInstallSetup(view, registry, known)
+  return Object.fromEntries(
+    view.items
+      .filter((item) => !itemAvailability(item))
+      .map((item) => [item.name, setupFor(item)] as const)
+      .filter(([, setup]) => setup.length > 0)
+  )
 }
 
 // Everything the RegistryLanding needs, for any entry — github-backed or
@@ -90,12 +116,13 @@ export async function loadLandingData(
       )
     : 0
 
-  const [githubStats, affiliates, demos] = await Promise.all([
+  const [githubStats, affiliates, demos, installSetups] = await Promise.all([
     registry.github_url
       ? fetchGitHubStatsForUrl(registry.github_url)
       : Promise.resolve(null),
     getAffiliates(),
     loadDemosFor(registry),
+    loadInstallSetups(registry),
   ])
 
   return {
@@ -109,5 +136,6 @@ export async function loadLandingData(
     semanticCategories: extractSemanticCategories(items),
     affiliate: affiliates[registry.url] ?? null,
     demos,
+    installSetups,
   }
 }
