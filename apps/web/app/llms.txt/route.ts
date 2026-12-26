@@ -76,6 +76,9 @@ export async function GET() {
     `- **Registry pages:** \`${BASE_URL}/{owner}/{repo}\` · **Item pages:** \`${BASE_URL}/{owner}/{repo}/{slug}\``
   )
   lines.push(
+    `- **Component collections:** \`${BASE_URL}/collections\` puts one component from each registry side by side, by need: dashboards, kanban boards, data tables and more.`
+  )
+  lines.push(
     `- **Full machine-readable index:** \`${BASE_URL}/directory.json\` (every registry, its homepage, registry.json URL, and GitHub repo).`
   )
   lines.push(
