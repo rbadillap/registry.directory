@@ -7,6 +7,7 @@ colors:
   on-primary: "#FCFAF6"
   light:
     background: "#FCFAF6"
+    panel: "#FDFCF8"
     foreground: "#0A0A0A"
     foreground-secondary: "#2E2E2E"
     muted-foreground: "#555555"
@@ -23,6 +24,7 @@ colors:
     error: "#E7000B"
   dark:
     background: "#0A0A0A"
+    panel: "#080808"
     foreground: "#FAFAFA"
     foreground-secondary: "#C4C4C4"
     muted-foreground: "#A1A1A1"
@@ -71,6 +73,11 @@ typography:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 1.43
+  button-outline:
+    fontFamily: Schibsted Grotesk
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.43
   button-small:
     fontFamily: Schibsted Grotesk
     fontSize: 12px
@@ -115,10 +122,39 @@ typography:
       fontWeight: 600
       lineHeight: 1.15
       letterSpacing: -0.02em
+  image:
+    headline:
+      fontFamily: Schibsted Grotesk
+      fontSize: 72px
+      fontWeight: 600
+      lineHeight: 1.1
+      letterSpacing: -0.02em
+    name:
+      fontFamily: Schibsted Grotesk
+      fontSize: 44px
+      fontWeight: 600
+      lineHeight: 1.2
+      letterSpacing: -0.02em
+    body:
+      fontFamily: Schibsted Grotesk
+      fontSize: 34px
+      fontWeight: 400
+      lineHeight: 1.4
+    label:
+      fontFamily: Schibsted Grotesk
+      fontSize: 24px
+      fontWeight: 400
+      lineHeight: 1.4
+      letterSpacing: 0.08em
+    command:
+      fontFamily: IBM Plex Mono
+      fontSize: 34px
+      fontWeight: 400
+      lineHeight: 1.4
 rounded:
   none: 0px
-  button: 8px
-  panel: 10px
+  small: 8px
+  large: 10px
   full: 9999px
 spacing:
   xs: 4px
@@ -131,6 +167,15 @@ spacing:
   section-aside: 300px
   page: 1280px
   reading: 672px
+  image:
+    width: 1200px
+    height: 630px
+    margin: 64px
+    card: 40px
+    card-gap: 28px
+    avatar: 48px
+    avatar-gap: 16px
+    border: 2px
 motion:
   state-change:
     duration: 150ms
@@ -174,21 +219,35 @@ components:
     backgroundColor: "{colors.light.foreground}"
     textColor: "{colors.light.background}"
     typography: "{typography.button}"
-    rounded: "{rounded.panel}"
+    rounded: "{rounded.large}"
     padding: 0px 20px
+    height: 40px
+  button-submit:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.on-primary}"
+    typography: "{typography.button-outline}"
+    rounded: "{rounded.none}"
+    padding: 8px 16px
+    height: 36px
+  button-outline:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.foreground}"
+    typography: "{typography.button-outline}"
+    rounded: "{rounded.large}"
+    padding: 0px 16px
     height: 40px
   button-preview:
     backgroundColor: "{colors.light.secondary}"
     textColor: "{colors.light.primary}"
     typography: "{typography.button-small}"
-    rounded: "{rounded.button}"
+    rounded: "{rounded.small}"
     padding: 0px 10px
     height: 28px
   command-panel:
-    backgroundColor: "#FDFCF8"
+    backgroundColor: "{colors.light.panel}"
     textColor: "{colors.light.foreground}"
     typography: "{typography.command}"
-    rounded: "{rounded.panel}"
+    rounded: "{rounded.large}"
     padding: 14px 16px
   card-dark:
     backgroundColor: "{colors.dark.background}"
@@ -200,9 +259,42 @@ components:
     backgroundColor: "{colors.dark.foreground}"
     textColor: "{colors.dark.background}"
     typography: "{typography.button}"
-    rounded: "{rounded.panel}"
+    rounded: "{rounded.large}"
     padding: 0px 20px
     height: 40px
+  button-submit-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.on-primary}"
+    typography: "{typography.button-outline}"
+    rounded: "{rounded.none}"
+    padding: 8px 16px
+    height: 36px
+  button-outline-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.foreground}"
+    typography: "{typography.button-outline}"
+    rounded: "{rounded.large}"
+    padding: 0px 16px
+    height: 40px
+  button-preview-dark:
+    backgroundColor: "{colors.dark.secondary}"
+    textColor: "{colors.dark.primary}"
+    typography: "{typography.button-small}"
+    rounded: "{rounded.small}"
+    padding: 0px 10px
+    height: 28px
+  tag-dark:
+    backgroundColor: "{colors.dark.secondary}"
+    textColor: "{colors.dark.muted-foreground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: 2px 6px
+  command-panel-dark:
+    backgroundColor: "{colors.dark.panel}"
+    textColor: "{colors.dark.foreground}"
+    typography: "{typography.command}"
+    rounded: "{rounded.large}"
+    padding: 14px 16px
 ---
 
 # registry.directory
@@ -211,6 +303,9 @@ components:
 
 registry.directory helps developers, and the agents they work with, find a
 shadcn component when they don't know which registry has it.
+
+This file covers the site, and what carries its name elsewhere: a cover for a
+pull request, a button in a README, a social image, a short video.
 
 Think of a printed index: warm paper, thin rules, small type, and every entry
 set the same way so two of them can be compared at a glance. Each registry in
@@ -233,9 +328,16 @@ theme.
   everything that supports them.
 - **`foreground-faint` is decoration:** the `$` before a command, the dot
   between two facts. It doesn't have the contrast to carry a word.
+- **`primary`** fills the submit button of a form. The large buttons are filled
+  with `foreground`, one step darker, as their component says.
+- **Lines:** `border-subtle` draws cards, tags and the rules between sections.
+  `border` draws fields, buttons and panels.
+- **`panel`** is the inside of a command panel, one hair away from the page.
 - **Green means included or on:** the ticks beside what a registry offers, the
   Premium only switch, a copy that worked. It never marks a button, a link or
-  a heading.
+  a heading, and never says something alone: a word or a shape says it too. On
+  light, `included-text` reaches 3.5:1, so keep it to a switch's own label and
+  don't set new small text in it. On dark it reads at any size.
 - **Red is for errors** and nothing else.
 
 Both themes ship together and follow the visitor's system. Pressing `D` swaps
@@ -243,7 +345,8 @@ them.
 
 ## Typography
 
-Two families, both on Google Fonts, and each has a job.
+Two families, both free on Google Fonts, and each has a job. Without them, use
+the system's sans and mono.
 
 - **Schibsted Grotesk** says things: headings, descriptions, names, facts
   about an entry.
@@ -267,6 +370,8 @@ a sentence. Numbers that sit in a column use tabular figures.
 - In a section, the first card takes the whole row and the rest go two by two.
   A collection is an even grid: four columns on a computer, one on a phone.
 - Cards sit 12px apart. Inside, 16px of padding, or 24px in the leading card.
+- Images are 1200 by 630px, the size of our share cards, with a 64px margin.
+  Where a place asks for 2:1, 1280 by 640px with the same margin.
 - Everything on a card keeps its place from one card to the next, so a row can
   be read across.
 
@@ -284,11 +389,12 @@ search results lifts when you point at it, and that is the one card that does.
 What you browse is square: cards, tiles, lists, tags, the search field,
 dialogs and tooltips.
 
-What you press, or copy from, is rounded: 8px for a small button, 10px for the
-two large buttons on a registry's page and the panels beside them. Inside a
-dialog, the submit button is square like the fields above it.
+Buttons, and the panels you copy a command from, are rounded: 8px (`small`)
+when the button sits inside a card, 10px (`large`) for every other button and
+for panels. A dialog's submit button is square, like the fields above it.
 
-Avatars are circles. The beta tag beside the wordmark is the only pill.
+Avatars are circles. The beta tag beside the wordmark is the only pill. The
+same shapes hold in an image.
 
 ## Motion & Micro-interaction
 
@@ -300,6 +406,9 @@ and the search field shows example searches. The collection tiles have a small
 drawing of the component they hold, and one part of it moves the way the real
 one does: a card changes column on the kanban, a row is selected on the table.
 Tiles take turns, stop while someone points at them, and have a Pause button.
+
+A video follows the same manners. The background stays still, a card arrives
+with `surface-enter`, and one thing moves at a time. Nothing zooms or bounces.
 
 With `prefers-reduced-motion`, the tiles and the search examples stay still.
 
@@ -331,10 +440,83 @@ With `prefers-reduced-motion`, the tiles and the search examples stay still.
 - **Command panel:** a small uppercase title in mono and a copy button, a rule,
   and the command on two lines, broken where a person would break it.
 - **Tag:** square, bordered, uppercase. It informs and can't be pressed.
+- **Avatar:** the registry's own, from GitHub. Without one, a circle in
+  `secondary` with the first letter of its name in `muted-foreground`.
 - **Icons:** Lucide, usually 12 to 16px, in the colour of the text beside them.
-- **Wordmark:** `registry.directory` in IBM Plex Mono, with "registry" in
-  `foreground` and ".directory" in `muted-foreground`. Where it doesn't fit,
-  `r.d` in white on black.
+- **Buttons:** `button-primary`, filled with ink, for the one main action.
+  `button-outline`, with a 1px `border` line, for the next one. Inside a card,
+  `button-preview`, small and grey. `button-submit` closes a form. On the site,
+  the main one dims to 90% when pointed at and the outlined one fills with
+  `accent`.
+
+### Wordmark
+
+`registry.directory` in IBM Plex Mono semibold, with "registry" in `foreground`
+and ".directory" in `muted-foreground`. Use the files, not live text:
+
+- `@wordmark.svg` on light, `@wordmark-dark.svg` on dark.
+- `@mark.svg`, the favicon: `r.d` in white on a black square. Only on a light
+  ground, where the wordmark would be narrower than 100px.
+
+Leave at least the height of its letters free on every side. Don't recolour it,
+tilt it, put it in a box, or join it to another logo.
+
+### Images
+
+An image is a small piece of the page, about 500px wide, enlarged. The `image`
+sizes are the site's own at around 2.4 times, so they stay readable when the
+picture is shown small.
+
+- **Ground:** `background`, flat to the edges. No gradient, texture, glow,
+  photo or 3D.
+- **Wordmark:** on the top margin, at the left, 320px wide.
+- **Headline:** `image.headline`, at the left. It says what changes for a
+  visitor or what they get, as in "Four new registries". No pull request
+  numbers.
+- **Under the headline,** one of two things. Cards, when the news is about
+  registries or components with a name, and then the headline takes one line.
+  Otherwise a sentence in `image.body` and `foreground-secondary`, and then the
+  headline may take two.
+- **Position:** the sentence or the cards end on the bottom margin. The headline
+  sits halfway between them and the wordmark.
+- **Cards:** the site's card, square, with a 2px `border-subtle` line drawn
+  inside it and 40px of padding: avatar, then name in `image.name`. Two fill a
+  row and four go two by two. With three, the first takes the whole row. One or
+  two may add a line in `image.body`. For more than four, put the number in the
+  headline and show four.
+- **Captures:** a real one, cropped to the part that changed, with a 2px
+  `border-subtle` line. For two, "Before" and "After" go above them in `image.label`, uppercase.
+- **Smallest text:** 34px, except `image.label` and the letter of an avatar
+  without a picture, which are 24px.
+- **Edge:** no border or shadow around the image, even where its paper meets a
+  white page.
+- **Light and dark:** make both where the place can choose, as GitHub does.
+  Where only one fits, use dark, like our share cards.
+- **Alternative text:** the headline, then the names or the sentence.
+
+### Buttons outside the site
+
+GitHub removes styles from Markdown, so a button there is an image inside a
+link. Draw `button-primary` or `button-outline` at its own size, with the label
+centred, no icon, and as wide as its text and padding ask. Export an SVG with
+the text turned into outlines, or a PNG at twice the size: a font won't load
+there. Make one for each theme, and put the action in the alternative text.
+
+```html
+<a href="LINK">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="merge-dark.svg">
+    <img src="merge-light.svg" alt="Merge" height="40">
+  </picture>
+</a>
+```
+
+An image in two themes goes in the same `picture`, without the link.
+
+The page around it is white or nearly black, not our paper, so an outlined
+button is filled with `background`. Use one main button per message, and
+`button-preview` inside a table. The label is the verb, with the thing when it
+isn't obvious: "Merge", "Open", "View preview".
 
 ## Do's and Don'ts
 
@@ -348,3 +530,4 @@ With `prefers-reduced-motion`, the tiles and the search examples stay still.
 - Don't use pure white as a page background.
 - Don't use `foreground-faint` for text that has to be read.
 - Don't add anything else that moves by itself.
+- Don't decorate an image to fill it. Empty paper is part of the look.
