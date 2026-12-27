@@ -15,7 +15,7 @@ import {
   type HomeCapture,
 } from "./home-captures.ts"
 
-type Item = CaptureSource["items"][number]
+type Item = Pick<CaptureSource["items"][number], "name" | "resolution">
 
 const source = (
   name: string,
