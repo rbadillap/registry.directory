@@ -3,20 +3,21 @@
 // are chosen, taken and kept is in skills/home-captures/SKILL.md.
 
 import { demoHref } from "./demo-link.ts"
-import { availabilityGroup } from "./item-availability.ts"
-import type { ComponentCollectionCard } from "./component-collections.ts"
+import { availabilityGroup, itemAvailability } from "./item-availability.ts"
+import type { CollectionSource } from "./component-collections.ts"
 
 export interface HomeCapture {
   /** The registry's name in directory.json. */
   registry: string
-  /** The item the picture shows. */
+  /** The item the picture shows. Not always the one on the collection's card. */
   item: string
   /**
    * A file of ours under public/, or the author's own picture on their site
    * when they publish one for others to link.
    */
   light: string
-  dark: string
+  /** Left out when the author publishes a single picture: it serves for both. */
+  dark?: string
   /** Ours only: the page it was taken from, and the day. */
   takenFrom?: string
   takenOn?: string
@@ -46,12 +47,12 @@ export const HOME_CAPTURES: readonly HomeCapture[] = [
     dark: "https://reui.io/thumbnails/blocks/dashboard-1-dark.webp",
   },
   {
-    registry: "8bitcn",
-    item: "dashboard-01",
-    light: "/captures/8bitcn-dashboard-01-light.webp",
-    dark: "/captures/8bitcn-dashboard-01-dark.webp",
-    takenFrom: "https://www.8bitcn.com/dashboard",
-    takenOn: "2026-12-26",
+    // Their terms let a directory show the screenshots they publish, premium
+    // ones included, beside a link to the block, and not keep copies:
+    // https://www.shadcnblocks.com/terms. They publish it in light only.
+    registry: "Shadcn Blocks",
+    item: "dashboard14",
+    light: "https://cdn.shadcnblocks.com/shadcnblocks/screenshots/block/dashboard14-4x3.webp",
   },
 ]
 
@@ -67,32 +68,38 @@ export interface ShownCapture {
   premium: boolean
 }
 
+/** What is read of a registry to show one of its items. */
+export type CaptureSource = Pick<
+  CollectionSource,
+  "entry" | "avatarUrl" | "items" | "demos" | "affiliate"
+>
+
 /**
  * The pictures to show, or null to keep the drawing. Three or none: a row with
- * a hole in it looks broken. A picture goes when its item leaves the
- * collection, when the item's preview does, or when its file isn't there.
+ * a hole in it looks broken. A picture goes when its registry leaves the
+ * directory, when its item or the item's preview does, or when its file isn't
+ * there.
  */
 export function shownCaptures(
   chosen: readonly HomeCapture[],
-  cards: readonly ComponentCollectionCard[],
+  sources: readonly CaptureSource[],
   hasFile: (path: string) => boolean
 ): ShownCapture[] | null {
-  const shown = chosen.flatMap((capture): ShownCapture[] => {
-    const card = cards.find(
-      ({ registry, name }) => registry === capture.registry && name === capture.item
-    )
-    if (!card?.demo) return []
-    const files = [capture.light, capture.dark].filter((path) => path.startsWith("/"))
-    if (!files.every(hasFile)) return []
+  const shown = chosen.flatMap(({ registry, item: name, light, dark = light }): ShownCapture[] => {
+    const source = sources.find(({ entry }) => entry.name === registry)
+    const item = source?.items.find((candidate) => candidate.name === name)
+    const demo = source?.demos[name]
+    if (!source || !item || !demo || item.resolution === "gone") return []
+    if (![light, dark].filter((path) => path.startsWith("/")).every(hasFile)) return []
     return [
       {
-        registry: card.registry,
-        avatar: card.avatar,
-        light: capture.light,
-        dark: capture.dark,
-        href: demoHref(card.demo, "home_preview", card.affiliate),
-        sponsored: Boolean(card.affiliate),
-        premium: availabilityGroup(card.availability) === "closed",
+        registry,
+        avatar: source.avatarUrl,
+        light,
+        dark,
+        href: demoHref(demo, "home_preview", source.affiliate),
+        sponsored: Boolean(source.affiliate),
+        premium: availabilityGroup(itemAvailability(item)) === "closed",
       },
     ]
   })

@@ -32,7 +32,7 @@ export interface ComponentCollectionSummary {
   registries: number
   /** What is on top of the page, for its tile to show. */
   inside: { registry: string; avatar: string | null; title: string }[]
-  /** Pictures of three of its components, on the one collection that has them. */
+  /** Three pictures chosen by hand, on the one collection that has them. */
   captures: ShownCapture[] | null
 }
 
@@ -70,12 +70,19 @@ async function loadSources(): Promise<CollectionSource[]> {
   return sources.filter((source): source is CollectionSource => source !== null)
 }
 
+let sourcesPromise: Promise<CollectionSource[]> | null = null
+
+function sourcesOnce(): Promise<CollectionSource[]> {
+  sourcesPromise ??= loadSources()
+  return sourcesPromise
+}
+
 let collectionsPromise: Promise<ComponentCollection[]> | null = null
 
 /** Every collection with enough registries in it, in the order they are shown. */
 export function loadComponentCollections(): Promise<ComponentCollection[]> {
   // Once per process: the home, the sitemap and each collection's page all ask.
-  collectionsPromise ??= loadSources().then((sources) =>
+  collectionsPromise ??= sourcesOnce().then((sources) =>
     COMPONENT_COLLECTIONS.flatMap(
       (definition) => buildComponentCollection(definition, sources) ?? []
     )
@@ -84,7 +91,7 @@ export function loadComponentCollections(): Promise<ComponentCollection[]> {
 }
 
 export async function loadComponentCollectionSummaries(): Promise<ComponentCollectionSummary[]> {
-  const collections = await loadComponentCollections()
+  const [collections, sources] = await Promise.all([loadComponentCollections(), sourcesOnce()])
   return collections.map(({ slug, title, standfirst, cards }) => ({
     slug,
     title,
@@ -95,7 +102,7 @@ export async function loadComponentCollectionSummaries(): Promise<ComponentColle
       .map(({ registry, avatar, title }) => ({ registry, avatar, title })),
     captures:
       slug === HOME_CAPTURES_COLLECTION
-        ? shownCaptures(HOME_CAPTURES, cards, hasPublicFile)
+        ? shownCaptures(HOME_CAPTURES, sources, hasPublicFile)
         : null,
   }))
 }

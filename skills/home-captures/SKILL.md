@@ -21,7 +21,8 @@ browser. Nothing needs the maintainer's computer.
 
 ## 1. Gather the signals
 
-Candidates are the cards of the Dashboards collection that have a Preview.
+Candidates are the registries of the Dashboards collection that have a Preview.
+The item can be another dashboard of the same registry, not the one on its card.
 Write down what you find, with its source, and "not known" where you can't tell.
 
 | Signal | Where to look |
@@ -53,6 +54,7 @@ in a commit or in a pull request why a registry was left out.
 First look for a picture the author already publishes for others to use. If
 their page asks to link it and not to copy it, link it: put its address in
 `light` and `dark`. It stays current without us. Open both addresses first.
+Leave `dark` out when they publish only one. Don't invert or repaint it.
 
 When there is none, take it:
 
@@ -82,7 +84,7 @@ before and after, in light, in dark and on a phone.
 | The author asks not to appear | Take it out first, and then propose a replacement |
 
 The box shows three pictures or none. If a file is missing, an item
-leaves the collection or a linked picture doesn't load, visitors see the drawing.
+leaves its registry or a linked picture doesn't load, visitors see the drawing.
 So a broken picture is never urgent, and never a reason to choose for the
 maintainer.
 
