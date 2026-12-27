@@ -1,5 +1,6 @@
 "use client"
 
+import { useCallback, useState } from "react"
 import Link from "next/link"
 import {
   Avatar,
@@ -7,6 +8,7 @@ import {
   AvatarImage,
 } from "@workspace/ui/components/avatar"
 import { cn } from "@workspace/ui/lib/utils"
+import { CollectionCaptures } from "@/components/collections/collection-captures"
 import { CollectionDrawing } from "@/components/collections/collection-drawing"
 import { slotOf, stepOf } from "@/lib/collection-turns"
 import type { ComponentCollectionSummary } from "@/lib/component-collections-data"
@@ -72,23 +74,66 @@ function Inside({
 // The way into each component collection, on the home and on /collections.
 // The first tile takes the row, as the first card of every collection does.
 // The whole tile is the link: what moves inside it is never a target.
+//
+// On the home, the first tile can show pictures instead of a drawing. Each one
+// links to its author, and a link can't hold another, so in that tile the
+// title's link is stretched over the rest and the names sit above it.
 export function CollectionTiles({
   collections,
   turns = 0,
   onOpen,
   headingLevel: Heading = "h3",
+  withCaptures = false,
 }: {
   collections: ComponentCollectionSummary[]
   /** Turns taken so far. Left out, the tiles stay still. */
   turns?: number
   onOpen?: (collection: string, position: number) => void
   headingLevel?: "h2" | "h3"
+  /** Show the pictures of the first collection, if it has them. */
+  withCaptures?: boolean
 }) {
+  const [broken, setBroken] = useState(false)
+  const onBroken = useCallback(() => setBroken(true), [])
+  const captures = withCaptures && !broken ? (collections[0]?.captures ?? null) : null
+  // Pictures stand still, so the turns are for the tiles that move.
+  const still = captures ? 1 : 0
+
   return (
     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {collections.map((collection, index) => {
         const lead = index === 0
-        const step = stepOf(index, turns, collections.length)
+        if (lead && captures) {
+          return (
+            <li
+              key={collection.slug}
+              className="relative flex min-w-0 flex-col gap-5 border border-border-subtle bg-background p-4 transition-colors hover:border-border sm:col-span-2 md:p-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 flex-col gap-1.5">
+                  <Heading className="text-lg font-semibold tracking-tight md:text-xl">
+                    <Link
+                      href={`/collections/${collection.slug}`}
+                      prefetch={false}
+                      onClick={() => onOpen?.(collection.slug, index + 1)}
+                      className="underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
+                    >
+                      {collection.title}
+                    </Link>
+                  </Heading>
+                  <p className="text-sm text-muted-foreground text-pretty">
+                    {collection.standfirst}
+                  </p>
+                </div>
+                <span className="shrink-0 pt-1.5 type-meta text-muted-foreground tabular-nums">
+                  {collection.registries} registries
+                </span>
+              </div>
+              <CollectionCaptures captures={captures} onBroken={onBroken} />
+            </li>
+          )
+        }
+        const step = stepOf(index - still, turns, collections.length - still)
         return (
           <li key={collection.slug} className={cn("min-w-0", lead && "sm:col-span-2")}>
             {/* No prefetch: the home would ask for every collection each time

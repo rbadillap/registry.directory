@@ -114,6 +114,7 @@ export function ComponentCollections({
           <CollectionTiles
             collections={collections}
             turns={turns}
+            withCaptures
             onOpen={(collection, position) => trackHomeCollectionOpened({ collection, position })}
           />
         </div>

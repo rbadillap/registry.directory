@@ -25,9 +25,9 @@ export type SearchResultType = "registry" | "item";
 export type HomeTab = "popular" | "stars" | "recently-active";
 
 // Where a demo link was: an item's page, a search card, a component
-// collection, or the two places that list what a registry gives access to
+// collection, the pictures on the home, or the two places that list what a registry gives access to
 // itself.
-export type DemoSurface = "item" | "card" | "collection" | "search_access" | "registry_access";
+export type DemoSurface = "item" | "card" | "collection" | "home" | "search_access" | "registry_access";
 // Where a "Get access" link was: the search results, the registry's page, or
 // an item's page.
 export type AccessSurface = "search" | "registry" | "item";

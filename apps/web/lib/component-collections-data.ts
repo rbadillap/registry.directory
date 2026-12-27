@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import {
   COMPONENT_COLLECTIONS,
   buildComponentCollection,
@@ -8,6 +10,12 @@ import { getAffiliates } from "./affiliates"
 import { loadDemosFor } from "./demos"
 import { hasOnlyRenderableFiles } from "./file-utils"
 import { fetchAllGitHubStats } from "./github-stats"
+import {
+  HOME_CAPTURES,
+  HOME_CAPTURES_COLLECTION,
+  shownCaptures,
+  type ShownCapture,
+} from "./home-captures"
 import { loadRegistryView } from "./registry-data"
 import { loadDirectory, parseGithubRef, registryBasePath } from "./resolve-registry"
 
@@ -24,7 +32,11 @@ export interface ComponentCollectionSummary {
   registries: number
   /** What is on top of the page, for its tile to show. */
   inside: { registry: string; avatar: string | null; title: string }[]
+  /** Pictures of three of its components, on the one collection that has them. */
+  captures: ShownCapture[] | null
 }
+
+const hasPublicFile = (path: string) => existsSync(join(process.cwd(), "public", path))
 
 const SHOWN_INSIDE = 6
 
@@ -81,5 +93,9 @@ export async function loadComponentCollectionSummaries(): Promise<ComponentColle
     inside: cards
       .slice(0, SHOWN_INSIDE)
       .map(({ registry, avatar, title }) => ({ registry, avatar, title })),
+    captures:
+      slug === HOME_CAPTURES_COLLECTION
+        ? shownCaptures(HOME_CAPTURES, cards, hasPublicFile)
+        : null,
   }))
 }
