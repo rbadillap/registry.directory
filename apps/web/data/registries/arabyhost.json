@@ -1,0 +1,216 @@
+{
+  "key": "arabyhost",
+  "entry": "ArabyHost UI",
+  "name": "arabyhost",
+  "homepage": "https://arabyhost.com/ui",
+  "indexUrl": "https://arabyhost.com/ui/r/registry.json",
+  "itemBase": "https://arabyhost.com/ui/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "domain-search",
+      "type": "registry:ui",
+      "title": "Domain search",
+      "description": "A search box for domain names that runs your own check. Takes Arabic names and shows the xn-- form DNS uses, turns spaces into hyphens, and says why a name cannot be a domain.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/domain-search.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dns-records-table",
+      "type": "registry:ui",
+      "title": "DNS records table",
+      "description": "Records with type badges, a copy button on every value, the whole set as a zone file, and a card layout for phones. Stays left to right in Arabic pages.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/copy-button.json",
+        "https://arabyhost.com/ui/r/dns-zone.json",
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dns-records-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "domain-expiry-badge",
+      "type": "registry:ui",
+      "title": "Domain expiry badge",
+      "description": "Says when a domain ends in the words of the language: tomorrow, in 12 days, 3 days ago. Calm when it renews by itself, amber and red when it does not.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/domain-expiry-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage meter",
+      "description": "Disk, traffic or mailboxes against their limit, with what fills them, what is left, and the cases panels forget: no limit, nothing left, over the limit.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/usage-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-comparison",
+      "type": "registry:ui",
+      "title": "Plan comparison",
+      "description": "A comparison table with a yearly and monthly switch. The big number is what is charged, the saving is worked out from your prices, and a phone shows one plan at a time.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/plan-comparison.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code and terminal block",
+      "description": "Code that stays left to right with Arabic comments in it, copies terminal commands without their prompt, and makes hidden direction characters visible.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/copy-button.json",
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "An icon, or an icon with words, that copies a text and says so to screen readers in Arabic, English or French.",
+      "categories": [
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "domain-panel",
+      "type": "registry:block",
+      "title": "Domain panel",
+      "description": "One domain on one card: its name, when it ends, what its hosting uses and its DNS records.",
+      "categories": [
+        "hosting",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "https://arabyhost.com/ui/r/dns-records-table.json",
+        "https://arabyhost.com/ui/r/domain-expiry-badge.json",
+        "https://arabyhost.com/ui/r/usage-meter.json",
+        "https://arabyhost.com/ui/r/dns-zone.json",
+        "https://arabyhost.com/ui/r/domain-name.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/domain-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "domain-name",
+      "type": "registry:lib",
+      "title": "Domain names",
+      "description": "Reads a domain from what people type, in Arabic or Latin letters, and turns it into its DNS form and back. No packages.",
+      "categories": [
+        "hosting"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/domain-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dns-zone",
+      "type": "registry:lib",
+      "title": "DNS zone lines",
+      "description": "DNS records as lines of a BIND zone file, with quoted and split TXT values, and what a TXT record is for: SPF, DKIM or DMARC.",
+      "categories": [
+        "hosting"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/dns-zone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
