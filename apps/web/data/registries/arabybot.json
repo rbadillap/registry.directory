@@ -1,0 +1,248 @@
+{
+  "key": "arabybot",
+  "entry": "ArabyBot UI",
+  "name": "arabybot",
+  "homepage": "https://arabybot.com/ui",
+  "indexUrl": "https://arabybot.com/ui/r/registry.json",
+  "itemBase": "https://arabybot.com/ui/r",
+  "resolvable": true,
+  "items": [
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "A mobile number field for the 22 Arab League countries. The number stays left to right inside Arabic, Arabic digits are read, a pasted number picks its own country, and the value is E.164.",
+      "categories": [
+        "forms",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json",
+        "https://arabybot.com/ui/r/arab-phone.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "One-time code boxes over one real field. Reads Arabic digits, finds the code in a pasted message, and never flips in right-to-left pages.",
+      "categories": [
+        "forms",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:ui",
+      "title": "Chat thread",
+      "description": "Conversation bubbles for a shared inbox: customer, person or bot, team notes, day lines, delivery status in words. Every message keeps its own direction in a mixed Arabic and English thread.",
+      "categories": [
+        "chat",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json",
+        "https://arabybot.com/ui/r/message-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-thread.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "template-preview",
+      "type": "registry:ui",
+      "title": "WhatsApp template preview",
+      "description": "Shows a message template in the JSON shape of Meta's Graph API: header, body with its variables filled in, footer and buttons, in the direction of the template's language, with what Meta would refuse listed below.",
+      "categories": [
+        "chat",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json",
+        "https://arabybot.com/ui/r/message-text.json",
+        "https://arabybot.com/ui/r/whatsapp-template.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/template-preview.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "window-countdown",
+      "type": "registry:ui",
+      "title": "24-hour window countdown",
+      "description": "How long you can still answer a WhatsApp customer freely: a clock, twenty-four cells that empty hour by hour, and what to do when the window is closed.",
+      "categories": [
+        "chat",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/window-countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-button",
+      "type": "registry:ui",
+      "title": "Click-to-chat button",
+      "description": "A link that opens WhatsApp, Messenger or Instagram. Takes a phone number written in any way, in Arabic digits too, and a first message.",
+      "categories": [
+        "chat",
+        "rtl"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://arabybot.com/ui/r/arabic-text.json",
+        "https://arabybot.com/ui/r/chat-link.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "verify-phone",
+      "type": "registry:block",
+      "title": "Verify a phone number",
+      "description": "Number, code, confirmed: the phone and code fields put together with resend timer and errors. You pass the two functions that send and check the code.",
+      "categories": [
+        "forms",
+        "rtl"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://arabybot.com/ui/r/arabic-text.json",
+        "https://arabybot.com/ui/r/arab-phone.json",
+        "https://arabybot.com/ui/r/phone-input.json",
+        "https://arabybot.com/ui/r/otp-input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/verify-phone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "arabic-text",
+      "type": "registry:lib",
+      "title": "Arabic text helpers",
+      "description": "Arabic and Persian digits to 0-9 and back, the direction of a text by its first letter, and the six Arabic plural forms.",
+      "categories": [
+        "rtl"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/arabic-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "arab-phone",
+      "type": "registry:lib",
+      "title": "Arab phone numbers",
+      "description": "Reads, checks and spaces mobile numbers of the 22 Arab League countries, however they were written, and gives E.164.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arabic-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/arab-phone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "message-text",
+      "type": "registry:lib",
+      "title": "Message text",
+      "description": "WhatsApp's *bold*, _italic_, ~struck~ and `code` as React nodes, with links, and phone numbers that keep their order inside Arabic.",
+      "categories": [
+        "chat",
+        "rtl"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/message-text.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "whatsapp-template",
+      "type": "registry:lib",
+      "title": "WhatsApp template helpers",
+      "description": "Types for Meta's template JSON, filling in the variables, and a check of the documented limits.",
+      "categories": [
+        "chat"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/whatsapp-template.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chat-link",
+      "type": "registry:lib",
+      "title": "Chat links",
+      "description": "wa.me, m.me and ig.me addresses from a phone number or a page name.",
+      "categories": [
+        "chat"
+      ],
+      "registryDependencies": [
+        "https://arabybot.com/ui/r/arab-phone.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chat-link.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
