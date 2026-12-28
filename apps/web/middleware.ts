@@ -1,5 +1,5 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
-import { trackR } from "@/lib/registry-analytics"
+import { trackRegistryEvent } from "@/lib/registry-analytics"
 import { shouldCountItemRequest, itemOrCatalog, programName } from "@/lib/registry-requests"
 
 // Counts what programs ask /r for. The CDN answers most of those requests
@@ -12,10 +12,10 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   if (asked?.kind === "item") {
     const { item, registry } = asked
     if (shouldCountItemRequest(program)) {
-      event.waitUntil(trackR(request, "r.item.requested", { item, registry, program }))
+      event.waitUntil(trackRegistryEvent(request, "r.item.requested", { item, registry, program }))
     }
   } else if (asked?.kind === "catalog") {
-    event.waitUntil(trackR(request, "r.catalog.requested", { program }))
+    event.waitUntil(trackRegistryEvent(request, "r.catalog.requested", { program }))
   }
 
   return NextResponse.next()
