@@ -19,6 +19,17 @@ export function programName(userAgent: string | null | undefined): string {
 }
 
 /**
+ * Whether this program's component requests are counted one by one: the shadcn
+ * CLI, and agents that fetch for a person ("Claude-User"). Anything else that
+ * asks for components is mostly copying the catalog, a request per component,
+ * which says nothing about installs. Its catalog requests and searches still
+ * count, so a new program shows up there, and can be added here.
+ */
+export function countsItems(program: string): boolean {
+  return program === "shadcn" || /-user$/i.test(program)
+}
+
+/**
  * Which paging parameters came with a search. The shadcn CLI and its MCP
  * server share a user agent, and this is where their requests differ: with
  * one registry, `shadcn search` sends "limit,offset", the MCP server's search

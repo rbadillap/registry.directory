@@ -1,6 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server"
 import { trackR } from "@/lib/r-analytics"
-import { itemOrCatalog, programName } from "@/lib/r-requests"
+import { countsItems, itemOrCatalog, programName } from "@/lib/r-requests"
 
 // Counts what programs ask /r for. The CDN answers most of those requests
 // without running the route, and middleware runs before the CDN. It never
@@ -11,7 +11,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
 
   if (asked?.kind === "item") {
     const { item, registry } = asked
-    event.waitUntil(trackR(request, "r.item.requested", { item, registry, program }))
+    if (countsItems(program)) {
+      event.waitUntil(trackR(request, "r.item.requested", { item, registry, program }))
+    }
   } else if (asked?.kind === "catalog") {
     event.waitUntil(trackR(request, "r.catalog.requested", { program }))
   }

@@ -5,7 +5,7 @@
 
 import { strict as assert } from "node:assert"
 import { describe, it } from "node:test"
-import { isFirstPage, itemOrCatalog, pagingShape, programName } from "./r-requests.ts"
+import { countsItems, isFirstPage, itemOrCatalog, pagingShape, programName } from "./r-requests.ts"
 
 const at = (path: string) => itemOrCatalog(new URL(path, "https://registry.directory"))
 
@@ -41,6 +41,20 @@ describe("programName", () => {
     assert.equal(programName("  "), "none")
     assert.equal(programName("someone@example.com"), "other")
     assert.equal(programName("x".repeat(60)), "other")
+  })
+})
+
+describe("countsItems", () => {
+  it("counts the CLI and the agents that fetch for a person", () => {
+    assert.equal(countsItems("shadcn"), true)
+    assert.equal(countsItems("Claude-User"), true)
+    assert.equal(countsItems("ChatGPT-User"), true)
+  })
+
+  it("leaves out the programs that copy the catalog", () => {
+    for (const program of ["shadcn-registry-health", "node", "curl", "GPTBot", "browser", "none", "other"]) {
+      assert.equal(countsItems(program), false, program)
+    }
   })
 })
 
