@@ -73,7 +73,7 @@ export async function generateMetadata({
   // Handle + slug (github-less entry) → viewer metadata; redirecting aliases get none
   const handleRegistry = await resolveByHandle(owner)
   if (!handleRegistry) {
-    return { title: "Registry Not Found" }
+    return { title: "Page not found" }
   }
   if (parseGithubRef(handleRegistry.github_url)) {
     return {}

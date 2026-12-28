@@ -24,7 +24,7 @@ export async function generateMetadata({
   const registry = await resolveByHandle(handle)
 
   if (!registry) {
-    return { title: "Registry Not Found" }
+    return { title: "Page not found" }
   }
 
   // Response is a 308 — skip wasted index fetches at build

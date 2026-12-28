@@ -137,7 +137,6 @@ export async function loadRegistryView(
   const manifest = await loadManifest()
   const record = manifest?.registries.find((r) => r.name === entry.name)
   if (!record) {
-    // Only when the manifest is there: without it, that failure is already recorded.
     if (manifest) ourFailure(`data: "${entry.name}" has no view, run \`pnpm index\` from apps/web`)
     return null
   }

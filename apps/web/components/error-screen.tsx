@@ -11,7 +11,6 @@ import {
   EmptyTitle,
 } from "@workspace/ui/components/empty"
 
-// What a visitor sees when a page crashes, instead of the framework's screen.
 export function ErrorScreen({ onRetry }: { onRetry: () => void }) {
   return (
     <main className="flex items-center justify-center min-h-screen bg-background p-6">
@@ -31,7 +30,6 @@ export function ErrorScreen({ onRetry }: { onRetry: () => void }) {
               Try again
             </Button>
             <Button asChild variant="outline" size="sm">
-              {/* A plain link: a full load starts clean after a crash. */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/">Back to directory</a>
             </Button>

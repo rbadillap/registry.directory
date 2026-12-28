@@ -8,8 +8,6 @@ import { SearchBar, SEARCH_PHRASES } from "@/components/search-bar"
 import { SiteFooter } from "@/components/site-footer"
 import type { ComponentCollectionSummary } from "@/lib/component-collections-data"
 
-// For many people this is the first page they see: an old link, or one from a
-// search engine. It says where they are and lets them start from here.
 export function NotFoundScreen({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState("")
   const [collections, setCollections] = useState<ComponentCollectionSummary[]>([])
@@ -19,7 +17,6 @@ export function NotFoundScreen({ children }: { children: ReactNode }) {
     fetch("/collections.json", { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : []))
       .then(setCollections)
-      // The search and the way home are enough without them.
       .catch(() => {})
     return () => controller.abort()
   }, [])
@@ -42,8 +39,6 @@ export function NotFoundScreen({ children }: { children: ReactNode }) {
           </p>
         </header>
 
-        {/* The home's own search box. Its results live there, so Enter takes
-            the search to it. The button is for screen readers. */}
         <Form action="/" role="search">
           <SearchBar
             large

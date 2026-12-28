@@ -4,15 +4,13 @@ import { useEffect } from "react"
 import { ErrorScreen } from "@/components/error-screen"
 import "@workspace/ui/globals.css"
 
-// The layout itself crashed, so this replaces it: its own <html>, the system's
-// fonts, and the theme set by hand because the provider that sets it is gone.
 export default function GlobalError() {
   useEffect(() => {
     let theme: string | null = null
     try {
       theme = localStorage.getItem("theme")
     } catch {
-      // Storage can be blocked. The system's theme decides.
+      theme = null
     }
     const dark =
       theme === "dark" ||

@@ -27,7 +27,7 @@ export async function generateMetadata(
   const registry = await resolveByGithub(owner, repo)
 
   if (!registry) {
-    return { title: "Registry Not Found" }
+    return { title: "Page not found" }
   }
 
   return buildSlugMetadata(registry, `/${owner}/${repo}`, name, parent)

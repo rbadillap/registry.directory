@@ -1,9 +1,3 @@
-// The Markdown pages used to say "Item not found" both for an item that
-// doesn't exist and for a registry that was down. Someone reading that, or an
-// agent, would stop looking for a component that is there.
-//
-// Run with: pnpm test
-
 import { strict as assert } from "node:assert"
 import { afterEach, describe, it, mock } from "node:test"
 import { BRIEFLY, FOR_AN_HOUR } from "./cdn-cache.ts"
@@ -20,7 +14,6 @@ const view: Parameters<typeof readItem>[0] = {
 
 afterEach(() => mock.restoreAll())
 
-/** Reads an item from an origin that does `answer`, and what it recorded. */
 async function read(name: string, answer: () => Response | Promise<Response>) {
   mock.method(globalThis, "fetch", async () => answer())
   const error = mock.method(console, "error", () => {})
@@ -44,6 +37,22 @@ describe("readItem", () => {
       assert.deepEqual(source, { ok: false, status: 404, message: "Item not found" })
       assert.deepEqual(recorded, [])
     }
+  })
+
+  it("says not found for an item the registry doesn't list, however it refuses", async () => {
+    for (const name of ["nope", "old-card"]) {
+      for (const code of [401, 402, 403, 500]) {
+        const { source, recorded } = await read(name, status(code))
+        assert.deepEqual(source, { ok: false, status: 404, message: "Item not found" })
+        assert.deepEqual(recorded, [])
+      }
+    }
+  })
+
+  it("asks to come back when a throttled registry can't say whether an item is there", async () => {
+    const { source } = await read("nope", status(429))
+    assert.ok(!source.ok)
+    assert.equal(source.status, 503)
   })
 
   it("says the registry didn't answer when it's down, and records whose failure it is", async () => {

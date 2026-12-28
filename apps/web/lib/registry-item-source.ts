@@ -6,7 +6,6 @@ import { registryFetch } from "./fetch-utils.ts"
 import { originFailure } from "./origin-failure.ts"
 import { loadRegistryView, type RegistryView } from "./registry-data.ts"
 
-/** The item, or what to answer instead of it. */
 export type ItemSource =
   | { ok: true; item: RegistryItem }
   | { ok: false; status: number; message: string; headers?: Record<string, string> }
@@ -31,17 +30,11 @@ export async function fetchItemData(
 ): Promise<ItemSource> {
   const view = await loadRegistryView(registry)
   if (!view?.itemBase) {
-    // loadRegistryView already recorded it if the fault is ours.
     return unavailable(503, `The components of "${registry.name}" can't be read right now. Try again later.`)
   }
   return readItem(view, registry.name, itemName)
 }
 
-/**
- * Asks the origin for one item. "Item not found" is only for an item that
- * isn't there: a registry that fails, or that asks for a license, gets an
- * answer that says so.
- */
 export async function readItem(
   view: Pick<RegistryView, "itemBase" | "items">,
   registryName: string,
@@ -53,9 +46,6 @@ export async function readItem(
   let response: Response
   let text: string
   try {
-    // The indexer already found where this registry's items live and wrote it
-    // into the view; deriving it again here would disagree with /r for any
-    // origin whose items are not next to its index.
     response = await registryFetch(`${view.itemBase}/${itemName}.json`, {
       timeout: 5000,
       // The markdown routes hold the answer at the CDN until the next
@@ -70,9 +60,8 @@ export async function readItem(
 
   const { status } = response
   if (status === 404 || status === 410) return NOT_FOUND
+  if (!isListed && !response.ok && status !== 429) return NOT_FOUND
 
-  // A 403 means a license only where the indexer found the item closed.
-  // Anywhere else it's the origin's firewall, which is a failure.
   if (status === 401 || status === 402 || (status === 403 && resolution === "gated")) {
     return {
       ok: false,
@@ -96,8 +85,6 @@ export async function readItem(
   const item = parseItem(text)
   if (item) return { ok: true, item }
 
-  // Many sites answer any unknown address with their home page and a 200, so
-  // for an item the registry doesn't list, a page means it isn't there.
   if (!isListed) return NOT_FOUND
   registryFailure(registryName, "answered something that isn't an item")
   return unavailable(502, `Origin registry "${registryName}" didn't answer with "${itemName}". Try again later.`)

@@ -79,7 +79,7 @@ When you write a `catch`:
 
 - **Tell the visitor what happened.** "Not found" is only for what isn't
   there. A registry that's down answers 502, never 404.
-- **A fallback still records,** unless a comment says why it's expected.
+- **A fallback still records,** unless the failure is expected.
 - **No private data.** The message is fixed text. If the error could hold
   someone's data, leave it out.
 

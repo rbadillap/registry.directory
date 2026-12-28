@@ -1,8 +1,3 @@
-// The log's first line says whose failure it is: the host groups errors by
-// that line, and a person reads it first.
-//
-// Run with: pnpm test
-
 import { strict as assert } from "node:assert"
 import { afterEach, describe, it, mock } from "node:test"
 import { ourFailure, registryFailure } from "./failures.ts"
