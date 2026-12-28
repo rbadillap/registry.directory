@@ -43,6 +43,6 @@ export async function trackR<E extends keyof REventProperties>(
       },
     })
   } catch (error) {
-    console.error("[r-analytics]", event, error)
+    console.error("[registry-analytics]", event, error)
   }
 }

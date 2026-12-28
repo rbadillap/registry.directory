@@ -18,7 +18,7 @@ export function programName(userAgent: string | null | undefined): string {
   return /^[a-z][a-z0-9._-]{0,39}$/i.test(name) ? name : "other"
 }
 
-export function countsItems(program: string): boolean {
+export function shouldCountItemRequest(program: string): boolean {
   return program === "shadcn" || /-user$/i.test(program)
 }
 
