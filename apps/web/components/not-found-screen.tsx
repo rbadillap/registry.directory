@@ -3,9 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react"
 import Form from "next/form"
 import Link from "next/link"
-import { Button } from "@workspace/ui/components/button"
 import { CollectionTiles } from "@/components/collections/collection-tiles"
-import { SearchBar } from "@/components/search-bar"
+import { SearchBar, SEARCH_PHRASES } from "@/components/search-bar"
 import { SiteFooter } from "@/components/site-footer"
 import type { ComponentCollectionSummary } from "@/lib/component-collections-data"
 
@@ -43,19 +42,20 @@ export function NotFoundScreen({ children }: { children: ReactNode }) {
           </p>
         </header>
 
-        {/* The results live on the home; the form takes the search there. */}
-        <Form action="/" role="search" className="flex items-stretch gap-2 sm:gap-3">
+        {/* The home's own search box. Its results live there, so Enter takes
+            the search to it. The button is for screen readers. */}
+        <Form action="/" role="search">
           <SearchBar
             large
             name="q"
             value={query}
             onChange={setQuery}
-            placeholder="Search components"
-            className="min-w-0 flex-1"
+            placeholder="Search components..."
+            phrases={SEARCH_PHRASES}
           />
-          <Button type="submit" className="h-auto rounded-none px-4 sm:px-5">
+          <button type="submit" tabIndex={-1} className="sr-only">
             Search
-          </Button>
+          </button>
         </Form>
 
         {collections.length > 0 && (

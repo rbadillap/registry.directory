@@ -3,6 +3,17 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 
+// The empty search box teaches by example: the first phrase is the job, the
+// rest are the component needs people (and their agents) actually type here.
+// Every example resolves to real results in the catalog.
+export const SEARCH_PHRASES = [
+  "Search components...",
+  "animated pricing table",
+  "kanban board",
+  "voice agent orb",
+  "smooth animated icons",
+];
+
 interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
@@ -15,7 +26,7 @@ interface SearchBarProps {
   className?: string;
   large?: boolean;
   onFocus?: () => void;
-  /* The field's name when it is part of a form. */
+  /* The field's name when it is part of a form, which Enter sends. */
   name?: string;
 }
 
@@ -59,6 +70,7 @@ export function SearchBar({ value, onChange, placeholder = "Search registries an
         <input
           type="text"
           name={name}
+          enterKeyHint={name ? "search" : undefined}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => {
