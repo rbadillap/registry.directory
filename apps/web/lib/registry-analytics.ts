@@ -22,7 +22,7 @@ export interface REventProperties {
 }
 
 /** Never throws: a request must not fail because it could not be counted. */
-export async function trackR<E extends keyof REventProperties>(
+export async function trackRegistryEvent<E extends keyof REventProperties>(
   request: Request,
   event: E,
   properties: REventProperties[E]
@@ -43,6 +43,6 @@ export async function trackR<E extends keyof REventProperties>(
       },
     })
   } catch (error) {
-    console.error("[r-analytics]", event, error)
+    console.error("[registry-analytics]", event, error)
   }
 }

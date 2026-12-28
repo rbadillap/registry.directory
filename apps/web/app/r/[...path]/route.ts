@@ -5,8 +5,8 @@ import { loadCatalog, type Catalog, type CatalogItem } from "@/lib/catalog"
 import { registryFetch } from "@/lib/fetch-utils"
 import { BRIEFLY, NEVER, UNTIL_NEXT_DEPLOY } from "@/lib/cdn-cache"
 import { originFailure } from "@/lib/origin-failure"
-import { trackR } from "@/lib/r-analytics"
-import { isFirstPage, pagingShape, programName } from "@/lib/r-requests"
+import { trackRegistryEvent } from "@/lib/registry-analytics"
+import { isFirstPage, pagingShape, programName } from "@/lib/registry-requests"
 
 // Aggregated shadcn registry endpoint (dynamic search protocol):
 //
@@ -129,7 +129,7 @@ function catalogResponse(catalog: Catalog, request: NextRequest): Response {
       program: programName(request.headers.get("user-agent")),
       paging: pagingShape(params),
     }
-    after(() => trackR(request, "r.search.performed", search))
+    after(() => trackRegistryEvent(request, "r.search.performed", search))
   }
 
   const body = {
