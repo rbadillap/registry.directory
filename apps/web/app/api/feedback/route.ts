@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readBodyWithLimit } from "@/lib/body-limit";
+import { ourFailure } from "@/lib/failures";
 import { feedbackSchema, appendFeedback } from "@/lib/feedback";
 
 // The schema caps message at 2,000 chars; a legit payload never gets near
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
     const id = await appendFeedback(parsed.data);
     return NextResponse.json({ success: true, id });
   } catch (error) {
-    console.error("[feedback] API error:", error);
+    ourFailure("feedback: could not save an entry", error);
     return NextResponse.json(
       { error: "Failed to save feedback" },
       { status: 500 }

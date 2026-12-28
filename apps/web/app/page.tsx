@@ -9,6 +9,7 @@ import { fetchAllGitHubStats } from "@/lib/github-stats";
 import { loadCollections } from "@/lib/registry-data";
 import { loadComponentCollectionSummaries } from "@/lib/component-collections-data";
 import { getAffiliates } from "@/lib/affiliates";
+import { ourFailure } from "@/lib/failures";
 import { SiteFooter } from "@/components/site-footer";
 import type { DirectoryEntry } from "@/lib/types";
 import { HomeControls } from "@/components/home-controls";
@@ -77,7 +78,7 @@ async function getRegistries(): Promise<DirectoryEntry[]> {
       pro: registry.pro,
     }));
   } catch (error) {
-    console.error("Error reading directory.json:", error);
+    ourFailure("home: could not read directory.json", error);
     return [];
   }
 }
@@ -102,7 +103,7 @@ async function getTools(): Promise<DirectoryEntry[]> {
       github_profile: tool.github_profile,
     }));
   } catch (error) {
-    console.error("Error reading tools.json:", error);
+    ourFailure("home: could not read tools.json", error);
     // Fallback to empty array
     return [];
   }

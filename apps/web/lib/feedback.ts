@@ -1,5 +1,6 @@
 import { get, put } from "@vercel/blob";
 import { z } from "zod";
+import { ourFailure } from "./failures";
 
 export const feedbackTypes = ["bug", "confusing", "idea"] as const;
 export type FeedbackType = (typeof feedbackTypes)[number];
@@ -39,7 +40,8 @@ async function readFeedbackBlob(filename: string): Promise<FeedbackEntry[]> {
     const result = await get(filename, { access: "private", useCache: false });
     if (result?.statusCode !== 200) return [];
     return (await new Response(result.stream).json()) as FeedbackEntry[];
-  } catch {
+  } catch (error) {
+    ourFailure("feedback: could not read the day's entries", error);
     return [];
   }
 }

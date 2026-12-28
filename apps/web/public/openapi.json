@@ -110,8 +110,26 @@
               "text/markdown": { "schema": { "type": "string" } }
             }
           },
+          "403": {
+            "description": "The item exists, but its registry asks for a login or a license.",
+            "content": {
+              "text/plain": { "schema": { "type": "string" } }
+            }
+          },
           "404": {
-            "description": "Unknown registry, unknown item, a category slug (categories have no Markdown view), or the origin registry did not resolve.",
+            "description": "Unknown registry, unknown item, or a category slug (categories have no Markdown view).",
+            "content": {
+              "text/plain": { "schema": { "type": "string" } }
+            }
+          },
+          "502": {
+            "description": "The item's registry failed or didn't answer. The item may still exist: try again later.",
+            "content": {
+              "text/plain": { "schema": { "type": "string" } }
+            }
+          },
+          "503": {
+            "description": "The registry is limiting requests (see Retry-After), or its components can't be read right now.",
             "content": {
               "text/plain": { "schema": { "type": "string" } }
             }

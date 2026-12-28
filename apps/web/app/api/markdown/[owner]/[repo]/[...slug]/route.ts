@@ -28,10 +28,11 @@ export async function GET(
     return new Response("Registry not found", { status: 404 })
   }
 
-  const itemData = await fetchItemData(registry, slug)
-  if (!itemData) {
-    return new Response("Item not found", { status: 404 })
+  const source = await fetchItemData(registry, slug)
+  if (!source.ok) {
+    return new Response(source.message, { status: source.status, headers: source.headers })
   }
+  const itemData = source.item
 
   const demos = await loadDemosFor(registry)
   const markdown = generateMarkdownForItem(itemData, registry, `/${owner}/${repo}`, demos[itemData.name])

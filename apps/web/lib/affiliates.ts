@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { AffiliateConfig } from "./types";
+import { ourFailure } from "./failures";
 
 /**
  * Read affiliate configs from affiliates.json at build time.
@@ -22,7 +23,8 @@ export async function getAffiliates(): Promise<Record<string, AffiliateConfig>> 
       record[affiliate.url] = affiliate;
     }
     return record;
-  } catch {
+  } catch (error) {
+    ourFailure("home: could not read affiliates.json", error);
     return {};
   }
 }

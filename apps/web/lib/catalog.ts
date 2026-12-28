@@ -1,5 +1,6 @@
 import type { DirectoryEntry } from "./types"
 import type { RegistryFontItem } from "./registry-types"
+import { ourFailure } from "./failures"
 import { loadRegistryView, type RegistryViewItem } from "./registry-data"
 import { loadDirectory, parseGithubRef, entryHandle } from "./resolve-registry"
 
@@ -153,7 +154,7 @@ export async function loadCatalog(): Promise<Catalog | null> {
   if (inFlight) return inFlight
 
   inFlight = buildCatalog().catch((error) => {
-    console.error("[catalog] Build failed:", error)
+    ourFailure("catalog: could not build it", error)
     // Not retained: a failed read should not poison the process for good.
     inFlight = null
     return null

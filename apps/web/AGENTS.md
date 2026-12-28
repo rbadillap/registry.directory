@@ -63,6 +63,29 @@ registries.
   (`acme/brand`, `acme/brand-dark`). A preset can extend another and overrides
   only the CSS variables that change; one is the team's default.
 
+## Failures
+
+The server records every failure through [`lib/failures.ts`](lib/failures.ts),
+never with a loose `console.error`, so the log says whose it is:
+
+- **Ours** (`ourFailure`): the site doesn't do what it promises. A page
+  breaks, our data can't be read, something a person sent isn't saved.
+- **A registry's** (`registryFailure`, with its name): it doesn't answer, or
+  answers something unusable.
+- **Not a failure:** someone asks for what doesn't exist, needs a license, or
+  sends a form with a mistake. Answer them and record nothing.
+
+When you write a `catch`:
+
+- **Tell the visitor what happened.** "Not found" is only for what isn't
+  there. A registry that's down answers 502, never 404.
+- **A fallback still records,** unless a comment says why it's expected.
+- **No private data.** The message is fixed text. If the error could hold
+  someone's data, leave it out.
+
+An error nobody catches is ours too, and Next.js logs it on its own. `/r`
+doesn't follow this yet: it changes with the cut-over.
+
 ## The Dashboard reads from the API
 
 Everything the Dashboard shows comes from the same API that the MCP App and

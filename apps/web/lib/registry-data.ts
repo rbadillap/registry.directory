@@ -3,6 +3,7 @@ import { join } from "node:path"
 import type { DirectoryEntry } from "./types"
 import type { ItemAccess } from "./item-availability"
 import type { RegistryItem } from "./registry-types"
+import { ourFailure } from "./failures.ts"
 
 // The one source of truth. Everything the site renders about a
 // registry's catalog comes from files committed under apps/web/data, produced
@@ -119,10 +120,8 @@ async function readManifest(): Promise<Manifest | null> {
   try {
     const raw = await readFile(join(DATA_DIR, "manifest.json"), "utf8")
     return JSON.parse(raw) as Manifest
-  } catch {
-    console.error(
-      "[data] data/manifest.json is unreadable — run `pnpm index` from apps/web"
-    )
+  } catch (error) {
+    ourFailure("data: could not read manifest.json, run `pnpm index` from apps/web", error)
     return null
   }
 }
@@ -138,9 +137,8 @@ export async function loadRegistryView(
   const manifest = await loadManifest()
   const record = manifest?.registries.find((r) => r.name === entry.name)
   if (!record) {
-    console.error(
-      `[data] "${entry.name}" has no view in data/ — run \`pnpm index\` from apps/web`
-    )
+    // Only when the manifest is there: without it, that failure is already recorded.
+    if (manifest) ourFailure(`data: "${entry.name}" has no view, run \`pnpm index\` from apps/web`)
     return null
   }
 
@@ -154,8 +152,8 @@ export async function loadRegistryView(
       "utf8"
     )
     return markUnprobed(JSON.parse(raw) as RegistryView)
-  } catch {
-    console.error(`[data] data/registries/${record.key}.json is unreadable`)
+  } catch (error) {
+    ourFailure(`data: could not read registries/${record.key}.json`, error)
     return null
   }
 }
@@ -172,8 +170,8 @@ let githubPromise: Promise<Record<string, GitHubStatsEntry>> | null = null
 export function loadGitHubData(): Promise<Record<string, GitHubStatsEntry>> {
   githubPromise ??= readFile(join(DATA_DIR, "github.json"), "utf8")
     .then((raw) => JSON.parse(raw) as Record<string, GitHubStatsEntry>)
-    .catch(() => {
-      console.log("[github-stats] data/github.json unavailable — stats omitted")
+    .catch((error) => {
+      ourFailure("data: could not read github.json", error)
       return {}
     })
   return githubPromise
@@ -189,8 +187,8 @@ let namespacesPromise: Promise<ReadonlySet<string>> | null = null
 export function loadKnownNamespaces(): Promise<ReadonlySet<string>> {
   namespacesPromise ??= readFile(join(DATA_DIR, "namespaces.json"), "utf8")
     .then((raw) => new Set(JSON.parse(raw) as string[]))
-    .catch(() => {
-      console.error("[data] data/namespaces.json is unreadable")
+    .catch((error) => {
+      ourFailure("data: could not read namespaces.json", error)
       return new Set<string>()
     })
   return namespacesPromise
@@ -268,8 +266,8 @@ export interface ShippedFile {
 function loadDerived<T>(filename: string): Promise<T | null> {
   return readFile(join(DATA_DIR, filename), "utf8")
     .then((raw) => JSON.parse(raw) as T)
-    .catch(() => {
-      console.log(`[registry-data] data/${filename} unavailable`)
+    .catch((error) => {
+      ourFailure(`data: could not read ${filename}`, error)
       return null
     })
 }

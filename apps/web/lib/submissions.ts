@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { get, list, put } from "@vercel/blob";
 import { z } from "zod";
+import { ourFailure } from "./failures.ts";
 
 const DOCS_URL = "https://registry.directory/how-to-submit.md";
 
@@ -153,7 +154,8 @@ export async function getSubmission(
       return (await new Response(result.stream).json()) as SubmissionEntry;
     }
     return { submitted_at: new Date(blob.uploadedAt).toISOString() };
-  } catch {
+  } catch (error) {
+    ourFailure("submissions: could not look up a pending one", error);
     return null;
   }
 }
