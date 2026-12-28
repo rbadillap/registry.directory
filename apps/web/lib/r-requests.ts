@@ -18,13 +18,6 @@ export function programName(userAgent: string | null | undefined): string {
   return /^[a-z][a-z0-9._-]{0,39}$/i.test(name) ? name : "other"
 }
 
-/**
- * Whether this program's component requests are counted one by one: the shadcn
- * CLI, and agents that fetch for a person ("Claude-User"). Anything else that
- * asks for components is mostly copying the catalog, a request per component,
- * which says nothing about installs. Its catalog requests and searches still
- * count, so a new program shows up there, and can be added here.
- */
 export function countsItems(program: string): boolean {
   return program === "shadcn" || /-user$/i.test(program)
 }
