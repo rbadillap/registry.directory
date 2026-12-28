@@ -18,6 +18,10 @@ export function programName(userAgent: string | null | undefined): string {
   return /^[a-z][a-z0-9._-]{0,39}$/i.test(name) ? name : "other"
 }
 
+export function shouldCountItemRequest(program: string): boolean {
+  return program === "shadcn" || /-user$/i.test(program)
+}
+
 /**
  * Which paging parameters came with a search. The shadcn CLI and its MCP
  * server share a user agent, and this is where their requests differ: with
