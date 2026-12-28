@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics/server"
+import { ourFailure } from "./failures"
 
 // Events for /r, the address the shadcn CLI and agents use. No page runs
 // there, so the server sends them. The site's own events are in analytics.ts.
@@ -43,6 +44,6 @@ export async function trackRegistryEvent<E extends keyof REventProperties>(
       },
     })
   } catch (error) {
-    console.error("[registry-analytics]", event, error)
+    ourFailure(`analytics: could not count ${event}`, error)
   }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readBodyWithLimit } from "@/lib/body-limit";
+import { ourFailure } from "@/lib/failures";
 import {
   submissionSchema,
   getSubmission,
@@ -56,7 +57,8 @@ async function isAlreadyListed(
         submission.namespace && entry.namespace === submission.namespace
       );
     });
-  } catch {
+  } catch (error) {
+    ourFailure("submissions: could not check what is already listed", error);
     return false;
   }
 }
@@ -262,7 +264,7 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
-    console.error("[submissions] API error:", error);
+    ourFailure("submissions: could not save a submission", error);
     return NextResponse.json(
       { error: "Failed to save submission. Try again later." },
       { status: 500 }

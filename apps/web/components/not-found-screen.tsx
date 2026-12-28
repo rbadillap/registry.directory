@@ -1,0 +1,70 @@
+"use client"
+
+import { useEffect, useState, type ReactNode } from "react"
+import Form from "next/form"
+import Link from "next/link"
+import { CollectionTiles } from "@/components/collections/collection-tiles"
+import { SearchBar, SEARCH_PHRASES } from "@/components/search-bar"
+import { SiteFooter } from "@/components/site-footer"
+import type { ComponentCollectionSummary } from "@/lib/component-collections-data"
+
+export function NotFoundScreen({ children }: { children: ReactNode }) {
+  const [query, setQuery] = useState("")
+  const [collections, setCollections] = useState<ComponentCollectionSummary[]>([])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch("/collections.json", { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : []))
+      .then(setCollections)
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-16 md:py-24">
+        <Link
+          href="/"
+          className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+        >
+          &larr; Back to directory
+        </Link>
+
+        <header className="mt-8 mb-8 flex flex-col gap-2">
+          <h1 className="type-section text-balance">This page doesn&apos;t exist</h1>
+          <p className="max-w-xl text-sm text-muted-foreground text-pretty">
+            registry.directory is where you find shadcn components, blocks and
+            themes from many authors, in one place.
+          </p>
+        </header>
+
+        <Form action="/" role="search">
+          <SearchBar
+            large
+            name="q"
+            value={query}
+            onChange={setQuery}
+            placeholder="Search components..."
+            phrases={SEARCH_PHRASES}
+          />
+          <button type="submit" tabIndex={-1} className="sr-only">
+            Search
+          </button>
+        </Form>
+
+        {collections.length > 0 && (
+          <section aria-labelledby="collections" className="mt-12">
+            <h2 id="collections" className="mb-6 type-section text-balance">
+              Start from what you need
+            </h2>
+            <CollectionTiles collections={collections} />
+          </section>
+        )}
+      </main>
+
+      {children}
+      <SiteFooter />
+    </div>
+  )
+}

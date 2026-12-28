@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import type { DirectoryEntry } from "./types"
+import { ourFailure } from "./failures"
 import { loadManifest } from "./registry-data"
 
 // data/demos.json: for each registry, the page on its author's own site where
@@ -27,7 +28,10 @@ let demosPromise: Promise<DemosFile | null> | null = null
 function loadDemosFile(): Promise<DemosFile | null> {
   demosPromise ??= readFile(join(DATA_DIR, "demos.json"), "utf8")
     .then((raw) => JSON.parse(raw) as DemosFile)
-    .catch(() => null)
+    .catch((error) => {
+      ourFailure("data: could not read demos.json", error)
+      return null
+    })
   return demosPromise
 }
 

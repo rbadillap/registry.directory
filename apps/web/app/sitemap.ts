@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { ourFailure } from "@/lib/failures"
 import { hasOnlyRenderableFiles } from "@/lib/file-utils"
 import { loadDirectory, registryBasePath } from "@/lib/resolve-registry"
 import { loadRegistryView } from "@/lib/registry-data"
@@ -106,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
   } catch (error) {
-    console.error('[Sitemap] Error generating sitemap:', error)
+    ourFailure('sitemap: could not build it', error)
   }
 
   return entries

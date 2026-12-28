@@ -3,7 +3,7 @@
 import { useState, useMemo, useDeferredValue, useEffect, useCallback, useRef } from 'react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './tabs';
 import { DirectoryList, type ResultTarget } from './directory-list';
-import { SearchBar } from './search-bar';
+import { SearchBar, SEARCH_PHRASES } from './search-bar';
 import { useAnalytics, type SearchResultType } from '@/hooks/use-analytics';
 import { useUrlState, homeSearch } from '@/hooks/use-url-state';
 import { rememberSearch, readSearchReturn, forgetSearchReturn, type SearchReturn } from '@/lib/search-return';
@@ -20,17 +20,6 @@ import { availabilityGroup } from '@/lib/item-availability';
 
 // Slugs sharing a human label (ui/components → "Components") are one
 // facet: the humanization decided in the labels drives the filter too.
-// The empty search box teaches by example: the first phrase is the job, the
-// rest are the component needs people (and their agents) actually type here.
-// Every example resolves to real results in the catalog.
-const SEARCH_PHRASES = [
-  "Search components...",
-  "animated pricing table",
-  "kanban board",
-  "voice agent orb",
-  "smooth animated icons",
-];
-
 function matchesTypeFacet(slug: string | null, facet: string): boolean {
   if (!slug) return false;
   if (slug === facet) return true;

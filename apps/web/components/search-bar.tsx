@@ -3,6 +3,14 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 
+export const SEARCH_PHRASES = [
+  "Search components...",
+  "animated pricing table",
+  "kanban board",
+  "voice agent orb",
+  "smooth animated icons",
+];
+
 interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
@@ -15,13 +23,14 @@ interface SearchBarProps {
   className?: string;
   large?: boolean;
   onFocus?: () => void;
+  name?: string;
 }
 
 // Keep in sync with the visual shape of `placeholder-cycle` in globals.css:
 // the keyframes describe fractions of this duration.
 const PHRASE_CYCLE_MS = 4000;
 
-export function SearchBar({ value, onChange, placeholder = "Search registries and components...", phrases, className, large, onFocus }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder = "Search registries and components...", phrases, className, large, onFocus, name }: SearchBarProps) {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [focused, setFocused] = useState(false);
 
@@ -56,6 +65,8 @@ export function SearchBar({ value, onChange, placeholder = "Search registries an
         <Search className={`absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground ${large ? "w-5 h-5 left-4" : "w-4 h-4"}`} />
         <input
           type="text"
+          name={name}
+          enterKeyHint={name ? "search" : undefined}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => {
@@ -97,6 +108,7 @@ export function SearchBar({ value, onChange, placeholder = "Search registries an
         )}
         {value && (
           <button
+            type="button"
             onClick={handleClear}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Clear search"
